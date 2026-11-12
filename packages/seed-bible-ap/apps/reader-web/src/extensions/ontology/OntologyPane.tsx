@@ -35,6 +35,19 @@ export function OntologyPane({ state }: { state: ReaderState }) {
   const [graph, setGraph] = useState<OntGraph | null | undefined>(undefined);
   const [cards, setCards] = useState<Record<string, AboxCard>>({});
   const [selected, setSelected] = useState<string | null>(null);
+  /** Every object viewed before this one, from any view or link (graph, text, detail panel): Back walks it. */
+  const [history, setHistory] = useState<string[]>([]);
+  const select = (id: string) => {
+    if (id === selected) return;
+    if (selected) setHistory((h) => [...h, selected].slice(-100));
+    setSelected(id);
+  };
+  const back = () => {
+    const prev = history[history.length - 1];
+    if (!prev) return;
+    setHistory(history.slice(0, -1));
+    setSelected(prev);
+  };
   const [view, setView] = useState<View>("graph");
   const [boxes, setBoxes] = useState<Record<Box, boolean>>({
     T: true,
@@ -46,6 +59,7 @@ export function OntologyPane({ state }: { state: ReaderState }) {
     let live = true;
     setGraph(undefined);
     setSelected(null);
+    setHistory([]);
     Promise.all([loadDossier(osis, state.stores.chapters), loadTerms()])
       .then(async ([d, terms]) => {
         if (!d) return live && setGraph(null);
@@ -111,9 +125,23 @@ export function OntologyPane({ state }: { state: ReaderState }) {
   return (
     <div className="sb-onto">
       <div className="sb-onto-bar">
-        <strong className="sb-onto-title">
-          {osis.replace(/\.(\d+)\.(\d+)$/, " $1:$2")}
-        </strong>
+        <div className="sb-onto-tabs">
+          <button
+            className="sb-onto-tab sb-onto-back"
+            disabled={!history.length}
+            onClick={back}
+            title={
+              history.length
+                ? `Back to ${graph.nodes.find((n) => n.id === history[history.length - 1])?.label ?? "the previous object"}`
+                : "Nothing viewed before this"
+            }
+          >
+            ← Back
+          </button>
+          <strong className="sb-onto-title">
+            {osis.replace(/\.(\d+)\.(\d+)$/, " $1:$2")}
+          </strong>
+        </div>
         <div className="sb-onto-tabs" role="tablist">
           {(["graph", "text"] as View[]).map((v) => (
             <button
@@ -160,21 +188,21 @@ export function OntologyPane({ state }: { state: ReaderState }) {
           shown={shown}
           ids={ids}
           selected={selected}
-          onSelect={setSelected}
+          onSelect={select}
         />
       ) : (
         <TextView
           graph={graph}
           shown={shown}
           selected={selected}
-          onSelect={setSelected}
+          onSelect={select}
         />
       )}
       {node && (
         <Detail
           graph={graph}
           node={node}
-          onSelect={setSelected}
+          onSelect={select}
           onExpand={node.group === "people" ? () => expand(node) : null}
         />
       )}
@@ -326,19 +354,8 @@ function GraphView({
   onSelect: (id: string) => void;
 }) {
   const [mode, setMode] = useState<Mode>("focus");
-  const [trail, setTrail] = useState<string[]>([]);
   const focus = selected && ids.has(selected) ? selected : graph.center;
-  const go = (id: string) => {
-    setTrail([...trail, focus].slice(-20));
-    onSelect(id);
-  };
-  const back = () => {
-    const prev = trail[trail.length - 1];
-    if (prev) {
-      setTrail(trail.slice(0, -1));
-      onSelect(prev);
-    }
-  };
+  const go = onSelect;
   return (
     <div className="sb-onto-graph">
       <div className="sb-onto-graphbar">
@@ -355,13 +372,6 @@ function GraphView({
         </div>
         {mode === "focus" && (
           <div className="sb-onto-tabs">
-            <button
-              className="sb-onto-tab"
-              disabled={!trail.length}
-              onClick={back}
-            >
-              Back
-            </button>
             <button
               className="sb-onto-tab"
               disabled={focus === graph.center}
