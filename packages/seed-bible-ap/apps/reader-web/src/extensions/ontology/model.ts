@@ -133,6 +133,8 @@ export interface Dossier {
 }
 
 const CURIE = /^[a-z][a-z0-9]*:[^\s]+$/i;
+/** RDF's own vocabulary: declared by the standards, never by the skills repo. */
+const BUILT_IN = /^(rdf|rdfs|owl|xsd|skos):/;
 const SENSE_CURIE = (id: string) =>
   id
     .replace(/^ubs-greek:/, "ubs:sense-grc-")
@@ -176,7 +178,9 @@ export function buildGraph(
       prop,
       box,
       status,
-      ...(CURIE.test(prop) && terms ? { declared: !!term(prop) } : {}),
+      ...(CURIE.test(prop) && terms && !BUILT_IN.test(prop)
+        ? { declared: !!term(prop) }
+        : {}),
     });
   };
   /** a CURIE the data names: a C-box value, a concept, a person or place, a sense — placed by what the terms and cards say */
@@ -407,8 +411,16 @@ export function buildGraph(
           for (const v of (o.values ?? []) as string[]) {
             if (!CURIE.test(v)) continue;
             const n = valueNode(v);
+            // The compiled record packs a referent's gender and number with the referent under ONE relation (scr:refersTo); drawn
+            // as the data states it, and marked, since the T-box declares those values on a story's cast entry, not a source word.
+            const packed = n.box === "C" && o.relation === "scr:refersTo";
+            const status = packed
+              ? [o.status, "a value packed with the referent"]
+                  .filter(Boolean)
+                  .join(" · ")
+              : o.status;
             for (const a of (o.anchors ?? []) as string[])
-              link(a, n.id, o.relation, n.box === "A" ? "A" : "C", o.status);
+              link(a, n.id, o.relation, n.box === "A" ? "A" : "C", status);
           }
         }
         break;
@@ -563,9 +575,7 @@ export function buildGraph(
           }
         }
     for (const p of new Set(
-      edges
-        .map((e) => e.prop)
-        .filter((p) => CURIE.test(p) && !p.startsWith("rdf"))
+      edges.map((e) => e.prop).filter((p) => CURIE.test(p) && !BUILT_IN.test(p))
     )) {
       const pn = schema(p, "property");
       for (const r of [...(term(p)?.domain ?? []), ...(term(p)?.range ?? [])]) {
@@ -579,8 +589,10 @@ export function buildGraph(
       }
     }
   }
+  // A dictionary sense is defined by its own inventory (UBS), not by the skills Turtle: never counted as undeclared.
   for (const n of nodes.values())
-    if (n.declared === undefined && n.curie) n.declared = declared(n.curie);
+    if (n.declared === undefined && n.curie)
+      n.declared = n.curie.startsWith("ubs:") ? true : declared(n.curie);
   return {
     center,
     nodes: [...nodes.values()],

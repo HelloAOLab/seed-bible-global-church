@@ -227,7 +227,8 @@
   font-size: 0.75rem;
   color: var(--sb-content-muted, #64748b);
   text-align: right;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  max-width: 55%;
 }
 .sb-onto-row-text {
   margin: 0 0.35rem 0.4rem;
@@ -340,4 +341,21 @@
   font-size: 0.75rem;
   color: var(--sb-content-muted, #64748b);
   margin: 0;
+}
+.sb-onto-graphbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.4rem 0;
+  flex-wrap: wrap;
+}
+.sb-onto-tab:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sb-onto-graph svg text {
+  font-size: 12px;
+}
+.sb-onto-edge-label {
+  font-size: 10px !important;
 }

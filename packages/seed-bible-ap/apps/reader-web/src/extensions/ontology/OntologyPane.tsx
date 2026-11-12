@@ -212,8 +212,9 @@ const W = 760,
   CX = W / 2,
   CY = H / 2;
 const RING = { inner: 150, outer: 300, schema: 355 };
+type Mode = "focus" | "overview";
 
-/** A sector per group (sized by how many it holds), nodes spread along it; the T-box on the outer ring, beside what uses it. */
+/** OVERVIEW: a sector per group (sized by how many it holds), nodes spread along it; the T-box on the outer ring. */
 function layout(shown: OntNode[], center: string) {
   const pos = new Map<string, { x: number; y: number; a: number }>();
   pos.set(center, { x: CX, y: CY, a: 0 });
@@ -233,12 +234,7 @@ function layout(shown: OntNode[], center: string) {
     sectors.push({ id: g.id, label: g.label, a: a0 + span / 2, span });
     items.forEach((n, i) => {
       const a = a0 + (span * (i + 0.5)) / items.length;
-      const r =
-        items.length > 14
-          ? i % 2
-            ? RING.outer
-            : RING.inner + 40
-          : RING.inner + ((i % 3) * (RING.outer - RING.inner)) / 3;
+      const r = RING.inner + ((i % 3) * (RING.outer - RING.inner)) / 2;
       pos.set(n.id, { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a), a });
     });
     a0 += span;
@@ -256,7 +252,254 @@ function layout(shown: OntNode[], center: string) {
   return { pos, sectors };
 }
 
+/** FOCUS: the selected object at the centre and only its direct relations around it, ordered by group, each edge named.
+ *  Up to 18 on one ring; more go on a second, so every label stays readable in a narrow pane. */
+const FW = 520,
+  FC = FW / 2;
+function focusLayout(graph: OntGraph, ids: Set<string>, focus: string) {
+  const rel = graph.edges.filter(
+    (e) =>
+      (e.from === focus || e.to === focus) &&
+      ids.has(e.from) &&
+      ids.has(e.to) &&
+      e.from !== e.to
+  );
+  const order = new Map<string, number>(GROUPS.map((g, i) => [g.id, i]));
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  const others = [
+    ...new Set(rel.map((e) => (e.from === focus ? e.to : e.from))),
+  ]
+    .map((id) => byId.get(id)!)
+    .filter(Boolean)
+    .sort(
+      (a, b) =>
+        (order.get(a.group) ?? 99) - (order.get(b.group) ?? 99) ||
+        a.label.localeCompare(b.label)
+    );
+  const pos = new Map<string, { x: number; y: number; a: number }>();
+  pos.set(focus, { x: FC, y: FC, a: 0 });
+  const rings =
+    others.length > 18
+      ? [
+          others.slice(0, Math.ceil(others.length / 2)),
+          others.slice(Math.ceil(others.length / 2)),
+        ]
+      : [others];
+  rings.forEach((ring, k) => {
+    const r = rings.length > 1 ? (k ? 225 : 140) : 190;
+    ring.forEach((n, i) => {
+      const a =
+        -Math.PI / 2 + (2 * Math.PI * (i + (k ? 0.5 : 0))) / ring.length;
+      pos.set(n.id, { x: FC + r * Math.cos(a), y: FC + r * Math.sin(a), a });
+    });
+  });
+  return { pos, rel, others };
+}
+
+const shape = (n: OntNode, big = false) =>
+  n.box === "T" ? (
+    <rect
+      x={big ? -10 : -6}
+      y={big ? -10 : -6}
+      width={big ? 20 : 12}
+      height={big ? 20 : 12}
+    />
+  ) : n.box === "C" ? (
+    <polygon points={big ? "0,-13 13,0 0,13 -13,0" : "0,-8 8,0 0,8 -8,0"} />
+  ) : (
+    <circle r={big ? 14 : 7} />
+  );
+const clip = (s: string, n: number) =>
+  s.length > n ? `${s.slice(0, n - 1)}…` : s;
+
 function GraphView({
+  graph,
+  shown,
+  ids,
+  selected,
+  onSelect,
+}: {
+  graph: OntGraph;
+  shown: OntNode[];
+  ids: Set<string>;
+  selected: string | null;
+  onSelect: (id: string) => void;
+}) {
+  const [mode, setMode] = useState<Mode>("focus");
+  const [trail, setTrail] = useState<string[]>([]);
+  const focus = selected && ids.has(selected) ? selected : graph.center;
+  const go = (id: string) => {
+    setTrail([...trail, focus].slice(-20));
+    onSelect(id);
+  };
+  const back = () => {
+    const prev = trail[trail.length - 1];
+    if (prev) {
+      setTrail(trail.slice(0, -1));
+      onSelect(prev);
+    }
+  };
+  return (
+    <div className="sb-onto-graph">
+      <div className="sb-onto-graphbar">
+        <div className="sb-onto-tabs">
+          {(["focus", "overview"] as Mode[]).map((m) => (
+            <button
+              key={m}
+              className={`sb-onto-tab${mode === m ? " is-on" : ""}`}
+              onClick={() => setMode(m)}
+            >
+              {m === "focus" ? "Focus" : "Whole verse"}
+            </button>
+          ))}
+        </div>
+        {mode === "focus" && (
+          <div className="sb-onto-tabs">
+            <button
+              className="sb-onto-tab"
+              disabled={!trail.length}
+              onClick={back}
+            >
+              Back
+            </button>
+            <button
+              className="sb-onto-tab"
+              disabled={focus === graph.center}
+              onClick={() => go(graph.center)}
+            >
+              Verse
+            </button>
+          </div>
+        )}
+      </div>
+      {mode === "focus" ? (
+        <FocusGraph graph={graph} ids={ids} focus={focus} onGo={go} />
+      ) : (
+        <OverviewGraph
+          graph={graph}
+          shown={shown}
+          ids={ids}
+          selected={selected}
+          onSelect={onSelect}
+        />
+      )}
+      <p className="sb-onto-legend">
+        <span className="sb-onto-key sb-onto-key-A">●</span> A-box individual ·{" "}
+        <span className="sb-onto-key sb-onto-key-C">◆</span> C-box vocabulary ·{" "}
+        <span className="sb-onto-key sb-onto-key-T">■</span> T-box class or
+        property · dashed red: used but undeclared
+      </p>
+    </div>
+  );
+}
+
+function FocusGraph({
+  graph,
+  ids,
+  focus,
+  onGo,
+}: {
+  graph: OntGraph;
+  ids: Set<string>;
+  focus: string;
+  onGo: (id: string) => void;
+}) {
+  const { pos, rel, others } = useMemo(
+    () => focusLayout(graph, ids, focus),
+    [graph, ids, focus]
+  );
+  const node = graph.nodes.find((n) => n.id === focus)!;
+  const many = others.length > 18;
+  return (
+    <svg
+      viewBox={`0 0 ${FW} ${FW}`}
+      role="img"
+      aria-label={`${node.label} and its relations`}
+    >
+      {rel.map((e, i) => {
+        const a = pos.get(e.from),
+          b = pos.get(e.to);
+        if (!a || !b) return null;
+        const mx = (a.x + b.x) / 2,
+          my = (a.y + b.y) / 2;
+        return (
+          <g key={i}>
+            <line
+              className={`sb-onto-edge sb-onto-edge-${e.box} is-on${e.declared === false ? " is-undeclared" : ""}`}
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+            />
+            {!many && (
+              <text
+                className="sb-onto-edge-label"
+                x={mx}
+                y={my}
+                textAnchor="middle"
+              >
+                {clip(e.from === focus ? e.prop : `← ${e.prop}`, 26)}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {others.map((n) => {
+        const p = pos.get(n.id)!;
+        const right = Math.cos(p.a) >= -0.15;
+        return (
+          <g
+            key={n.id}
+            className={`sb-onto-node sb-onto-node-${n.box}${n.declared === false ? " is-undeclared" : ""}`}
+            transform={`translate(${p.x},${p.y})`}
+            onClick={() => onGo(n.id)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(ev) => ev.key === "Enter" && onGo(n.id)}
+          >
+            <title>{`${n.label} — ${n.kind}${n.curie ? ` (${n.curie})` : ""}`}</title>
+            {shape(n)}
+            <text
+              x={Math.abs(Math.cos(p.a)) < 0.3 ? 0 : right ? 11 : -11}
+              y={
+                Math.abs(Math.cos(p.a)) < 0.3
+                  ? Math.sin(p.a) > 0
+                    ? 20
+                    : -12
+                  : 4
+              }
+              textAnchor={
+                Math.abs(Math.cos(p.a)) < 0.3
+                  ? "middle"
+                  : right
+                    ? "start"
+                    : "end"
+              }
+            >
+              {clip(n.label, many ? 16 : 22)}
+            </text>
+          </g>
+        );
+      })}
+      <g
+        className={`sb-onto-node sb-onto-node-${node.box} is-selected is-center${node.declared === false ? " is-undeclared" : ""}`}
+        transform={`translate(${FC},${FC})`}
+      >
+        {shape(node, true)}
+        <text y={30} textAnchor="middle">
+          {clip(node.label, 30)}
+        </text>
+      </g>
+      {!others.length && (
+        <text className="sb-onto-sector" x={FC} y={FC + 60} textAnchor="middle">
+          No relations drawn for this object
+        </text>
+      )}
+    </svg>
+  );
+}
+
+function OverviewGraph({
   graph,
   shown,
   ids,
@@ -273,7 +516,6 @@ function GraphView({
     () => layout(shown, graph.center),
     [shown, graph.center]
   );
-  const [zoom, setZoom] = useState(1);
   const near = new Set<string>(
     selected
       ? graph.edges
@@ -281,105 +523,67 @@ function GraphView({
           .flatMap((e) => [e.from, e.to])
       : []
   );
-  const vw = W / zoom,
-    vx = (W - vw) / 2;
   return (
-    <div className="sb-onto-graph">
-      <div className="sb-onto-zoom">
-        <button
-          className="sb-note-button"
-          onClick={() => setZoom(Math.min(4, zoom * 1.4))}
-          aria-label="Zoom in"
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Every ontology object at the verse"
+    >
+      {sectors.map((s) => (
+        <text
+          key={s.id}
+          className="sb-onto-sector"
+          x={CX + (RING.inner - 45) * Math.cos(s.a)}
+          y={CY + (RING.inner - 45) * Math.sin(s.a)}
+          textAnchor="middle"
         >
-          +
-        </button>
-        <button
-          className="sb-note-button"
-          onClick={() => setZoom(Math.max(1, zoom / 1.4))}
-          aria-label="Zoom out"
-        >
-          −
-        </button>
-      </div>
-      <svg
-        viewBox={`${vx} ${vx} ${vw} ${vw}`}
-        role="img"
-        aria-label="Ontology graph of the verse"
-      >
-        {sectors.map((s) => (
-          <text
-            key={s.id}
-            className="sb-onto-sector"
-            x={CX + (RING.inner - 40) * Math.cos(s.a)}
-            y={CY + (RING.inner - 40) * Math.sin(s.a)}
-            textAnchor="middle"
-          >
-            {s.label}
-          </text>
-        ))}
-        {graph.edges
-          .filter((e) => ids.has(e.from) && ids.has(e.to))
-          .map((e, i) => {
-            const a = pos.get(e.from),
-              b = pos.get(e.to);
-            if (!a || !b) return null;
-            const on = selected && (e.from === selected || e.to === selected);
-            return (
-              <g key={i}>
-                <line
-                  className={`sb-onto-edge sb-onto-edge-${e.box}${on ? " is-on" : ""}${e.declared === false ? " is-undeclared" : ""}`}
-                  x1={a.x}
-                  y1={a.y}
-                  x2={b.x}
-                  y2={b.y}
-                />
-                {on && (
-                  <text
-                    className="sb-onto-edge-label"
-                    x={(a.x + b.x) / 2}
-                    y={(a.y + b.y) / 2}
-                  >
-                    {e.prop}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        {shown.map((n) => {
-          const p = pos.get(n.id);
-          if (!p) return null;
-          const dim = selected && selected !== n.id && !near.has(n.id);
+          {s.label}
+        </text>
+      ))}
+      {graph.edges
+        .filter((e) => ids.has(e.from) && ids.has(e.to))
+        .map((e, i) => {
+          const a = pos.get(e.from),
+            b = pos.get(e.to);
+          if (!a || !b) return null;
+          const on = selected && (e.from === selected || e.to === selected);
           return (
-            <g
-              key={n.id}
-              className={`sb-onto-node sb-onto-node-${n.box}${n.id === graph.center ? " is-center" : ""}${selected === n.id ? " is-selected" : ""}${dim ? " is-dim" : ""}${n.declared === false ? " is-undeclared" : ""}`}
-              transform={`translate(${p.x},${p.y})`}
-              onClick={() => onSelect(n.id)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(ev) => ev.key === "Enter" && onSelect(n.id)}
-            >
-              {n.box === "T" ? (
-                <rect x={-6} y={-6} width={12} height={12} />
-              ) : n.box === "C" ? (
-                <polygon points="0,-8 8,0 0,8 -8,0" />
-              ) : (
-                <circle r={n.id === graph.center ? 16 : 7} />
-              )}
-              <text y={n.id === graph.center ? 30 : 18} textAnchor="middle">
-                {n.label.length > 22 ? `${n.label.slice(0, 21)}…` : n.label}
-              </text>
-            </g>
+            <line
+              key={i}
+              className={`sb-onto-edge sb-onto-edge-${e.box}${on ? " is-on" : ""}${e.declared === false ? " is-undeclared" : ""}`}
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+            />
           );
         })}
-      </svg>
-      <p className="sb-onto-legend">
-        <span className="sb-onto-key sb-onto-key-A">●</span> A-box individual ·{" "}
-        <span className="sb-onto-key sb-onto-key-C">◆</span> C-box vocabulary ·{" "}
-        <span className="sb-onto-key sb-onto-key-T">■</span> T-box class or
-        property · dashed: undeclared
-      </p>
-    </div>
+      {shown.map((n) => {
+        const p = pos.get(n.id);
+        if (!p) return null;
+        const lit =
+          n.id === graph.center || n.id === selected || near.has(n.id);
+        return (
+          <g
+            key={n.id}
+            className={`sb-onto-node sb-onto-node-${n.box}${n.id === graph.center ? " is-center" : ""}${selected === n.id ? " is-selected" : ""}${selected && !lit ? " is-dim" : ""}${n.declared === false ? " is-undeclared" : ""}`}
+            transform={`translate(${p.x},${p.y})`}
+            onClick={() => onSelect(n.id)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(ev) => ev.key === "Enter" && onSelect(n.id)}
+          >
+            <title>{`${n.label} — ${n.kind}`}</title>
+            {shape(n, n.id === graph.center)}
+            {lit && (
+              <text y={n.id === graph.center ? 30 : 18} textAnchor="middle">
+                {clip(n.label, 22)}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 

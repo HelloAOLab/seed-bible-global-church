@@ -53,6 +53,11 @@ describe("the verse as ontology", () => {
     expect(
       g.nodes.filter((n) => n.group === "senses").every((n) => n.box === "C")
     ).toBe(true);
+    expect(
+      g.nodes
+        .filter((n) => n.group === "senses")
+        .every((n) => n.declared !== false)
+    ).toBe(true);
     expect(node("skb:person-Jesus_Isa.7.14-Rev")).toMatchObject({
       box: "A",
       group: "people",
@@ -82,6 +87,19 @@ describe("the verse as ontology", () => {
     );
   });
 
+  it("never counts RDF's own vocabulary as undeclared", () => {
+    expect(
+      g.edges
+        .filter((e) => e.prop === "rdf:type")
+        .every((e) => e.declared !== false)
+    ).toBe(true);
+  });
+  it("marks a gender or number value the record packs with a referent under scr:refersTo", () => {
+    const e = g.edges.find(
+      (x) => x.to === "scr:naturalgender-male" && x.prop === "scr:refersTo"
+    );
+    expect(e?.status).toMatch(/packed with the referent/);
+  });
   it("keeps a term the data uses but no T-box declares, marked undeclared", () => {
     const hasSense = g.edges.find((e) => e.prop === "scr:hasSense");
     expect(hasSense?.declared).toBe(false);
