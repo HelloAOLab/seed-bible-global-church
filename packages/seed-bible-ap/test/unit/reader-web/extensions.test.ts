@@ -31,6 +31,51 @@ const fakeState = () =>
   ({ ui: { pane: { value: "none" as string } } }) as unknown as ReaderState;
 
 describe("the extension host", () => {
+  it("turns on a newly added default extension once for a reader with a saved set, and never one they turned off", async () => {
+    const reg = (id: string, on = true) => ({
+      id,
+      label: id,
+      defaultEnabled: on,
+      init: function* () {},
+    });
+    // a reader who saved a set before the seen list existed: story on, twitch off
+    const stores = memoryStores();
+    await stores.prefs.set("extensions:enabled", ["compare", "story"]);
+    const host = createExtensionHost(stores);
+    for (const r of [
+      reg("compare"),
+      reg("twitch"),
+      reg("story", false),
+      reg("ontology"),
+    ])
+      host.register(r);
+    await host.bind(fakeState());
+    expect([...host.enabled.value].sort()).toEqual([
+      "compare",
+      "ontology",
+      "story",
+    ]);
+    expect(
+      ((await stores.prefs.get("extensions:seen")) as string[]).sort()
+    ).toEqual(["compare", "ontology", "story", "twitch"]);
+    // turned off afterwards: it stays off on the next visit
+    await host.setEnabled("ontology", false);
+    const again = createExtensionHost(stores);
+    for (const r of [
+      reg("compare"),
+      reg("twitch"),
+      reg("story", false),
+      reg("ontology"),
+      reg("later"),
+    ])
+      again.register(r);
+    await again.bind(fakeState());
+    expect([...again.enabled.value].sort()).toEqual([
+      "compare",
+      "later",
+      "story",
+    ]);
+  });
   it("installs what is enabled, cleans up on disable, and remembers the set", async () => {
     const stores = memoryStores();
     const host = createExtensionHost(stores);
