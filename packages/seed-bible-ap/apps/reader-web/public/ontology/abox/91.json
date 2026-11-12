@@ -1,0 +1,456 @@
+{
+  "skb:person-Chenani_Neh.9.4": {
+    "iri": "https://skills.demo/scripture/kb#person-Chenani_Neh.9.4",
+    "type": ["at:Person"],
+    "label": "Chenani",
+    "brief": "Levite who led the people in confession",
+    "facts": {
+      "scr:tipnrId": ["Chenani@Neh.9.4=H3662"],
+      "scr:unifiedName": ["Chenani"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.9.4"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Adriel_1Sa.18.19-2Sa": {
+    "iri": "https://skills.demo/scripture/kb#person-Adriel_1Sa.18.19-2Sa",
+    "type": ["at:Person"],
+    "label": "Adriel",
+    "brief": "Saul's son-in-law; husband of Merab",
+    "facts": {
+      "scr:tipnrId": ["Adriel@1Sa.18.19-2Sa=H5741"],
+      "scr:unifiedName": ["Adriel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Sam.18.19"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Barzillai_2Sa.21.8"],
+      "scr:hasPartner": ["skb:person-Merab_1Sa.14.49-2Sa"]
+    }
+  },
+  "skb:form-person-Peresh_1Ch.7.16-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Peresh_1Ch.7.16-0",
+    "type": ["scr:NameForm"],
+    "label": "פֶּ֫רֶשׁ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["פֶּ֫רֶשׁ"],
+      "scr:strongsNumber": ["H6570"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Peresh"],
+      "scr:editionRendering": ["ESV=Peresh"],
+      "scr:formRefs": ["1Chr.7.16"]
+    },
+    "links": { "scr:formOf": ["skb:person-Peresh_1Ch.7.16"] }
+  },
+  "skb:form-place-Yiron_Jos.19.38-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Yiron_Jos.19.38-0",
+    "type": ["scr:NameForm"],
+    "label": "יִרְאוֹן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יִרְאוֹן"],
+      "scr:strongsNumber": ["H3375"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Yiron"],
+      "scr:editionRendering": ["ESV=Yiron", "KJV=Iron", "NIV=Iron"],
+      "scr:formRefs": ["Josh.19.38"]
+    },
+    "links": { "scr:formOf": ["skb:place-Yiron_Jos.19.38"] }
+  },
+  "skb:form-person-Potiphera_Gen.41.45--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Potiphera_Gen.41.45--0",
+    "type": ["scr:NameForm"],
+    "label": "פּוֹטִי פֶ֫רַע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["פּוֹטִי פֶ֫רַע"],
+      "scr:strongsNumber": ["H6319"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Potiphera"],
+      "scr:editionRendering": [
+        "ESV=Potiphera",
+        "KJV=Poti-pherah",
+        "NIV=Potiphera"
+      ],
+      "scr:formRefs": ["Gen.41.45;Gen.41.50;Gen.46.20"]
+    },
+    "links": { "scr:formOf": ["skb:person-Potiphera_Gen.41.45-"] }
+  },
+  "skb:form-person-Zadok_Neh.3.4-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zadok_Neh.3.4-0",
+    "type": ["scr:NameForm"],
+    "label": "צָדוֹק",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["צָדוֹק"],
+      "scr:strongsNumber": ["H6659J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Zadok"],
+      "scr:editionRendering": ["ESV=Zadok"],
+      "scr:formRefs": ["Neh.3.4"]
+    },
+    "links": { "scr:formOf": ["skb:person-Zadok_Neh.3.4"] }
+  },
+  "skb:form-person-Apphia_Phm.1.2-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Apphia_Phm.1.2-0",
+    "type": ["scr:NameForm"],
+    "label": "Ἀπφία",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ἀπφία"],
+      "scr:strongsNumber": ["G0682"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Apphia"],
+      "scr:editionRendering": ["ESV=Apphia"],
+      "scr:formRefs": ["Phlm.1.2"]
+    },
+    "links": { "scr:formOf": ["skb:person-Apphia_Phm.1.2"] }
+  },
+  "skb:form-place-Nebo_Mount_Num.27.12-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Nebo_Mount_Num.27.12-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "נְבוֹ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["נְבוֹ"],
+      "scr:strongsNumber": ["H5015H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Nebo_Mount"],
+      "scr:editionRendering": ["ESV=(Mount )Nebo"],
+      "scr:formRefs": ["Deut.32.49;Deut.34.1"]
+    },
+    "links": { "scr:formOf": ["skb:place-Nebo_Mount_Num.27.12-Jer"] }
+  },
+  "skb:form-person-Jeremiah_1Ch.5.24-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jeremiah_1Ch.5.24-0",
+    "type": ["scr:NameForm"],
+    "label": "יִרְמְיָ֫הוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יִרְמְיָ֫הוּ"],
+      "scr:strongsNumber": ["H3414H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jeremiah"],
+      "scr:editionRendering": ["ESV=Jeremiah"],
+      "scr:formRefs": ["1Chr.5.24"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jeremiah_1Ch.5.24"] }
+  },
+  "skb:person-Jahath_1Ch.4.2": {
+    "iri": "https://skills.demo/scripture/kb#person-Jahath_1Ch.4.2",
+    "type": ["at:Person"],
+    "label": "Jahath",
+    "brief": "Son of Reaiah, descendant of Judah through Shobal.",
+    "facts": {
+      "scr:tipnrId": ["Jahath@1Ch.4.2=H3189G"],
+      "scr:unifiedName": ["Jahath"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.4.2"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Haroeh_1Ch.2.52-"],
+      "scr:hasChild": ["skb:person-Ahumai_1Ch.4.2", "skb:person-Lahad_1Ch.4.2"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:form-place-Puteoli_Act.28.13-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Puteoli_Act.28.13-0",
+    "type": ["scr:NameForm"],
+    "label": "Ποτίολοι",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ποτίολοι"],
+      "scr:strongsNumber": ["G4223"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Puteoli"],
+      "scr:editionRendering": ["ESV=Puteoli"],
+      "scr:formRefs": ["Acts.28.13"]
+    },
+    "links": { "scr:formOf": ["skb:place-Puteoli_Act.28.13"] }
+  },
+  "skb:person-Jeremoth_1Ch.7.8": {
+    "iri": "https://skills.demo/scripture/kb#person-Jeremoth_1Ch.7.8",
+    "type": ["at:Person"],
+    "label": "Jeremoth",
+    "brief": "Son of Becher, a Benjamite.",
+    "facts": {
+      "scr:tipnrId": ["Jeremoth@1Ch.7.8=H3406H"],
+      "scr:unifiedName": ["Jeremoth"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.7.8"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Becher_Gen.46.21-1Ch"],
+      "scr:hasSibling": [
+        "skb:person-Abijah_1Ch.7.8",
+        "skb:person-Alemeth_1Ch.7.8",
+        "skb:person-Anathoth_1Ch.7.8",
+        "skb:person-Eliezer_1Ch.7.8",
+        "skb:person-Elioenai_1Ch.7.8",
+        "skb:person-Joash_1Ch.7.8",
+        "skb:person-Omri_1Ch.7.8",
+        "skb:person-Zemirah_1Ch.7.8"
+      ],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:form-person-Abihail_2Ch.11.18-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Abihail_2Ch.11.18-0",
+    "type": ["scr:NameForm"],
+    "label": "אֲבִיחַ֫יִל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֲבִיחַ֫יִל"],
+      "scr:strongsNumber": ["H0032J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Abihail"],
+      "scr:editionRendering": ["ESV=Abihail"],
+      "scr:formRefs": ["2Chr.11.18"]
+    },
+    "links": { "scr:formOf": ["skb:person-Abihail_2Ch.11.18"] }
+  },
+  "skb:person-Zorathites_1Ch.2.53-": {
+    "iri": "https://skills.demo/scripture/kb#person-Zorathites_1Ch.2.53-",
+    "type": ["at:Person"],
+    "label": "Zorathites",
+    "brief": "Judahite clan descended from Shobal",
+    "facts": {
+      "scr:tipnrId": ["Zorathites@1Ch.2.53-=H6882"],
+      "scr:unifiedName": ["Zorathites"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["unknown"],
+      "scr:firstMentionedAt": ["1Chr.2.53"],
+      "scr:occurrenceCount": ["3"]
+    },
+    "nameForms": 2,
+    "links": { "scr:hasChild": ["skb:place-Etam_1Ch.4.3-"] }
+  },
+  "skb:person-Pethahiah_Neh.11.24": {
+    "iri": "https://skills.demo/scripture/kb#person-Pethahiah_Neh.11.24",
+    "type": ["at:Person"],
+    "label": "Pethahiah",
+    "brief": "Levite appointed for the king's matters",
+    "facts": {
+      "scr:tipnrId": ["Pethahiah@Neh.11.24=H6611J"],
+      "scr:unifiedName": ["Pethahiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.11.24"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Meshezabel_Neh.11.24"] }
+  },
+  "skb:form-person-Shallum_1Ch.6.12-Neh-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shallum_1Ch.6.12-Neh-1",
+    "type": ["scr:NameForm"],
+    "label": "מְשֻׁלָּם",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מְשֻׁלָּם"],
+      "scr:strongsNumber": ["H4918y"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Meshullam|Shallum"],
+      "scr:editionRendering": ["ESV=Meshullam"],
+      "scr:formRefs": ["1Chr.9.11;Neh.11.11"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shallum_1Ch.6.12-Neh"] }
+  },
+  "skb:form-person-Israel_Gen.25.26-Rev-3": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Israel_Gen.25.26-Rev-3",
+    "type": ["scr:NameForm"],
+    "label": "יִשְׂרָאֵל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יִשְׂרָאֵל"],
+      "scr:strongsNumber": ["H3479"],
+      "scr:formSignificance": ["Aramaic"],
+      "scr:unifiedName": ["Israel"],
+      "scr:editionRendering": ["ESV=Israel"],
+      "scr:formRefs": [
+        "Ezra.5.1;Ezra.5.11;Ezra.6.14;Ezra.6.16;Ezra.6.17;Ezra.7.13;Ezra.7.15"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Israel_Gen.25.26-Rev"] }
+  },
+  "skb:form-person-Jeiel_1Ch.5.7-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jeiel_1Ch.5.7-0",
+    "type": ["scr:NameForm"],
+    "label": "יְעִיאֵל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְעִיאֵל"],
+      "scr:strongsNumber": ["H3273G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jeiel"],
+      "scr:editionRendering": ["ESV=Jeiel"],
+      "scr:formRefs": ["1Chr.5.7"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jeiel_1Ch.5.7"] }
+  },
+  "skb:form-person-Amariah_Ezr.10.42-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Amariah_Ezr.10.42-0",
+    "type": ["scr:NameForm"],
+    "label": "אֲמַרְיָ֫הוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֲמַרְיָ֫הוּ"],
+      "scr:strongsNumber": ["H0568L"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Amariah"],
+      "scr:editionRendering": ["ESV=Amariah"],
+      "scr:formRefs": ["Ezra.10.42"]
+    },
+    "links": { "scr:formOf": ["skb:person-Amariah_Ezr.10.42"] }
+  },
+  "skb:person-Jediael_1Ch.7.6-": {
+    "iri": "https://skills.demo/scripture/kb#person-Jediael_1Ch.7.6-",
+    "type": ["at:Person"],
+    "label": "Jediael",
+    "brief": "Son of Benjamin, head of a clan",
+    "facts": {
+      "scr:tipnrId": ["Jediael@1Ch.7.6-=H3043G"],
+      "scr:unifiedName": ["Jediael"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.7.6"],
+      "scr:occurrenceCount": ["3"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Benjamin_Gen.35.18-Rev"],
+      "scr:hasSibling": [
+        "skb:person-Ahiram_Gen.46.21-1Ch",
+        "skb:person-Ard_Gen.46.21",
+        "skb:person-Ashbel_Gen.46.21-1Ch",
+        "skb:person-Becher_Gen.46.21-1Ch",
+        "skb:person-Bela_Gen.46.21-1Ch",
+        "skb:person-Gera_Gen.46.21-1Ch",
+        "skb:person-Huppim_Gen.46.21-1Ch",
+        "skb:person-Muppim_Gen.46.21-1Ch",
+        "skb:person-Naaman_Gen.46.21-1Ch",
+        "skb:person-Rosh_Gen.46.21-1Ch"
+      ],
+      "scr:hasChild": ["skb:person-Bilhan_1Ch.7.10"],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:place-Riblah_Num.34.11": {
+    "iri": "https://skills.demo/scripture/kb#place-Riblah_Num.34.11",
+    "type": ["scr:Settlement"],
+    "label": "Riblah",
+    "brief": "Place on the eastern border of the Promised Land",
+    "wkt": "POINT(36.366111 33.536944)",
+    "facts": {
+      "scr:tipnrId": ["Riblah@Num.34.11=H7247G"],
+      "scr:unifiedName": ["Riblah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Num.34.11"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Arbin"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Riblah_Num.34.11-openbible"] }
+  },
+  "skb:form-person-Mica_Neh.10.11-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Mica_Neh.10.11-0",
+    "type": ["scr:NameForm"],
+    "label": "מִיכָא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מִיכָא"],
+      "scr:strongsNumber": ["H4316H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Mica"],
+      "scr:editionRendering": ["ESV=Mica", "KJV=Micha", "NIV=Mika"],
+      "scr:formRefs": ["Neh.10.11"]
+    },
+    "links": { "scr:formOf": ["skb:person-Mica_Neh.10.11"] }
+  },
+  "skb:person-Bani_Ezr.10.38": {
+    "iri": "https://skills.demo/scripture/kb#person-Bani_Ezr.10.38",
+    "type": ["at:Person"],
+    "label": "Bani",
+    "brief": "A family group that had married foreign women.",
+    "facts": {
+      "scr:tipnrId": ["Bani@Ezr.10.38=H1137K"],
+      "scr:unifiedName": ["Bani"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.10.38"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Phlegon_Rom.16.14-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Phlegon_Rom.16.14-0",
+    "type": ["scr:NameForm"],
+    "label": "Φλέγων",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Φλέγων"],
+      "scr:strongsNumber": ["G5393"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Phlegon"],
+      "scr:editionRendering": ["ESV=Phlegon"],
+      "scr:formRefs": ["Rom.16.14"]
+    },
+    "links": { "scr:formOf": ["skb:person-Phlegon_Rom.16.14"] }
+  },
+  "skb:form-place-Hamath_Num.13.21-Zec-3": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Hamath_Num.13.21-Zec-3",
+    "type": ["scr:NameForm"],
+    "label": "חֲמָת+H0935H«H0935=בּוֹא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חֲמָת+H0935H«H0935=בּוֹא"],
+      "scr:strongsNumber": ["H2579"],
+      "scr:formSignificance": ["Spelled combined"],
+      "scr:unifiedName": ["Lebo-hamath|Hamath"],
+      "scr:editionRendering": [
+        "ESV=Lebo/-hamath",
+        "KJV=entering/ Hamath,come to/ Hemath",
+        "NIV=Lebo/ Hamath"
+      ],
+      "scr:formRefs": [
+        "Num.13.21;Num.34.8;Josh.13.5;Judg.3.3;1Kgs.8.65;2Kgs.14.25;1Chr.13.5;2Chr.7.8;Ezek.47.20;Ezek.48.1;Amos.6.14"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Hamath_Num.13.21-Zec"] }
+  }
+}

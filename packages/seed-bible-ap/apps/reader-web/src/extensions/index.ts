@@ -14,6 +14,7 @@ import interpretations from "./interpretations";
 import scrolls from "./scrolls";
 import elsewhere from "./elsewhere";
 import story from "./story";
+import ontology from "./ontology";
 
 export function registerBuiltInExtensions(host: ExtensionHost) {
   for (const ext of [
@@ -30,6 +31,7 @@ export function registerBuiltInExtensions(host: ExtensionHost) {
     theographic,
     interpretations,
     story,
+    ontology,
   ])
     host.register(ext);
 }

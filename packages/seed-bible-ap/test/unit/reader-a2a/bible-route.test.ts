@@ -89,6 +89,27 @@ describe("which skill a path asks for", () => {
       args: { language: "eng", translationId: "BSB", q: "shepherd", page: 2 },
     });
   });
+  it("maps a verse's dossier to the verse-dossier skill (2026-11-12, the ontology explorer)", () => {
+    const q = new URLSearchParams();
+    expect(skillForPath("/bible/api/dossier/Matt.1.1.json", q)).toEqual({
+      skill: "verse-dossier",
+      args: { reference: "Matt.1.1" },
+      maxAge: 3600,
+    });
+    expect(
+      skillForPath(
+        "/bible/api/dossier/1Cor.13.4.json",
+        new URLSearchParams("edition=rbs")
+      )
+    ).toMatchObject({ args: { reference: "1Cor.13.4", edition: "rbs" } });
+    expect(skillForPath("/bible/api/dossier/Matt.1.json", q)).toBeNull();
+    expect(
+      skillForPath(
+        "/bible/api/dossier/Matt.1.1.json",
+        new URLSearchParams("edition=../x")
+      )
+    ).toMatchObject({ args: { reference: "Matt.1.1" } });
+  });
   it("asks nothing for a path the API does not have", () => {
     expect(skillForPath("/bible/api/BSB/JHN/x.json", q)).toBeNull();
     expect(skillForPath("/bible/api/d/theographic/../../x.json", q)).toBeNull();

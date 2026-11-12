@@ -1,0 +1,1055 @@
+{
+  "type": "ap.scripture.verse-dossier.v1",
+  "format": 10,
+  "sourceTokenProjectionId": "72cb2d8de1e1dda43001887d45cb7e813143d1d4d2a720f218cc53d92409ae8a",
+  "sourceContextProjectionId": "488ea031ab745982de1f01c9e33dbcf0e16fb3301ebd3c438b84bf86e4fed4e5",
+  "sourceWritingsProjectionId": "b7314bf15fb89948172214e483897b7d00166cd2cfedf30c8a21b18a0b2b8210",
+  "edition": "rbs",
+  "osis": "Matt.1.1",
+  "dossierVersion": "7c4196df606d61ae79b3735b",
+  "builtAt": "2026-11-12T11:03:58.510Z",
+  "sizeChars": 11582,
+  "sections": [
+    "verse",
+    "context",
+    "story",
+    "meaning",
+    "source",
+    "knowledgeBase",
+    "interpretation",
+    "writings",
+    "register"
+  ],
+  "items": [
+    {
+      "id": "verse:rbs:Matt.1.1",
+      "section": "verse",
+      "kind": "scripture",
+      "layer": "text",
+      "title": "Matt.1.1 (RBS)",
+      "text": "The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.",
+      "sourceAttribution": {
+        "schema": "source-attribution/1",
+        "work": { "id": "scripture:Matt", "label": "Matt" },
+        "edition": { "id": "rbs" },
+        "author": { "status": "unknown", "agents": [] },
+        "localSpeaker": { "status": "unknown", "agents": [] },
+        "editor": { "status": "unknown", "agents": [] },
+        "quotedSpeaker": { "status": "unknown", "agents": [] },
+        "binding": {
+          "method": "source-discourse-state",
+          "reviewed": false,
+          "source": "evaluations/bible-translation/discourse/Matt.json",
+          "status": "unknown",
+          "version": "2.0.0"
+        }
+      },
+      "licence": null,
+      "attribution": "commitment 0xecfeea488079113f…"
+    },
+    {
+      "id": "verse:rbs:Matt.1.2",
+      "section": "context",
+      "kind": "scripture",
+      "layer": "text",
+      "title": "Matt.1.2 (RBS, context)",
+      "text": "Abraham was the father of Isaac, and Isaac was the father of Jacob, and Jacob was the father of Judah and his brothers."
+    },
+    {
+      "id": "verse:rbs:Matt.1.3",
+      "section": "context",
+      "kind": "scripture",
+      "layer": "text",
+      "title": "Matt.1.3 (RBS, context)",
+      "text": "Judah was the father of Perez and Zerah by Tamar. Perez was the father of Hezron, and Hezron was the father of Ram."
+    },
+    {
+      "id": "story:Matt.1.1",
+      "section": "story",
+      "kind": "story-state",
+      "layer": "reference",
+      "title": "The story at Matt.1.1",
+      "attribution": "the story layer",
+      "text": "Scene: Genealogy of Jesus Christ, from Abraham down to Zerubbabel (Matt.1.1–Matt.1.17). Mode: genealogy. On stage: Jesus the Christ (male, one); Abraham (male, one); David the king (male, one). Who each reference is: token 3 → Jesus the Christ; token 4 → Jesus the Christ; token 6 → David the king; t"
+    },
+    {
+      "id": "meaning:Matt.1.1",
+      "section": "meaning",
+      "kind": "meaning",
+      "layer": "reference",
+      "title": "What the scene does (s1)",
+      "attribution": "the meaning layer",
+      "text": "Opens the book as a 'book of origin' and lays out Jesus' descent from Abraham through David and the deportation to Babylon down to Zerubbabel, so that his lineage is counted in named fathers and sons before any event is told. The chain is built on a repeated begetting formula whose break at 1.16 mak"
+    },
+    {
+      "id": "tokens:Matt.1.1",
+      "section": "source",
+      "kind": "source-tokens",
+      "layer": "text",
+      "title": "The source words of Matt.1.1",
+      "licence": "public-domain",
+      "attribution": "WLC/Nestle 1904 source tokens and parsing as supplied in the frozen Berean tables.",
+      "sourceTokens": [
+        {
+          "id": "tokens:Matt.1.1#1",
+          "position": 1,
+          "form": "Βίβλος",
+          "lexicalId": "G976"
+        },
+        {
+          "id": "tokens:Matt.1.1#2",
+          "position": 2,
+          "form": "γενέσεως",
+          "lexicalId": "G1078"
+        },
+        {
+          "id": "tokens:Matt.1.1#3",
+          "position": 3,
+          "form": "Ἰησοῦ",
+          "lexicalId": "G2424"
+        },
+        {
+          "id": "tokens:Matt.1.1#4",
+          "position": 4,
+          "form": "Χριστοῦ",
+          "lexicalId": "G5547"
+        },
+        {
+          "id": "tokens:Matt.1.1#5",
+          "position": 5,
+          "form": "υἱοῦ",
+          "lexicalId": "G5207"
+        },
+        {
+          "id": "tokens:Matt.1.1#6",
+          "position": 6,
+          "form": "Δαυὶδ",
+          "lexicalId": "G1138"
+        },
+        {
+          "id": "tokens:Matt.1.1#7",
+          "position": 7,
+          "form": "υἱοῦ",
+          "lexicalId": "G5207"
+        },
+        {
+          "id": "tokens:Matt.1.1#8",
+          "position": 8,
+          "form": "Ἀβραάμ",
+          "lexicalId": "G11"
+        }
+      ],
+      "sourceGrammar": [
+        {
+          "tokenId": "tokens:Matt.1.1#1",
+          "position": 1,
+          "form": "Βίβλος",
+          "lexicalId": "G976",
+          "parsing": "N-NFS",
+          "transliteration": "Biblos",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "nominative",
+            "gender": "feminine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#2",
+          "position": 2,
+          "form": "γενέσεως",
+          "lexicalId": "G1078",
+          "parsing": "N-GFS",
+          "transliteration": "geneseōs",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "feminine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#3",
+          "position": 3,
+          "form": "Ἰησοῦ",
+          "lexicalId": "G2424",
+          "parsing": "N-GMS",
+          "transliteration": "Iēsou",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "masculine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#4",
+          "position": 4,
+          "form": "Χριστοῦ",
+          "lexicalId": "G5547",
+          "parsing": "N-GMS",
+          "transliteration": "Christou",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "masculine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#5",
+          "position": 5,
+          "form": "υἱοῦ",
+          "lexicalId": "G5207",
+          "parsing": "N-GMS",
+          "transliteration": "huiou",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "masculine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#6",
+          "position": 6,
+          "form": "Δαυὶδ",
+          "lexicalId": "G1138",
+          "parsing": "N-GMS",
+          "transliteration": "Dauid",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "masculine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#7",
+          "position": 7,
+          "form": "υἱοῦ",
+          "lexicalId": "G5207",
+          "parsing": "N-GMS",
+          "transliteration": "huiou",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "masculine",
+            "number": "singular"
+          }
+        },
+        {
+          "tokenId": "tokens:Matt.1.1#8",
+          "position": 8,
+          "form": "Ἀβραάμ",
+          "lexicalId": "G11",
+          "parsing": "N-GMS",
+          "transliteration": "Abraam",
+          "language": "Greek",
+          "features": {
+            "partOfSpeech": "noun",
+            "case": "genitive",
+            "gender": "masculine",
+            "number": "singular"
+          }
+        }
+      ],
+      "sourceGrammarProvenance": {
+        "schema": "source-token-grammar/1",
+        "projectionId": "72cb2d8de1e1dda43001887d45cb7e813143d1d4d2a720f218cc53d92409ae8a",
+        "sourceEdition": "wlc-ne1904",
+        "upstreamSHA256": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+        "upstreamURL": "https://bereanbible.com/bsb_tables.tsv",
+        "chapterDigest": "faeba357c84895dfca5b8a8d4980302b02c96f1cb290784fa93e7465584d21f8",
+        "licence": "public-domain",
+        "attribution": "WLC/Nestle 1904 source tokens and parsing as supplied in the frozen Berean tables.",
+        "parsingScheme": "Berean/BibleHub grammar codes; decoded Greek noun and verb fields where recognized.",
+        "assessment": "Imported source parsing with exact token matching; not independent syntax, interpretation or semantic verification."
+      },
+      "text": "1. Βίβλος G976 \"[This is the] record\" · 2. γενέσεως G1078 \"of [the] genealogy\" · 3. Ἰησοῦ G2424 \"of Jesus\" · 4. Χριστοῦ G5547 \"Christ\" · 5. υἱοῦ G5207 \"[the] son\" · 6. Δαυὶδ G1138 \"of David\" · 7. υἱοῦ G5207 \"[the] son\" · 8. Ἀβραάμ G11 \"of Abraham\""
+    },
+    {
+      "id": "syntax:Matt.1.1",
+      "section": "source",
+      "kind": "source-syntax",
+      "layer": "text",
+      "title": "The clauses of Matt.1.1 (MACULA treebank)",
+      "licence": "CC-BY-4.0",
+      "attribution": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/ (© Biblica, Inc., CC BY 4.0)",
+      "sourceSyntax": {
+        "clauses": [],
+        "tokens": [
+          {
+            "tokenId": "tokens:Matt.1.1#1",
+            "position": 1,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "common"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#2",
+            "position": 2,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "common"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#3",
+            "position": 3,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "proper"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#4",
+            "position": 4,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "proper"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#5",
+            "position": 5,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "common"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#6",
+            "position": 6,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "proper"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#7",
+            "position": 7,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "common"
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#8",
+            "position": 8,
+            "clause": null,
+            "roles": ["p"],
+            "class": "noun",
+            "type": "proper"
+          }
+        ],
+        "provenance": {
+          "schema": "source-context-layer/1",
+          "layer": "syntax",
+          "projectionId": "488ea031ab745982de1f01c9e33dbcf0e16fb3301ebd3c438b84bf86e4fed4e5",
+          "tokensSHA256": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+          "chapterDigest": "2c4af412f603dc3c3a3d3ff8451335bcae71d039dec72afe2a62ad0d7657b728",
+          "licence": "CC-BY-4.0",
+          "attribution": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/ (© Biblica, Inc., CC BY 4.0)",
+          "upstream": {
+            "repo": "https://github.com/Clear-Bible/macula-hebrew",
+            "commit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+            "tree": "WLC/lowfat",
+            "licence": "CC-BY-4.0",
+            "attribution": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/ (© Biblica, Inc., CC BY 4.0)"
+          },
+          "assessment": "Treebank clause ids and roles as the Macula dataset records them; a structural reading of one editor, not an independent grammatical verdict."
+        }
+      },
+      "text": "(no clause): 1. Βίβλος [p] · 2. γενέσεως [p] · 3. Ἰησοῦ [p] · 4. Χριστοῦ [p] · 5. υἱοῦ [p] · 6. Δαυὶδ [p] · 7. υἱοῦ [p] · 8. Ἀβραάμ [p]\nRoles: s subject · v verb · o object · adv adverbial · p predicate; frames (A0 agent, A1 patient) are in the structured record."
+    },
+    {
+      "id": "senses:Matt.1.1",
+      "section": "source",
+      "kind": "source-senses",
+      "layer": "text",
+      "title": "The dictionary senses recorded at Matt.1.1 (UBS, CC BY-SA)",
+      "licence": "CC-BY-SA-4.0",
+      "attribution": "UBS Dictionary of Biblical Hebrew © United Bible Societies 2023 (adapted from SDBH); UBS Dictionary of the Greek New Testament © United Bible Societies 2023 (adapted from Louw–Nida). CC BY-SA 4.0.",
+      "sourceSenses": {
+        "tokens": [
+          {
+            "tokenId": "tokens:Matt.1.1#1",
+            "position": 1,
+            "senses": [
+              {
+                "id": "ubs-greek:000983001003000",
+                "morph": 0,
+                "lemma": "βίβλος",
+                "strongs": ["G976"],
+                "pos": "noun",
+                "glosses": [
+                  "written statement",
+                  "certificate",
+                  "notice",
+                  "record"
+                ],
+                "definition": "relatively short statements in written form",
+                "ln": "33.38"
+              }
+            ],
+            "open": false
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#2",
+            "position": 2,
+            "senses": [
+              {
+                "id": "ubs-greek:001089001002000",
+                "morph": 0,
+                "lemma": "γένεσις",
+                "strongs": ["G1078"],
+                "pos": "noun",
+                "glosses": ["lineage", "family line"],
+                "definition": "persons of successive generations who are related by birth",
+                "ln": "10.24"
+              },
+              {
+                "id": "ubs-greek:001089001003000",
+                "morph": 0,
+                "lemma": "γένεσις",
+                "strongs": ["G1078"],
+                "pos": "noun",
+                "glosses": ["history"],
+                "definition": "an account of the origin and life of someone",
+                "ln": "33.19"
+              }
+            ],
+            "open": true
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#3",
+            "position": 3,
+            "senses": [
+              {
+                "id": "ubs-greek:002427001001000",
+                "morph": 0,
+                "lemma": "Ἰησοῦς",
+                "strongs": ["G2424"],
+                "pos": "noun nom",
+                "glosses": ["Jesus"],
+                "definition": "Jesus Christ of Nazareth",
+                "ln": "93.169a"
+              }
+            ],
+            "open": false
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#4",
+            "position": 4,
+            "senses": [
+              {
+                "id": "ubs-greek:005431001002000",
+                "morph": 0,
+                "lemma": "Χριστός",
+                "strongs": ["G5547"],
+                "pos": "noun nom",
+                "glosses": ["Christ"],
+                "definition": "(the Greek translation of the Hebrew and Aramaic word ‘Messiah’) a proper name for Jesus; see also {D:53.82}",
+                "ln": "93.387"
+              }
+            ],
+            "open": false
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#5",
+            "position": 5,
+            "senses": [
+              {
+                "id": "ubs-greek:005098001003000",
+                "morph": 0,
+                "lemma": "υἱός",
+                "strongs": ["G5207"],
+                "pos": "noun",
+                "glosses": ["male descendant"],
+                "definition": "(an extended meaning of {L:υἱός<SDBG:υἱός:000000>}[a] ‘son,’ {D:10.42}) a non-immediate male descendant (possibly involving a gap of several generations){N:001}",
+                "ln": "10.30"
+              },
+              {
+                "id": "ubs-greek:005098001017000",
+                "morph": 0,
+                "lemma": "υἱός",
+                "strongs": ["G5207"],
+                "pos": "noun",
+                "glosses": ["son of David"],
+                "definition": "a title applied to Jesus, with Messianic implications, emphasizing Jesus’ link to David",
+                "ln": "94.22"
+              }
+            ],
+            "open": true
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#6",
+            "position": 6,
+            "senses": [
+              {
+                "id": "ubs-greek:001175001001000",
+                "morph": 0,
+                "lemma": "Δαυίδ",
+                "strongs": ["G1138"],
+                "pos": "noun nom",
+                "glosses": ["David"],
+                "definition": "a king of Israel and an ancestor in the genealogy of Jesus",
+                "ln": "93.91"
+              }
+            ],
+            "open": false
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#7",
+            "position": 7,
+            "senses": [
+              {
+                "id": "ubs-greek:005098001003000",
+                "morph": 0,
+                "lemma": "υἱός",
+                "strongs": ["G5207"],
+                "pos": "noun",
+                "glosses": ["male descendant"],
+                "definition": "(an extended meaning of {L:υἱός<SDBG:υἱός:000000>}[a] ‘son,’ {D:10.42}) a non-immediate male descendant (possibly involving a gap of several generations){N:001}",
+                "ln": "10.30"
+              }
+            ],
+            "open": false
+          },
+          {
+            "tokenId": "tokens:Matt.1.1#8",
+            "position": 8,
+            "senses": [
+              {
+                "id": "ubs-greek:000011001001000",
+                "morph": 0,
+                "lemma": "Ἀβραάμ",
+                "strongs": ["G11"],
+                "pos": "noun nom",
+                "glosses": ["Abraham"],
+                "definition": "the patriarch of the Israelite nation and father of the faithful",
+                "ln": "93.7"
+              }
+            ],
+            "open": false
+          }
+        ],
+        "provenance": {
+          "schema": "source-context-layer/1",
+          "layer": "senses",
+          "projectionId": "488ea031ab745982de1f01c9e33dbcf0e16fb3301ebd3c438b84bf86e4fed4e5",
+          "tokensSHA256": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+          "chapterDigest": "fb9048ac7c2ed09566e33c2c330d836dfdb5506016e33a88d34e832f11e1d456",
+          "licence": "CC-BY-SA-4.0",
+          "attribution": "UBS Dictionary of Biblical Hebrew © United Bible Societies 2023 (adapted from SDBH); UBS Dictionary of the Greek New Testament © United Bible Societies 2023 (adapted from Louw–Nida). CC BY-SA 4.0.",
+          "upstream": {
+            "repo": "https://github.com/ubsicap/ubs-open-license",
+            "commit": "33dcc8c671511151551804e073f1d461bc5d5b1a",
+            "licence": "CC-BY-SA-4.0",
+            "attribution": "UBS Dictionary of Biblical Hebrew © United Bible Societies 2023 (adapted from SDBH); UBS Dictionary of the Greek New Testament © United Bible Societies 2023 (adapted from Louw–Nida). CC BY-SA 4.0.",
+            "sensesSHA256": "850c3f65c3c95eec236aa83fd4547b8cfd8972d3e880ddef2918864b9109195a"
+          },
+          "assessment": "Occurrence-level sense ids as the UBS dictionaries record them (two ids on one morph = the dictionary leaves it open); a lexicographer's reading, not the meaning of the verse. CC BY-SA: share-alike travels with this layer."
+        }
+      },
+      "text": "1. Βίβλος → ubs-greek:000983001003000 “written statement; certificate; notice”\n2. γενέσεως → ubs-greek:001089001002000 “lineage; family line” OR ubs-greek:001089001003000 “history” (left open by the dictionary)\n3. Ἰησοῦ → ubs-greek:002427001001000 “Jesus”\n4. Χριστοῦ → ubs-greek:005431001002000 “Chri"
+    },
+    {
+      "id": "obligations:Matt.1.1",
+      "section": "source",
+      "kind": "source-obligations",
+      "layer": "reference",
+      "title": "The compiled obligations at Matt.1.1 (provisional)",
+      "licence": "CC-BY-SA-4.0 (derived: UBS senses CC BY-SA, Macula CC BY, discourse layer model-made)",
+      "attribution": "Compiled obligations (provisional) over the UBS dictionaries, the MACULA treebanks and the programme's discourse layer",
+      "sourceObligations": {
+        "items": [
+          {
+            "id": "Matt.1.1#1:sense",
+            "kind": "sense",
+            "relation": "scr:hasSense",
+            "anchors": ["tokens:Matt.1.1#1"],
+            "values": ["ubs:sense-grc-000983001003000"],
+            "status": "provisional",
+            "evidence": ["ubs:occurrences#5a060ca077c5e53b"]
+          },
+          {
+            "id": "Matt.1.1#3:participant",
+            "kind": "participant",
+            "relation": "scr:refersTo",
+            "anchors": ["tokens:Matt.1.1#3"],
+            "values": [
+              "skb:person-Jesus_Isa.7.14-Rev",
+              "scr:naturalgender-male",
+              "scr:naturalnumber-one"
+            ],
+            "status": "provisional",
+            "evidence": ["skd:discourse-Matt#6c0eb3123e8d0b94"]
+          },
+          {
+            "id": "Matt.1.1#3:sense",
+            "kind": "sense",
+            "relation": "scr:hasSense",
+            "anchors": ["tokens:Matt.1.1#3"],
+            "values": ["ubs:sense-grc-002427001001000"],
+            "status": "provisional",
+            "evidence": ["ubs:occurrences#5a060ca077c5e53b"]
+          },
+          {
+            "id": "Matt.1.1#4:participant",
+            "kind": "participant",
+            "relation": "scr:refersTo",
+            "anchors": ["tokens:Matt.1.1#4"],
+            "values": [
+              "skb:person-Jesus_Isa.7.14-Rev",
+              "scr:naturalgender-male",
+              "scr:naturalnumber-one"
+            ],
+            "status": "provisional",
+            "evidence": ["skd:discourse-Matt#6c0eb3123e8d0b94"]
+          },
+          {
+            "id": "Matt.1.1#4:sense",
+            "kind": "sense",
+            "relation": "scr:hasSense",
+            "anchors": ["tokens:Matt.1.1#4"],
+            "values": ["ubs:sense-grc-005431001002000", "skb:concept-messiah"],
+            "status": "provisional",
+            "evidence": ["ubs:occurrences#5a060ca077c5e53b"]
+          },
+          {
+            "id": "Matt.1.1#6:participant",
+            "kind": "participant",
+            "relation": "scr:refersTo",
+            "anchors": ["tokens:Matt.1.1#6"],
+            "values": [
+              "skb:person-David_Rut.4.17-Rev",
+              "scr:naturalgender-male",
+              "scr:naturalnumber-one"
+            ],
+            "status": "provisional",
+            "evidence": ["skd:discourse-Matt#6c0eb3123e8d0b94"]
+          },
+          {
+            "id": "Matt.1.1#6:sense",
+            "kind": "sense",
+            "relation": "scr:hasSense",
+            "anchors": ["tokens:Matt.1.1#6"],
+            "values": ["ubs:sense-grc-001175001001000"],
+            "status": "provisional",
+            "evidence": ["ubs:occurrences#5a060ca077c5e53b"]
+          },
+          {
+            "id": "Matt.1.1#7:sense",
+            "kind": "sense",
+            "relation": "scr:hasSense",
+            "anchors": ["tokens:Matt.1.1#7"],
+            "values": ["ubs:sense-grc-005098001003000"],
+            "status": "provisional",
+            "evidence": ["ubs:occurrences#5a060ca077c5e53b"]
+          },
+          {
+            "id": "Matt.1.1#8:participant",
+            "kind": "participant",
+            "relation": "scr:refersTo",
+            "anchors": ["tokens:Matt.1.1#8"],
+            "values": [
+              "skb:person-Abraham_Gen.11.26-1Pe",
+              "scr:naturalgender-male",
+              "scr:naturalnumber-one"
+            ],
+            "status": "provisional",
+            "evidence": ["skd:discourse-Matt#6c0eb3123e8d0b94"]
+          },
+          {
+            "id": "Matt.1.1#8:sense",
+            "kind": "sense",
+            "relation": "scr:hasSense",
+            "anchors": ["tokens:Matt.1.1#8"],
+            "values": ["ubs:sense-grc-000011001001000"],
+            "status": "provisional",
+            "evidence": ["ubs:occurrences#5a060ca077c5e53b"]
+          }
+        ],
+        "provenance": {
+          "schema": "source-context-layer/1",
+          "layer": "obligations",
+          "projectionId": "488ea031ab745982de1f01c9e33dbcf0e16fb3301ebd3c438b84bf86e4fed4e5",
+          "tokensSHA256": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+          "chapterDigest": "cfa558077118633a60ce50cfce33e8d4fdee21ef92ec0f97dab0b44bbec5cb53",
+          "licence": "CC-BY-SA-4.0 (derived: UBS senses CC BY-SA, Macula CC BY, discourse layer model-made)",
+          "attribution": "Compiled obligations (provisional) over the UBS dictionaries, the MACULA treebanks and the programme's discourse layer",
+          "upstream": {
+            "status": "provisional",
+            "generatedBy": "scripts/compile-obligations.py",
+            "licence": "CC-BY-SA-4.0 (derived: UBS senses CC BY-SA, Macula CC BY, discourse layer model-made)",
+            "attribution": "Compiled obligations (provisional) over the UBS dictionaries, the MACULA treebanks and the programme's discourse layer",
+            "tokensDigest": "6680016ba1e6f61539575275fb3d49584dd2d2049252f99cd81e5bdef5ef8b8e",
+            "inputsDigest": "d642f43fc1523c66de397ff4cb697cdbdb369136d95cc525239c4a08f25cca11"
+          },
+          "assessment": "Compiled from the senses, the treebank and the model-made discourse layer; every item is provisional until reviewed. An obligation is a check a translation or a claim owes, not a fact about the verse."
+        },
+        "status": "provisional"
+      },
+      "text": "6 sense, 4 participant; all provisional. participant scr:refersTo skb:person-Jesus_Isa.7.14-Rev, scr:naturalgender-male, scr:naturalnumber-one @ 3 · participant scr:refersTo skb:person-Jesus_Isa.7.14-Rev, scr:naturalgender-male, scr:naturalnumber-one @ 4 · participant scr:refersTo skb:person-David_R"
+    },
+    {
+      "id": "concept:skb:concept-messiah",
+      "section": "source",
+      "kind": "edition-decision",
+      "layer": "edition",
+      "title": "Concept rule: Messiah / Christ (G5547)",
+      "text": "The anointed one — מָשִׁיחַ, Χριστός. 'Anointed' where the Old Testament means a king or priest actually anointed; 'Messiah' where the title is in view (John 1:41 glosses it); 'Christ' for Χριστός throughout the New Testament.",
+      "attribution": "curated concept (ontology/scripture.kb/concepts.ttl)"
+    },
+    {
+      "id": "kb:skb:person-Abraham_Gen.11.26-1Pe",
+      "section": "knowledgeBase",
+      "kind": "kb-fact",
+      "layer": "reference",
+      "title": "Abraham — knowledge base",
+      "attribution": "TIPNR (STEPBible, CC BY 4.0)",
+      "text": "Abraham (person, male): Patriarch, chosen by God to father His people. Period: Patriarchs. Parents: Terah. Partner: Hagar, Keturah, Sarah. Children: Isaac, Ishbak, Ishmael, Jokshan, Medan, Midian, Shuah, Zimran. Tribe: Early. First named at Gen.11.26."
+    },
+    {
+      "id": "kb:skb:person-David_Rut.4.17-Rev",
+      "section": "knowledgeBase",
+      "kind": "kb-fact",
+      "layer": "reference",
+      "title": "David — knowledge base",
+      "attribution": "TIPNR (STEPBible, CC BY 4.0)",
+      "text": "David (person, male): Anointed king of Israel, ancestor of Jesus Christ. Period: United Monarchy. Parents: Jesse, Nahash. Partner: Abigail, Abital, Ahinoam, Bathsheba, Eglah, Haggith, Jerusalem_wives, Maacah, Michal. Children: Absalom, Adonijah, Amnon, Chileab, Eliada, Eliphelet, Elishama, Elishua. "
+    },
+    {
+      "id": "kb:skb:person-Jesus_Isa.7.14-Rev",
+      "section": "knowledgeBase",
+      "kind": "kb-fact",
+      "layer": "reference",
+      "title": "Jesus — knowledge base",
+      "attribution": "TIPNR (STEPBible, CC BY 4.0)",
+      "text": "Jesus (person, male): The Son of God and Savior of the world.. Period: New Testament. Parents: Joseph, Mary. Tribe: Judah. First named at Isa.7.14."
+    },
+    {
+      "id": "decision:rbs:q-matt-1-1-uw-n4xw",
+      "section": "interpretation",
+      "kind": "edition-decision",
+      "layer": "edition",
+      "title": "RBS: What is implied here — βίβλος γενέσεως: just the list of Jesus’ ancestors that follows in 1:2–17 · the list of Jesus’ ancestors as well as information about his birth and childhood (see 1:2–2:23)",
+      "text": "Status: open. This edition does not decide it. Readings kept: just the list of Jesus’ ancestors that follows in 1:2–17 (alternative) · the list of Jesus’ ancestors as well as information about his birth and childhood (see 1:2–2:23) (alternative)."
+    },
+    {
+      "id": "decision:rbs:q-matt-1-1-uw-zw1t",
+      "section": "interpretation",
+      "kind": "edition-decision",
+      "layer": "edition",
+      "title": "RBS: What is implied here — υἱοῦ Ἀβραάμ: that David is a son of Abraham · that Jesus is a son of Abraham",
+      "text": "Status: open. This edition does not decide it. Readings kept: that David is a son of Abraham (alternative) · that Jesus is a son of Abraham (alternative)."
+    },
+    {
+      "id": "unit:demo-admin-1/nicene-and-post-nicene-fathers-series-i-vol-ii-2-of-3#City of God, Book XVII, Chapter 9, Chapter 9 ¶1",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "Nicene and Post-Nicene Fathers, Series I, vol. II — City of God, Book XVII, Chapter 9, Chapter 9 ¶1",
+      "text": "Wherefore also in the 89th Psalm, of which the title is, “An instruction for himself by Ethan the Israelite,” mention is made of the promises God made to king David, and some things are there added similar to those found in the Book of Samuel, such as this, “I have sworn to David my servant that I w",
+      "date": {
+        "start": 413,
+        "end": 426,
+        "text": "AD 413–426 (whole-work composition range)",
+        "basis": "the held editorial chronology's record 'City of God — composition chronology reported by Philip Schaff'",
+        "scope": "composition",
+        "assessment": "imported-not-independently-reviewed",
+        "binding": {
+          "edition": "wikisource-npnf1-ii",
+          "end": 426,
+          "evidence": {
+            "basis": "The exact named book belongs to City of God. Use the held editor’s whole-work composition estimate, not the unrelated archaeological record copied into part.work. This establishes neither local speaker identity nor the book’s individual publication date.",
+            "heldDateSource": {
+              "attribution": "Nicene and Post-Nicene Fathers, Series I, vol. II (1887), transcribed by Wikisource contributors (CC BY-SA 3.0).",
+              "compositionSubject": "City of God; the whole-work range bounds each contained book but does not date its separate publication",
+              "edition": "wikisource-npnf1-ii",
+              "licence": "CC-BY-SA-3.0",
+              "locator": "Philip Schaff, Editor's Preface ¶1",
+              "part": "Philip Schaff, Editor's Preface",
+              "quote": "thirteen years of intellectual labor and study (from A.D. 413–426)",
+              "unitRecordDigest": "7af89881b677d1836a2b0548f7e1c0755a8009ded63ea47dc302e05ebd4d2595"
+            }
+          },
+          "method": "registered-held-chronology",
+          "part": "City of God, Book XVII",
+          "partRecordDigest": "fff928b8c689f019bcf7dc77479188ff4b8f30430e98d80c23a7c23a4065af67",
+          "sourceId": "city-of-god-schaff-composition",
+          "sourceKind": "held-editorial-chronology",
+          "sourceRecordDigest": "6806beb37a83d43ff63524ab6a02a5a7153ad172c2a4d08bf43acae4b7e9ab0f",
+          "sourceTitle": "City of God — composition chronology reported by Philip Schaff",
+          "start": 413,
+          "status": "imported-not-independently-reviewed",
+          "text": "AD 413–426 (whole-work composition range)",
+          "work": "Nicene and Post-Nicene Fathers, Series I, vol. II"
+        }
+      },
+      "licence": "CC-BY-SA-3.0",
+      "attribution": "Nicene and Post-Nicene Fathers, Series I, vol. II (1887), transcribed by Wikisource contributors (CC BY-SA 3.0).",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/nicene-and-post-nicene-fathers-series-i-vol-ii-2-of-3/5#b70",
+      "locus": {
+        "source": "City of God, Book XVII, Chapter 9, Chapter 9 ¶1",
+        "handle": "demo-admin-1",
+        "slug": "nicene-and-post-nicene-fathers-series-i-vol-ii-2-of-3"
+      }
+    },
+    {
+      "id": "unit:demo-admin-1/ursinus-on-the-heidelberg-catechism-williard-1852-1-of-2#Ursinus HC 18 §2.2",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "Commentary on the Heidelberg Catechism (Explicationes catecheseos), Zacharias Ursinus — Ursinus HC 18 §2.2",
+      "text": "There are many benefits comprehended in the office of the Mediator; for God has instituted it for the purpose of bestowing blessings upon the Church. Paul comprehends these blessings very briefly in four general terms, when he says, \" But of him are ye in Christ Jesus, who, of God, is made unto us w",
+      "date": {
+        "start": 1562,
+        "end": 1583,
+        "text": "1562–1583",
+        "basis": "Ursinus's lectures on the catechism at Heidelberg (from its publication in 1563 until he left Heidelberg in 1577); first printed after his death (d. 1583) from students' notes, edited by David Pareus (1591 and later)",
+        "scope": "source-record",
+        "assessment": "imported-not-independently-reviewed"
+      },
+      "licence": "Public Domain",
+      "attribution": "The Commentary of Dr. Zacharias Ursinus on the Heidelberg Catechism, translated by G. W. Williard, 2nd American ed., Columbus, 1852; scan: Princeton Theological Seminary Library via archive.org.",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/ursinus-on-the-heidelberg-catechism-williard-1852-1-of-2/22#b5",
+      "locus": {
+        "source": "Ursinus HC 18 §2.2",
+        "handle": "demo-admin-1",
+        "slug": "ursinus-on-the-heidelberg-catechism-williard-1852-1-of-2"
+      }
+    },
+    {
+      "id": "unit:demo-admin-1/ursinus-on-the-heidelberg-catechism-williard-1852-1-of-2#Ursinus HC 36 §2.1",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "Commentary on the Heidelberg Catechism (Explicationes catecheseos), Zacharias Ursinus — Ursinus HC 36 §2.1",
+      "text": "OF THE TWO NATURES IN CHRIST · I. Are there two natures in the Mediator f · II. Do these natures constitute one or two persons f · III. If hut one person^ what is the nature of this union ? · I. Are there two natures in the Mediator ?. The article of the incarnation, or of the two natures in Christ,",
+      "date": {
+        "start": 1562,
+        "end": 1583,
+        "text": "1562–1583",
+        "basis": "Ursinus's lectures on the catechism at Heidelberg (from its publication in 1563 until he left Heidelberg in 1577); first printed after his death (d. 1583) from students' notes, edited by David Pareus (1591 and later)",
+        "scope": "source-record",
+        "assessment": "imported-not-independently-reviewed"
+      },
+      "licence": "Public Domain",
+      "attribution": "The Commentary of Dr. Zacharias Ursinus on the Heidelberg Catechism, translated by G. W. Williard, 2nd American ed., Columbus, 1852; scan: Princeton Theological Seminary Library via archive.org.",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/ursinus-on-the-heidelberg-catechism-williard-1852-1-of-2/40#b4",
+      "locus": {
+        "source": "Ursinus HC 36 §2.1",
+        "handle": "demo-admin-1",
+        "slug": "ursinus-on-the-heidelberg-catechism-williard-1852-1-of-2"
+      }
+    },
+    {
+      "id": "unit:demo-admin-1/matthew-henry-s-commentary-on-matthew-1706-1721-ccel-text-1-of-2#Henry on Matthew 1:1-17",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "An Exposition of the Old and New Testaments: Matthew, Matthew Henry — Henry on Matthew 1:1-17",
+      "text": "Concerning this genealogy of our Saviour, observe, ¶ I. The title of it. It is the book (or the account, as the Hebrew word sepher, a book, sometimes signifies) of the generation of Jesus Christ, of his ancestors according to the flesh; or, It is the narrative of his birth. It is Biblos Geneseos--a ",
+      "date": {
+        "start": 1706,
+        "end": 1721,
+        "text": "1706–1721",
+        "basis": "Henry's Exposition was published 1706–1710 (Genesis–John), Acts in 1714; the Epistles and Revelation completed by other ministers, 1721 (CCEL 'Print Basis: 1706-1721')",
+        "scope": "source-record",
+        "assessment": "imported-not-independently-reviewed"
+      },
+      "licence": "Public Domain",
+      "attribution": "Matthew Henry, Commentary on the Whole Bible (Matthew), text from the Christian Classics Ethereal Library (public domain).",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/matthew-henry-s-commentary-on-matthew-1706-1721-ccel-text-1-of-2/2#b3",
+      "locus": {
+        "source": "Henry on Matthew 1:1-17",
+        "handle": "demo-admin-1",
+        "slug": "matthew-henry-s-commentary-on-matthew-1706-1721-ccel-text-1-of-2"
+      }
+    },
+    {
+      "id": "unit:demo-admin-1/william-evans-the-great-doctrines-of-the-bible-1912-project-gute#Evans 7.1",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "The Great Doctrines of the Bible, William Evans — Evans 7.1",
+      "text": "I. NAMES AND TITLES · 1. THE BIBLE · 2. THE TESTAMENTS · 3. THE SCRIPTURES · 4. THE WORD OF GOD · II. INSPIRATION · 1. DEFINITION · 2. DISTINCTIONS · 3. VIEWS · 4. THE CLAIMS OF THE SCRIPTURES THEMSELVES · 5. THE CHARACTER (OR DEGREES) OF INSPIRATION · I. THE BIBLE--ITS NAMES AND TITLES · 1. \"THE BI",
+      "date": {
+        "start": 1912,
+        "end": 1912,
+        "text": "1912",
+        "basis": "first published Chicago: Bible Institute Colportage Association, 1912 (Evans was director of the Bible course at the Moody Bible Institute)",
+        "scope": "source-record",
+        "assessment": "imported-not-independently-reviewed"
+      },
+      "licence": "Public Domain",
+      "attribution": "The Great Doctrines of the Bible (1912), Project Gutenberg ebook #6038.",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/william-evans-the-great-doctrines-of-the-bible-1912-project-gute/9#b2",
+      "locus": {
+        "source": "Evans 7.1",
+        "handle": "demo-admin-1",
+        "slug": "william-evans-the-great-doctrines-of-the-bible-1912-project-gute"
+      }
+    },
+    {
+      "id": "unit:demo-admin-1/dictionary-of-bible-themes-manser-1-of-8#DBT 1351.10",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "Dictionary of Bible Themes, Martin H. Manser (managing editor); Alister E. McGrath (general editor) — DBT 1351.10",
+      "text": "1351 covenant, God's with David: Hopes expressed in the Davidic covenant are focused in the Messiah — God's promise to David fulfilled in Jesus Christ. Key passages: Luke 1:32–33; Revelation 22:16. See also: Matthew 1:1, Matthew 22:41–46 (parallel Mark 12:35–37, Luke 20:41–44); Mark 11:10 (parallel ",
+      "date": {
+        "start": 1999,
+        "end": 1999,
+        "text": "1999",
+        "basis": "the copyright date the publisher's digital edition states ('Copyright 1999 by Martin Manser')",
+        "scope": "source-record",
+        "assessment": "imported-not-independently-reviewed"
+      },
+      "licence": "CC-BY-SA-4.0",
+      "attribution": "Dictionary of Bible Themes, Martin H. Manser (managing editor), Alister E. McGrath (general editor), J. I. Packer and Donald J. Wiseman (consultant editors). Copyright 1999 by Martin Manser. Biblica has been granted a license to make this content available under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Digital conversion by Sean Boisen (Clear-Bible/BibleThemes). Modified: reference codes written out as English book names; the themes cut into one block per theme and per section, each labelled with its stable id and placed on its listed passages.",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/dictionary-of-bible-themes-manser-1-of-8/5#b217",
+      "locus": {
+        "source": "DBT 1351.10",
+        "handle": "demo-admin-1",
+        "slug": "dictionary-of-bible-themes-manser-1-of-8"
+      }
+    },
+    {
+      "id": "unit:demo-admin-1/dictionary-of-bible-themes-manser-1-of-8#DBT 2033.4",
+      "section": "writings",
+      "kind": "writing",
+      "layer": "later",
+      "title": "Dictionary of Bible Themes, Martin H. Manser (managing editor); Alister E. McGrath (general editor) — DBT 2033.4",
+      "text": "2033 Jesus Christ, humanity of: Jesus Christ shared in the general condition of humanity — He had a human descent. Key passages: Romans 1:3. See also: Matthew 1:1, Matthew 13:54–56 (parallel Mark 6:2–3); Romans 9:5.",
+      "date": {
+        "start": 1999,
+        "end": 1999,
+        "text": "1999",
+        "basis": "the copyright date the publisher's digital edition states ('Copyright 1999 by Martin Manser')",
+        "scope": "source-record",
+        "assessment": "imported-not-independently-reviewed"
+      },
+      "licence": "CC-BY-SA-4.0",
+      "attribution": "Dictionary of Bible Themes, Martin H. Manser (managing editor), Alister E. McGrath (general editor), J. I. Packer and Donald J. Wiseman (consultant editors). Copyright 1999 by Martin Manser. Biblica has been granted a license to make this content available under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Digital conversion by Sean Boisen (Clear-Bible/BibleThemes). Modified: reference codes written out as English book names; the themes cut into one block per theme and per section, each labelled with its stable id and placed on its listed passages.",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/dictionary-of-bible-themes-manser-1-of-8/10#b133",
+      "locus": {
+        "source": "DBT 2033.4",
+        "handle": "demo-admin-1",
+        "slug": "dictionary-of-bible-themes-manser-1-of-8"
+      }
+    },
+    {
+      "id": "work:papias-of-hierapolis-exposition-of-the-sayings-of-the-lord-f",
+      "section": "writings",
+      "kind": "writing-record",
+      "layer": "later",
+      "title": "Papias of Hierapolis, Exposition of the Sayings of the Lord (fragments)",
+      "text": "treatise (fragments) (Earliest Christian writings outside the New Testament) Preserves the earliest extant account of who wrote the Gospels (Mark as Peter's interpreter; Matthew), and Eusebius faults Papias for millenarian teaching — a witness to chiliasm before Justin (D06).",
+      "date": {
+        "start": 100,
+        "end": 334,
+        "text": "c. AD 110",
+        "basis": "the reference chronology's record for the work"
+      }
+    },
+    {
+      "id": "work:gospel-of-the-nazarenes",
+      "section": "writings",
+      "kind": "writing-record",
+      "layer": "later",
+      "title": "\"Gospel of the Nazarenes\"",
+      "text": "reconstructed Jewish-Christian gospel (New Testament apocrypha and Nag Hammadi) expands A modern working name for the gospel quoted by Jerome (and possibly Hegesippus and Origen) as used by Law-observant Nazarenes. It may or may not be distinct from the Gospel of the Hebrews or derived from Matthew.",
+      "date": {
+        "start": 100,
+        "end": 200,
+        "text": "2nd century AD",
+        "basis": "the reference chronology's record for the work"
+      }
+    },
+    {
+      "id": "work:epistle-of-the-apostles-epistula-apostolorum",
+      "section": "writings",
+      "kind": "writing-record",
+      "layer": "later",
+      "title": "Epistle of the Apostles (Epistula Apostolorum)",
+      "text": "revelation dialogue in letter form (Earliest Christian writings outside the New Testament) retells interprets An anti-docetic dialogue that insists on Christ's flesh and a fleshly resurrection, uses John and Matthew, and preserves a creedal summary — a dated witness to 'proto-orthodox' argument. Its",
+      "date": {
+        "start": 101,
+        "end": 200,
+        "text": "2nd century AD",
+        "basis": "the reference chronology's record for the work"
+      }
+    },
+    {
+      "id": "work:gospel-of-the-hebrews",
+      "section": "writings",
+      "kind": "writing-record",
+      "layer": "later",
+      "title": "Gospel of the Hebrews",
+      "text": "Jewish-Christian gospel (lost) (New Testament apocrypha and Nag Hammadi) expands A Jewish-Christian gospel with a resurrection appearance to James and the Spirit as Jesus' mother; Eusebius lists it among disputed books. Most modern scholars think the Fathers who cite a 'Gospel of the Hebrews' were q",
+      "date": {
+        "start": 101,
+        "end": 200,
+        "text": "early 2nd century AD",
+        "basis": "the reference chronology's record for the work"
+      }
+    },
+    {
+      "id": "reg:C11",
+      "section": "register",
+      "kind": "register-entry",
+      "layer": "register",
+      "title": "C11 · Jesus is conceived without a human father",
+      "text": "Jesus is conceived without a human father. **First-century Gospel witness**, Matthew 1 and Luke 1, commonly dated in the later first century; earlier dates are also defended.",
+      "date": {
+        "start": null,
+        "end": null,
+        "text": "First-century Gospel witness",
+        "basis": "the reference chronology (the owner's register)"
+      }
+    },
+    {
+      "id": "window:Matt",
+      "section": "writings",
+      "kind": "window",
+      "layer": "reference",
+      "title": "The window of Matthew",
+      "text": "Writings dated up to AD 301 count as of the book's own time; later ones are reception.",
+      "date": {
+        "start": null,
+        "end": 301,
+        "text": "AD 301",
+        "basis": "the earliest dated copy in the chronology (Codex Sinaiticus, 4th century AD) — the start of its range"
+      }
+    }
+  ],
+  "omitted": [
+    "writings: 30 units with undated, quarantined, overlapping or unplaced chronology left out of period/later layers"
+  ],
+  "navigation": {
+    "scene": {
+      "label": "Genealogy of Jesus Christ, from Abraham down to Zerubbabel",
+      "from": "Matt.1.1",
+      "to": "Matt.1.17"
+    },
+    "previous": null,
+    "next": {
+      "label": "Genealogy of Jesus Christ, from Abraham down to Zerubbabel",
+      "from": "Matt.1.2",
+      "to": "Matt.1.17"
+    },
+    "parallels": []
+  }
+}

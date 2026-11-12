@@ -1,0 +1,926 @@
+{
+  "skb:place-Ramoth_Gen.31.47-Hos": {
+    "iri": "https://skills.demo/scripture/kb#place-Ramoth_Gen.31.47-Hos",
+    "type": ["at:Location"],
+    "label": "Ramoth",
+    "brief": "City of refuge east of the Jordan",
+    "facts": {
+      "scr:tipnrId": ["Ramoth@Gen.31.47-Hos=H7216H"],
+      "scr:unifiedName": ["Ramoth"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Gen.31.47"],
+      "scr:occurrenceCount": ["36"],
+      "scr:modernName": ["Ramoth-gilead"]
+    },
+    "nameForms": 9
+  },
+  "skb:form-place-Chinnereth_Num.34.11-Jhn-2": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Chinnereth_Num.34.11-Jhn-2",
+    "type": ["scr:NameForm"],
+    "label": "כִּנֶּ֫רֶת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["כִּנֶּ֫רֶת"],
+      "scr:strongsNumber": ["H3672G"],
+      "scr:formSignificance": ["Spelled"],
+      "scr:unifiedName": ["Chinnereth|Chinnereth"],
+      "scr:editionRendering": [
+        "ESV=(Sea of )Chinneroth",
+        "KJV=(Sea of )Chinneroth",
+        "NIV=Sea of Galilee"
+      ],
+      "scr:formRefs": ["Josh.12.3"]
+    },
+    "links": { "scr:formOf": ["skb:place-Chinnereth_Num.34.11-Jhn"] }
+  },
+  "skb:form-person-Rufus_Mrk.15.21-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Rufus_Mrk.15.21-0",
+    "type": ["scr:NameForm"],
+    "label": "Ῥοῦφος",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ῥοῦφος"],
+      "scr:strongsNumber": ["G4504G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Rufus"],
+      "scr:editionRendering": ["ESV=Rufus"],
+      "scr:formRefs": ["Mark.15.21"]
+    },
+    "links": { "scr:formOf": ["skb:person-Rufus_Mrk.15.21"] }
+  },
+  "skb:form-place-Gerasa_Mat.8.28-Luk-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Gerasa_Mat.8.28-Luk-0",
+    "type": ["scr:NameForm"],
+    "label": "Γαδαρηνός",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Γαδαρηνός"],
+      "scr:strongsNumber": ["G1046"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Gadara|Gerasa"],
+      "scr:editionRendering": ["ESV=Gadarene", "NA=Gadarene", "NIV=Gadarene"],
+      "scr:formRefs": ["Matt.8.28"]
+    },
+    "links": { "scr:formOf": ["skb:place-Gerasa_Mat.8.28-Luk"] }
+  },
+  "skb:form-place-Shur_Gen.16.7-1Sa-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Shur_Gen.16.7-1Sa-0",
+    "type": ["scr:NameForm"],
+    "label": "שׁוּר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שׁוּר"],
+      "scr:strongsNumber": ["H7793"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shur"],
+      "scr:editionRendering": ["ESV=Shur"],
+      "scr:formRefs": [
+        "Gen.16.7;Gen.20.1;Gen.25.18;Exod.15.22;1Sam.15.7;1Sam.27.8"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Shur_Gen.16.7-1Sa"] }
+  },
+  "skb:form-person-Shelumiel_Num.1.6--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shelumiel_Num.1.6--0",
+    "type": ["scr:NameForm"],
+    "label": "שְׁלֻמִיאֵל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שְׁלֻמִיאֵל"],
+      "scr:strongsNumber": ["H8017"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shelumiel"],
+      "scr:editionRendering": ["ESV=Shelumiel"],
+      "scr:formRefs": ["Num.1.6;Num.2.12;Num.7.36;Num.7.41;Num.10.19"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shelumiel_Num.1.6-"] }
+  },
+  "skb:person-Uzziel_Neh.3.8": {
+    "iri": "https://skills.demo/scripture/kb#person-Uzziel_Neh.3.8",
+    "type": ["at:Person"],
+    "label": "Uzziel",
+    "brief": "Goldsmith who helped repair Jerusalem's wall",
+    "facts": {
+      "scr:tipnrId": ["Uzziel@Neh.3.8=H5816L"],
+      "scr:unifiedName": ["Uzziel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.3.8"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Harhaiah_Neh.3.8"] }
+  },
+  "skb:form-place-Helkath_Jos.19.25-1Ch-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Helkath_Jos.19.25-1Ch-1",
+    "type": ["scr:NameForm"],
+    "label": "חוּקֹק",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חוּקֹק"],
+      "scr:strongsNumber": ["H2712B"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hukok|Helkath"],
+      "scr:editionRendering": ["ESV=Hukok"],
+      "scr:formRefs": ["1Chr.6.75"]
+    },
+    "links": { "scr:formOf": ["skb:place-Helkath_Jos.19.25-1Ch"] }
+  },
+  "skb:form-place-Jordan_Gen.13.10-Jhn-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Jordan_Gen.13.10-Jhn-0",
+    "type": ["scr:NameForm"],
+    "label": "יַרְדֵּן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יַרְדֵּן"],
+      "scr:strongsNumber": ["H3383"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jordan"],
+      "scr:editionRendering": ["ESV=Jordan"],
+      "scr:formRefs": [
+        "Gen.13.10;Gen.13.11;Gen.32.10;Gen.50.10;Gen.50.11;Num.13.29;Num.22.1;Num.26.3;Num.26.63;Num.31.12;Num.32.5;Num.32.19;Num.32.21;Num.32.29;Num.32.32;Num.33.48;Num.33.49;Num.33.50;Num.33.51;Num.34.12;Num.34.15;Num.35.1;Num.35.10;Num.35.14;Num.36.13;Deut.1.1;Deut.1.5;Deut.2.29;Deut.3.8;Deut.3.17;Deut.3.20;Deut.3.25;Deut.3.27;Deut.4.21;Deut.4.22;Deut.4.26;Deut.4.41;Deut.4.46;Deut.4.47;Deut.4.49;Deut.9.1;Deut.11.30;Deut.11.31;Deut.12.10;Deut.27.2;Deut.27.4;Deut.27.12;Deut.30.18;Deut.31.2;Deut.31.13;Deut.32.47;Josh.1.2;Josh.1.11;Josh.1.14;Josh.1.15;Josh.2.7;Josh.2.10;Josh.3.1;Josh.3.8;Josh.3.11;Josh.3.13;Josh.3.14;Josh.3.15;Josh.3.17;Josh.4.1;Josh.4.3;Josh.4.5;Josh.4.7;Josh.4.8;Josh.4.9;Josh.4.10;Josh.4.16;Josh.4.17;Josh.4.18;Josh.4.19;Josh.4.20;Josh.4.22;Josh.4.23;Josh.5.1;Josh.7.7;Josh.9.1;Josh.9.10;Josh.12.1;Josh.12.7;Josh.13.8;Josh.13.23;Josh.13.27;Josh.13.32;Josh.14.3;Josh.15.5;Josh.16.1;Josh.16.7;Josh.17.5;Josh.18.7;Josh.18.12;Josh.18.19;Josh.18.20;Josh.19.22;Josh.19.33;Josh.19.34;Josh.20.8;Josh.22.4;Josh.22.7;Josh.22.10;Josh.22.11;Josh.22.25;Josh.23.4;Josh.24.8;Josh.24.11;Judg.3.28;Judg.5.17;Judg.7.24;Judg.7.25;Judg.8.4;Judg.10.8;Judg.10.9;Judg.11.13;Judg.11.22;Judg.12.5;Judg.12.6;1Sam.13.7;1Sam.31.7;2Sam.2.29;2Sam.10.17;2Sam.17.22;2Sam.17.24;2Sam.19.15;2Sam.19.17;2Sam.19.18;2Sam.19.31;2Sam.19.36;2Sam.19.39;2Sam.19.41;2Sam.20.2;2Sam.24.5;1Kgs.2.8;1Kgs.7.46;1Kgs.17.3;1Kgs.17.5;2Kgs.2.6;2Kgs.2.7;2Kgs.2.13;2Kgs.5.10;2Kgs.5.14;2Kgs.6.2;2Kgs.6.4;2Kgs.7.15;2Kgs.10.33;1Chr.6.78;1Chr.12.15;1Chr.12.37;1Chr.19.17;1Chr.26.30;2Chr.4.17;Job.40.23;Ps.42.6;Ps.114.3;Ps.114.5;Isa.9.1;Jer.12.5;Jer.49.19;Jer.50.44;Ezek.47.18;Zech.11.3"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Jordan_Gen.13.10-Jhn"] }
+  },
+  "skb:place-Ziph_Jos.15.24": {
+    "iri": "https://skills.demo/scripture/kb#place-Ziph_Jos.15.24",
+    "type": ["scr:Settlement"],
+    "label": "Ziph",
+    "brief": "A town in the Negev of Judah",
+    "wkt": "POINT(34.981880 30.996770)",
+    "facts": {
+      "scr:tipnrId": ["Ziph@Jos.15.24=H2128G"],
+      "scr:unifiedName": ["Ziph"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.15.24"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Khirbet ez Zeifeh"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Ziph_Jos.15.24-openbible"] }
+  },
+  "skb:other-Mahalath_Psa.53.0-": {
+    "iri": "https://skills.demo/scripture/kb#other-Mahalath_Psa.53.0-",
+    "type": ["scr:NamedThing"],
+    "label": "Mahalath",
+    "brief": "A musical or literary term in the Psalms",
+    "facts": {
+      "scr:tipnrId": ["Mahalath@Psa.53.0-=H4257"],
+      "scr:unifiedName": ["Mahalath"],
+      "scr:nameKind": ["musical-term"],
+      "scr:firstMentionedAt": ["Ps.53.0"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-place-Valley_Gate_2Ch.26.9-Neh-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Valley_Gate_2Ch.26.9-Neh-0",
+    "type": ["scr:NameForm"],
+    "label": "גַּיְא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["גַּיְא"],
+      "scr:strongsNumber": ["H1516M"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Valley_Gate"],
+      "scr:editionRendering": ["ESV=Valley (Gate)"],
+      "scr:formRefs": ["2Chr.26.9;Neh.2.13;Neh.2.15;Neh.3.13"]
+    },
+    "links": { "scr:formOf": ["skb:place-Valley_Gate_2Ch.26.9-Neh"] }
+  },
+  "skb:form-person-Pashhur_Jer.21.1--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Pashhur_Jer.21.1--0",
+    "type": ["scr:NameForm"],
+    "label": "פַּשְׁחוּר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["פַּשְׁחוּר"],
+      "scr:strongsNumber": ["H6583J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Pashhur"],
+      "scr:editionRendering": ["ESV=Pashhur", "KJV=Pashur", "NIV=Pashhur"],
+      "scr:formRefs": ["Jer.21.1;Jer.38.1"]
+    },
+    "links": { "scr:formOf": ["skb:person-Pashhur_Jer.21.1-"] }
+  },
+  "skb:place-Ar_Num.21.15-Isa": {
+    "iri": "https://skills.demo/scripture/kb#place-Ar_Num.21.15-Isa",
+    "type": ["scr:Settlement"],
+    "label": "Ar",
+    "brief": "The capital city of Moab.",
+    "wkt": "POINT(35.782764 31.359913)",
+    "facts": {
+      "scr:tipnrId": ["Ar@Num.21.15-Isa=H6144"],
+      "scr:unifiedName": ["Ar"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Num.21.15"],
+      "scr:occurrenceCount": ["6"],
+      "scr:modernName": ["Khirbet al Balua"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Ar_Num.21.15-Isa-openbible",
+        "skb:xref-Ar_Num.21.15-Isa-wikidata"
+      ]
+    }
+  },
+  "skb:form-place-Tema_Job.6.19-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Tema_Job.6.19-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "תֵּימָא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["תֵּימָא"],
+      "scr:strongsNumber": ["H8485H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Tema"],
+      "scr:editionRendering": ["ESV=Tema"],
+      "scr:formRefs": ["Job.6.19;Isa.21.14;Jer.25.23"]
+    },
+    "links": { "scr:formOf": ["skb:place-Tema_Job.6.19-Jer"] }
+  },
+  "skb:form-place-Judea_Ezr.9.9-1Th-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Judea_Ezr.9.9-1Th-0",
+    "type": ["scr:NameForm"],
+    "label": "יְהוּדָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְהוּדָה"],
+      "scr:strongsNumber": ["H3063N"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Judea"],
+      "scr:editionRendering": ["ESV=Judea", "KJV=Judah", "NIV=Judah"],
+      "scr:formRefs": ["Ezra.9.9"]
+    },
+    "links": { "scr:formOf": ["skb:place-Judea_Ezr.9.9-1Th"] }
+  },
+  "skb:place-Tabbath_Jdg.7.22": {
+    "iri": "https://skills.demo/scripture/kb#place-Tabbath_Jdg.7.22",
+    "type": ["scr:Settlement"],
+    "label": "Tabbath",
+    "brief": "Place near where Midianites fled from Gideon",
+    "wkt": "POINT(35.618929 32.286841)",
+    "facts": {
+      "scr:tipnrId": ["Tabbath@Jdg.7.22=H2888"],
+      "scr:unifiedName": ["Tabbath"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Judg.7.22"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Ras Abu Tabat"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Tabbath_Jdg.7.22-openbible"] }
+  },
+  "skb:person-Lemuel_Pro.31.1-": {
+    "iri": "https://skills.demo/scripture/kb#person-Lemuel_Pro.31.1-",
+    "type": ["at:Person"],
+    "label": "Lemuel",
+    "brief": "King mentioned in Proverbs; his mother taught him wisdom",
+    "facts": {
+      "scr:tipnrId": ["Lemuel@Pro.31.1-=H3927"],
+      "scr:unifiedName": ["Lemuel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Prov.31.1"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Ruth_Rut.1.4-Mat-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Ruth_Rut.1.4-Mat-0",
+    "type": ["scr:NameForm"],
+    "label": "רוּת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["רוּת"],
+      "scr:strongsNumber": ["H7327"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Ruth"],
+      "scr:editionRendering": ["ESV=Ruth"],
+      "scr:formRefs": [
+        "Ruth.1.4;Ruth.1.14;Ruth.1.16;Ruth.1.22;Ruth.2.2;Ruth.2.8;Ruth.2.21;Ruth.2.22;Ruth.3.9;Ruth.4.5;Ruth.4.10;Ruth.4.13"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Ruth_Rut.1.4-Mat"] }
+  },
+  "skb:person-Shual_1Ch.7.36-": {
+    "iri": "https://skills.demo/scripture/kb#person-Shual_1Ch.7.36-",
+    "type": ["at:Person"],
+    "label": "Shual",
+    "brief": "Asherite descendant, son of Zophah.",
+    "facts": {
+      "scr:tipnrId": ["Shual@1Ch.7.36-=H7777B"],
+      "scr:unifiedName": ["Shual"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.7.36"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Zophah_1Ch.7.35-"],
+      "scr:hasSibling": [
+        "skb:person-Beera_1Ch.7.37",
+        "skb:person-Beri_1Ch.7.36",
+        "skb:person-Bezer_1Ch.7.37",
+        "skb:person-Harnepher_1Ch.7.36",
+        "skb:person-Hod_1Ch.7.37",
+        "skb:person-Imrah_1Ch.7.36",
+        "skb:person-Ithran_1Ch.7.37-",
+        "skb:person-Shamma_1Ch.7.37",
+        "skb:person-Shilshah_1Ch.7.37",
+        "skb:person-Suah_1Ch.7.36"
+      ],
+      "scr:hasChild": [
+        "skb:person-Arah_1Ch.7.39",
+        "skb:person-Hanniel_1Ch.7.39",
+        "skb:person-Rizia_1Ch.7.39"
+      ],
+      "scr:ofTribe": ["skb:group-Asher"]
+    }
+  },
+  "skb:person-Azariah_1Ch.2.8": {
+    "iri": "https://skills.demo/scripture/kb#person-Azariah_1Ch.2.8",
+    "type": ["at:Person"],
+    "label": "Azariah",
+    "brief": "Son of Ethan, descendant of Judah",
+    "facts": {
+      "scr:tipnrId": ["Azariah@1Ch.2.8=H5838I"],
+      "scr:unifiedName": ["Azariah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.2.8"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Ethan_1Ch.2.6-"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:form-place-Pelusium_Ezk.30.15--0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Pelusium_Ezk.30.15--0",
+    "type": ["scr:NameForm"],
+    "label": "סִין",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["סִין"],
+      "scr:strongsNumber": ["H5512A"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Pelusium"],
+      "scr:editionRendering": ["ESV=Pelusium", "KJV=Sin", "NIV=Pelusium"],
+      "scr:formRefs": ["Ezek.30.15;Ezek.30.16"]
+    },
+    "links": { "scr:formOf": ["skb:place-Pelusium_Ezk.30.15-"] }
+  },
+  "skb:person-Harim_Ezr.2.32-Neh": {
+    "iri": "https://skills.demo/scripture/kb#person-Harim_Ezr.2.32-Neh",
+    "type": ["at:Person"],
+    "label": "Harim",
+    "brief": "A place whose people returned from Babylonian exile.",
+    "facts": {
+      "scr:tipnrId": ["Harim@Ezr.2.32-Neh=H2766H"],
+      "scr:unifiedName": ["Harim"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.2.32"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Eber_Gen.10.21-Luk": {
+    "iri": "https://skills.demo/scripture/kb#person-Eber_Gen.10.21-Luk",
+    "type": ["at:Person"],
+    "label": "Eber",
+    "brief": "Ancestor of Abraham; father of Peleg and Joktan",
+    "facts": {
+      "scr:tipnrId": ["Eber@Gen.10.21-Luk=H5677G"],
+      "scr:unifiedName": ["Eber"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Patriarchs"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.10.21"],
+      "scr:occurrenceCount": ["12"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Shelah_Gen.10.24-Luk"],
+      "scr:hasChild": [
+        "skb:person-Joktan_Gen.10.25-1Ch",
+        "skb:person-Peleg_Gen.10.25-Luk"
+      ],
+      "scr:ofTribe": ["skb:group-Early_Patriarch"]
+    }
+  },
+  "skb:form-place-Tamar_Ezk.47.18--0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Tamar_Ezk.47.18--0",
+    "type": ["scr:NameForm"],
+    "label": "תָּמָר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["תָּמָר"],
+      "scr:strongsNumber": ["H8559J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Tamar"],
+      "scr:editionRendering": [
+        "ESV=Tamar",
+        "KJV=Tamar",
+        "KJV=sea",
+        "NIV=Tamar"
+      ],
+      "scr:formRefs": ["Ezek.47.18;Ezek.47.19;Ezek.48.28"]
+    },
+    "links": { "scr:formOf": ["skb:place-Tamar_Ezk.47.18-"] }
+  },
+  "skb:form-place-Geba_Jos.18.24-Zec-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Geba_Jos.18.24-Zec-0",
+    "type": ["scr:NameForm"],
+    "label": "גֶּ֫בַע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["גֶּ֫בַע"],
+      "scr:strongsNumber": ["H1387G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Geba"],
+      "scr:editionRendering": [
+        "ESV=Geba",
+        "KJV=Gaba",
+        "KJV=Geba",
+        "KJV=Gibeah",
+        "NIV=Geba",
+        "NIV=Gibeah"
+      ],
+      "scr:formRefs": [
+        "Josh.18.24;Josh.21.17;1Sam.13.3;1Sam.13.16;1Sam.14.5;1Kgs.15.22;2Kgs.23.8;1Chr.6.60;1Chr.8.6;2Chr.16.6;Ezra.2.26;Neh.7.30;Neh.11.31;Neh.12.29;Isa.10.29;Zech.14.10"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Geba_Jos.18.24-Zec"] }
+  },
+  "skb:place-Beer_Num.21.16": {
+    "iri": "https://skills.demo/scripture/kb#place-Beer_Num.21.16",
+    "type": ["at:Location"],
+    "label": "Beer",
+    "brief": "Site where God provided water for the Israelites.",
+    "wkt": "POINT(35.893333 31.571944)",
+    "facts": {
+      "scr:tipnrId": ["Beer@Num.21.16=H0876G"],
+      "scr:unifiedName": ["Beer"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Num.21.16"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Wadi eth Themed"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Beer_Num.21.16-openbible"] }
+  },
+  "skb:form-place-Berothah_2Sa.8.8-Ezk-2": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Berothah_2Sa.8.8-Ezk-2",
+    "type": ["scr:NameForm"],
+    "label": "כּוּן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["כּוּן"],
+      "scr:strongsNumber": ["H3560"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Cun|Berothah"],
+      "scr:editionRendering": ["ESV=Cun", "KJV=Chun", "NIV=Kun"],
+      "scr:formRefs": ["1Chr.18.8"]
+    },
+    "links": { "scr:formOf": ["skb:place-Berothah_2Sa.8.8-Ezk"] }
+  },
+  "skb:form-person-Shaphat_1Ch.5.12-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shaphat_1Ch.5.12-0",
+    "type": ["scr:NameForm"],
+    "label": "שָׁפָט",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שָׁפָט"],
+      "scr:strongsNumber": ["H8202J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shaphat"],
+      "scr:editionRendering": ["ESV=Shaphat"],
+      "scr:formRefs": ["1Chr.5.12"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shaphat_1Ch.5.12"] }
+  },
+  "skb:form-person-Shuah_Gen.25.2-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shuah_Gen.25.2-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "שׁוּחַ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שׁוּחַ"],
+      "scr:strongsNumber": ["H7744"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shuah"],
+      "scr:editionRendering": ["ESV=Shuah"],
+      "scr:formRefs": ["Gen.25.2;1Chr.1.32"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shuah_Gen.25.2-1Ch"] }
+  },
+  "skb:person-Nobah_Num.32.42": {
+    "iri": "https://skills.demo/scripture/kb#person-Nobah_Num.32.42",
+    "type": ["at:Person"],
+    "label": "Nobah",
+    "brief": "Captured Kenath, renamed it Nobah",
+    "facts": {
+      "scr:tipnrId": ["Nobah@Num.32.42=H5025G"],
+      "scr:unifiedName": ["Nobah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.32.42"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-David_Rut.4.17-Rev": {
+    "iri": "https://skills.demo/scripture/kb#person-David_Rut.4.17-Rev",
+    "type": ["at:Person"],
+    "label": "David",
+    "brief": "Anointed king of Israel, ancestor of Jesus Christ",
+    "facts": {
+      "scr:tipnrId": ["David@Rut.4.17-Rev=H1732"],
+      "scr:unifiedName": ["David"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ruth.4.17"],
+      "scr:occurrenceCount": ["11"]
+    },
+    "nameForms": 3,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Jesse_Rut.4.17-Rom",
+        "skb:person-Nahash_2Sa.17.25"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Abigail_2Sa.17.25-1Ch",
+        "skb:person-Abinadab_1Sa.16.8-1Ch",
+        "skb:person-Eliab_1Sa.16.6-2Ch",
+        "skb:person-Elihu_1Ch.27.18",
+        "skb:person-Nethanel_1Ch.2.14",
+        "skb:person-Ozem_1Ch.2.15",
+        "skb:person-Raddai_1Ch.2.14",
+        "skb:person-Shimeah_1Sa.16.9-1Ch",
+        "skb:person-Zeruiah_1Sa.26.6-1Ch"
+      ],
+      "scr:hasPartner": [
+        "skb:person-Abigail_1Sa.25.3-1Ch",
+        "skb:person-Abital_2Sa.3.4-1Ch",
+        "skb:person-Ahinoam_1Sa.25.43-1Ch",
+        "skb:person-Bathsheba_2Sa.11.3-Psa",
+        "skb:person-Eglah_2Sa.3.5-1Ch",
+        "skb:person-Haggith_2Sa.3.4-1Ch",
+        "skb:person-Jerusalem_wives_2Sa.5.13",
+        "skb:person-Maacah_2Sa.3.3-1Ch",
+        "skb:person-Michal_1Sa.14.49-1Ch"
+      ],
+      "scr:hasChild": [
+        "skb:person-Absalom_2Sa.3.3-Psa",
+        "skb:person-Adonijah_2Sa.3.4-1Ch",
+        "skb:person-Amnon_2Sa.3.2-1Ch",
+        "skb:person-Chileab_2Sa.3.3-1Ch",
+        "skb:person-Eliada_2Sa.5.16-1Ch",
+        "skb:person-Eliphelet_2Sa.5.16-1Ch",
+        "skb:person-Elishama_2Sa.5.16-1Ch",
+        "skb:person-Elishua_2Sa.5.15-1Ch",
+        "skb:person-Elpelet_1Ch.3.6-",
+        "skb:person-Ibhar_2Sa.5.15-1Ch",
+        "skb:person-Ithream_2Sa.3.5-1Ch",
+        "skb:person-Japhia_2Sa.5.15-1Ch",
+        "skb:person-Jerimoth_2Ch.11.18",
+        "skb:person-Nathan_2Sa.5.14-Luk",
+        "skb:person-Nepheg_2Sa.5.15-1Ch",
+        "skb:person-Nogah_1Ch.3.7-",
+        "skb:person-Shammua_2Sa.5.14-1Ch",
+        "skb:person-Shephatiah_2Sa.3.4-1Ch",
+        "skb:person-Shobab_2Sa.5.14-1Ch",
+        "skb:person-Solomon_2Sa.5.14-Act",
+        "skb:person-Tamar_2Sa.13.1-1Ch"
+      ],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:person-Shelesh_1Ch.7.35": {
+    "iri": "https://skills.demo/scripture/kb#person-Shelesh_1Ch.7.35",
+    "type": ["at:Person"],
+    "label": "Shelesh",
+    "brief": "Son of Hotham, an Asherite",
+    "facts": {
+      "scr:tipnrId": ["Shelesh@1Ch.7.35=H8028"],
+      "scr:unifiedName": ["Shelesh"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.7.35"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Hotham_1Ch.7.32-"],
+      "scr:hasSibling": [
+        "skb:person-Amal_1Ch.7.35",
+        "skb:person-Imna_1Ch.7.35",
+        "skb:person-Zophah_1Ch.7.35-"
+      ],
+      "scr:ofTribe": ["skb:group-Asher"]
+    }
+  },
+  "skb:person-Hasshub_Neh.3.11": {
+    "iri": "https://skills.demo/scripture/kb#person-Hasshub_Neh.3.11",
+    "type": ["at:Person"],
+    "label": "Hasshub",
+    "brief": "Son of Pahath-moab, a repairer of Jerusalem's wall.",
+    "facts": {
+      "scr:tipnrId": ["Hasshub@Neh.3.11=H2815H"],
+      "scr:unifiedName": ["Hasshub"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.3.11"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Pahath-moab_Neh.3.11"] }
+  },
+  "skb:place-Tower_of_Hananel_Neh.3.1-Zec": {
+    "iri": "https://skills.demo/scripture/kb#place-Tower_of_Hananel_Neh.3.1-Zec",
+    "type": ["at:Location"],
+    "label": "Tower_of_Hananel",
+    "brief": "A tower in Jerusalem's wall, rebuilt by Nehemiah",
+    "wkt": "POINT(35.234303 31.780094)",
+    "facts": {
+      "scr:tipnrId": ["Tower_of_Hananel@Neh.3.1-Zec=H2606"],
+      "scr:unifiedName": ["Tower_of_Hananel"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Neh.3.1"],
+      "scr:occurrenceCount": ["4"],
+      "scr:modernName": ["Antonia Fortress"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Tower_of_Hananel_Neh.3.1-Zec-openbible"
+      ]
+    }
+  },
+  "skb:form-person-Job_Job.1.1-Jas-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Job_Job.1.1-Jas-1",
+    "type": ["scr:NameForm"],
+    "label": "Ἰώβ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ἰώβ"],
+      "scr:strongsNumber": ["G2492"],
+      "scr:formSignificance": ["Greek"],
+      "scr:unifiedName": ["Job"],
+      "scr:editionRendering": ["ESV=Job"],
+      "scr:formRefs": ["Jas.5.11"]
+    },
+    "links": { "scr:formOf": ["skb:person-Job_Job.1.1-Jas"] }
+  },
+  "skb:form-other-Urim_Exo.28.30-Neh-1": {
+    "iri": "https://skills.demo/scripture/kb#form-other-Urim_Exo.28.30-Neh-1",
+    "type": ["scr:NameForm"],
+    "label": "δῆλος",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["δῆλος"],
+      "scr:strongsNumber": ["G1212"],
+      "scr:formSignificance": ["Greek"],
+      "scr:unifiedName": ["Urim"],
+      "scr:editionRendering": ["ESV=Urim"],
+      "scr:formRefs": ["1Sam.14.41"]
+    },
+    "links": { "scr:formOf": ["skb:other-Urim_Exo.28.30-Neh"] }
+  },
+  "skb:person-Eker_1Ch.2.27": {
+    "iri": "https://skills.demo/scripture/kb#person-Eker_1Ch.2.27",
+    "type": ["at:Person"],
+    "label": "Eker",
+    "brief": "Son of Ram, descendant of Judah",
+    "facts": {
+      "scr:tipnrId": ["Eker@1Ch.2.27=H6134"],
+      "scr:unifiedName": ["Eker"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.2.27"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Ram_1Ch.2.25-"],
+      "scr:hasSibling": [
+        "skb:person-Jamin_1Ch.2.27",
+        "skb:person-Maaz_1Ch.2.27"
+      ],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:form-person-Zadok_Neh.13.13-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zadok_Neh.13.13-0",
+    "type": ["scr:NameForm"],
+    "label": "צָדוֹק",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["צָדוֹק"],
+      "scr:strongsNumber": ["H6659M"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Zadok"],
+      "scr:editionRendering": ["ESV=Zadok"],
+      "scr:formRefs": ["Neh.13.13"]
+    },
+    "links": { "scr:formOf": ["skb:person-Zadok_Neh.13.13"] }
+  },
+  "skb:person-Gemalli_Num.13.12": {
+    "iri": "https://skills.demo/scripture/kb#person-Gemalli_Num.13.12",
+    "type": ["at:Person"],
+    "label": "Gemalli",
+    "brief": "Father of Ammiel, the spy from the tribe of Dan.",
+    "facts": {
+      "scr:tipnrId": ["Gemalli@Num.13.12=H1582"],
+      "scr:unifiedName": ["Gemalli"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.13.12"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasChild": ["skb:person-Ammiel_Num.13.12"] }
+  },
+  "skb:person-Jabin_Jdg.4.2-Psa": {
+    "iri": "https://skills.demo/scripture/kb#person-Jabin_Jdg.4.2-Psa",
+    "type": ["at:Person"],
+    "label": "Jabin",
+    "brief": "Canaanite king who oppressed Israel; defeated by Deborah and Barak.",
+    "facts": {
+      "scr:tipnrId": ["Jabin@Jdg.4.2-Psa=H2985H"],
+      "scr:unifiedName": ["Jabin"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["unknown"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Judg.4.2"],
+      "scr:occurrenceCount": ["7"]
+    },
+    "nameForms": 1,
+    "links": { "scr:ofTribe": ["skb:group-Canaan"] }
+  },
+  "skb:place-Raamah_Ezk.27.22": {
+    "iri": "https://skills.demo/scripture/kb#place-Raamah_Ezk.27.22",
+    "type": ["scr:Settlement"],
+    "label": "Raamah",
+    "brief": "A trading partner of Tyre, possibly in Arabia",
+    "wkt": "POINT(44.179373 17.477271)",
+    "facts": {
+      "scr:tipnrId": ["Raamah@Ezk.27.22=H7484H"],
+      "scr:unifiedName": ["Raamah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Ezek.27.22"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Najran"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Raamah_Ezk.27.22-openbible",
+        "skb:xref-Raamah_Ezk.27.22-wikidata"
+      ]
+    }
+  },
+  "skb:form-person-Jonathan_1Ch.27.25-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jonathan_1Ch.27.25-0",
+    "type": ["scr:NameForm"],
+    "label": "יְהוֹנָתָן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְהוֹנָתָן"],
+      "scr:strongsNumber": ["H3083K"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jonathan"],
+      "scr:editionRendering": [
+        "ESV=Jonathan",
+        "KJV=Jehonathan",
+        "NIV=Jonathan"
+      ],
+      "scr:formRefs": ["1Chr.27.25"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jonathan_1Ch.27.25"] }
+  },
+  "skb:form-place-Diblathaim_Num.33.46-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Diblathaim_Num.33.46-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "עַלְמֹן דִּבְלָתָיְמָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עַלְמֹן דִּבְלָתָיְמָה"],
+      "scr:strongsNumber": ["H5963"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Almon-diblathaim|Diblathaim"],
+      "scr:editionRendering": [
+        "ESV=Almon-diblathaim",
+        "KJV=Almon-diblathaim",
+        "NIV=Almon Diblathaim"
+      ],
+      "scr:formRefs": ["Num.33.46;Num.33.47"]
+    },
+    "links": { "scr:formOf": ["skb:place-Diblathaim_Num.33.46-Jer"] }
+  },
+  "skb:place-Nineveh_Gen.10.11-Luk": {
+    "iri": "https://skills.demo/scripture/kb#place-Nineveh_Gen.10.11-Luk",
+    "type": ["scr:Settlement"],
+    "label": "Nineveh",
+    "brief": "The capital of Assyria, known for its wickedness and repentance",
+    "wkt": "POINT(43.152800 36.359400)",
+    "facts": {
+      "scr:tipnrId": ["Nineveh@Gen.10.11-Luk=H5210"],
+      "scr:unifiedName": ["Nineveh"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Gen.10.11"],
+      "scr:occurrenceCount": ["2"],
+      "scr:modernName": ["Nineveh"]
+    },
+    "nameForms": 4,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Nineveh_Gen.10.11-Luk-openbible",
+        "skb:xref-Nineveh_Gen.10.11-Luk-wikidata"
+      ]
+    }
+  },
+  "skb:form-place-Shaalbim_Jos.19.42-1Ch-2": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Shaalbim_Jos.19.42-1Ch-2",
+    "type": ["scr:NameForm"],
+    "label": "שַׁעַלְבֹנִי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שַׁעַלְבֹנִי"],
+      "scr:strongsNumber": ["H8170"],
+      "scr:formSignificance": ["Group"],
+      "scr:unifiedName": ["Shaalbonite|Shaalbim"],
+      "scr:editionRendering": ["ESV=Shaalbonite"],
+      "scr:formRefs": ["2Sam.23.32;1Chr.11.33"]
+    },
+    "links": { "scr:formOf": ["skb:place-Shaalbim_Jos.19.42-1Ch"] }
+  },
+  "skb:person-Jaareshiah_1Ch.8.27": {
+    "iri": "https://skills.demo/scripture/kb#person-Jaareshiah_1Ch.8.27",
+    "type": ["at:Person"],
+    "label": "Jaareshiah",
+    "brief": "Descendant of Benjamin through Jeroham.",
+    "facts": {
+      "scr:tipnrId": ["Jaareshiah@1Ch.8.27=H3298"],
+      "scr:unifiedName": ["Jaareshiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.8.27"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Jeroham_1Ch.8.27"],
+      "scr:hasSibling": [
+        "skb:person-Athaliah_1Ch.8.26",
+        "skb:person-Elijah_1Ch.8.27",
+        "skb:person-Shamsherai_1Ch.8.26",
+        "skb:person-Shehariah_1Ch.8.26",
+        "skb:person-Zichri_1Ch.8.27"
+      ],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  }
+}

@@ -1,0 +1,765 @@
+{
+  "skb:form-place-Libnah_Jos.10.29-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Libnah_Jos.10.29-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "לִבְנָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["לִבְנָה"],
+      "scr:strongsNumber": ["H3841H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Libnah"],
+      "scr:editionRendering": ["ESV=Libnah"],
+      "scr:formRefs": [
+        "Josh.10.29;Josh.10.31;Josh.10.32;Josh.10.39;Josh.12.15;Josh.15.42;Josh.21.13;2Kgs.8.22;2Kgs.19.8;2Kgs.23.31;2Kgs.24.18;1Chr.6.57;2Chr.21.10;Isa.37.8;Jer.52.1"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Libnah_Jos.10.29-Jer"] }
+  },
+  "skb:form-person-Hezekiah_2Ki.16.20-Mat-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Hezekiah_2Ki.16.20-Mat-1",
+    "type": ["scr:NameForm"],
+    "label": "יְחִזְקִיָּה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְחִזְקִיָּה"],
+      "scr:strongsNumber": ["H3169H"],
+      "scr:formSignificance": ["Spelled"],
+      "scr:unifiedName": ["Jehezekiah|Hezekiah"],
+      "scr:editionRendering": ["ESV=Hezekiah", "KJV=Hezekiah", "NIV=Hezekiah"],
+      "scr:formRefs": ["Hos.1.1;Mic.1.1"]
+    },
+    "links": { "scr:formOf": ["skb:person-Hezekiah_2Ki.16.20-Mat"] }
+  },
+  "skb:form-person-Shaul_Gen.46.10-1Ch-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shaul_Gen.46.10-1Ch-1",
+    "type": ["scr:NameForm"],
+    "label": "שָׁאוּלִי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שָׁאוּלִי"],
+      "scr:strongsNumber": ["H7587"],
+      "scr:formSignificance": ["Group"],
+      "scr:unifiedName": ["Shaul"],
+      "scr:editionRendering": ["ESV=Shaulite"],
+      "scr:formRefs": ["Num.26.13"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shaul_Gen.46.10-1Ch"] }
+  },
+  "skb:form-person-Eleazar_2Sa.23.9-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Eleazar_2Sa.23.9-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "אֶלְעָזָר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֶלְעָזָר"],
+      "scr:strongsNumber": ["H0499I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Eleazar"],
+      "scr:editionRendering": ["ESV=Eleazar"],
+      "scr:formRefs": ["2Sam.23.9;1Chr.11.12"]
+    },
+    "links": { "scr:formOf": ["skb:person-Eleazar_2Sa.23.9-1Ch"] }
+  },
+  "skb:form-person-Hosah_1Ch.16.38--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Hosah_1Ch.16.38--0",
+    "type": ["scr:NameForm"],
+    "label": "חֹסָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חֹסָה"],
+      "scr:strongsNumber": ["H2621H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hosah"],
+      "scr:editionRendering": ["ESV=Hosah"],
+      "scr:formRefs": ["1Chr.16.38;1Chr.26.10;1Chr.26.11;1Chr.26.16"]
+    },
+    "links": { "scr:formOf": ["skb:person-Hosah_1Ch.16.38-"] }
+  },
+  "skb:form-other-LORD_Gen.1.1-Rev-14": {
+    "iri": "https://skills.demo/scripture/kb#form-other-LORD_Gen.1.1-Rev-14",
+    "type": ["scr:NameForm"],
+    "label": "אֵל אֱלֹהֵי יִשְׂרָאֵל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֵל אֱלֹהֵי יִשְׂרָאֵל"],
+      "scr:strongsNumber": ["H0415"],
+      "scr:formSignificance": ["(same ref[s] with alt Tags)"],
+      "scr:unifiedName": ["El-Elohe-Israel|LORD"],
+      "scr:editionRendering": [
+        "ESV=El-Elohe Israel",
+        "KJV=El-Elohe Israel",
+        "NIV=El Elohe Israel"
+      ],
+      "scr:formRefs": ["Gen.33.20"]
+    },
+    "links": { "scr:formOf": ["skb:other-LORD_Gen.1.1-Rev"] }
+  },
+  "skb:place-Red_Sea_Exo.10.19-Heb": {
+    "iri": "https://skills.demo/scripture/kb#place-Red_Sea_Exo.10.19-Heb",
+    "type": ["at:Location"],
+    "label": "Red_Sea",
+    "brief": "Sea crossed by Israelites in the Exodus",
+    "wkt": "POINT(34.998333 29.727222)",
+    "facts": {
+      "scr:tipnrId": ["Red_Sea@Exo.10.19-Heb=H5488G"],
+      "scr:unifiedName": ["Red_Sea"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Exod.10.19"],
+      "scr:occurrenceCount": ["26"],
+      "scr:modernName": ["road between the Dead Sea and the Gulf of Aqaba"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Red_Sea_Exo.10.19-Heb-openbible"]
+    }
+  },
+  "skb:form-place-Geshur_Deu.3.14-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Geshur_Deu.3.14-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "גְּשׁוּר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["גְּשׁוּר"],
+      "scr:strongsNumber": ["H1650"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Geshur"],
+      "scr:editionRendering": ["ESV=Geshur"],
+      "scr:formRefs": [
+        "Josh.13.13;2Sam.3.3;2Sam.13.37;2Sam.13.38;2Sam.14.23;2Sam.14.32;2Sam.15.8;1Chr.2.23;1Chr.3.2"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Geshur_Deu.3.14-1Ch"] }
+  },
+  "skb:person-Mallothi_1Ch.25.4-": {
+    "iri": "https://skills.demo/scripture/kb#person-Mallothi_1Ch.25.4-",
+    "type": ["at:Person"],
+    "label": "Mallothi",
+    "brief": "Son of Heman, a musician in David's court.",
+    "facts": {
+      "scr:tipnrId": ["Mallothi@1Ch.25.4-=H4413"],
+      "scr:unifiedName": ["Mallothi"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.25.4"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Heman_1Ch.6.33-2Ch"],
+      "scr:hasSibling": [
+        "skb:person-Bukkiah_1Ch.25.4-",
+        "skb:person-Eliathah_1Ch.25.4-",
+        "skb:person-Giddalti_1Ch.25.4-",
+        "skb:person-Hanani_1Ch.25.4-",
+        "skb:person-Hananiah_1Ch.25.4-",
+        "skb:person-Hothir_1Ch.25.4-",
+        "skb:person-Jerimoth_1Ch.25.4-",
+        "skb:person-Joshbekashah_1Ch.25.4-",
+        "skb:person-Mahazioth_1Ch.25.4-",
+        "skb:person-Mattaniah_1Ch.25.4-",
+        "skb:person-Romamti-ezer_1Ch.25.4-",
+        "skb:person-Shebuel_1Ch.25.4-",
+        "skb:person-Uzziel_1Ch.25.4-"
+      ],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:person-Adiel_1Ch.4.36": {
+    "iri": "https://skills.demo/scripture/kb#person-Adiel_1Ch.4.36",
+    "type": ["at:Person"],
+    "label": "Adiel",
+    "brief": "Simeonite leader during the reign of Hezekiah",
+    "facts": {
+      "scr:tipnrId": ["Adiel@1Ch.4.36=H5717G"],
+      "scr:unifiedName": ["Adiel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.4.36"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:ofTribe": ["skb:group-Simeon"] }
+  },
+  "skb:form-person-Elkanah_1Sa.1.1-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Elkanah_1Sa.1.1-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "אֶלְקָנָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֶלְקָנָה"],
+      "scr:strongsNumber": ["H0511H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Elkanah"],
+      "scr:editionRendering": ["ESV=Elkanah"],
+      "scr:formRefs": [
+        "1Sam.1.1;1Sam.1.4;1Sam.1.8;1Sam.1.19;1Sam.1.21;1Sam.1.23;1Sam.2.11;1Sam.2.20;1Chr.6.27;1Chr.6.34"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Elkanah_1Sa.1.1-1Ch"] }
+  },
+  "skb:form-person-Jonathan_Ezr.10.15-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jonathan_Ezr.10.15-0",
+    "type": ["scr:NameForm"],
+    "label": "יוֹנָתָן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יוֹנָתָן"],
+      "scr:strongsNumber": ["H3129I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jonathan"],
+      "scr:editionRendering": ["ESV=Jonathan"],
+      "scr:formRefs": ["Ezra.10.15"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jonathan_Ezr.10.15"] }
+  },
+  "skb:form-person-Pedaiah_Neh.11.7-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Pedaiah_Neh.11.7-0",
+    "type": ["scr:NameForm"],
+    "label": "פְּדָיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["פְּדָיָהוּ"],
+      "scr:strongsNumber": ["H6305L"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Pedaiah"],
+      "scr:editionRendering": ["ESV=Pedaiah"],
+      "scr:formRefs": ["Neh.11.7"]
+    },
+    "links": { "scr:formOf": ["skb:person-Pedaiah_Neh.11.7"] }
+  },
+  "skb:place-Harosheth-hagoyim_Jdg.4.2-": {
+    "iri": "https://skills.demo/scripture/kb#place-Harosheth-hagoyim_Jdg.4.2-",
+    "type": ["at:Location"],
+    "label": "Harosheth-hagoyim",
+    "brief": "Canaanite city ruled by Sisera",
+    "facts": {
+      "scr:tipnrId": ["Harosheth-hagoyim@Jdg.4.2-=H2800"],
+      "scr:unifiedName": ["Harosheth-hagoyim"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Judg.4.2"],
+      "scr:occurrenceCount": ["3"],
+      "scr:modernName": ["Tel Regev"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Harosheth-hagoyim_Jdg.4.2--openbible",
+        "skb:xref-Harosheth-hagoyim_Jdg.4.2--wikidata"
+      ]
+    }
+  },
+  "skb:person-Joseph_Num.13.7": {
+    "iri": "https://skills.demo/scripture/kb#person-Joseph_Num.13.7",
+    "type": ["at:Person"],
+    "label": "Joseph",
+    "brief": "Representative of Issachar among the spies",
+    "facts": {
+      "scr:tipnrId": ["Joseph@Num.13.7=H3130H"],
+      "scr:unifiedName": ["Joseph"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.13.7"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasChild": ["skb:person-Igal_Num.13.7"] }
+  },
+  "skb:person-Zimri_1Ch.8.36-": {
+    "iri": "https://skills.demo/scripture/kb#person-Zimri_1Ch.8.36-",
+    "type": ["at:Person"],
+    "label": "Zimri",
+    "brief": "Son of Jehoadah, a Benjamite",
+    "facts": {
+      "scr:tipnrId": ["Zimri@1Ch.8.36-=H2174H"],
+      "scr:unifiedName": ["Zimri"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.8.36"],
+      "scr:occurrenceCount": ["4"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Jehoaddah_1Ch.8.36-"],
+      "scr:hasSibling": [
+        "skb:person-Alemeth_1Ch.8.36-",
+        "skb:person-Azmaveth_1Ch.8.36-"
+      ],
+      "scr:hasChild": ["skb:person-Moza_1Ch.8.36-"],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:form-person-Hermes_Rom.16.14a-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Hermes_Rom.16.14a-0",
+    "type": ["scr:NameForm"],
+    "label": "Ἑρμῆς",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ἑρμῆς"],
+      "scr:strongsNumber": ["G2060H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hermes"],
+      "scr:editionRendering": ["ESV=Hermes", "NA=Hermes", "NIV=Hermes"],
+      "scr:formRefs": ["Rom.16.14"]
+    },
+    "links": { "scr:formOf": ["skb:person-Hermes_Rom.16.14a"] }
+  },
+  "skb:place-Halah_2Ki.17.6-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#place-Halah_2Ki.17.6-1Ch",
+    "type": ["scr:Region"],
+    "label": "Halah",
+    "brief": "A place where Israelites were exiled by the Assyrians.",
+    "wkt": "POINT(43.194590 36.431730)",
+    "facts": {
+      "scr:tipnrId": ["Halah@2Ki.17.6-1Ch=H2477"],
+      "scr:unifiedName": ["Halah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["2Kgs.17.6"],
+      "scr:occurrenceCount": ["3"],
+      "scr:modernName": ["Al Abbasiyah"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Halah_2Ki.17.6-1Ch-openbible"]
+    }
+  },
+  "skb:person-Nergal-sar-ezer_Jer.39.3a": {
+    "iri": "https://skills.demo/scripture/kb#person-Nergal-sar-ezer_Jer.39.3a",
+    "type": ["at:Person"],
+    "label": "Nergal-sar-ezer",
+    "brief": "Future Babylonian king at Jerusalem's fall",
+    "facts": {
+      "scr:tipnrId": ["Nergal-sar-ezer@Jer.39.3a=H5371H"],
+      "scr:unifiedName": ["Nergal-sar-ezer"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Jer.39.3"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Nethanel_2Ch.35.9": {
+    "iri": "https://skills.demo/scripture/kb#person-Nethanel_2Ch.35.9",
+    "type": ["at:Person"],
+    "label": "Nethanel",
+    "brief": "Levite leader under Josiah",
+    "facts": {
+      "scr:tipnrId": ["Nethanel@2Ch.35.9=H5417M"],
+      "scr:unifiedName": ["Nethanel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Chr.35.9"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Zechariah_1Ch.24.25-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zechariah_1Ch.24.25-0",
+    "type": ["scr:NameForm"],
+    "label": "זְכַרְיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["זְכַרְיָהוּ"],
+      "scr:strongsNumber": ["H2148E"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Zechariah"],
+      "scr:editionRendering": ["ESV=Zechariah"],
+      "scr:formRefs": ["1Chr.24.25"]
+    },
+    "links": { "scr:formOf": ["skb:person-Zechariah_1Ch.24.25"] }
+  },
+  "skb:form-person-Shephatiah_2Sa.3.4-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shephatiah_2Sa.3.4-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "שְׁפַטְיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שְׁפַטְיָהוּ"],
+      "scr:strongsNumber": ["H8203G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shephatiah"],
+      "scr:editionRendering": ["ESV=Shephatiah"],
+      "scr:formRefs": ["2Sam.3.4;1Chr.3.3"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shephatiah_2Sa.3.4-1Ch"] }
+  },
+  "skb:form-person-Gallio_Act.18.12--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Gallio_Act.18.12--0",
+    "type": ["scr:NameForm"],
+    "label": "Γαλλίων",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Γαλλίων"],
+      "scr:strongsNumber": ["G1058"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Gallio"],
+      "scr:editionRendering": ["ESV=Gallio"],
+      "scr:formRefs": ["Acts.18.12;Acts.18.14;Acts.18.17"]
+    },
+    "links": { "scr:formOf": ["skb:person-Gallio_Act.18.12-"] }
+  },
+  "skb:person-Zabad_1Ch.7.21": {
+    "iri": "https://skills.demo/scripture/kb#person-Zabad_1Ch.7.21",
+    "type": ["at:Person"],
+    "label": "Zabad",
+    "brief": "Son of Ephraim, killed by men of Gath",
+    "facts": {
+      "scr:tipnrId": ["Zabad@1Ch.7.21=H2066H"],
+      "scr:unifiedName": ["Zabad"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.7.21"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Tahath_1Ch.7.20b"],
+      "scr:hasChild": ["skb:person-Shuthelah_1Ch.7.21"],
+      "scr:ofTribe": ["skb:group-Ephraim"]
+    }
+  },
+  "skb:form-other-Molech_Lev.18.21-Act-1": {
+    "iri": "https://skills.demo/scripture/kb#form-other-Molech_Lev.18.21-Act-1",
+    "type": ["scr:NameForm"],
+    "label": "מֶ֫לֶךְ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מֶ֫לֶךְ"],
+      "scr:strongsNumber": ["H4428K"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Milcom|Molech"],
+      "scr:editionRendering": ["ESV=Milcom", "KJV=Malcham", "NIV=Molek"],
+      "scr:formRefs": ["Zeph.1.5"]
+    },
+    "links": { "scr:formOf": ["skb:other-Molech_Lev.18.21-Act"] }
+  },
+  "skb:unit-kodrantes": {
+    "iri": "https://skills.demo/scripture/kb#unit-kodrantes",
+    "type": ["scr:UnitOfMeasure"],
+    "label": "quadrans",
+    "brief": null,
+    "facts": {
+      "scr:measureKind": ["money"],
+      "scr:strongsNumber": ["G2835"],
+      "scr:approximateModernValue": ["a sixty-fourth of a denarius; two lepta"],
+      "scr:keyPassage": ["Mark.12.42", "Matt.5.26"]
+    }
+  },
+  "skb:person-Joiada_Neh.12.10-": {
+    "iri": "https://skills.demo/scripture/kb#person-Joiada_Neh.12.10-",
+    "type": ["at:Person"],
+    "label": "Joiada",
+    "brief": "A high priest, son of Eliashib",
+    "facts": {
+      "scr:tipnrId": ["Joiada@Neh.12.10-=H3111H"],
+      "scr:unifiedName": ["Joiada"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.12.10"],
+      "scr:occurrenceCount": ["4"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Eliashib_Neh.12.10-"],
+      "scr:hasChild": [
+        "skb:person-Johanan_Neh.12.11-",
+        "skb:person-son_of_Joiada_Neh.13.28"
+      ],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:person-Maaseiah_Jer.29.21": {
+    "iri": "https://skills.demo/scripture/kb#person-Maaseiah_Jer.29.21",
+    "type": ["at:Person"],
+    "label": "Maaseiah",
+    "brief": "False prophet during the Babylonian exile",
+    "facts": {
+      "scr:tipnrId": ["Maaseiah@Jer.29.21=H4641Y"],
+      "scr:unifiedName": ["Maaseiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Jer.29.21"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasChild": ["skb:person-Zedekiah_Jer.29.21-"] }
+  },
+  "skb:person-Horam_Jos.10.33": {
+    "iri": "https://skills.demo/scripture/kb#person-Horam_Jos.10.33",
+    "type": ["at:Person"],
+    "label": "Horam",
+    "brief": "King of Gezer, defeated by Joshua.",
+    "facts": {
+      "scr:tipnrId": ["Horam@Jos.10.33=H2036"],
+      "scr:unifiedName": ["Horam"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["unknown"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Josh.10.33"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:ofTribe": ["skb:group-Canaan"] }
+  },
+  "skb:person-Uzzi_1Ch.6.5-Ezr": {
+    "iri": "https://skills.demo/scripture/kb#person-Uzzi_1Ch.6.5-Ezr",
+    "type": ["at:Person"],
+    "label": "Uzzi",
+    "brief": "High priest in the line of Eleazar",
+    "facts": {
+      "scr:tipnrId": ["Uzzi@1Ch.6.5-Ezr=H5813G"],
+      "scr:unifiedName": ["Uzzi"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.6.5"],
+      "scr:occurrenceCount": ["4"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Bukki_1Ch.6.5-Ezr"],
+      "scr:hasChild": ["skb:person-Zerahiah_1Ch.6.6-Neh"],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:form-person-Abdi_Ezr.10.26-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Abdi_Ezr.10.26-0",
+    "type": ["scr:NameForm"],
+    "label": "עַבְדִּי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עַבְדִּי"],
+      "scr:strongsNumber": ["H5660I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Abdi"],
+      "scr:editionRendering": ["ESV=Abdi"],
+      "scr:formRefs": ["Ezra.10.26"]
+    },
+    "links": { "scr:formOf": ["skb:person-Abdi_Ezr.10.26"] }
+  },
+  "skb:person-Ahijah_1Ki.11.29-2Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Ahijah_1Ki.11.29-2Ch",
+    "type": ["at:Person"],
+    "label": "Ahijah",
+    "brief": "Prophet from Shiloh who prophesied to Jeroboam",
+    "facts": {
+      "scr:tipnrId": ["Ahijah@1Ki.11.29-2Ch=H0281H"],
+      "scr:unifiedName": ["Ahijah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Kgs.11.29"],
+      "scr:occurrenceCount": ["12"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Shemaiah_2Ch.31.15": {
+    "iri": "https://skills.demo/scripture/kb#person-Shemaiah_2Ch.31.15",
+    "type": ["at:Person"],
+    "label": "Shemaiah",
+    "brief": "Levite during Hezekiah's reign",
+    "facts": {
+      "scr:tipnrId": ["Shemaiah@2Ch.31.15=H8098L"],
+      "scr:unifiedName": ["Shemaiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Chr.31.15"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Aridai_Est.9.9-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Aridai_Est.9.9-0",
+    "type": ["scr:NameForm"],
+    "label": "אֲרִידַי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֲרִידַי"],
+      "scr:strongsNumber": ["H0742"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Aridai"],
+      "scr:editionRendering": ["ESV=Aridai"],
+      "scr:formRefs": ["Esth.9.9"]
+    },
+    "links": { "scr:formOf": ["skb:person-Aridai_Est.9.9"] }
+  },
+  "skb:person-Bunni_Neh.10.15": {
+    "iri": "https://skills.demo/scripture/kb#person-Bunni_Neh.10.15",
+    "type": ["at:Person"],
+    "label": "Bunni",
+    "brief": "Israelite leader who sealed the covenant during Nehemiah's time",
+    "facts": {
+      "scr:tipnrId": ["Bunni@Neh.10.15=H1138H"],
+      "scr:unifiedName": ["Bunni"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.10.15"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Elishua_2Sa.5.15-1Ch-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Elishua_2Sa.5.15-1Ch-1",
+    "type": ["scr:NameForm"],
+    "label": "אֱלִישָׁמָע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֱלִישָׁמָע"],
+      "scr:strongsNumber": ["H0476M"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Elishama|Elishua"],
+      "scr:editionRendering": ["ESV=Elishama", "KJV=Elishama", "NIV=Elishua"],
+      "scr:formRefs": ["1Chr.3.6"]
+    },
+    "links": { "scr:formOf": ["skb:person-Elishua_2Sa.5.15-1Ch"] }
+  },
+  "skb:form-person-Bunni_Neh.9.4-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Bunni_Neh.9.4-0",
+    "type": ["scr:NameForm"],
+    "label": "בֻּנִּי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["בֻּנִּי"],
+      "scr:strongsNumber": ["H1138G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Bunni"],
+      "scr:editionRendering": ["ESV=Bunni"],
+      "scr:formRefs": ["Neh.9.4"]
+    },
+    "links": { "scr:formOf": ["skb:person-Bunni_Neh.9.4"] }
+  },
+  "skb:person-Ochran_Num.1.13-": {
+    "iri": "https://skills.demo/scripture/kb#person-Ochran_Num.1.13-",
+    "type": ["at:Person"],
+    "label": "Ochran",
+    "brief": "Father of Pagiel",
+    "facts": {
+      "scr:tipnrId": ["Ochran@Num.1.13-=H5918"],
+      "scr:unifiedName": ["Ochran"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.1.13"],
+      "scr:occurrenceCount": ["5"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasChild": ["skb:person-Pagiel_Num.1.13-"],
+      "scr:ofTribe": ["skb:group-Asher"]
+    }
+  },
+  "skb:form-person-Zephaniah_2Ki.25.18-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zephaniah_2Ki.25.18-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "צְפַנְיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["צְפַנְיָהוּ"],
+      "scr:strongsNumber": ["H6846G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Zephaniah"],
+      "scr:editionRendering": ["ESV=Zephaniah"],
+      "scr:formRefs": [
+        "2Kgs.25.18;Jer.21.1;Jer.29.25;Jer.29.29;Jer.37.3;Jer.52.24"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Zephaniah_2Ki.25.18-Jer"] }
+  },
+  "skb:form-person-Shammai_1Ch.4.17-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shammai_1Ch.4.17-0",
+    "type": ["scr:NameForm"],
+    "label": "שַׁמַּי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שַׁמַּי"],
+      "scr:strongsNumber": ["H8060I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shammai"],
+      "scr:editionRendering": ["ESV=Shammai"],
+      "scr:formRefs": ["1Chr.4.17"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shammai_1Ch.4.17"] }
+  },
+  "skb:form-person-Tahath_1Ch.7.20b-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Tahath_1Ch.7.20b-0",
+    "type": ["scr:NameForm"],
+    "label": "תַּ֫חַת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["תַּ֫חַת"],
+      "scr:strongsNumber": ["H8480J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Tahath"],
+      "scr:editionRendering": ["ESV=Tahath"],
+      "scr:formRefs": ["1Chr.7.20"]
+    },
+    "links": { "scr:formOf": ["skb:person-Tahath_1Ch.7.20b"] }
+  },
+  "skb:form-person-Jehoiada_2Ki.11.4-Mat-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jehoiada_2Ki.11.4-Mat-0",
+    "type": ["scr:NameForm"],
+    "label": "יְהוֹיָדָע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְהוֹיָדָע"],
+      "scr:strongsNumber": ["H3077H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jehoiada"],
+      "scr:editionRendering": ["ESV=Jehoiada"],
+      "scr:formRefs": [
+        "2Kgs.11.4;2Kgs.11.9;2Kgs.11.15;2Kgs.11.17;2Kgs.12.2;2Kgs.12.7;2Kgs.12.9;2Chr.22.11;2Chr.23.1;2Chr.23.8;2Chr.23.9;2Chr.23.11;2Chr.23.14;2Chr.23.16;2Chr.23.18;2Chr.24.2;2Chr.24.3;2Chr.24.6;2Chr.24.12;2Chr.24.14;2Chr.24.15;2Chr.24.17;2Chr.24.20;2Chr.24.22;2Chr.24.25"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Jehoiada_2Ki.11.4-Mat"] }
+  },
+  "skb:form-person-Arvadites_Gen.10.18-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Arvadites_Gen.10.18-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "אַרְוָדִי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אַרְוָדִי"],
+      "scr:strongsNumber": ["H0721"],
+      "scr:formSignificance": ["Group"],
+      "scr:unifiedName": ["Arvadites"],
+      "scr:editionRendering": ["ESV=Arvadite"],
+      "scr:formRefs": ["Gen.10.18;1Chr.1.16"]
+    },
+    "links": { "scr:formOf": ["skb:person-Arvadites_Gen.10.18-1Ch"] }
+  }
+}

@@ -166,6 +166,22 @@ export function skillForPath(
       args: { edition: m[1], book: m[2], chapter: Number(m[3]) },
       maxAge: 300,
     };
+  // THE VERSE DOSSIER (2026-11-12, the ontology explorer): everything the scripture agent holds at ONE verse — its source words
+  // with their dictionary senses and clauses, the compiled relations (scr:refersTo, scr:hasSense …), the knowledge-base people and
+  // places, the concepts, the story scene, the edition's decisions and the writings placed there — as its `verse-dossier` skill
+  // answers it. The verse is OSIS (`Matt.1.1`); `?edition=` picks the edition whose wording rides along (default the agent's).
+  m = /^dossier\/([1-3]?[A-Za-z]{2,6})\.(\d{1,3})\.(\d{1,3})\.json$/.exec(p);
+  if (m) {
+    const edition = query.get("edition");
+    return {
+      skill: "verse-dossier",
+      args: {
+        reference: `${m[1]}.${Number(m[2])}.${Number(m[3])}`,
+        ...(edition && ID.test(edition) ? { edition } : {}),
+      },
+      maxAge: 3600,
+    };
+  }
   m = /^writings\/([A-Za-z0-9_-]+)\/(\d{1,3})\.json$/.exec(p);
   if (m) {
     const verse = query.get("verse");

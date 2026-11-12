@@ -1,0 +1,538 @@
+{
+  "skb:person-Uzziel_2Ch.29.14": {
+    "iri": "https://skills.demo/scripture/kb#person-Uzziel_2Ch.29.14",
+    "type": ["at:Person"],
+    "label": "Uzziel",
+    "brief": "Levite who helped cleanse the temple under Hezekiah",
+    "facts": {
+      "scr:tipnrId": ["Uzziel@2Ch.29.14=H5816K"],
+      "scr:unifiedName": ["Uzziel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Chr.29.14"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Jeduthun_1Ch.6.44-Psa"],
+      "scr:hasSibling": ["skb:person-Shemaiah_2Ch.29.14"],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:place-Antioch_Act.13.14-2Ti": {
+    "iri": "https://skills.demo/scripture/kb#place-Antioch_Act.13.14-2Ti",
+    "type": ["scr:Settlement"],
+    "label": "Antioch",
+    "brief": "A city in Pisidia where Paul preached the gospel.",
+    "wkt": "POINT(31.189167 38.306111)",
+    "facts": {
+      "scr:tipnrId": ["Antioch@Act.13.14-2Ti=G0490H"],
+      "scr:unifiedName": ["Antioch"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Acts.13.14"],
+      "scr:occurrenceCount": ["4"],
+      "scr:modernName": ["Antioch in Pisidia"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Antioch_Act.13.14-2Ti-openbible",
+        "skb:xref-Antioch_Act.13.14-2Ti-wikidata"
+      ]
+    }
+  },
+  "skb:form-person-Remaliah_2Ki.15.25-Isa-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Remaliah_2Ki.15.25-Isa-0",
+    "type": ["scr:NameForm"],
+    "label": "רְמַלְיָ֜הוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["רְמַלְיָ֜הוּ"],
+      "scr:strongsNumber": ["H7425"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Remaliah"],
+      "scr:editionRendering": ["ESV=Remaliah"],
+      "scr:formRefs": [
+        "2Kgs.15.25;2Kgs.15.27;2Kgs.15.30;2Kgs.15.32;2Kgs.15.37;2Kgs.16.1;2Kgs.16.5;2Chr.28.6;Isa.7.1;Isa.7.4;Isa.7.5;Isa.7.9;Isa.8.6"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Remaliah_2Ki.15.25-Isa"] }
+  },
+  "skb:person-Darius_Neh.12.22": {
+    "iri": "https://skills.demo/scripture/kb#person-Darius_Neh.12.22",
+    "type": ["at:Person"],
+    "label": "Darius",
+    "brief": "Persian Emperor during the time of the Levites",
+    "facts": {
+      "scr:tipnrId": ["Darius@Neh.12.22=H1867G"],
+      "scr:unifiedName": ["Darius"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.12.22"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:ofTribe": ["skb:group-Persia"] }
+  },
+  "skb:person-Nicanor_Act.6.5": {
+    "iri": "https://skills.demo/scripture/kb#person-Nicanor_Act.6.5",
+    "type": ["at:Person"],
+    "label": "Nicanor",
+    "brief": "One of seven deacons",
+    "facts": {
+      "scr:tipnrId": ["Nicanor@Act.6.5=G3527"],
+      "scr:unifiedName": ["Nicanor"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["New Testament"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Acts.6.5"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Joseph_Mat.27.57-Jhn": {
+    "iri": "https://skills.demo/scripture/kb#person-Joseph_Mat.27.57-Jhn",
+    "type": ["at:Person"],
+    "label": "Joseph",
+    "brief": "Of Arimathea, buried Jesus in his own tomb",
+    "facts": {
+      "scr:tipnrId": ["Joseph@Mat.27.57-Jhn=G2501I"],
+      "scr:unifiedName": ["Joseph"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["New Testament"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Matt.27.57"],
+      "scr:occurrenceCount": ["6"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Ephraim_Gen.41.52-Zec-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Ephraim_Gen.41.52-Zec-1",
+    "type": ["scr:NameForm"],
+    "label": "עֶפְרוֹן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עֶפְרוֹן"],
+      "scr:strongsNumber": ["H6085I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Ephron|Ephraim"],
+      "scr:editionRendering": [
+        "ESV=Ephron",
+        "KJV=Ephrain",
+        "LK=Ephron",
+        "LQ=Ephrain",
+        "NIV=Ephron"
+      ],
+      "scr:formRefs": ["2Chr.13.19"]
+    },
+    "links": { "scr:formOf": ["skb:person-Ephraim_Gen.41.52-Zec"] }
+  },
+  "skb:place-Siddim_Valley_Gen.14.3-": {
+    "iri": "https://skills.demo/scripture/kb#place-Siddim_Valley_Gen.14.3-",
+    "type": ["scr:Region"],
+    "label": "Siddim_Valley",
+    "brief": "Valley near the Dead Sea; site of battle",
+    "wkt": "POINT(35.449223 31.208490)",
+    "facts": {
+      "scr:tipnrId": ["Siddim_Valley@Gen.14.3-=H7708"],
+      "scr:unifiedName": ["Siddim_Valley"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Gen.14.3"],
+      "scr:occurrenceCount": ["3"],
+      "scr:modernName": ["south of the Lisan"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Siddim_Valley_Gen.14.3--openbible",
+        "skb:xref-Siddim_Valley_Gen.14.3--wikidata"
+      ]
+    }
+  },
+  "skb:form-place-Syria_Jdg.10.6-Gal-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Syria_Jdg.10.6-Gal-1",
+    "type": ["scr:NameForm"],
+    "label": "אֲרַמִּי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֲרַמִּי"],
+      "scr:strongsNumber": ["H0761H"],
+      "scr:formSignificance": ["Group"],
+      "scr:unifiedName": ["Syria"],
+      "scr:editionRendering": ["ESV=Syrian", "KJV=Syrian", "NIV=Aramean"],
+      "scr:formRefs": ["2Kgs.5.20;2Kgs.8.28;2Kgs.8.29;2Kgs.9.15"]
+    },
+    "links": { "scr:formOf": ["skb:place-Syria_Jdg.10.6-Gal"] }
+  },
+  "skb:person-Meshullam_Ezr.10.15": {
+    "iri": "https://skills.demo/scripture/kb#person-Meshullam_Ezr.10.15",
+    "type": ["at:Person"],
+    "label": "Meshullam",
+    "brief": "Opposed Ezra's plan to put away foreign wives.",
+    "facts": {
+      "scr:tipnrId": ["Meshullam@Ezr.10.15=H4918P"],
+      "scr:unifiedName": ["Meshullam"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.10.15"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Pharaoh_Exo.1.11-Heb-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Pharaoh_Exo.1.11-Heb-0",
+    "type": ["scr:NameForm"],
+    "label": "פַּרְעֹה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["פַּרְעֹה"],
+      "scr:strongsNumber": ["H6547I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Pharaoh"],
+      "scr:editionRendering": ["ESV=Pharaoh"],
+      "scr:formRefs": [
+        "Exod.1.11;Exod.1.19;Exod.1.22;Exod.2.5;Exod.2.7;Exod.2.8;Exod.2.9;Exod.2.10;Exod.2.15"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Pharaoh_Exo.1.11-Heb"] }
+  },
+  "skb:person-Achan_Jos.7.1-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Achan_Jos.7.1-1Ch",
+    "type": ["at:Person"],
+    "label": "Achan",
+    "brief": "An Israelite who stole devoted things, causing Israel's defeat.",
+    "facts": {
+      "scr:tipnrId": ["Achan@Jos.7.1-1Ch=H5912"],
+      "scr:unifiedName": ["Achan"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["unknown"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Josh.7.1"],
+      "scr:occurrenceCount": ["7"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Carmi_Jos.7.1-1Ch"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:place-Shoa_Ezk.23.23": {
+    "iri": "https://skills.demo/scripture/kb#place-Shoa_Ezk.23.23",
+    "type": ["at:Location"],
+    "label": "Shoa",
+    "brief": "People group mentioned in Ezekiel's prophecy",
+    "wkt": "POINT(47.442100 31.004300)",
+    "facts": {
+      "scr:tipnrId": ["Shoa@Ezk.23.23=H7772"],
+      "scr:unifiedName": ["Shoa"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Ezek.23.23"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["mouth of the Tigris River"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Shoa_Ezk.23.23-openbible"] }
+  },
+  "skb:place-Nephtoah_Jos.15.9-": {
+    "iri": "https://skills.demo/scripture/kb#place-Nephtoah_Jos.15.9-",
+    "type": ["scr:Water"],
+    "label": "Nephtoah",
+    "brief": "A spring on the border of Judah and Benjamin",
+    "wkt": "POINT(35.196606 31.794392)",
+    "facts": {
+      "scr:tipnrId": ["Nephtoah@Jos.15.9-=H5318"],
+      "scr:unifiedName": ["Nephtoah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.15.9"],
+      "scr:occurrenceCount": ["2"],
+      "scr:modernName": ["Lifta"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Nephtoah_Jos.15.9--openbible",
+        "skb:xref-Nephtoah_Jos.15.9--wikidata"
+      ]
+    }
+  },
+  "skb:form-person-Jehoiarib_1Ch.24.7-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jehoiarib_1Ch.24.7-0",
+    "type": ["scr:NameForm"],
+    "label": "יְהוֹיָרִיב",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְהוֹיָרִיב"],
+      "scr:strongsNumber": ["H3080G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jehoiarib"],
+      "scr:editionRendering": ["ESV=Jehoiarib"],
+      "scr:formRefs": ["1Chr.24.7"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jehoiarib_1Ch.24.7"] }
+  },
+  "skb:place-Maareh-geba_Jdg.20.33": {
+    "iri": "https://skills.demo/scripture/kb#place-Maareh-geba_Jdg.20.33",
+    "type": ["at:Location"],
+    "label": "Maareh-geba",
+    "brief": "A place near Gibeah where an ambush was set",
+    "wkt": "POINT(35.230718 31.823113)",
+    "facts": {
+      "scr:tipnrId": ["Maareh-geba@Jdg.20.33=H4629G"],
+      "scr:unifiedName": ["Maareh-geba"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Judg.20.33"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Tel el Ful"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Maareh-geba_Jdg.20.33-openbible"]
+    }
+  },
+  "skb:place-Ijon_2Sa.24.6-2Ch": {
+    "iri": "https://skills.demo/scripture/kb#place-Ijon_2Sa.24.6-2Ch",
+    "type": ["scr:Settlement"],
+    "label": "Ijon",
+    "brief": "A town in northern Israel conquered by Assyria",
+    "wkt": "POINT(35.590000 33.345278)",
+    "facts": {
+      "scr:tipnrId": ["Ijon@2Sa.24.6-2Ch=H5859"],
+      "scr:unifiedName": ["Ijon"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["2Sam.24.6"],
+      "scr:occurrenceCount": ["4"],
+      "scr:modernName": ["Tell Dibbine"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Ijon_2Sa.24.6-2Ch-openbible"]
+    }
+  },
+  "skb:person-Hashum_Neh.10.18": {
+    "iri": "https://skills.demo/scripture/kb#person-Hashum_Neh.10.18",
+    "type": ["at:Person"],
+    "label": "Hashum",
+    "brief": "One who sealed the covenant with Nehemiah.",
+    "facts": {
+      "scr:tipnrId": ["Hashum@Neh.10.18=H2828I"],
+      "scr:unifiedName": ["Hashum"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.10.18"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-place-Achaia_Act.18.12-1Th-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Achaia_Act.18.12-1Th-1",
+    "type": ["scr:NameForm"],
+    "label": "Ἀχαΐα",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ἀχαΐα"],
+      "scr:strongsNumber": ["G0882"],
+      "scr:formSignificance": ["(same form with Variant)"],
+      "scr:unifiedName": ["Achaia"],
+      "scr:editionRendering": ["ESV=,Asia", "KJV=Achaia", "NIV=,Asia"],
+      "scr:formRefs": ["Rom.16.5"]
+    },
+    "links": { "scr:formOf": ["skb:place-Achaia_Act.18.12-1Th"] }
+  },
+  "skb:person-Nethanel_Neh.12.36": {
+    "iri": "https://skills.demo/scripture/kb#person-Nethanel_Neh.12.36",
+    "type": ["at:Person"],
+    "label": "Nethanel",
+    "brief": "Musician in dedication parade",
+    "facts": {
+      "scr:tipnrId": ["Nethanel@Neh.12.36=H5417P"],
+      "scr:unifiedName": ["Nethanel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.12.36"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Jonathan_Neh.12.35"],
+      "scr:hasSibling": [
+        "skb:person-Azarel_Neh.12.36",
+        "skb:person-Gilalai_Neh.12.36",
+        "skb:person-Hanani_Neh.12.36",
+        "skb:person-Judah_Neh.12.36",
+        "skb:person-Maai_Neh.12.36",
+        "skb:person-Milalai_Neh.12.36",
+        "skb:person-Shemaiah_Neh.12.36",
+        "skb:person-Zechariah_Neh.12.35"
+      ]
+    }
+  },
+  "skb:person-Zimran_Gen.25.2-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Zimran_Gen.25.2-1Ch",
+    "type": ["at:Person"],
+    "label": "Zimran",
+    "brief": "Son of Abraham and Keturah",
+    "facts": {
+      "scr:tipnrId": ["Zimran@Gen.25.2-1Ch=H2175"],
+      "scr:unifiedName": ["Zimran"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Patriarchs"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.25.2"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Abraham_Gen.11.26-1Pe",
+        "skb:person-Keturah_Gen.25.1-1Ch"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Isaac_Gen.17.19-Jas",
+        "skb:person-Ishbak_Gen.25.2-1Ch",
+        "skb:person-Ishmael_Gen.16.11-Psa",
+        "skb:person-Jokshan_Gen.25.2-1Ch",
+        "skb:person-Medan_Gen.25.2-1Ch",
+        "skb:person-Midian_Gen.25.2-1Ch",
+        "skb:person-Shuah_Gen.25.2-1Ch"
+      ],
+      "scr:ofTribe": ["skb:group-Early_Patriarch"]
+    }
+  },
+  "skb:person-Jeremiah_2Ki.23.31-Jer": {
+    "iri": "https://skills.demo/scripture/kb#person-Jeremiah_2Ki.23.31-Jer",
+    "type": ["at:Person"],
+    "label": "Jeremiah",
+    "brief": "Father-in-law of Jehoahaz and Zedekiah",
+    "facts": {
+      "scr:tipnrId": ["Jeremiah@2Ki.23.31-Jer=H3414G"],
+      "scr:unifiedName": ["Jeremiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Kgs.23.31"],
+      "scr:occurrenceCount": ["3"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasChild": ["skb:person-Hamutal_2Ki.23.31-Jer"] }
+  },
+  "skb:form-place-Ir-nahash_1Ch.4.12-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Ir-nahash_1Ch.4.12-1",
+    "type": ["scr:NameForm"],
+    "label": "עִיר+H5176K«H5176=נָחָשׁ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עִיר+H5176K«H5176=נָחָשׁ"],
+      "scr:strongsNumber": ["H5892H"],
+      "scr:formSignificance": ["(same ref[s] with alt Tags)"],
+      "scr:unifiedName": ["Ir-nahash"],
+      "scr:editionRendering": [
+        "ESV=Ir/-nahash",
+        "KJV=Ir/-nahash",
+        "NIV=Ir/ Nahash"
+      ],
+      "scr:formRefs": ["1Chr.4.12"]
+    },
+    "links": { "scr:formOf": ["skb:place-Ir-nahash_1Ch.4.12"] }
+  },
+  "skb:person-Amariah_Neh.11.4": {
+    "iri": "https://skills.demo/scripture/kb#person-Amariah_Neh.11.4",
+    "type": ["at:Person"],
+    "label": "Amariah",
+    "brief": "Judahite who resettled in Jerusalem",
+    "facts": {
+      "scr:tipnrId": ["Amariah@Neh.11.4=H0568N"],
+      "scr:unifiedName": ["Amariah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.11.4"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Shephatiah_Neh.11.4"],
+      "scr:hasChild": ["skb:person-Zechariah_Neh.11.4"]
+    }
+  },
+  "skb:form-place-Rimmon_Jos.15.32-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Rimmon_Jos.15.32-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "רִמּוֹנוֹ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["רִמּוֹנוֹ"],
+      "scr:strongsNumber": ["H7417I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Rimmon"],
+      "scr:editionRendering": [
+        "ESV=Rimmon",
+        "KJV=Remmon",
+        "KJV=Rimmon",
+        "NIV=Rimmon"
+      ],
+      "scr:formRefs": ["Josh.15.32;Josh.19.7;1Chr.4.32"]
+    },
+    "links": { "scr:formOf": ["skb:place-Rimmon_Jos.15.32-1Ch"] }
+  },
+  "skb:person-Aziza_Ezr.10.27": {
+    "iri": "https://skills.demo/scripture/kb#person-Aziza_Ezr.10.27",
+    "type": ["at:Person"],
+    "label": "Aziza",
+    "brief": "Descendant of Zattu, had married a foreign woman",
+    "facts": {
+      "scr:tipnrId": ["Aziza@Ezr.10.27=H5819"],
+      "scr:unifiedName": ["Aziza"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.10.27"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Joezer_1Ch.12.6": {
+    "iri": "https://skills.demo/scripture/kb#person-Joezer_1Ch.12.6",
+    "type": ["at:Person"],
+    "label": "Joezer",
+    "brief": "A Benjaminite warrior who joined David at Ziklag",
+    "facts": {
+      "scr:tipnrId": ["Joezer@1Ch.12.6=H3134"],
+      "scr:unifiedName": ["Joezer"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.12.6"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Ezer_1Ch.12.9": {
+    "iri": "https://skills.demo/scripture/kb#person-Ezer_1Ch.12.9",
+    "type": ["at:Person"],
+    "label": "Ezer",
+    "brief": "Gadite warrior; joined David at Ziklag.",
+    "facts": {
+      "scr:tipnrId": ["Ezer@1Ch.12.9=H5829H"],
+      "scr:unifiedName": ["Ezer"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.12.9"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  }
+}
