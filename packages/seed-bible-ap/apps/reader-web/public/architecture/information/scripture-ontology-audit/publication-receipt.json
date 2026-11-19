@@ -1,0 +1,230 @@
+{
+  "publicationDate": "2026-11-18",
+  "domain": "scripture",
+  "repository": "https://graphdb.agentkg.io/repositories/skills-contexts",
+  "schema": {
+    "version": "2.20.0",
+    "graph": "urn:skills:context:scripture",
+    "explicitStatements": 7338,
+    "sourceAndLiveMirrorIsomorphic": true
+  },
+  "graphVerification": {
+    "expectedAndVerified": 80,
+    "verifiedPublicationStatements": 329011,
+    "allExplicitReadBack": true,
+    "allMirrorHashesVerified": true,
+    "manifest": "../../../ontology/graphdb/scripture.source-evidence/manifest.json",
+    "sharedGraphs": "Counts credit only the statements in this publication. Shared named graphs also hold other domain statements."
+  },
+  "coverage": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31085,
+    "words": 443625,
+    "variationUnits": 5261,
+    "canonicalLociWithoutWords": 17,
+    "reviewDocuments": 54,
+    "reviewBooks": 8,
+    "canonicalGraphs": 40,
+    "studyCards": 28,
+    "participantStudyCases": 20,
+    "canonicalVerseAddresses": 31102,
+    "editionSource": {
+      "sha256": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+      "source": "https://bereanbible.com/bsb_tables.tsv"
+    },
+    "editionLanguageCounts": {
+      "arc": 4818,
+      "grc": 138131,
+      "hbo": 300676
+    },
+    "reviewDocumentsPerBook": {
+      "2John": 1,
+      "3John": 1,
+      "Hab": 1,
+      "John": 2,
+      "Mark": 16,
+      "Matt": 28,
+      "Phlm": 1,
+      "Ruth": 4
+    },
+    "reviewedNewTestamentChapters": 49,
+    "addressesWithoutSourceWords": [
+      "Acts.15.34",
+      "Acts.24.7",
+      "Acts.28.29",
+      "Acts.8.37",
+      "John.5.4",
+      "Luke.17.36",
+      "Luke.23.17",
+      "Mark.11.26",
+      "Mark.15.28",
+      "Mark.7.16",
+      "Mark.9.44",
+      "Mark.9.46",
+      "Matt.17.21",
+      "Matt.18.11",
+      "Matt.23.14",
+      "Neh.7.68",
+      "Rom.16.24"
+    ]
+  },
+  "skillsBrowser": {
+    "graphRecordsTests": [
+      {
+        "mode": "live",
+        "host": "https://skills.faithnet.io",
+        "scriptureDataNavigation": true,
+        "sourceWord": true,
+        "openAddressee": true,
+        "editions": true,
+        "HebrewAndAramaic": true,
+        "missingVerse": true,
+        "rdfDownload": true,
+        "graphDbReviewIndex": true
+      },
+      {
+        "mode": "live",
+        "host": "https://skills-web-7ar.pages.dev",
+        "scriptureDataNavigation": true,
+        "sourceWord": true,
+        "openAddressee": true,
+        "editions": true,
+        "HebrewAndAramaic": true,
+        "missingVerse": true,
+        "rdfDownload": true,
+        "graphDbReviewIndex": true
+      }
+    ],
+    "entryBundle": {
+      "https://skills.faithnet.io": "index-Bhh9IFlr.js",
+      "https://skills-web-7ar.pages.dev": "index-Bhh9IFlr.js"
+    },
+    "normalBookLookup": "Playwright checked Song of Songs 1:1 and distinguished a held empty verse from an invalid chapter.",
+    "expectedRecords": [
+      "scripture:sourcebook",
+      "scripture:verseevidence",
+      "scripture:discoursereview",
+      "scripture:passagefinding"
+    ]
+  },
+  "federatedWordRead": {
+    "status": {
+      "type": "uri",
+      "value": "https://skills.demo/scripture/review#status-open"
+    },
+    "anchor": {
+      "type": "literal",
+      "value": "John.11.39#4"
+    },
+    "word": {
+      "type": "uri",
+      "value": "https://skills.demo/scripture/words#t-John.11.39.4"
+    },
+    "form": {
+      "xml:lang": "grc",
+      "type": "literal",
+      "value": "Ἄρατε"
+    },
+    "parsing": {
+      "type": "literal",
+      "value": "V-AMA-2P"
+    }
+  },
+  "translationInput": {
+    "case": "John.11.39",
+    "input": "explicit Skills GraphDB records",
+    "command": [
+      {
+        "id": "John.11.39#4",
+        "text": "Ἄρατε",
+        "lemma": "G142",
+        "morphology": "V-AMA-2P"
+      },
+      {
+        "id": "John.11.39#5",
+        "text": "τὸν",
+        "lemma": "G3588",
+        "morphology": "Art-AMS"
+      },
+      {
+        "id": "John.11.39#6",
+        "text": "λίθον",
+        "lemma": "G3037",
+        "morphology": "N-AMS"
+      }
+    ],
+    "sourceEdition": "https://skills.demo/scripture/source-evidence#berean-source-09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+    "sourceRevision": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+    "contextVerses": [
+      "John.11.38",
+      "John.11.39",
+      "John.11.41",
+      "John.11.42"
+    ],
+    "contractDigest": "0xa682d07b9a08fe7de6cb8c4410978d706896f26fdfc63f6ffccb8d5b8c9cefdb",
+    "addressee": "https://skills.demo/scripture/review#status-open",
+    "speaker": "https://skills.demo/scripture/discourse#cast-John-jesus",
+    "obligations": [
+      {
+        "id": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee",
+        "kind": "participant",
+        "anchors": [
+          "John.11.38#7",
+          "John.11.39#4",
+          "John.11.41#1",
+          "John.11.42#11"
+        ],
+        "relation": "https://skills.demo/scripture/review#status",
+        "values": [
+          "https://skills.demo/scripture/review#status-open"
+        ],
+        "evidence": [
+          "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+        ],
+        "status": "provisional"
+      },
+      {
+        "id": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-speaker",
+        "kind": "participant",
+        "anchors": [
+          "John.11.39#1",
+          "John.11.39#3"
+        ],
+        "relation": "https://skills.demo/scripture/review#cast",
+        "values": [
+          "https://skills.demo/scripture/discourse#cast-John-jesus"
+        ],
+        "evidence": [
+          "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-speaker"
+        ],
+        "status": "provisional"
+      }
+    ],
+    "packets": [
+      {
+        "locale": "en-US",
+        "contractDigest": "0xa682d07b9a08fe7de6cb8c4410978d706896f26fdfc63f6ffccb8d5b8c9cefdb",
+        "digest": "0x613265b0231a6f60b2e4b9dd5f9a98963bed2ee42c31e916da5b291896e362fe"
+      },
+      {
+        "locale": "es-419",
+        "contractDigest": "0xa682d07b9a08fe7de6cb8c4410978d706896f26fdfc63f6ffccb8d5b8c9cefdb",
+        "digest": "0xc4fb3d892f51855b722ec5b855af295c0fe35866d3436a926dce0d4fa6438bce"
+      }
+    ],
+    "modelCalls": 0
+  },
+  "releaseCheck": {
+    "scripture": "2.20.0 matches its changelog",
+    "otherDomains": "The repository-wide version checker also reports a pre-existing mismatch in writings.content (schema 0.3.1, changelog 0.3.0)."
+  },
+  "openWork": {
+    "extraction": "paused",
+    "newChaptersAccepted": 0,
+    "John.1": "Greek first stage checked, comparison incomplete",
+    "John.2": "candidate awaiting validation",
+    "wordLevelMixedLanguage": "The translation contract currently assigns a single language to a source snapshot.",
+    "quality": "No rendered translations or independent answer quality or theology-bias measurements in this publication."
+  }
+}
