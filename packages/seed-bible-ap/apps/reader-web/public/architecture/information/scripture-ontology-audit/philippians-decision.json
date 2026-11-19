@@ -493,9 +493,418 @@
     }
   },
   "spanishPhil212FollowUp": "defensible",
-  "unreconciledDualAddressRowsElsewhere": 204,
+  "unreconciledDualAddressRowsElsewhere": 0,
   "remaining": {
     "archivedAwaitingRicherReview": 49,
     "new": 205
+  },
+  "originalStudyUnreconciledDualAddressRowsElsewhere": 204,
+  "continuation": {
+    "scope": "12 Greek excerpts in 67 focus verses, within the original 104-verse Philippians pilot",
+    "questions": 513,
+    "candidates": 790,
+    "screen": {
+      "plausible": 410,
+      "supported": 380,
+      "weak": 41
+    },
+    "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5",
+    "explicitStatements": 36840,
+    "greekAssessment": {
+      "original diagnostic": {
+        "after": {
+          "partial": 8,
+          "structured": 16
+        },
+        "before": {
+          "partial": 23,
+          "structured": 1
+        }
+      },
+      "within-letter holdout": {
+        "after": {
+          "partial": 4,
+          "structured": 8
+        },
+        "before": {
+          "partial": 10,
+          "structured": 2
+        }
+      }
+    },
+    "freshTranslation": {
+      "blockingRequests": 1,
+      "findings": {
+        "blocking": 1,
+        "major": 2,
+        "minor": 9
+      },
+      "requests": 8,
+      "verseLanguagePairs": 37
+    },
+    "freshControl": {
+      "blockingRequests": 0,
+      "findings": {
+        "major": 3,
+        "minor": 1
+      },
+      "requests": 4,
+      "verseLanguagePairs": 16
+    },
+    "exactPairs": 4,
+    "pairedAssessments": {
+      "ask": {
+        "en-US": {
+          "clarity": {
+            "comparison": 8
+          },
+          "mainFidelity": {
+            "assisted": 1,
+            "comparison": 5,
+            "tie": 2
+          },
+          "notes": {
+            "inapplicable": 8
+          }
+        }
+      },
+      "paired": {
+        "en-US": {
+          "clarity": {
+            "assisted": 1,
+            "comparison": 1,
+            "tie": 2
+          },
+          "mainFidelity": {
+            "comparison": 2,
+            "tie": 2
+          },
+          "notes": {
+            "assisted": 3,
+            "comparison": 1
+          }
+        },
+        "es-419": {
+          "clarity": {
+            "assisted": 1,
+            "comparison": 2,
+            "tie": 1
+          },
+          "mainFidelity": {
+            "comparison": 3,
+            "tie": 1
+          },
+          "notes": {
+            "assisted": 2,
+            "comparison": 1,
+            "tie": 1
+          }
+        }
+      },
+      "published": {
+        "en-US": {
+          "clarity": {
+            "comparison": 3,
+            "tie": 1
+          },
+          "mainFidelity": {
+            "assisted": 2,
+            "comparison": 2
+          },
+          "notes": {
+            "assisted": 2,
+            "comparison": 2
+          }
+        },
+        "es-419": {
+          "clarity": {
+            "comparison": 4
+          },
+          "mainFidelity": {
+            "assisted": 2,
+            "comparison": 1,
+            "tie": 1
+          },
+          "notes": {
+            "tie": 4
+          }
+        }
+      }
+    },
+    "sourceAddresses": {
+      "editionOnly": 15,
+      "frozenAndNestle": 189,
+      "pairs": 35,
+      "positions": 204
+    },
+    "sourceRegister": {
+      "digest": "sha256:50aa3615224bbff4212de38d915e92a240204b996ccda82189191aaf88c47114",
+      "readBackRows": 2712,
+      "exactWholeRegister": true
+    },
+    "ordinaryAgent": [
+      {
+        "decision": "dec-7c2a676054d0",
+        "edition": "nt-meaning-pilot-es-419",
+        "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5",
+        "passage": "Phil.2.6",
+        "readings": [
+          {
+            "dimension": "referent",
+            "id": "https://skills.demo/scripture/discourse-review#reading-8fa77cff83c84dc2f4110e"
+          },
+          {
+            "dimension": "attachment",
+            "id": "https://skills.demo/scripture/discourse-review#reading-a3320abef8b988507ef3a1"
+          },
+          {
+            "dimension": "sense",
+            "id": "https://skills.demo/scripture/discourse-review#reading-0df98364240ee36524d155"
+          }
+        ],
+        "segments": [
+          {
+            "id": "Phil.2.6",
+            "kind": "verse",
+            "markers": [
+              "v"
+            ],
+            "notes": [
+              "El sustantivo griego «ἁρπαγμὸν» admite varias lecturas en esta frase. Puede referirse a un acto de apoderarse de algo, una ventaja que se puede usar en beneficio propio, algo que se busca conseguir o algo a lo que aferrarse."
+            ],
+            "text": "El cual, siendo en forma de Dios, no consideró el ser igual a Dios como algo a qué aferrarse,"
+          }
+        ],
+        "status": "checked"
+      },
+      {
+        "decision": "dec-8feef0c322e3",
+        "edition": "nt-meaning-pilot-en-us",
+        "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5",
+        "passage": "Phil.4.13",
+        "readings": [
+          {
+            "dimension": "scope",
+            "id": "https://skills.demo/scripture/discourse-review#reading-cc26637e22ef06373abafc"
+          },
+          {
+            "dimension": "sense",
+            "id": "https://skills.demo/scripture/discourse-review#reading-cb4baa536f46bfd4e765af"
+          },
+          {
+            "dimension": "referent",
+            "id": "https://skills.demo/scripture/discourse-review#reading-f7a7a772c3ab0e189cb13e"
+          }
+        ],
+        "segments": [
+          {
+            "id": "Phil.4.13",
+            "kind": "verse",
+            "markers": [
+              "v"
+            ],
+            "notes": [
+              "Textual variant, after word 6. Base text (NA27, NA28, NE1904, SBL, Treg, Tyn, WH) — omission. Alternative (Byz, TR) — «Χριστῷ.». Greek spellings represent each reading group."
+            ],
+            "text": "I can do all things through him who strengthens me."
+          }
+        ],
+        "status": "checked"
+      }
+    ],
+    "nameRecheck": {
+      "passage": "Phil.4.1–3",
+      "decision": "dec-37a35f51b5ea",
+      "remainingBlocking": 0
+    },
+    "writing": {
+      "graph": "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b-writing",
+      "identicalSourceEvidence": true,
+      "previousRun": "run:343ebeb7cb49bb93",
+      "records": [
+        "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b#E-1-annotation",
+        "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b#E-2-annotation",
+        "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b#E-4-annotation"
+      ],
+      "revision": "1346abc6bfc00c651717ceea22b8d0a1a6b2fbbe341c357e1e7ac2e44530472d",
+      "run": "run:8e29dd34a61acf74",
+      "scriptureIntrusion": false,
+      "status": "matched",
+      "tool": "writingMeaning"
+    },
+    "queries": {
+      "lexical": {
+        "bindings": [
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#10"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#5"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#6"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#8"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.6#8"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#1"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#3"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#4"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#5"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#10"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#11"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#8"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#9"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#3"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#4"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#5"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.7#2"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.7#3"
+          }
+        ],
+        "sparql": "PREFIX scr: <https://skills.demo/scripture#>\nPREFIX oa: <http://www.w3.org/ns/oa#>\nSELECT DISTINCT ?reading ?word WHERE {\n  GRAPH <urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5> {\n    ?q scr:questionTarget/oa:hasSelector/scr:startToken \"Phil.2.6#7\" .\n    ?option scr:candidateFor ?q ; scr:candidateReading ?reading ;\n            scr:supportedBy/scr:evidenceLocator ?word .\n    FILTER(STRSTARTS(?reading, \"sense=\"))\n  }\n} ORDER BY ?reading ?word"
+      },
+      "scope": {
+        "bindings": [
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.11#10"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.11#12"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#11"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#14"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#16"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#18"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#20"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#8"
+          }
+        ],
+        "sparql": "PREFIX scr: <https://skills.demo/scripture#>\nPREFIX oa: <http://www.w3.org/ns/oa#>\nSELECT DISTINCT ?reading ?word WHERE { GRAPH <urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5> {\n    ?q scr:questionTarget/oa:hasSelector/scr:startToken \"Phil.4.13#1\" .\n    ?option scr:candidateFor ?q ; scr:candidateReading ?reading ; oa:hasTarget/oa:hasSelector/scr:startToken ?word .\n    FILTER(STRSTARTS(?reading, \"scope=\"))\n} } ORDER BY ?reading ?word"
+      }
+    },
+    "comparedReleases": {
+      "en-US": {
+        "publicId": "rbs-en-us",
+        "publishedAt": "2026-11-08",
+        "scope": "whole",
+        "version": "2026-11-07-v4.0.4"
+      },
+      "es-419": {
+        "publicId": "rbs-es-419",
+        "publishedAt": "2026-10-20",
+        "scope": "whole",
+        "version": "2026-10-20-v1"
+      }
+    },
+    "unplacedInflectionPositions": 245,
+    "humanAdjudications": 0,
+    "reviewVocabulary": {
+      "coreShapes": [
+        "https://skills.demo/scripture#InterpretationQuestionShape",
+        "https://skills.demo/scripture#ReadingCandidateShape",
+        "https://skills.demo/scripture#EvidenceItemShape",
+        "https://skills.demo/scripture#SpanShape",
+        "https://skills.demo/scripture#TokenRangeSelectorShape"
+      ],
+      "exactReadback": true,
+      "namedGraph": "urn:skills:context:scripture:discourse:reviews:schema",
+      "reviewPredicates": [
+        "https://skills.demo/scripture/review#explanation",
+        "https://skills.demo/scripture/review#marking",
+        "https://skills.demo/scripture/review#parsing",
+        "https://skills.demo/scripture/review#proposedOptionCount",
+        "https://skills.demo/scripture/review#screenedAgainst",
+        "https://skills.demo/scripture/review#screeningReason",
+        "https://skills.demo/scripture/review#screeningStatus"
+      ],
+      "schemaFileSHA256": "8dbbb1217ce636f1b279630850547ebfc8338be7a0cc84514dd2df85fb31f3e7",
+      "schemaTriples": 367,
+      "screeningShapes": [
+        "https://skills.demo/scripture/review#ScreenedQuestionShape",
+        "https://skills.demo/scripture/review#ScreenedReadingShape"
+      ]
+    }
   }
 }
