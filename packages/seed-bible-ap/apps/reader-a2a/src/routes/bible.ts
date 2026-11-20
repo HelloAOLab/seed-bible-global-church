@@ -7,6 +7,8 @@
 // pass through unchanged, and the reader checks them on the device (lib/scripture/verify.ts), so this hop cannot vouch
 // for a word it altered. Answers are kept at the edge (a chapter a day; the catalogue five minutes).
 import { Hono, type Context } from "hono";
+import study from "./philippians-study.json";
+import type { StudyChapter } from "@seed/scripture/translationStudy";
 import {
   createStandardA2aClient,
   type PartV1,
@@ -253,6 +255,15 @@ async function edgeCached(
 }
 
 export const bibleRoutes = new Hono<{ Bindings: BibleEnv }>();
+
+// The dated English study has its own namespace. The signed edition/chapter route keeps its own text and proofs.
+bibleRoutes.get("/bible/studies/philippians-en-20261120/:chapter", (c) => {
+  const key = c.req.param("chapter");
+  if (!/^[1-4]$/.test(key)) return c.notFound();
+  const chapter: StudyChapter = study[Number(key) - 1]!;
+  c.header("Cache-Control", "public, max-age=86400");
+  return c.json(chapter);
+});
 
 // A whole translation for reading offline: its books, then each book asked once, streamed as complete.json.
 bibleRoutes.get("/bible/api/:t/complete.json", async (c) => {

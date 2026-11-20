@@ -2,6 +2,8 @@
 // questions (status first), the reading this translation chose with the note it owes the reader, the alternatives it kept, the
 // writings consulted (by work, with the cited quotes where the edition allows one) and the story paths. The selected verses come
 // first. Each verse links to the translation workbench, where the evidence is read in full and a reviewer proposes.
+import { EnglishTranslationStudy } from "./TranslationStudy";
+import { philippiansChapter } from "@seed/scripture/translationStudy";
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import type { ReaderState } from "../../state";
@@ -462,8 +464,16 @@ export function InterpretationsPane({ state }: { state: ReaderState }) {
   const chapterLabel = `${reading.bookName.value} ${reading.chapterNumber.value}`;
   const label = (v: InterpretedVerse) =>
     `${reading.bookName.value} ${v.chapter}:${v.verse}`;
+  const studyChapter = philippiansChapter(chapterRef);
   return (
     <div className="sb-interp-pane">
+      {studyChapter && (
+        <EnglishTranslationStudy
+          key={chapterRef}
+          chapter={studyChapter}
+          verse={(focus?.chapterRef === chapterRef ? focus.verse : undefined) ?? selected[0] ?? current?.verse ?? 1}
+        />
+      )}
       {data && edition.toLowerCase() !== translationId.toLowerCase() && (
         <p className="sb-interp-meta sb-interp-other-edition">
           {t("interpretations-other-edition", {

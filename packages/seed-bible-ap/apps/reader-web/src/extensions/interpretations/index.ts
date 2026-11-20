@@ -6,6 +6,7 @@
 // offered in Discover for the verses on screen; each has a pane with the full record. Nothing here is a judgement: the records
 // list documented interpretations and writings within a declared corpus, never all that exist, and say so.
 import { h } from "preact";
+import { philippiansChapter, studyVerseCount } from "@seed/scripture/translationStudy";
 import { signal } from "@preact/signals";
 import type { DiscoverItem, ExtensionRegistration } from "../host";
 import { BIBLE_API_ENDPOINT } from "../../backend/bible";
@@ -534,12 +535,16 @@ const interpretations: ExtensionRegistration = {
       icon: "forum",
       priority: 45,
       isVisible: (v) => {
+        const chapter = philippiansChapter(v.chapterRef);
+        if (chapter) return v.verses.some(n => n >= 1 && n <= studyVerseCount(chapter));
         const at = recordsAt(v.chapterRef);
         return v.verses.some((n) => at.has(n));
       },
       onSelect: (v) => {
         // Just this verse: the one tapped (the first of a selection that carries a record).
-        const n = v.verses.find((x) => withRecords.value.verses.has(x))!;
+        const n = philippiansChapter(v.chapterRef)
+          ? v.verses[0]!
+          : v.verses.find((x) => withRecords.value.verses.has(x))!;
         interpVerse.value = { chapterRef: v.chapterRef, verse: n };
         ctx.panes.open("interpretations");
       },
@@ -549,6 +554,26 @@ const interpretations: ExtensionRegistration = {
       label: "Writings",
       icon: "history_edu",
       onSelect: () => ctx.panes.open("writings"),
+    });
+    yield ctx.discover.registerProvider({
+      id: "philippians-english-study",
+      label: "English translation study",
+      discover: async d => {
+        const chapter = philippiansChapter(d.chapterRef);
+        if (!chapter) return [];
+        const featured = [21, 5, 20, 13][chapter - 1]!;
+        const verse = d.selectedVerses[0] ?? featured;
+        return [{
+          id: "english-study-" + chapter + "-" + verse,
+          title: "Why these words? · Philippians " + chapter + ":" + verse,
+          description: "English study edition · Greek, translation choices and wording evidence",
+          icon: "menu_book",
+          onOpen: () => {
+            interpVerse.value = { chapterRef: d.chapterRef, verse };
+            ctx.panes.open("interpretations");
+          },
+        }];
+      },
     });
     yield ctx.discover.registerProvider({
       id: "interpretations",
