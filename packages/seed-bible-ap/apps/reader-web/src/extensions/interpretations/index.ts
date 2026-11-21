@@ -9,6 +9,11 @@ import { h } from "preact";
 import { signal } from "@preact/signals";
 import type { DiscoverItem, ExtensionRegistration } from "../host";
 import { BIBLE_API_ENDPOINT } from "../../backend/bible";
+import { CANON_66 } from "@seed/locus/canon";
+import { chapterReviewsMatch, type OntologyReview } from "@seed/scripture/ontologyReviews";
+import { isRollingEdition } from "@seed/scripture/rollingEdition";
+import type { TranslationVerification } from "@seed/scripture/verify";
+import { checkScriptureAttestation, SCRIPTURE_AGENT_SA } from "../../state/reading/scriptureCheck";
 import type { ReaderState } from "../../state";
 import { InterpretationsPane, interpVerse } from "./InterpretationsPane";
 import { WritingsPane } from "./WritingsPane";
@@ -112,8 +117,10 @@ export interface InterpretedVerse {
   verse: number;
   text: string;
   status: { stage: string; note: string } | null;
+  ontologyReviewsVerified?: boolean;
   interpretation: {
     questions: InterpretationQuestion[];
+    sourceProposal?: { textDigest: string; ontologyReviews?: OntologyReview[] };
     contextUsage?: GreekUsage;
     revision?: { previousText: string; greek: string; reason: string; reviewedAt: string };
     paths: InterpretationPath[];
@@ -278,6 +285,34 @@ export function normalizeChapter(
   };
 }
 
+async function checkedRecords(
+  data: ChapterInterpretations, translationId: string, bookId: string, chapterNumber: number, fetchImpl: typeof fetch
+): Promise<ChapterInterpretations> {
+  const normalized = normalizeChapter(data);
+  const reviewed = normalized.verses.filter((v) => v.interpretation.sourceProposal?.ontologyReviews?.length);
+  if (!reviewed.length) return normalized;
+  const osis = CANON_66.find(([usfm]) => usfm === bookId)?.[1];
+  const chapter = `${osis}.${chapterNumber}`;
+  let verified = false;
+  try {
+    if (osis && data.edition === translationId && data.book === bookId && data.chapter === chapterNumber) {
+      const res = await fetchImpl(`${INTERPRETATIONS_BASE_URL}/${encodeURIComponent(translationId)}/verification.json`);
+      if (res.ok) {
+        const document = await res.json() as TranslationVerification;
+        const attestation = await checkScriptureAttestation(document, translationId, document.corpus.root, SCRIPTURE_AGENT_SA);
+        if (attestation.ok) {
+          const signed = document.attestation.credentialSubject?.receivedSha256;
+          verified = await chapterReviewsMatch(normalized.verses, chapter, signed?.[`ontologyReviews/${chapter}.json`]);
+        }
+      }
+    }
+  } catch {
+    // Readers can still open the verse and its translation notes when the receipt cannot be checked.
+  }
+  for (const verse of reviewed) verse.ontologyReviewsVerified = verified;
+  return normalized;
+}
+
 /** The chapter's interpretation records, from the device when it has them (a chapter with none is kept as an empty answer). */
 export async function loadChapterInterpretations(
   translationId: string,
@@ -291,8 +326,8 @@ export async function loadChapterInterpretations(
   const hit = (await cache.get(key)) as
     | { at: number; data: ChapterInterpretations }
     | undefined;
-  if (hit?.data && Date.now() - hit.at < KEEP_MS)
-    return normalizeChapter(hit.data);
+  if (hit?.data && Date.now() - hit.at < KEEP_MS && (hit.data.verses.length || !isRollingEdition(translationId)))
+    return checkedRecords(hit.data, translationId, bookId, chapter, fetchImpl);
   const res = await fetchImpl(
     `${INTERPRETATIONS_BASE_URL}/${translationId}/${bookId}/${chapter}/interpretations.json`
   );
@@ -300,7 +335,7 @@ export async function loadChapterInterpretations(
   const data = (await res.json()) as ChapterInterpretations;
   if (!Array.isArray(data.verses)) return null;
   await cache.set(key, { at: Date.now(), data });
-  return normalizeChapter(data);
+  return checkedRecords(data, translationId, bookId, chapter, fetchImpl);
 }
 
 /** The edition that carries interpretation records today (the Scripture Agent's RBS pilot). */

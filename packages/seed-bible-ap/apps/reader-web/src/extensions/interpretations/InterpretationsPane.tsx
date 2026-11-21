@@ -4,6 +4,7 @@
 // first. Each verse links to the translation workbench, where the evidence is read in full and a reviewer proposes.
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
+import type { OntologyReview } from "@seed/scripture/ontologyReviews";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
 import {
@@ -284,6 +285,40 @@ function GreekContext({ usage }: { usage: GreekUsage }) {
   </details>;
 }
 
+export function OntologyReviews({ verse }: { verse: InterpretedVerse }) {
+  const rows = verse.interpretation.sourceProposal?.ontologyReviews;
+  if (!rows?.length) return null;
+  if (!verse.ontologyReviewsVerified) return <p className="sb-small sb-muted">The signed release could not verify this verse’s Greek screening receipts.</p>;
+  const questions = new Map<string, OntologyReview[]>();
+  for (const row of rows) {
+    const options = questions.get(row.questionId) ?? [];
+    options.push(row);
+    questions.set(row.questionId, options);
+  }
+  return <details className="sb-interp-plain-q sb-interp-screening">
+    <summary><strong>Who reviewed the Greek readings?</strong></summary>
+    <p>Each option has a recorded assessment of the Greek evidence. The signed release ties these receipts to the English shown here.</p>
+    {Array.from(questions, ([questionId, options]) => <section key={questionId}>
+      <h4 className="sb-interp-plain-ask">{options[0]?.question || questionId}</h4>
+      <ul className="sb-interp-plain-readings">{options.map((row) => <li key={row.optionId}>
+        <strong>{row.reading || row.optionId}</strong>
+        <p>Assessment <b>{row.verdict}</b> · <code>{row.reviewedBy.model}</code>
+          {" · "}{row.reviewedBy.effort ? `${row.reviewedBy.effort} effort` : "Effort unrecorded"}
+          {row.reviewedBy.method && <> · {row.reviewedBy.method}</>}</p>
+        <details><summary>Receipt identifiers</summary>
+          <dl>
+            <dt>Ontology question</dt><dd><code>{row.questionId}</code></dd>
+            <dt>Ontology option</dt><dd><code>{row.optionId}</code></dd>
+            <dt>Option in review batch</dt><dd><code>{row.reviewedBy.optionId}</code></dd>
+            <dt>Review receipt SHA-256</dt><dd><code>{row.reviewedBy.receiptSHA256}</code></dd>
+            <dt>Review batch SHA-256</dt><dd><code>{row.reviewedBy.batchSHA256}</code></dd>
+          </dl>
+        </details>
+      </li>)}</ul>
+    </section>)}
+  </details>;
+}
+
 function PlainVerse({
   v,
   edition,
@@ -318,6 +353,7 @@ function PlainVerse({
         </details>
       )}
       {v.interpretation.contextUsage && <GreekContext usage={v.interpretation.contextUsage} />}
+      <OntologyReviews verse={v} />
       {isDraft(v) && (
         <p className="sb-small sb-muted">
           {t("interp-draft", {
