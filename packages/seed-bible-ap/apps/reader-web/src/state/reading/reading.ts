@@ -99,7 +99,12 @@ export function createReading(deps: ReadingDeps) {
     }
   }
 
-  async function goTo(t: string, b: string, c: number) {
+  async function goTo(
+    t: string,
+    b: string,
+    c: number,
+    availableBooks?: TranslationBook[]
+  ) {
     const gen = ++generation;
     // One change for whoever watches the position: a chapter opens at its top (a linked verse is asked for after
     // this returns), and the pane must never see the new chapter with the old offset.
@@ -114,7 +119,9 @@ export function createReading(deps: ReadingDeps) {
     });
     deps.onChange?.({ translationId: t, bookId: b, chapterNumber: c });
     try {
-      if (
+      if (availableBooks) {
+        books.value = availableBooks;
+      } else if (
         !books.value.length ||
         books.value[0]?.id === undefined ||
         translation.value?.id !== t
@@ -206,6 +213,24 @@ export function createReading(deps: ReadingDeps) {
   const hasPrev = computed(() => !!chapterData.value?.previousChapterApiLink);
 
   async function setTranslation(t: string) {
+    const selected = translations.value.find((item) => item.id === t);
+    if (selected && selected.numberOfBooks < 66 && t !== translationId.value) {
+      const request = ++generation;
+      const list = await loadBooks(t).catch(() => undefined);
+      if (request !== generation) return;
+      const sameBook = list?.find((entry) => entry.id === bookId.value);
+      const target = sameBook ?? list?.[0];
+      if (target) {
+        const first = target.firstChapterNumber ?? 1;
+        const chapter = chapterNumber.value;
+        const inRange =
+          sameBook &&
+          chapter >= first &&
+          chapter <= (target.lastChapterNumber ?? target.numberOfChapters);
+        await goTo(t, target.id, inRange ? chapter : first, list);
+        return;
+      }
+    }
     await goTo(t, bookId.value, chapterNumber.value);
   }
 

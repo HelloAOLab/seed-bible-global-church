@@ -151,3 +151,35 @@ describe("reading", () => {
     ).toBe("/en/BSB/1-john/2");
   });
 });
+
+it("switches to the first available chapter of a partial Bible and preserves a shared chapter", async () => {
+  const api = fakeApi();
+  const partial = { ...translation, id: "rbs-1", numberOfBooks: 1 };
+  const phil = {
+    ...book,
+    id: "PHP",
+    firstChapterNumber: 1,
+    lastChapterNumber: 4,
+    numberOfChapters: 4,
+  };
+  api.getAvailableTranslations = async () => ({
+    translations: [translation, partial],
+  });
+  api.getTranslationBooks = async (t) =>
+    t === "rbs-1"
+      ? { translation: partial, books: [phil] }
+      : { translation, books: [book, phil] };
+  api.getTranslationBookChapter = async (t, b, c) => ({
+    ...chapter(Number(c)),
+    translation: t === "rbs-1" ? partial : translation,
+    book: b === "PHP" ? phil : book,
+  });
+  const r = createReading({ api, chapters: memoryStores().chapters });
+  await r.loadTranslations();
+  await r.goTo("BSB", "JHN", 3);
+  await r.setTranslation("rbs-1");
+  expect(r.chapterRef.value).toBe("PHP.1");
+  await r.goTo("BSB", "PHP", 3);
+  await r.setTranslation("rbs-1");
+  expect(r.chapterRef.value).toBe("PHP.3");
+});
