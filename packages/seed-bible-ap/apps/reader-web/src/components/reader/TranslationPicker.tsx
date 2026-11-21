@@ -14,6 +14,7 @@ import {
   DEFAULT_POPULAR_LANGUAGES,
   filterTranslationGroups,
   groupTranslationsByLanguage,
+  orderPickerTranslations,
   type TranslationLanguageGroup,
   type TranslationViewMode,
 } from "../../state/reading/translationGrouping";
@@ -171,14 +172,7 @@ function LanguageSection(props: {
   const [open, setOpen] = useState(auto);
   useEffect(() => setOpen(auto), [auto]);
   const sorted = useMemo(
-    () =>
-      [...group.translations].sort((a, b) =>
-        a.id === selectedId
-          ? -1
-          : b.id === selectedId
-            ? 1
-            : a.name.localeCompare(b.name)
-      ),
+    () => orderPickerTranslations(group.translations, selectedId),
     [group.translations, selectedId]
   );
   return (
@@ -238,7 +232,10 @@ function LanguageSection(props: {
                   ) : (
                     <Completion
                       translation={tr}
-                      blank={props.viewMode === "complete"}
+                      blank={
+                        props.viewMode === "complete" &&
+                        tr.numberOfBooks >= CANON_BOOK_COUNT
+                      }
                     />
                   )}
                   <span className="translation-description">{`${tr.name} (${tr.shortName})`}</span>
