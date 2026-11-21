@@ -183,3 +183,48 @@ it("switches to the first available chapter of a partial Bible and preserves a s
   await r.setTranslation("rbs-1");
   expect(r.chapterRef.value).toBe("PHP.3");
 });
+
+it("reopens the rolling picker at the same verse and retains its last list offline", async () => {
+  const api = fakeApi();
+  const partial = { ...translation, id: "rbs-1" };
+  const phil = { ...book, id: "PHP" };
+  let books = [phil];
+  let offline = false;
+  api.getTranslationBooks = async () => {
+    if (offline) throw new Error("offline");
+    return { translation: partial, books };
+  };
+  const reading = createReading({ api, chapters: memoryStores().chapters });
+  await reading.goTo("rbs-1", "PHP", 3);
+  expect(reading.books.value.map(b => b.id)).toEqual(["PHP"]);
+  books = [book, phil];
+  await reading.refreshBooks();
+  expect(reading.books.value.map(b => b.id)).toEqual(["JHN", "PHP"]);
+  offline = true;
+  await reading.refreshBooks();
+  expect(reading.books.value).toEqual(books);
+  expect(reading.chapterRef.value).toBe("PHP.3");
+});
+
+it("an old server-rendered book list cannot pin an open reader to one release", async () => {
+  const { FreeUseBibleAPI } = await import("../../../apps/reader-web/src/backend/bible");
+  const api = new FreeUseBibleAPI("https://reader.test/bible/");
+  const url = "https://reader.test/bible/api/rbs-1/books.json?view=current";
+  api.seedResponseCache({ [url]: { books: [{ id: "PHP" }] } });
+  const oldFetch = globalThis.fetch;
+  let count = 0;
+  try {
+    globalThis.fetch = async (input, options) => {
+      count++;
+      expect(String(input)).toBe(url);
+      expect(options?.cache).toBe("no-store");
+      return Response.json({ books: [{ id: "JHN" }, { id: "PHP" }] });
+    };
+    for (let i = 0; i < 2; i++) {
+      const [a, b] = await Promise.all([api.getTranslationBooks("rbs-1"), api.getTranslationBooks("rbs-1")]);
+      expect(a.books.map(book => book.id)).toEqual(["JHN", "PHP"]);
+      expect(b).toEqual(a);
+    }
+    expect(count).toBe(2);
+  } finally { globalThis.fetch = oldFetch; }
+});

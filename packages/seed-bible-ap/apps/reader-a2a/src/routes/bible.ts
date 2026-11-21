@@ -6,6 +6,7 @@
 // this origin. Nothing is decided here about the text: the verse commitments, proofs and the agent's signed attestation
 // pass through unchanged, and the reader checks them on the device (lib/scripture/verify.ts), so this hop cannot vouch
 // for a word it altered. Answers are kept at the edge (a chapter a day; the catalogue five minutes).
+import { isRollingBiblePath, isRollingEdition } from "../../../../lib/scripture/rollingEdition";
 import { Hono, type Context } from "hono";
 import {
   createStandardA2aClient,
@@ -225,6 +226,13 @@ async function edgeCached(
   c: Context<{ Bindings: BibleEnv }>,
   build: () => Promise<Response>
 ): Promise<Response> {
+  // Each release changes the picker, chapter proofs and interpretation records together.
+  if (isRollingBiblePath(c.req.path)) {
+    const res = await build();
+    const out = new Response(res.body, res);
+    out.headers.set("cache-control", "no-store");
+    return out;
+  }
   const cache = (globalThis as { caches?: { default?: Cache } }).caches
     ?.default;
   const url = new URL(c.req.url);
@@ -293,7 +301,7 @@ bibleRoutes.get("/bible/api/:t/complete.json", async (c) => {
   return new Response(stream, {
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "public, max-age=86400",
+      "cache-control": isRollingEdition(t) ? "no-store" : "public, max-age=86400",
     },
   });
 });

@@ -11,6 +11,7 @@ import {
   statusWords,
   WORKBENCH_URL,
   type ChapterInterpretations,
+  type GreekUsage,
   type InterpretationQuestion,
   type InterpretationPath,
   type InterpretedVerse,
@@ -124,8 +125,9 @@ function Question({ q }: { q: InterpretationQuestion }) {
                       ) : c.says ? (
                         <p>{c.says}</p>
                       ) : null}
+                      {c.quote && c.says && <p>{c.says}</p>}
                       <footer>
-                        {c.source}
+                        {c.url?.startsWith("https://") ? <a href={c.url} target="_blank" rel="noreferrer">{c.source}</a> : c.source}
                         {c.authorDate ? ` · ${c.authorDate}` : ""}
                         {c.stance ? ` · ${c.stance}` : ""}
                         {c.informedDecision ? " · informed the decision" : ""}
@@ -251,6 +253,37 @@ function Verse({
 
 /** One verse in plain words: the verse, each question as a reader would ask it with the readings on the table and
  *  what this translation did, what the translators say, who read it which way — the full record folded under it. */
+function GreekContext({ usage }: { usage: GreekUsage }) {
+  const [index, setIndex] = useState(0);
+  const item = usage.targets[index] ?? usage.targets[0];
+  if (!item) return null;
+  const scopes = {sameBook:"Same NT book", otherNT:"Other NT books", greekOT:"Greek Old Testament", period:"Period writings"};
+  return <details className="sb-interp-plain-q">
+    <summary><strong>Greek usage in context</strong></summary>
+    <p>{usage.stage === "before-drafting" ?
+      "The writer received the corpus research before choosing English. Its recorded decisions identify the examples it used." :
+      "These searches took place after the wording was frozen. The translation’s decision notes record its original sources."}</p>
+    <label>Explore a word or expression{" "}
+      <select value={String(index)} onChange={event=>setIndex(Number(event.currentTarget.value))}>
+        {usage.targets.map((t,i)=><option key={i} value={String(i)}>{t.greek}{t.case ? " · "+t.case : ""} (word {t.slots.join(", ")})</option>)}
+      </select>
+    </label>
+    <p>{Object.entries(scopes).map(([key,title])=>title+" "+item.counts[key]).join(" · ")}</p>
+    <p>The count excludes this verse. Each passage is a candidate for the sense in context.</p>
+    {item.examples.map(id=>{
+      const e=usage.examples[id];
+      if (!e) return null;
+      return <blockquote key={id} className="sb-interp-quote"><p lang="grc">{e.quote}</p><footer>
+        {e.url?.startsWith("https://") ? <a href={e.url} target="_blank" rel="noreferrer">{e.locator}</a> : e.locator}
+        {" · "}{e.period}{" · "}{e.genre}
+        {e.possibleVerbalDependence && " · shared Greek wording, possible dependence"}
+        <details><summary>Source and licence</summary>{e.attribution}{" · "}{e.licence}</details>
+      </footer></blockquote>;
+    })}
+    {/^[a-f0-9]{64}$/.test(usage.request) && <a href={"https://translation.faithnet.io/source-usage/"+usage.request} target="_blank" rel="noreferrer">Full Greek search record for all {usage.coverage.wordCount} positions</a>}
+  </details>;
+}
+
 function PlainVerse({
   v,
   edition,
@@ -275,6 +308,16 @@ function PlainVerse({
       <blockquote className="sb-interp-plain-verse">
         “{v.text}”<span className="sb-interp-plain-edition"> — {ed}</span>
       </blockquote>
+      {v.interpretation.revision && (
+        <details className="sb-interp-plain-question">
+          <summary><strong>Why the English was corrected</strong></summary>
+          <p lang="grc">{v.interpretation.revision.greek}</p>
+          <p>{v.interpretation.revision.reason}</p>
+          <p>Earlier draft</p>
+          <blockquote>{v.interpretation.revision.previousText}</blockquote>
+        </details>
+      )}
+      {v.interpretation.contextUsage && <GreekContext usage={v.interpretation.contextUsage} />}
       {isDraft(v) && (
         <p className="sb-small sb-muted">
           {t("interp-draft", {

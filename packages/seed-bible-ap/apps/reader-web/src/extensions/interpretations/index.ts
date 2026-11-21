@@ -73,6 +73,7 @@ export interface InterpretationQuestion {
       says: string | null;
       quote: string | null;
       informedDecision: boolean;
+      url?: string | null;
     }>;
     total: number;
     note?: string;
@@ -97,6 +98,13 @@ export interface InterpretationPath {
   consequences: Array<{ choice: string; kind: string; scope: string }>;
   materialEffect: string;
 }
+export interface GreekUsage {
+  stage: "before-drafting" | "after-text-freeze";
+  request: string;
+  coverage: {wordCount: number};
+  targets: {greek:string; kind:string; slots:number[]; case?:string; counts:Record<string,number>; examples:string[]}[];
+  examples: Record<string,{scope:string;locator:string;quote:string;period:string;genre:string;attribution:string;licence:string;url:string|null;possibleVerbalDependence:boolean}>;
+}
 export interface InterpretedVerse {
   osis: string;
   usfm: string;
@@ -106,6 +114,8 @@ export interface InterpretedVerse {
   status: { stage: string; note: string } | null;
   interpretation: {
     questions: InterpretationQuestion[];
+    contextUsage?: GreekUsage;
+    revision?: { previousText: string; greek: string; reason: string; reviewedAt: string };
     paths: InterpretationPath[];
     note?: string;
   };
