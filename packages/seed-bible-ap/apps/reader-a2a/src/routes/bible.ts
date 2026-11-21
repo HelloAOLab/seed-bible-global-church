@@ -5,7 +5,7 @@
 // — and its reply's data part is handed back, its links moved under `/bible/`. Agent to agent: the browser talks only to
 // this origin. Nothing is decided here about the text: the verse commitments, proofs and the agent's signed attestation
 // pass through unchanged, and the reader checks them on the device (lib/scripture/verify.ts), so this hop cannot vouch
-// for a word it altered. Answers are kept at the edge (a chapter a day; the catalogue five minutes).
+// for a word it altered. Answers are kept at the edge (a chapter a day; the catalogue thirty seconds).
 import { isRollingBiblePath, isRollingEdition } from "../../../../lib/scripture/rollingEdition";
 import { Hono, type Context } from "hono";
 import {
@@ -116,7 +116,7 @@ export function skillForPath(
 ): { skill: string; args: Record<string, unknown>; maxAge: number } | null {
   const p = path.replace(/^\/bible\/api\//, "");
   if (p === "available_translations.json")
-    return { skill: "list-translations", args: {}, maxAge: 300 };
+    return { skill: "list-translations", args: {}, maxAge: 30 };
   if (p === "available_datasets.json")
     return { skill: "list-datasets", args: {}, maxAge: 300 };
   let m = /^d\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_./-]+)\.json$/.exec(p);
@@ -236,7 +236,8 @@ async function edgeCached(
   const cache = (globalThis as { caches?: { default?: Cache } }).caches
     ?.default;
   const url = new URL(c.req.url);
-  url.searchParams.set("_epoch", CACHE_EPOCH);
+  const catalogue = url.pathname === "/bible/api/available_translations.json";
+  url.searchParams.set("_epoch", catalogue ? CACHE_EPOCH + "-live-catalogue" : CACHE_EPOCH);
   const key = new Request(url, { method: "GET" });
   const hit = cache ? await cache.match(key) : undefined;
   if (hit) {

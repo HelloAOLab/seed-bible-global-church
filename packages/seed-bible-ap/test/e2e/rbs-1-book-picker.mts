@@ -16,9 +16,13 @@ try {
       await page.addLocatorHandler(page.locator(".sb-tutorial-prompt"), () =>
         page.locator(".sb-tutorial-prompt-btn-secondary").click());
       await flow.open("/en/BSB/philippians/3");
+      const listUrl = A2A + "/bible/api/rbs-1/books.json";
+      const current = await (await context.request.get(listUrl)).json();
+      const publishedJohn = current.books.find((book: {id: string}) => book.id === "JHN");
+      assert(publishedJohn?.firstChapterNumber === 1 && publishedJohn.lastChapterNumber >= 4);
+      const chapters = Array.from({length: publishedJohn.numberOfChapters}, (_, i) => i + 1);
       if (label === "saved reader") {
-        const listUrl = A2A + "/bible/api/rbs-1/books.json";
-        const previous = await (await context.request.get(listUrl)).json();
+        const previous = structuredClone(current);
         previous.books = previous.books.filter((b: {id: string}) => b.id === "PHP");
         Object.assign(previous.translation, {numberOfBooks: 1, totalNumberOfChapters: 4, totalNumberOfVerses: 104});
         await page.evaluate(async ({url, previous}) => {
@@ -41,7 +45,7 @@ try {
       assert(await editions.filter({has:page.locator(".translation-description", {hasText:/^RBS \(/})}).isVisible());
       await editions.filter({has:page.locator(".translation-description", {hasText:/^RBS-1 \(/})}).click();
       await page.waitForURL("**/en/rbs-1/philippians/3");
-      for (const chapter of [1, 2, 3, 4]) {
+      for (const chapter of chapters) {
         const panel = page.locator(".sb-selector-overlay.open");
         if (!(await panel.isVisible())) {
           await page.locator(".sb-bible-reader-title:visible, .sb-reader-floating-nav-label:visible").first().click();
@@ -50,7 +54,8 @@ try {
         const john = panel.locator("#booktab-JHN");
         await john.waitFor();
         if (await john.getAttribute("aria-expanded") !== "true") await john.click();
-        for (const n of [1, 2, 3, 4]) await panel.locator("#chapter-btn-" + n).waitFor();
+        await panel.locator("#chapter-btn-" + publishedJohn.lastChapterNumber).waitFor();
+        assert.equal(await panel.locator(".show-sidebar-chapter .chapter-btn:visible").count(), chapters.length);
         await panel.locator("#chapter-btn-" + chapter).click();
         await page.waitForURL("**/en/rbs-1/john/" + chapter);
         const published = await (await context.request.get(A2A + "/bible/api/rbs-1/JHN/" + chapter + ".json")).json();
@@ -62,7 +67,7 @@ try {
         await page.waitForFunction(() => Array.from(document.querySelectorAll("button")).some(el =>
           /Scripture check: Verified/i.test(el.getAttribute("aria-label") ?? "") || /Verified/.test(el.title)));
       }
-      console.log(label + ": English picker showed RBS and RBS-1; opened John 1–4 with matching text and verified signatures.");
+      console.log(label + ": English picker showed RBS and RBS-1; opened John 1–" + publishedJohn.lastChapterNumber + " with matching text and verified signatures.");
     } finally { await context.close(); }
   }
 } finally { await browser.close(); }
