@@ -1,0 +1,42 @@
+{
+  "canonical_version": "seed-canonical-answer/1",
+  "cases": {
+    "john-command": {
+      "locus": "John.11.39#1-6",
+      "sha256": "e0bf51c496eea5bf33a2dfdb46f3a7c6ddbe2dffe19b7ed484ce187fd6b2343e",
+      "tokens": 6,
+      "statements": 117,
+      "questions": 2
+    },
+    "phil-near": {
+      "locus": "Phil.4.5#7-9",
+      "sha256": "b8e00b364bd478b6b3bd091e798370ae37949400d58b3e325aa3845234cbde5d",
+      "tokens": 3,
+      "statements": 37,
+      "questions": 4
+    },
+    "phil-clause": {
+      "locus": "Phil.4.6#1-14",
+      "sha256": "501dd8fbe094486b352b334936bb4251bad32c43d58aedfcca98b3495e4f1d60",
+      "tokens": 14,
+      "statements": 184,
+      "questions": 4
+    }
+  },
+  "rejected": {
+    "Greek plural converted to singular": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "claim prose before verification": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "changed source morphology": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "open alternative dropped": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "screening verdict promoted": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "resolved a reviewed open question": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "period form elevated to sense evidence": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "later evidence backdated": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "unsupported reference point": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "observation predates freeze": "Usage and the frozen decision do not share a later observation",
+    "wrong external word position": "Changed external attestation",
+    "governing and dependent endpoints reversed": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "polarity reversed": "Submitted packet differs from the caller-pinned symbolic evidence",
+    "reviewed polarity presented as a source token fact": "Submitted packet differs from the caller-pinned symbolic evidence"
+  }
+}

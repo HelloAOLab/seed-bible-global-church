@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Greek packet for Ask and translation · Seed Bible</title><link rel="stylesheet" href="/architecture/arch.css">
+    <link rel="stylesheet" href="scripture-evidence.css">
+  <style>main{max-width:58rem;margin:auto;padding:1.3rem}table{border-collapse:collapse;width:100%}th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid #d7d9d3}p,td{overflow-wrap:anywhere}.files a,footer a{display:inline-block;margin:.3rem 1rem .3rem 0}</style></head><body><main><nav><a href="./">Seed Bible architecture · Scripture ontology</a></nav><h1>One Greek answer packet for Ask and translation</h1>
+<p>On 21 November 2026 the Scripture import published a queryable word, syntax and edition index for all 27 New Testament books. The canonical-answer pilot uses that index together with released discourse and reading graphs. A caller can request the verified packet itself, give it to the Ask realizer, or give it to the translation realizer. The two harnesses use the same verifier bytes. Their existing public workflows also support earlier modes. The new packet is available as an explicit harness path.</p>
+<h2>What the import provides</h2>
+<table>
+<thead>
+<tr>
+<th>Addressable evidence</th>
+<th>Verified scope and use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Greek text</td>
+<td>260 chapters, 7,941 populated verse addresses, 138,131 ordered word positions. Each word has a stable IRI. The source keeps its Greek form, supplied Strong’s index and morphology. A Strong’s identifier indexes a lemma and carries no decision about the sense here.</td>
+</tr>
+<tr>
+<td>Treebank syntax</td>
+<td>136,972 aligned positions, 43,683 source clause nodes. Macula alignment covers 7,437 verses completely and 470 partially. At 34 verses the alignment is withheld. Researchers can still retrieve the Greek words at those verses. A treebank owner and parent describe the source analysis. A reviewed predication has separate identity, marking and provenance.</td>
+</tr>
+<tr>
+<td>Edition differences</td>
+<td>5,223 effective variation units, including 2,193 insertions. The register and the two address corrections are pinned. At Matthew 1:6 the TR and Byzantine comparison columns add ὁ βασιλεὺς after word 9. The frozen base has an empty reading there. The query returns no affected word for that insertion. These columns report printed editions. A manuscript claim needs manuscript evidence.</td>
+</tr>
+<tr>
+<td>Reviewed meaning</td>
+<td>The compiler was checked on all 1,179 verses in a snapshot of 33 released chapters. Those packets included 10,736 question records and 759 verse-level variations. Older reviews with a surviving verdict and no reviewer-activity link receive the explicit status-only flag. The compiler carries the original verdict and leaves the missing activity and option number empty.</td>
+</tr>
+<tr>
+<td>Period writings</td>
+<td>A verified Philippians lookup yields a work, edition, Greek occurrence, word positions, period, genre, licence, attribution and possible dependence. In the companion RDF, Plutarch’s work and its printed edition have separate identities. The use record carries the frozen English text digest and the later observation time.</td>
+</tr>
+</tbody>
+</table>
+<p>GraphDB read back every explicit triple in the 260 new chapter graphs and their catalog. The total was 2,114,856 statements. The Git revision for that release is <code>c6755166cb52eade884bdd261d1a53ce559e360d</code> in <code>agentictrustlabs/skills</code>. The study bundle contains executable queries from a pericope to words, from a verse to its edition readings, and from a directed clause link to the Greek word of the dependent predicate. The ordinary Ask SPARQL route targets the separate <code>scripture-kb</code> repository. Its Greek word for Philippians 4:5 was checked independently. The existing Ask service blocks caller-supplied SPARQL federation.</p>
+<h2>Six stages and the language boundary</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What crosses the boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Lift</td>
+<td>An incoming question can be in the reader’s language. Resolve it into an edition, locus, and focus identifier. In the bilingual test, the English and Spanish questions resolve to identical bytes. The exact-alias resolver holds an unknown or ambiguous match. Open-ended multilingual entity resolution still requires evaluation.</td>
+</tr>
+<tr>
+<td>2. Retrieve</td>
+<td>Load three separately pinned graphs for Greek source, reviewed discourse, and retained readings. A previously verified delivery binds the chapter’s packet, source revision, graph identifiers and Git blobs.</td>
+</tr>
+<tr>
+<td>3. Partition</td>
+<td>Keep textual features, treebank analysis, reviewer judgments, and later historical parallels in their own fields. An observed form match can supply context. A translator’s recorded pre-draft citation is needed to credit that match with a wording choice.</td>
+</tr>
+<tr>
+<td>4. Assemble</td>
+<td>The compiler selects source tokens and typed edges and assembles a closed <code>seed-canonical-answer/1</code> record. It carries morphology, directed predications, roles, alternatives, verdicts, and gaps. A deterministic selector performs this step in the pilot. A future model can propose a selection for the same verifier.</td>
+</tr>
+<tr>
+<td>5. Verify</td>
+<td>Reconstruct the record from caller-pinned RDF, check allowed fields and values, and bind its stable JSON bytes to SHA-256. The retained option set, evidence anchors, polarity and edge direction must agree. The usage check tests the source words, external locus and positions, the freeze receipt, and the observation time. A digest supplied by the answer itself confers no authority.</td>
+</tr>
+<tr>
+<td>6. Realize</td>
+<td>Ask can explain the answer. Translation can render the verse. Only now does a target locale enter the surface port. The model receives local aliases and Greek forms. The ordinary human-readable sense slugs stay in a separate dictionary. Two editorial Greek descriptions are available at this stage for the worked example and are identified as editorial.</td>
+</tr>
+</tbody>
+</table>
+<p>For a source-language concept without a description the surface model can explain only what the supplied Greek and attachments support. A missing reference point is admitted as a graph assertion only when a source record establishes it. English prose and unsupported interpretive fields fail closed at Stage 5. A surface draft can still misstate a verified packet. The service reports structured completeness and an independent check of the final wording separately.</p>
+<h2>What happens at Philippians 4:5</h2>
+<p>The frozen Greek positions 7–9 are ὁ, Κύριος, ἐγγύς. Their morphology strings are <code>Art-NMS</code>, <code>N-NMS</code>, and <code>Adv</code>. The packet preserves that exact encoding. At the lexical question for word 9, options 20.1 and 20.2 are both plausible. The question remains open and its choice cardinality is <code>none-required</code>. Three other open questions touch this same three-word range. The surface apparatus retains all four questions and their option inventories.</p>
+<p>A new observation of the usage service matched ἐγγύς in Plutarch, <em>On the Fortune or Virtue of Alexander</em> 1.12. The older English release froze at 21:22 UTC on 20 November. The recorded lookup was observed at 15:58 UTC the following day. That establishes a later observation and the attested form. It supplies neither the author’s choice of a temporal sense here nor evidence that the earlier writer consulted Plutarch. The sample translation replay withholds that later material. Ask can identify it as a later parallel.</p>
+<p>The bilingual harness demonstration yields “The Lord is near” and “El Señor está cerca” from one commitment. These are controlled demonstration renderings. The published RBS-1 English retains its own historical receipt. When the target language requires choosing an option, the adapter binds a <code>scr:PathChoice</code> to the question, candidate, exact target wording, source anchors, necessity and explanation. The canonical question retains its prior status. An unresolved choice records <code>scr:leftUnresolved true</code>.</p>
+<h2>What the experiments establish</h2>
+<p>Fourteen deliberately altered packets or evidence inputs were rejected. One mutation relabeled a reviewed polarity assertion as a source-word fact. The other faults included replacing the source morphology, dropping option 20.2, promoting a verdict, supplying early English claim prose, reversing a clause link or polarity, converting Jesus’ plural command at John 11:39 to singular, moving an external citation, and dating a later observation before the freeze. RDF shape checks covered source spans and readings, the external works and editions, and the exported path choices.</p>
+<p>In a separate preregistered eight-call surface test, a fresh included GPT-6.2 Sol session rendered a three-word Greek expression in English or Spanish. The intervention replaced ἐγγύς with μακρὰν, using the source form and parsing at Matthew 8:30. For each locale and condition, the writer saw either the Greek words alone or the blinded word records. It rendered the intended near/far distinction in <strong>4/4 structured trials and 4/4 bare-Greek trials</strong>. No published Scripture or existing review was altered. This case demonstrates response to the changed word. The matched control performed equally well, so it provides no measured advantage for the structured input.</p>
+<p>The earlier Claude Sonnet 5 study measured a different task. The whole-verse arm passed 6/6 original items and 0/6 altered ones. A Greek analysis-choice arm passed 5/6 altered items. Those outcomes motivate the intervention design. The passage sets, models and tasks differ, so comparing their percentages cannot establish improvement. Earlier Ask-retrieval work had a separate concrete fault. Of 12,292 distinct expansion targets, 8,895 occurred once and none was Hebrew or Greek. The training report also records that the probe generator competed as an evaluation arm. These are identifiable dataset and evaluation failures. The evidence does not establish a provider-wide defect.</p>
+<h2>How this relates to the running agents</h2>
+<p><strong>Ask.</strong> In the existing service, the intent and required passages guide retrieval. Scripture can come from anchored passage resolution and read-only graph tools. Writings retrieval combines text lookup, contextual windows and a multilingual BGE-M3 vector index where configured. A reranker can order candidate passages. The evidence pool and bindings determine which claims can cite which passages. The usual discourse read requests the core chapter document. A detail document in storage alone cannot establish that a particular answer consulted it. The new canonical Ask adapter receives only an independently admitted packet at its surface boundary.</p>
+<p><strong>Translation.</strong> The source-first writer builds Greek reading packets with word positions, morphology, reviewed meaning and contextual usage. It records a freeze before the English comparisons and provides a separate blind audit. This is inference-time evidence handling. The new realizer uses the existing model port after canonical verification. A free-language draft still requires independent review of the target text. The corpus import performs no neural training or constrained token decoding. Separate training exports partition examples by work and record licences and producing models. Related works and parallel passages can still cross such partitions. A future leakage comparison needs held-out work families and cross-split near-duplicate checks.</p>
+<p><strong>Scope for release.</strong> Source indexing covers the full NT. Reviewed meaning, a checked English rendering, and a signed Seed publication each require separate evidence. The bilingual example checks a registered question and two realizations. Broader parity requires more languages, senses, discourse constructions, translation reviewers, and independently judged held-out items. Reader-facing leakage claims should state the observed behavior and which alternatives the experiment could distinguish.</p><h2>Inspect and reproduce</h2><p class="files"><a href="canonical/phil-near.json">Greek packet</a><a href="canonical/canonical-answer.schema.json">Packet schema</a><a href="canonical/bilingual-realizers.json">Bilingual renderings</a><a href="canonical/replay-tests.json">Mutation results</a><a href="canonical/results.json">Eight model trials</a><a href="seed-ontology-analyst-guide.pdf">Analyst PDF</a><a href="seed-ontology-analyst-files.zip">Offline evidence and verifier</a></p><footer><a href="https://github.com/agentictrustlabs/skills/tree/c6755166cb52eade884bdd261d1a53ce559e360d/ontology/graphdb/scripture.source-evidence/nt-index">Greek index and GraphDB readback</a> <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/5b76ab7aa33608925a6588dc9e8bb2747c5a5612/apps/demo-bible-a2a/src/harness/canonical-answer.ts">Ask source and surface port</a> <a href="https://github.com/agentictrustlabs/skills/blob/1ef551b3eb87008dc4ccc66e9c1af138b9fde7c5/packages/translation-orchestration/src/canonical-translation.ts">Translation source and surface port</a></footer></main></body></html>

@@ -1,0 +1,630 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seed:canonical-answer:1",
+  "type": "object",
+  "properties": {
+    "canonical_version": {
+      "const": "seed-canonical-answer/1"
+    },
+    "edition_key": {
+      "const": "wlc-ne1904"
+    },
+    "locus": {
+      "type": "string",
+      "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*-[1-9]\\d*$"
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "object",
+          "properties": {
+            "graph": {
+              "type": "string",
+              "pattern": "^urn:skills:context:scripture:"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "graph",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "discourse": {
+          "type": "object",
+          "properties": {
+            "graph": {
+              "type": "string",
+              "pattern": "^urn:skills:context:scripture:"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "graph",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "readings": {
+          "type": "object",
+          "properties": {
+            "graph": {
+              "type": "string",
+              "pattern": "^urn:skills:context:scripture:"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "graph",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "source",
+        "discourse",
+        "readings"
+      ],
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pos": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[Ͱ-Ͽἀ-῿]"
+          },
+          "strongs": {
+            "type": "string",
+            "pattern": "^(?:G[0-9a-zA-Z¦+ ,/-]+)?$"
+          },
+          "morph": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9:+¦ /-]*$"
+          }
+        },
+        "required": [
+          "pos",
+          "form",
+          "strongs",
+          "morph"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "syntax_coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "withheld"
+      ]
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "pattern": "^i-[a-f0-9]{64}$"
+          },
+          {
+            "enum": [
+              "rdf:type",
+              "scr:assignedTo",
+              "scr:claimStance",
+              "scr:clauseType",
+              "scr:inAssertionContext",
+              "scr:inClause",
+              "scr:inPredication",
+              "scr:morphMood",
+              "scr:occurrenceStatus",
+              "scr:polarity",
+              "scr:predicateToken",
+              "scr:realizedByToken",
+              "scr:semanticModality",
+              "scr:semanticRole",
+              "scr:sourceStrongAgrees",
+              "scr:speechActForce",
+              "scr:syntacticRole",
+              "scr:tokenClass",
+              "scr:tokenType",
+              "scr:treeClauseType",
+              "scr:treeRule",
+              "scr:voice",
+              "srv:addressee",
+              "srv:alsoCast",
+              "srv:alternativeCast",
+              "srv:basisToken",
+              "srv:cast",
+              "srv:contextToken",
+              "srv:dependentPredication",
+              "srv:governingPredication",
+              "srv:layer",
+              "srv:modalityBasis",
+              "srv:modalityStatus",
+              "srv:relationType",
+              "srv:role",
+              "srv:speaker",
+              "srv:status",
+              "srv:treebankClause",
+              "srv:treebankParent"
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^i-[a-f0-9]{64}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^c-[a-f0-9]{64}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*$"
+              }
+            ]
+          },
+          {
+            "enum": [
+              "source",
+              "discourse"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 4,
+        "maxItems": 4
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i-[a-f0-9]{64}$"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*$"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "status": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "cardinality": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^i-[a-f0-9]{64}$"
+                },
+                "concept": {
+                  "type": "string",
+                  "pattern": "^c-[a-f0-9]{64}$"
+                },
+                "option": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d+\\.\\d+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "verdict": {
+                  "enum": [
+                    "plausible",
+                    "supported"
+                  ]
+                },
+                "activity": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^i-[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "basis": {
+                  "type": "object",
+                  "properties": {
+                    "scr:supportedBy": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*$"
+                      }
+                    },
+                    "scr:challengedBy": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*$"
+                      }
+                    },
+                    "srv:screenedAgainst": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[1-3]?[A-Za-z]+\\.[1-9]\\d*\\.[1-9]\\d*#[1-9]\\d*$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "scr:supportedBy",
+                    "scr:challengedBy",
+                    "srv:screenedAgainst"
+                  ],
+                  "additionalProperties": false
+                },
+                "screening": {
+                  "enum": [
+                    "recorded-activity",
+                    "status-only"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "concept",
+                "option",
+                "verdict",
+                "activity",
+                "basis",
+                "screening"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "screening": {
+                        "const": "status-only"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "option": {
+                        "type": "null"
+                      },
+                      "activity": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "option": {
+                        "type": "string"
+                      },
+                      "activity": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "targets",
+          "status",
+          "cardinality",
+          "options"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i-[a-f0-9]{64}$"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "readings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^i-[a-f0-9]{64}$"
+                },
+                "base": {
+                  "type": "boolean"
+                },
+                "form": {
+                  "type": "string",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "[Ͱ-Ͽἀ-῿]"
+                    },
+                    {
+                      "const": "—"
+                    }
+                  ]
+                },
+                "edition": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+                },
+                "sigla": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "base",
+                "form",
+                "edition",
+                "sigla"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "after",
+          "positions",
+          "readings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parallels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i-[a-f0-9]{64}$"
+          },
+          "work": {
+            "type": "string",
+            "pattern": "^i-[a-f0-9]{64}$"
+          },
+          "edition": {
+            "type": "string",
+            "pattern": "^i-[a-f0-9]{64}$"
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "source_slots": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "matched": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[Ͱ-Ͽἀ-῿]"
+            }
+          },
+          "scope": {
+            "enum": [
+              "nt",
+              "period",
+              "lxx"
+            ]
+          },
+          "stage": {
+            "const": "after-text-freeze"
+          },
+          "dependence_flag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "work",
+          "edition",
+          "positions",
+          "source_slots",
+          "matched",
+          "scope",
+          "stage",
+          "dependence_flag"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "semantic-coverage-unassessed",
+          "screening-activity-unavailable"
+        ]
+      }
+    },
+    "usage_receipt": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "corpus": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "document_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "snapshot_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "frozen_text": {
+              "type": "string",
+              "pattern": "^0x[a-f0-9]{64}$"
+            },
+            "frozen_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "observed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "sameBook": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "otherNT": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "greekOT": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "period": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "sameBook",
+                "otherNT",
+                "greekOT",
+                "period"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "request",
+            "corpus",
+            "document_sha256",
+            "snapshot_sha256",
+            "frozen_text",
+            "frozen_at",
+            "observed_at",
+            "counts"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "canonical_version",
+    "edition_key",
+    "locus",
+    "evidence",
+    "packet",
+    "tokens",
+    "syntax_coverage",
+    "statements",
+    "questions",
+    "variants",
+    "parallels",
+    "gaps",
+    "usage_receipt"
+  ],
+  "additionalProperties": false
+}
