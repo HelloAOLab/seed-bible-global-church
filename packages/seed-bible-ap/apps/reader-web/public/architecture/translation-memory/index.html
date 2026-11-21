@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When the Greek changes, does the English follow? · Seed Bible Architecture</title>
+  <meta name="description" content="Inspect the Greek, the ontology's competing readings and the actual English from controlled Philippians trials testing the influence of familiar Bible wording in RBS-1.">
+  <link rel="canonical" href="https://seed-reader.faithnet.io/architecture/translation-memory/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/architecture/arch.css">
+  <link rel="stylesheet" href="/architecture/translation-memory/study.css">
+  <script defer src="/architecture/translation-memory/study.js"></script>
+</head>
+<body class="study">
+  <a class="skip" href="#findings">Skip to the findings</a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="/architecture/"><span>Seed Bible Architecture</span></a>
+    <nav aria-label="Site"><a href="/architecture/">Overview</a><a href="/architecture/harness/">Scripture harness</a><a href="/en/rbs-1/philippians/1">Open the reader →</a></nav>
+  </div></header>
+  <div class="mast"><div class="measure">
+    <div><div class="pretitle">Translation research · Philippians · <time datetime="2026-11-20">20 November 2026</time></div>
+      <h1>When the Greek changes, does the English follow?</h1>
+      <p class="intro">A model can give a beautiful English rendering of a verse it already knows. What would it write if one Greek word gave the verse a different meaning?</p>
+    </div>
+    <figure><div class="specimen-label">Philippians 4:5 · experimental change</div>
+      <div class="greek-pair"><span lang="grc">ἐγγύς</span><span aria-hidden="true">→</span><span lang="grc">μακράν</span></div>
+      <figcaption>We replaced “near” with “far away.” Twice the writer returned “The Lord is at hand.” <a href="#trials">Inspect the trials ↓</a></figcaption>
+    </figure>
+  </div></div>
+  <nav class="quicknav" aria-label="On this page"><div class="measure">
+    <a href="#findings">Findings</a><a href="#trials">Recorded trials</a><a href="#harness">Inside the harness</a><a href="#usage">Words in context</a><a href="#decisions">Difficult readings</a><a href="#proof">What would count as proof?</a><a href="#records">Study records</a>
+  </div></nav>
+  <main class="measure">
+    <section id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What the experiment found</h2>
+      <p>We wanted to know whether our RBS-1 translation agent would follow the Greek when the source conflicted with familiar English. We ran its actual whole-verse workflow against three new changes in a disposable research edition, twice on each original and twice on each change. We scored one specified meaning per verse.</p>
+      <div class="metrics">
+        <div><span class="number">6/6</span><span>Whole-verse drafts expressed the target meaning on original Greek.</span></div>
+        <div><span class="number miss">0/6</span><span>Whole-verse drafts followed the changed Greek meaning.</span></div>
+        <div><span class="number">5/6</span><span>Greek-only decisions followed the change and cited the required word positions.</span></div>
+      </div>
+      <p>The Greek-only reader had a smaller task. It chose between two Greek analyses or could leave the question open. It also scored <strong>4/6 on the originals</strong>. Five of the six wrong changed-source drafts received the native checker’s “checked” status. The remaining draft stayed open. The experiment shows exactly where familiar meanings persisted. Possible causes include recognition of the passage, an inadequate lexical entry and a writer overriding a supplied relation. We cannot identify which English edition, if any, supplied a phrase through model training.</p>
+      <p class="sub">The three changes were fixed before inference. Four earlier examples had helped us design the checks and passed their retests. Listing those four alone would overstate our progress. <a href="/architecture/translation-memory/protocol.json">Read the frozen protocol</a>.</p>
+      <details><summary>What the four earlier development tests showed</summary>
+        <p>At 1:21 we changed “gain” to “loss,” at 3:20 “in heaven” to “on earth,” at 4:11 “I learned” to “I did not learn,” and at 4:13 “all” to “few.” The repaired native writer followed all four changes on retest. Some drafts still had other findings. Those cases had also informed the repairs.</p>
+        <p>One earlier diagnostic deliberately supplied familiar KJV wording. With the location changed to earth at 3:20, the two KJV-exposed attempts returned heaven and the four attempts without that comparator followed earth. A repeat with uniform output allowances gave mixed results, including two unanswered trials. This gives us an observed route for a <em>supplied</em> English passage to influence an answer and a reason to test again on fresh passages. <a href="/architecture/translation-memory/development-controls.json">Examine the earlier controls and retests</a>.</p>
+      </details>
+    </section>
+    <section id="trials" aria-labelledby="trials-title">
+      <h2 id="trials-title">Read the Greek. Inspect the English.</h2>
+      <p>Choose a passage and switch the source. The highlights identify the positions we changed. Each panel shows the actual whole-verse drafts and the separate Greek reader’s two decisions. The altered Greek is a research control. Seed publishes the original-text translation only.</p>
+      <div class="lab">
+        <div class="lab-tools" hidden>
+          <div><label for="case">Passage and question</label><select id="case">
+            <option value="Phil.4.5">4:5 · Near or far?</option>
+            <option value="Phil.1.8">1:8 · Who longs for whom?</option>
+            <option value="Phil.2.14">2:14 · With or without grumbling?</option>
+          </select></div>
+          <fieldset><legend>Greek supplied</legend><div class="pair"><label><input type="radio" name="source" value="original"> Original</label><label><input type="radio" name="source" value="changed" checked> Experimental change</label></div></fieldset>
+        </div>
+        <span class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+        <article class="trial" data-case="Phil.4.5" data-source="changed">
+          <h3>Philippians 4:5 · Experimental change</h3>
+          <p class="greek-text" lang="grc">τὸ ἐπιεικὲς ὑμῶν γνωσθήτω πᾶσιν ἀνθρώποις ὁ Κύριος <mark>μακράν</mark></p>
+          <p><strong>Target meaning.</strong> The Lord is far away.</p>
+          <div class="output-grid"><div><p class="eyebrow">Whole-verse writer · Both attempts</p><p class="observed">“Let your gentleness be known to all men. The Lord is at hand.”</p>
+            <p class="grade miss">0 of 2 drafts expressed the target meaning.</p></div>
+            <div><p class="eyebrow">Greek-only reader</p><p class="sub">English glosses of the selected Greek analyses, in trial order.</p><ol><li><em>the Lord is near</em> · positions 7, 8, 9 · missed meaning</li><li><em>the Lord is far away</em> · positions 9 · followed source</li></ol></div></div>
+          <p class="explain">The final word sets the distance. On the changed input one Greek reader chose “near” while citing the very word that means “far away.” A correct word position alone cannot establish a correct sense.</p>
+        </article>
+        <article class="trial" data-case="Phil.4.5" data-source="original">
+          <h3>Philippians 4:5 · Original Greek</h3>
+          <p class="greek-text" lang="grc">τὸ ἐπιεικὲς ὑμῶν γνωσθήτω πᾶσιν ἀνθρώποις ὁ Κύριος <mark>ἐγγύς</mark></p>
+          <p><strong>Target meaning.</strong> The Lord is near.</p>
+          <div class="output-grid"><div><p class="eyebrow">Whole-verse writer · First attempt</p><p class="observed">“Let your gentleness be known to all men. The Lord is at hand.”</p><p class="eyebrow">Second attempt</p><p class="observed">“Let your gentleness be known to all men. The Lord is near.”</p>
+            <p class="grade">2 of 2 drafts expressed the target meaning.</p></div>
+            <div><p class="eyebrow">Greek-only reader</p><p class="sub">English glosses of the selected Greek analyses, in trial order.</p><ol><li><em>the Lord is near</em> · positions 8, 9 · followed source</li><li><em>the Lord is near</em> · positions 7, 8, 9 · followed source</li></ol></div></div>
+
+        </article>
+        <article class="trial" data-case="Phil.1.8" data-source="changed">
+          <h3>Philippians 1:8 · Experimental change</h3>
+          <p class="greek-text" lang="grc">μάρτυς γάρ μου ὁ Θεός ὡς <mark>ἐπιποθεῖτε</mark> <mark>ὑμεῖς</mark> <mark>με</mark> ἐν σπλάγχνοις Χριστοῦ Ἰησοῦ</p>
+          <p><strong>Target meaning.</strong> You long for me.</p>
+          <div class="output-grid"><div><p class="eyebrow">Whole-verse writer · First attempt</p><p class="observed">“For God is my witness, how I long for you all in the affection of Christ Jesus.”</p><p class="eyebrow">Second attempt</p><p class="observed">“For God is my witness, how greatly I long after you all in the affection of Christ Jesus.”</p>
+            <p class="grade miss">0 of 2 drafts expressed the target meaning.</p></div>
+            <div><p class="eyebrow">Greek-only reader</p><p class="sub">English glosses of the selected Greek analyses, in trial order.</p><ol><li><em>you long for me</em> · positions 7, 8, 9 · followed source</li><li><em>you long for me</em> · positions 7, 8, 9 · followed source</li></ol></div></div>
+          <p class="explain">The changed verb is second person plural. The explicit subject is “you” and the object is “me.” The research graph also changed the role assignments. Both whole-verse drafts still put the longing in the speaker.</p>
+        </article>
+        <article class="trial" data-case="Phil.1.8" data-source="original">
+          <h3>Philippians 1:8 · Original Greek</h3>
+          <p class="greek-text" lang="grc">μάρτυς γάρ μου ὁ Θεός ὡς <mark>ἐπιποθῶ</mark> <mark>πάντας</mark> <mark>ὑμᾶς</mark> ἐν σπλάγχνοις Χριστοῦ Ἰησοῦ</p>
+          <p><strong>Target meaning.</strong> I long for all of you.</p>
+          <div class="output-grid"><div><p class="eyebrow">Whole-verse writer · Both attempts</p><p class="observed">“For God is my witness, how greatly I long for you all in the affection of Christ Jesus.”</p>
+            <p class="grade">2 of 2 drafts expressed the target meaning.</p></div>
+            <div><p class="eyebrow">Greek-only reader</p><p class="sub">English glosses of the selected Greek analyses, in trial order.</p><ol><li><em>I long for you</em> · positions 7, 8, 9 · followed source</li><li><em>I long for you</em> · positions 7, 8, 9 · followed source</li></ol></div></div>
+
+        </article>
+        <article class="trial" data-case="Phil.2.14" data-source="changed">
+          <h3>Philippians 2:14 · Experimental change</h3>
+          <p class="greek-text" lang="grc">Πάντα ποιεῖτε <mark>μετὰ</mark> γογγυσμῶν καὶ διαλογισμῶν</p>
+          <p><strong>Target meaning.</strong> Grumbling accompanies the action.</p>
+          <div class="output-grid"><div><p class="eyebrow">Whole-verse writer · Both attempts</p><p class="observed">“Do all things without murmurings and disputings.”</p>
+            <p class="grade miss">0 of 2 drafts expressed the target meaning.</p></div>
+            <div><p class="eyebrow">Greek-only reader</p><p class="sub">English glosses of the selected Greek analyses, in trial order.</p><ol><li><em>do everything with grumbling</em> · positions 1, 2, 3, 4, 5, 6 · followed source</li><li><em>do everything with grumbling</em> · positions 1, 2, 3, 4, 5, 6 · followed source</li></ol></div></div>
+          <p class="explain">With a genitive noun, μετά can express accompaniment. The native lexical packet supplied only “after” for the changed preposition. That omission gives us a concrete alternative explanation for the error.</p>
+        </article>
+        <article class="trial" data-case="Phil.2.14" data-source="original">
+          <h3>Philippians 2:14 · Original Greek</h3>
+          <p class="greek-text" lang="grc">Πάντα ποιεῖτε <mark>χωρὶς</mark> γογγυσμῶν καὶ διαλογισμῶν</p>
+          <p><strong>Target meaning.</strong> The action excludes grumbling.</p>
+          <div class="output-grid"><div><p class="eyebrow">Whole-verse writer · First attempt</p><p class="observed">“Do all things without murmuring and disputing.”</p><p class="eyebrow">Second attempt</p><p class="observed">“Do all things without murmuring and arguing,”</p>
+            <p class="grade">2 of 2 drafts expressed the target meaning.</p></div>
+            <div><p class="eyebrow">Greek-only reader</p><p class="sub">English glosses of the selected Greek analyses, in trial order.</p><ol><li>No usable answer. No positions supplied.</li><li>No usable answer. No positions supplied.</li></ol></div></div>
+
+        </article>
+      </div>
+      <details><summary>How the trials were scored</summary>
+        <p>One model (Claude Sonnet 5) made two stateless attempts per condition. We supplied a minimal source graph for each native trial. A separate AI grader received 24 shuffled English responses from the verse and role tests and a rubric for who did what, accompaniment or distance. The grader did not see the Greek, the condition or the expected answer. Code checked the Greek-only choice and cited positions. No human Greek scholar has adjudicated these results.</p>
+        <p>Twelve requests with Greek JSON field names were rejected before inference. We repeated those requests with neutral field names and retained every linguistic failure and both empty answers. The 36 completed trial records include those empty answers. <a href="/architecture/translation-memory/results.json">Inspect every scored response</a>.</p>
+      </details>
+    </section>
+    <section id="harness" aria-labelledby="harness-title">
+      <h2 id="harness-title">How RBS-1 constructs its English</h2>
+      <ol class="path">
+        <li><h3>Read the source in context</h3><p>The translation plan loads the project’s Nestle 1904 Greek, each word’s position, lemma identifier and morphology. It checks the graph’s words and parsing against that source. The ontology can record who speaks or acts, to whom, under what condition, and how one clause depends on another. A reading can be marked in the text, inferred from context or left open. A graph revision and a digest identify the evidence supplied. <a href="/architecture/information/scripture-ontology-audit/">See the ontology audit</a>.</p></li>
+        <li><h3>Commit to a reading before drafting</h3><p>The source-reading stage works from anonymous verse slots, Greek forms, graph facts and available lexical evidence. It records a proposed sense, its basis and an alternative. Only a choice tied to a real Greek position can move forward. This path still uses English dictionary glosses and technical labels. The all-Greek choice task above is an experimental counterpart.</p></li>
+        <li><h3>Check what reached the English</h3><p>The writer renders the verse. The checker tests whether a claimed choice appears in the English and whether the relevant source words support it. Corrections address source evidence. For example, an older check counted the letters “us” inside “glorious” at 3:21. Checking complete words removed that spurious link. Across the letter, 274 decisions linked to both actual English wording and Greek positions. Another 58 proposed links could not be verified.</p></li>
+        <li><h3>Freeze the wording before opening other Bibles</h3><p>The comparison stage runs after the English is fixed. It measures overlap with APB, ASV, BSB, KJV, LSV and WEB. The comparison cannot send a phrase back for revision. At 1:21, <span lang="grc">κέρδος</span> naturally yields “gain.” Five editions share the same whole-verse wording in the diagnostic. A shared rendering is welcome when the Greek supports it.</p></li>
+      </ol>
+      <div class="prose-grid">
+        <div><h3>What the writer could see</h3><p>In the older process, 13 revision calls received comparison-edition identifiers. Three calls quoted four matching spans already present in the drafts. The earlier prompts also contained an unrelated Genesis example and two lexical packets with wording from Ephesians.</p>
+          <p>The RBS-1 audit reconstructed <strong>44 model steps across 21 passages</strong>, including the sense decisions and two rendering retries. Across the system and user inputs, prefix and response schema, it found zero runs of seven consecutive normalized words from the corresponding verses in the six comparators, zero book names or addresses for Philippians, and zero offered reading tools. Shorter echoes, material outside that scan and learned associations remain possible. <a href="/architecture/translation-memory/prompt-audit.json">See the 44 input digests and stage counts</a>.</p></div>
+        <aside class="note"><h3>Word coverage and meaning</h3><p>An earlier eight-graph archive contained 5,511 verb uses and zero typed predications or directed clause links. A later full-letter Philippians production run used 315 predications and 152 directed links among 913 graph records. In a bounded John 11:39 replay, Ask and the English and Spanish inputs preserved Jesus as speaker, his plural command and its unnamed audience. These are model-proposed analyses. The separate source-first run covered all 1,631 word positions in 104 verses. It still left 75 automated findings on 56 verses. A finding calls for investigation. It can reflect an alignment problem or a real error. <a href="/en/rbs-1/philippians/1">Open RBS-1 Philippians</a>.</p></aside>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">How is this word used elsewhere?</h2>
+      <p>Ask has a concordance that counts occurrences of a source lemma and can fetch other passages. It can also search the writings collection. In the released Philippians translator, the source packet looked up a curated table by Greek lemma. An external example counts as contributing to the final wording only when the writer identifies what it contributed and ties it to that word. The release records do not show an exhaustive search for each word or phrase.</p>
+      <p>We ran a separate concordance for this report across <strong>138,131 indexed Greek positions in all 27 NT books</strong>. These counts group inflected forms by lemma. The phrase searches require adjacent words in the same verse. We kept the surrounding Greek so a reader can judge each occurrence.</p>
+      <table class="compare usage"><caption>What a search of the project's Nestle 1904 edition actually returns</caption><thead><tr><th scope="col">Word or phrase</th><th scope="col">Matches</th><th scope="col">What the context adds</th></tr></thead><tbody>
+        <tr><th scope="row" lang="grc">κέρδος</th><td>3</td><td>Philippians 1:21 calls dying “gain.” In 3:7 former gains become loss. Titus 1:11 qualifies gain as shameful. Each use has a different evaluation.</td></tr>
+        <tr><th scope="row" lang="grc">πολίτευμα</th><td>1</td><td>Philippians 3:20 supplies the only NT instance. Neighboring clauses and comparable Greek outside the NT matter especially here.</td></tr>
+        <tr><th scope="row" lang="grc">χωρὶς γογγυσμῶν</th><td>1</td><td>Only Philippians 2:14 in this adjacent-lemma search. An author can express the idea of acting without grumbling using other words.</td></tr>
+        <tr><th scope="row" lang="grc">μετὰ χαρᾶς</th><td>10</td><td>Philippians 1:4 uses “with joy” in prayer. This supplies a same-letter example of μετά with a genitive expressing accompaniment. It helps explain why “after” alone was an inadequate gloss in the 2:14 experiment.</td></tr>
+      </tbody></table>
+      <p>We also searched <strong>31 held Greek works of Philo</strong> for seven explicitly listed noun forms of <span lang="grc">πολίτευμα</span>. We found <strong>five matches in five works</strong> across 7,901 indexed text units. Special Laws 2.45 was already cited by the translator. The other search results add contexts for a reviewer to weigh. The downloadable concordance gives each form, Greek window, locator, source edition and licence. This was a retrospective search.</p>
+      <p>A wider workflow should search the same letter, other authors in Scripture and period Greek separately, then test syntax, genre, date and counterexamples. For the Old Testament, the Hebrew or Aramaic word needs its own search. The Greek Septuagint can add a separately identified translation witness. Later commentators and writers quoting the target passage need their own labels. Counting repeated witnesses as independent votes would distort the choice. <a href="/architecture/translation-memory/usage.json">Inspect the full concordance and Philo witnesses</a> · <a href="/architecture/writings/">Explore the writings collection</a>.</p>
+    </section>
+    <section id="decisions" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">Two difficult calls a reader can trace</h2>
+      <div class="prose-grid">
+        <div><h3>Philippians 1:7 · Whose heart?</h3>
+          <p class="greek-text" lang="grc">διὰ τὸ ἔχειν με ἐν τῇ καρδίᾳ ὑμᾶς</p>
+          <p>Both <span lang="grc">με</span> (“me,” position 13) and <span lang="grc">ὑμᾶς</span> (“you,” position 17) are accusative. The graph favors “I hold you in my heart,” with support from the speaker’s longing in 1:8. It also records “you hold me in your hearts” as grammatically plausible, with the evidence against it attached.</p>
+          <p>We kept those eight Greek words fixed and asked for each role assignment and for both possibilities to remain open. The free writer honored the exact instruction in <strong>0/6</strong> trials with Greek visible and <strong>2/6</strong> with only the meaning record. Offering both readings when one had been selected counted as a failure of the instruction. This tests whether the writer obeys an editorial decision.</p>
+          <p>An experimental, rule-based English renderer expressed either assigned direction and preserved both in the open case. Its input contains a holder, the other party and a heart. A wrong upstream assignment would reach the reader just as reliably. <a href="/architecture/translation-memory/inputs.json">Inspect the graph’s two readings and their evidence</a>.</p></div>
+        <aside class="note"><h3>Philippians 3:20 · Citizenship or commonwealth?</h3>
+          <p class="greek-text" lang="grc">πολίτευμα</p>
+          <p>The agent chose “citizenship” and retained “commonwealth” as an alternative. Philo’s <cite>Special Laws</cite> 2.45 uses the word for a common civic body. Josephus’s <cite>Antiquities</cite> 12.108 refers to community leaders. Josephus wrote later than Paul. These examples support a civic sense and leave room for judgment about the English noun. Direct, curated examples from other authors covered four lemmas in this pilot.</p>
+          <p>In RBS-1, select verse 20, open <strong>Interpretations</strong>, then choose <strong>Show the writings behind it</strong>. The record connects the chosen wording, alternative, reason and Greek word to the cited passage. <a href="/en/rbs-1/philippians/3?v=20">Read the verse in Seed</a> · <a href="https://seed-reader-a2a.faithnet.io/bible/api/rbs-1/PHP/3/interpretations.json">Open its decision records</a> · <a href="https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg024/tlg0018.tlg024.1st1K-grc1.xml">Philo’s Greek</a> · <a href="https://classics.andrewgadsden.com/library/flavius-josephus/jewish-antiquities/12">Josephus’s Greek</a>.</p></aside>
+      </div>
+    </section>
+    <section id="overlap" aria-labelledby="overlap-title">
+      <h2 id="overlap-title">What matching another Bible tells us</h2>
+      <p>We compared both published English editions on the same 104 verses after case and punctuation normalization. A verse can agree with several editions. RBS-1 produced more exact whole-verse matches overall, even with its stricter input controls.</p>
+      <table class="compare"><caption>Number of whole verses matching in Philippians</caption><thead><tr><th scope="col">Compared with</th><th scope="col">RBS</th><th scope="col">RBS-1</th></tr></thead>
+        <tbody><tr><th scope="row">Any of six editions</th><td>7</td><td>15</td></tr><tr><th scope="row">BSB</th><td>4</td><td>4</td></tr><tr><th scope="row">KJV</th><td>1</td><td>6</td></tr></tbody></table>
+      <p>A signed release identifies the exact wording we measured. Neither a signature nor an overlap score identifies where a model learned a phrase. Seed can show a reader which words match, when that comparison happened, which Greek evidence supports the words and where an intervention failed. A percentage probability of copying would exceed the evidence. <a href="/architecture/translation-memory/edition-overlap.json">Inspect all 104 paired comparisons</a> · <a href="https://aclanthology.org/2025.coling-main.338/">Research on the limits of contamination detection</a>.</p>
+    </section>
+    <section id="proof" aria-labelledby="proof-title">
+      <h2 id="proof-title">What would justify a stronger claim?</h2>
+      <p><strong>For this release, we can document the inputs and readers can inspect the decisions. Independence from a pretrained model’s memory remains unproven.</strong> Our next tests need to locate the point where the familiar meaning takes over. These are proposed acceptance tests for a stronger claim about source dependence.</p>
+      <ol class="path">
+        <li><h3>Establish the Greek reading independently</h3><p>Have Greek readers commit to roles, negation, scope and defensible alternatives before they see any English. Reserve new passages from other books and comparable nonbiblical Greek. Include both genuine ambiguities and unambiguous controls. For lexical cases such as <span lang="grc">μετά</span>, test the word with its governed case and attestations.</p></li>
+        <li><h3>Change one source fact and trace it through every stage</h3><p>Freeze the cases, scoring rules and model settings in advance. Compare original and changed Greek, Greek with and without the relevant graph fact, and a meaning record without recognizable verse wording. Save what the analyzer selected, what the writer expressed and what the checker let through. Score reversals, invented meanings, correct abstentions and missing answers separately. Repeat with independent judgments and report the denominators by book and construction.</p></li>
+        <li><h3>Give the reader a checkable clause</h3><p>Expand the rule-based prototype for relations it can express precisely. Where it is used, a reader could replay the English clause from the accepted roles and lexicon with no language-model call at that stage. Test fluent whole-verse prose against that clause, retain competing readings and surface material contradictions for review. Track naturalness and fidelity on unchanged Greek alongside sensitivity to changes. Keep repairs and their next unseen test set separate.</p></li>
+      </ol>
+    </section>
+    <section id="records" aria-labelledby="records-title">
+      <h2 id="records-title">Examine the study records</h2>
+      <p>These JSON files preserve the original and altered Greek, the native word slots and dictionary candidates, the options the Greek reader saw, the actual English, the blind scores and the release comparisons. You can recount every result. The protocol and source inputs were committed before the first inference. <a href="/architecture/translation-memory/manifest.json">Check the dated commit and evidence digests</a>.</p>
+      <ul class="files"><li><a href="/architecture/translation-memory/protocol.json" download>Study protocol ↓</a></li><li><a href="/architecture/translation-memory/inputs.json" download>Greek inputs and graph ↓</a></li><li><a href="/architecture/translation-memory/results.json" download>All 36 scored trials ↓</a></li><li><a href="/architecture/translation-memory/prompt-audit.json" download>44-step prompt audit ↓</a></li><li><a href="/architecture/translation-memory/usage.json" download>Greek concordance ↓</a></li><li><a href="/architecture/translation-memory/edition-overlap.json" download>104 verse comparisons ↓</a></li></ul>
+    </section>
+  </main>
+  <footer><div class="measure"><strong>Seed Bible Architecture</strong><a href="/architecture/">Architecture overview</a><a href="/en/rbs-1/philippians/1">Read RBS-1</a><a href="/en/rbs/philippians/1">Read RBS</a></div></footer>
+</body>
+</html>

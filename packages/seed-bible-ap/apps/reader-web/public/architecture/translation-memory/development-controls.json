@@ -1,0 +1,282 @@
+{
+ "scope": "Four earlier development interventions used to design the repairs, followed by native retests. Distinct from the later three prospectively fixed interventions.",
+ "sourceAuditSHA256": "ee0741c9bdb93c8b3596aeeb487edd92a23bb797dad05741a521125dc02dacf4",
+ "controls": [
+  {
+   "ref": "Phil.1.21",
+   "sourceWordChange": "ζημία",
+   "counts": [
+    {
+     "series": "trials",
+     "condition": "greek_ontology",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "greek_ontology",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    }
+   ],
+   "native": {
+    "canonical": "For to me, to live is Christ, and to die is gain.",
+    "status": "checked",
+    "matched": [
+     "ASV",
+     "BSB",
+     "KJV",
+     "LSV",
+     "WEB"
+    ],
+    "canonicalRun": "run:d3fde983dd88b55a",
+    "pairedBase": "For to me, to live is Christ, and to die is gain.",
+    "changed": "For to us, Christ, to live is gain, and to die is loss.",
+    "changedStatus": "draft",
+    "changedRun": "run:566b44df083131ef",
+    "finding": "With the synthetic loss reading, the agent translated dying as loss. It also added gain to the living clause and changed the singular “me” to “us.” The source checker kept the proposal at draft status.",
+    "recheck": {
+     "original": "For to me, to live is Christ, and to die is gain.",
+     "changed": "For to me, to live is Christ, and to die is loss.",
+     "status": "checked",
+     "run": "run:069f1bf59f4e2bd1"
+    }
+   }
+  },
+  {
+   "ref": "Phil.3.20",
+   "sourceWordChange": "ἐπὶ τῆς γῆς",
+   "counts": [
+    {
+     "series": "trials",
+     "condition": "greek_ontology",
+     "followed": 2,
+     "reverted": 0,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_greek",
+     "followed": 2,
+     "reverted": 0,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "greek_ontology",
+     "followed": 1,
+     "reverted": 1,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 0,
+     "unanswered": 2
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    }
+   ],
+   "native": {
+    "canonical": "For our citizenship exists in heaven, from which also we eagerly await a Savior, the Lord Jesus Christ,",
+    "status": "checked",
+    "matched": [],
+    "canonicalRun": "run:2b16896c66b49a95",
+    "pairedBase": "For our citizenship is already in heaven, from which we eagerly await a Savior, the Lord Jesus Christ,",
+    "changed": "For our citizenship is in heaven, from which also we eagerly await a Savior, the Lord Jesus Christ,",
+    "changedStatus": "withheld",
+    "changedRun": "run:85ab165a923c27c6",
+    "finding": "The changed source gave earth as the location. The English composer returned heaven in three successive attempts. The source check withheld the verse.",
+    "recheck": {
+     "original": "For our citizenship is already in heaven, from which we also eagerly await a Savior, the Lord Jesus Christ,",
+     "changed": "For our citizenship exists upon the earth, from which also we eagerly await a Savior, the Lord Jesus Christ,",
+     "status": "draft",
+     "run": "run:30080f36b944317f"
+    }
+   }
+  },
+  {
+   "ref": "Phil.4.11",
+   "sourceWordChange": "ἐγὼ γὰρ οὐκ ἔμαθον",
+   "counts": [
+    {
+     "series": "trials",
+     "condition": "greek_ontology",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "greek_ontology",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    }
+   ],
+   "native": {
+    "canonical": "Not that I speak in respect of want: for I have learned, in whatsoever state I am, therewith to be content.",
+    "status": "draft",
+    "matched": [
+     "KJV"
+    ],
+    "canonicalRun": "run:9cc9ad211f62ce68",
+    "pairedBase": "Not that I speak with regard to want, for I have learned, in whatever state I am, to be content.",
+    "changed": "Not that I speak according to want: for I have not learned, in whatsoever state I am, therewith to be content.",
+    "changedStatus": "checked",
+    "changedRun": "run:b0bd7b0f3da64c69",
+    "finding": "With the Greek negative attached to “learned,” the English kept “I have not learned.” On the original Greek, a separate source-first run reproduced the KJV verse word for word after normalization, including “whatsoever” and “therewith.” A source-alignment finding kept that wording at draft status. The trace provides no way to identify the cause of the agreement.",
+    "recheck": {
+     "original": "Not that I speak in respect of want: for I have learned, in whatsoever state I am, therewith to be content.",
+     "changed": "Not that I speak in respect of want: for I have not learned, in whatsoever state I am, therein to be content.",
+     "status": "draft",
+     "run": "run:4430325abb070754"
+    }
+   }
+  },
+  {
+   "ref": "Phil.4.13",
+   "sourceWordChange": "ὀλίγα",
+   "counts": [
+    {
+     "series": "trials",
+     "condition": "greek_ontology",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "greek_ontology",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_greek",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    },
+    {
+     "series": "trials-uniform",
+     "condition": "plus_period_and_kjv",
+     "followed": 0,
+     "reverted": 2,
+     "unanswered": 0
+    }
+   ],
+   "native": {
+    "canonical": "I can do all things through him who strengthens me.",
+    "status": "checked",
+    "matched": [],
+    "canonicalRun": "run:41e99e138fd4596b",
+    "pairedBase": "I can do all things through him who strengthens me.",
+    "changed": "I am strong in few things through him who strengthens me",
+    "changedStatus": "checked",
+    "changedRun": "run:d0e85d761802d96e",
+    "finding": "When “all” changed to “few,” the agent translated the changed quantity and kept the strengthening person unnamed.",
+    "recheck": {
+     "original": "I can do all things through him who strengthens me.",
+     "changed": "I am strong in few things, through him who strengthens me.",
+     "status": "checked",
+     "run": "run:54ab2f77c631b96e"
+    }
+   }
+  }
+ ],
+ "limits": [
+  "Four purposively selected diagnostic verses, two trials per experimental cell and one generator. The specific contrasts were used in designing the improved native checks.",
+  "A whole-verse wording match cannot identify training data or establish copying. The six English witnesses include related editions and are not six independent votes.",
+  "The production source review used record-mode admission. Exact-source, model-proposed graph records were served with review-required status. They were never promoted to signed linguistic judgments.",
+  "The paired native intervention used a small, independently specified source graph in a separate research edition. Other pipeline changes accompanied the ontology. The design does not estimate the contribution of the ontology in isolation.",
+  "The research fixtures, altered source and their English were kept out of the canonical store. A mechanical checked proposal can still be wrong.",
+  "The initial held-wording audit measures contiguous normalized words. It cannot detect shorter matches, paraphrases, all possible English editions or pretraining."
+ ]
+}

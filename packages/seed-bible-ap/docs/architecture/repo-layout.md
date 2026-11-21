@@ -79,7 +79,8 @@ apps/reader-web/
 ├── tsconfig.json                    (keep; add paths)
 ├── .env.faithnet                    VITE_A2A_BASE, VITE_CONNECT_DELEGATE (keep)
 ├── public/                          manifest.webmanifest, icons, robots.txt (new)
-│   └── architecture/information/scripture-ontology-audit/   published agent field audit, evidence and repeatable checks
+│   ├── architecture/information/scripture-ontology-audit/   published agent field audit, evidence and repeatable checks
+│   └── architecture/translation-memory/    Philippians source-dependence study with recorded trials and downloadable evidence
 ├── worker/                          Worker entry when deployed
 │   ├── index.ts                     assets + SSR render + sitemap + /a2a passthrough (prod)
 │   └── ssr.ts                       preact-render-to-string with the injected JSON seed

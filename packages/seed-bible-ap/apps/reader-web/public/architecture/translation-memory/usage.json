@@ -1,0 +1,610 @@
+{
+ "purpose": "Retrospective source concordance for the architecture study. These searches were not inputs to the published Philippians draft.",
+ "newTestament": {
+  "edition": "wlc-ne1904",
+  "source": "Nestle 1904 indexed Greek New Testament",
+  "method": "All matching lexical IDs, contiguous positions within one verse for a phrase. Source Greek only. Grouping across inflections does not establish the sense.",
+  "orderedGreekTokenSHA256": "f7f588dcc8e4dd2be8fde3ea9bfc69ee9ae9ac860865975ac3875afabcd2a438",
+  "positions": 138131,
+  "indexedVerses": 7941,
+  "books": 27,
+  "queries": {
+   "πολίτευμα": {
+    "lemmaIDs": [
+     "G4175"
+    ],
+    "tokensOrPhrases": 1,
+    "occurrences": [
+     {
+      "verse": "Phil.3.20",
+      "positions": [
+       4
+      ],
+      "forms": [
+       "πολίτευμα"
+      ],
+      "parsing": [
+       "N-NNS"
+      ],
+      "greek": "Ἡμῶν γὰρ τὸ πολίτευμα ἐν οὐρανοῖς ὑπάρχει ἐξ οὗ καὶ Σωτῆρα ἀπεκδεχόμεθα Κύριον Ἰησοῦν Χριστόν"
+     }
+    ]
+   },
+   "κέρδος": {
+    "lemmaIDs": [
+     "G2771"
+    ],
+    "tokensOrPhrases": 3,
+    "occurrences": [
+     {
+      "verse": "Phil.1.21",
+      "positions": [
+       9
+      ],
+      "forms": [
+       "κέρδος"
+      ],
+      "parsing": [
+       "N-NNS"
+      ],
+      "greek": "Ἐμοὶ γὰρ τὸ ζῆν Χριστὸς καὶ τὸ ἀποθανεῖν κέρδος"
+     },
+     {
+      "verse": "Phil.3.7",
+      "positions": [
+       5
+      ],
+      "forms": [
+       "κέρδη"
+      ],
+      "parsing": [
+       "N-NNP"
+      ],
+      "greek": "Ἀλλὰ ἅτινα ἦν μοι κέρδη ταῦτα ἥγημαι διὰ τὸν Χριστὸν ζημίαν"
+     },
+     {
+      "verse": "Titus.1.11",
+      "positions": [
+       13
+      ],
+      "forms": [
+       "κέρδους"
+      ],
+      "parsing": [
+       "N-GNS"
+      ],
+      "greek": "οὓς δεῖ ἐπιστομίζειν οἵτινες ὅλους οἴκους ἀνατρέπουσιν διδάσκοντες ἃ μὴ δεῖ αἰσχροῦ κέρδους χάριν"
+     }
+    ]
+   },
+   "χωρὶς γογγυσμῶν": {
+    "lemmaIDs": [
+     "G5565",
+     "G1112"
+    ],
+    "tokensOrPhrases": 1,
+    "occurrences": [
+     {
+      "verse": "Phil.2.14",
+      "positions": [
+       3,
+       4
+      ],
+      "forms": [
+       "χωρὶς",
+       "γογγυσμῶν"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GMP"
+      ],
+      "greek": "Πάντα ποιεῖτε χωρὶς γογγυσμῶν καὶ διαλογισμῶν"
+     }
+    ]
+   },
+   "μετὰ χαρᾶς": {
+    "lemmaIDs": [
+     "G3326",
+     "G5479"
+    ],
+    "tokensOrPhrases": 10,
+    "occurrences": [
+     {
+      "verse": "1Thess.1.6",
+      "positions": [
+       15,
+       16
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "Καὶ ὑμεῖς μιμηταὶ ἡμῶν ἐγενήθητε καὶ τοῦ Κυρίου δεξάμενοι τὸν λόγον ἐν θλίψει πολλῇ μετὰ χαρᾶς Πνεύματος Ἁγίου"
+     },
+     {
+      "verse": "Col.1.11",
+      "positions": [
+       16,
+       17
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "ἐν πάσῃ δυνάμει δυναμούμενοι κατὰ τὸ κράτος τῆς δόξης αὐτοῦ εἰς πᾶσαν ὑπομονὴν καὶ μακροθυμίαν μετὰ χαρᾶς"
+     },
+     {
+      "verse": "Heb.10.34",
+      "positions": [
+       12,
+       13
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "καὶ γὰρ τοῖς δεσμίοις συνεπαθήσατε καὶ τὴν ἁρπαγὴν τῶν ὑπαρχόντων ὑμῶν μετὰ χαρᾶς προσεδέξασθε γινώσκοντες ἔχειν ἑαυτοὺς κρείττονα ὕπαρξιν καὶ μένουσαν"
+     },
+     {
+      "verse": "Heb.13.17",
+      "positions": [
+       18,
+       19
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "Πείθεσθε τοῖς ἡγουμένοις ὑμῶν καὶ ὑπείκετε αὐτοὶ γὰρ ἀγρυπνοῦσιν ὑπὲρ τῶν ψυχῶν ὑμῶν ὡς λόγον ἀποδώσοντες ἵνα μετὰ χαρᾶς τοῦτο ποιῶσιν καὶ μὴ στενάζοντες ἀλυσιτελὲς γὰρ ὑμῖν τοῦτο"
+     },
+     {
+      "verse": "Luke.10.17",
+      "positions": [
+       6,
+       7
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "Ὑπέστρεψαν δὲ οἱ ἑβδομήκοντα δύο μετὰ χαρᾶς λέγοντες Κύριε καὶ τὰ δαιμόνια ὑποτάσσεται ἡμῖν ἐν τῷ ὀνόματί σου"
+     },
+     {
+      "verse": "Luke.24.52",
+      "positions": [
+       8,
+       9
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "καὶ αὐτοὶ προσκυνήσαντες αὐτὸν ὑπέστρεψαν εἰς Ἰερουσαλὴμ μετὰ χαρᾶς μεγάλης"
+     },
+     {
+      "verse": "Luke.8.13",
+      "positions": [
+       9,
+       10
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "Οἱ δὲ ἐπὶ τῆς πέτρας οἳ ὅταν ἀκούσωσιν μετὰ χαρᾶς δέχονται τὸν λόγον καὶ οὗτοι ῥίζαν οὐκ ἔχουσιν οἳ πρὸς καιρὸν πιστεύουσιν καὶ ἐν καιρῷ πειρασμοῦ ἀφίστανται"
+     },
+     {
+      "verse": "Mark.4.16",
+      "positions": [
+       16,
+       17
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "Καὶ οὗτοί εἰσιν ὁμοίως οἱ ἐπὶ τὰ πετρώδη σπειρόμενοι οἳ ὅταν ἀκούσωσιν τὸν λόγον εὐθὺς μετὰ χαρᾶς λαμβάνουσιν αὐτόν"
+     },
+     {
+      "verse": "Matt.13.20",
+      "positions": [
+       15,
+       16
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "Ὁ δὲ ἐπὶ τὰ πετρώδη σπαρείς οὗτός ἐστιν ὁ τὸν λόγον ἀκούων καὶ εὐθὺς μετὰ χαρᾶς λαμβάνων αὐτόν"
+     },
+     {
+      "verse": "Phil.1.4",
+      "positions": [
+       9,
+       10
+      ],
+      "forms": [
+       "μετὰ",
+       "χαρᾶς"
+      ],
+      "parsing": [
+       "Prep",
+       "N-GFS"
+      ],
+      "greek": "πάντοτε ἐν πάσῃ δεήσει μου ὑπὲρ πάντων ὑμῶν μετὰ χαρᾶς τὴν δέησιν ποιούμενος"
+     }
+    ]
+   }
+  }
+ },
+ "ancientWriting": {
+  "corpus": "First1KGreek",
+  "author": "Philo Judaeus",
+  "forms": [
+   "πολίτευμα",
+   "πολιτεύματος",
+   "πολιτεύματι",
+   "πολιτεύματα",
+   "πολιτευμάτων",
+   "πολιτεύμασι",
+   "πολιτεύμασιν"
+  ],
+  "method": "Complete scan of the held Greek editions catalogued under this author in this snapshot. Exact whole-word inflections, ignoring accents and case. Six words of context on either side within the unit. Edition counts can include related texts.",
+  "windowLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "works": [
+   {
+    "id": "tlg0018.tlg001.1st1K-grc1",
+    "title": "De Opificio Mundi",
+    "units": 172,
+    "sha256": "e3ad7ad6e1db97ba554488c1c01026d06324a3c33c756b4872d51e5fb8c06aca",
+    "attribution": "Philo Judaeus. Opera que supersunt, Volume 1. Cohn, Leonard, editor. Berlin: Reimer, 1896.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg001/tlg0018.tlg001.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg002.1st1K-grc1",
+    "title": "Legum Allegoriarum Libri I-III",
+    "units": 469,
+    "sha256": "e6c9b7a191606f6405fa46ee70d9db1ab57406cad57a531171ee22c273ffaa63",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 1. Cohn, Leonard, editor. Berlin: Reimer, 1896.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg002/tlg0018.tlg002.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg003.1st1K-grc1",
+    "title": "De Cherubim",
+    "units": 130,
+    "sha256": "6e88e2dda6bbc1341a3151aff2e15427ecc3685fc40303a42efa730f465d5d5f",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 1. Cohn, Leonard, editor. Berlin: Reimer, 1896.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg003/tlg0018.tlg003.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg004.1st1K-grc1",
+    "title": "De Sacrificiis Abelis Et Caini",
+    "units": 139,
+    "sha256": "61d01a188f3470a9d2b4f88a3a1394490f8701205ccf440423fbb84870c439d0",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 1. Cohn, Leonard, editor. Berlin: Reimer, 1896.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg004/tlg0018.tlg004.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg005.1st1K-grc1",
+    "title": "Quod Deterius Potiori Insidiari Soleat",
+    "units": 178,
+    "sha256": "46ebb9890406f78027cd77572b01da5b10bd3022217111edb90783dfa0e2b900",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 1. Cohn, Leonard, editor. Berlin: Reimer, 1896.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg005/tlg0018.tlg005.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg006.1st1K-grc1",
+    "title": "De Posteritate Caini",
+    "units": 185,
+    "sha256": "9f33496a299238bb5e05a261f635a8ebec3183b814e73868c0b473dffe40a7b6",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg006/tlg0018.tlg006.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg007.1st1K-grc1",
+    "title": "De Gigantibus",
+    "units": 67,
+    "sha256": "8655da61a1c77f3bea7c645f481285988eb596b4e2e970245398c6878b88b95c",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg007/tlg0018.tlg007.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg008.1st1K-grc1",
+    "title": "Quod Deus Sit Immutabilis",
+    "units": 183,
+    "sha256": "b6363d6f5b590d39e058f5cb2c7226a48fa372f3f793e81dfd5fed59b3231356",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg008/tlg0018.tlg008.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg009.1st1K-grc1",
+    "title": "De Agricultura",
+    "units": 181,
+    "sha256": "a7887cd97c348c5e67dec869a403bf1285a3e385ab29443da1a9799b7c2153be",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg009/tlg0018.tlg009.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg010.1st1K-grc1",
+    "title": "De Plantatione",
+    "units": 177,
+    "sha256": "e9a3d845fe50472c3f284a42007cf979c4ad50cf7aebe30ff479632eee376f57",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg010/tlg0018.tlg010.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg011.1st1K-grc1",
+    "title": "De Ebrietate",
+    "units": 224,
+    "sha256": "5be287da0840b15263bfbc5bc9d385ee683495a43931422d98de970fc1928f09",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg011/tlg0018.tlg011.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg012.1st1K-grc1",
+    "title": "De Sobrietate",
+    "units": 69,
+    "sha256": "4c87484d1a928366afb333a68ffaa51b4a5f524d99831c72fb983a2d0df8d015",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg012/tlg0018.tlg012.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg013.1st1K-grc1",
+    "title": "De Confusione Linguarum",
+    "units": 198,
+    "sha256": "5d154d9454f91e0cf8698f78cb5a8060ad0111821910e84d331cacdb74e7a891",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg013/tlg0018.tlg013.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg014.1st1K-grc1",
+    "title": "De Migratione Abrahami",
+    "units": 225,
+    "sha256": "fc59601c2b40d6d05f0dd6eca321863bea2a50ce818741e24728d6ce2f9a35ff",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 2. Wendland, Paul, editor. Berlin: Reimer, 1897.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg014/tlg0018.tlg014.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg015.1st1K-grc1",
+    "title": "Quis Rerum Divinarum Heres Sit",
+    "units": 316,
+    "sha256": "469b49941160a6f75353fc7005e517e70b7afc8d0296199151229003d695a09e",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 3. Wendland, Paul, editor. Berlin: Reimer, 1898.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg015/tlg0018.tlg015.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg016.1st1K-grc1",
+    "title": "De Congressu Eruditionis Gratia",
+    "units": 180,
+    "sha256": "134650093ded46ba79e5c438ddf5fd160ddab352fa77ca224f3de12c96ce2766",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 3. Wendland, Paul, editor. Berlin: Reimer, 1898.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg016/tlg0018.tlg016.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg017.1st1K-grc1",
+    "title": "De Fuga Et Inventione",
+    "units": 213,
+    "sha256": "a41e1c0c22546ce4990e7f8ee1468b42b3ece7f09b837e8c288f5eeda4d34712",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 3. Wendland, Paul, editor. Berlin: Reimer, 1898.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg017/tlg0018.tlg017.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg018.1st1K-grc1",
+    "title": "De Mutatione Nominum",
+    "units": 270,
+    "sha256": "b915e188d6c4d8a26c9b4c712288ab0d9b10c91df3d4e28a9fea122a219bc11a",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 3. Wendland, Paul, editor. Berlin: Reimer, 1898.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg018/tlg0018.tlg018.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg019.1st1K-grc1",
+    "title": "De Somniis (lib. i-ii)",
+    "units": 558,
+    "sha256": "2c9cdc3cb06c12ccd7000ed8a903be5a123554c4fb6c3d9e77b309f25511fcdf",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 3. Wendland, Paul, editor. Berlin: Reimer, 1898.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg019/tlg0018.tlg019.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg020.1st1K-grc1",
+    "title": "De Abrahamo",
+    "units": 276,
+    "sha256": "c39f2e76137086782a43beabd904395d0c6f7f400a546c8beeab976384023413",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 4. Cohn, Leonard, editor. Berlin: Reimer, 1902.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg020/tlg0018.tlg020.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg021.1st1K-grc1",
+    "title": "De Josepho",
+    "units": 270,
+    "sha256": "bf95c4152143379c74101affcfedd4f5519be3d6f772973aba5a28fdf7a804c2",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 4. Cohn, Leonard, editor. Berlin: Reimer, 1902.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg021/tlg0018.tlg021.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg022.1st1K-grc1",
+    "title": "De Vita Mosis (Lib. I-II)",
+    "units": 626,
+    "sha256": "a258c005ab92fbfa55a56fb203f3ffc4306cd592665b49ec91c166080f522eb4",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 4. Cohn, Leonard, editor. Berlin: Reimer, 1902.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg022/tlg0018.tlg022.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg023.1st1K-grc1",
+    "title": "De Decalogo",
+    "units": 178,
+    "sha256": "d56d90366c1ee9f42716741f1d99dcf90f6301991b90740b8a6b775156567fc1",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 4. Cohn, Leonard, editor.Berlin: Reimer, 1902.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg023/tlg0018.tlg023.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg024.1st1K-grc1",
+    "title": "De Specialibus Legibus (lib. i‑iv)",
+    "units": 1054,
+    "sha256": "ac26f183a098c443329b0019f1dbbb6e23d74cafe4bc902281e3e28e8a2492ee",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 5. Cohn, Leonard, editor. Berlin: Reimer, 1906.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg024/tlg0018.tlg024.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg025.1st1K-grc1",
+    "title": "De Virtutibus",
+    "units": 227,
+    "sha256": "c7f90353b6817423ddda3e19ad7d2220430cd24449e5dfe788adabf514ddb358",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 5. Cohn, Leonard, editor. Berlin: Reimer, 1906.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg025/tlg0018.tlg025.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg026.1st1K-grc1",
+    "title": "De Praemiis Et Poenis Et De Exsecrationibus",
+    "units": 172,
+    "sha256": "6a7be84c5505f2a3f3d5a1522a770999d6e111c02e3d9a81a3cfdb4ee2676f79",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 5. Cohn, Leonard, editor. Berlin: Reimer, 1906.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg026/tlg0018.tlg026.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg027.1st1K-grc1",
+    "title": "Quod Omnis Probus Liber Sit",
+    "units": 160,
+    "sha256": "340571b1f119ec74987eb4b6b408f4b10d4022825e727e7c1b23a6be8ebe0b9a",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 6. Cohn, Leonard; Reiter, Siegfried, editors. Berlin: Reimer, 1915.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg027/tlg0018.tlg027.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg028.1st1K-grc1",
+    "title": "De Vita Contemplativa",
+    "units": 90,
+    "sha256": "7e6fef689912f6eedd70bc67b79cb727a8c7ab17774fc7939cedc8968fb9a79a",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 6. Cohn, Leonard; Reiter, Siegfried, editors. Berlin: Reimer, 1915.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg028/tlg0018.tlg028.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg029.1st1K-grc1",
+    "title": "De Aeternitate Mundi",
+    "units": 150,
+    "sha256": "9e71fc989c0851a52bcefdf03b4f77705de35513a49d2cbae04ce2a784e004de",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 6. Cohn, Leonard; Reiter, Siegfried, editors. Berlin: Reimer, 1915.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg029/tlg0018.tlg029.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg030.1st1K-grc1",
+    "title": "In Flaccum",
+    "units": 191,
+    "sha256": "3552e05fbdb6c31204e18b2562fe589763c8e789e3f6f2054c1d05096020ea0f",
+    "attribution": "Philo Judaeus. Opera quae supersunt, Volume 6. Cohn, Leonard; Reiter, Siegfried, editors. Berlin: Reimer, 1915.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg030/tlg0018.tlg030.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "id": "tlg0018.tlg031.1st1K-grc1",
+    "title": "Legatio Ad Gaium",
+    "units": 373,
+    "sha256": "da1f6a2d2143c7cc98ec1aa28bc01088c6efb6aa7879e9e059eb75e3f74643e0",
+    "attribution": "Philo Judaeus. pera quae supersunt, Volume 6. Cohn, Leonard; Reiter, Siegfried, editors. Berlin: Reimer, 1915.",
+    "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg031/tlg0018.tlg031.1st1K-grc1.xml",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "units": 7901,
+  "hits": [
+   {
+    "work": "tlg0018.tlg001.1st1K-grc1",
+    "locator": "143",
+    "wordPositionInUnit": 76,
+    "form": "πολιτεύματι",
+    "window": "λαχόντες καὶ τῷ μεγίστῳ καὶ τελειοτάτῳ πολιτεύματι ἐγγραφέντες"
+   },
+   {
+    "work": "tlg0018.tlg009.1st1K-grc1",
+    "locator": "81",
+    "wordPositionInUnit": 30,
+    "form": "πολιτεύματι",
+    "window": "ἀλήθειαν ἄρισται τῷ τῆς ἀρετῆς ἐγγεγραμμέναι πολιτεύματι Μαριὰμ ἀφηγουμένης αὐταῖς"
+   },
+   {
+    "work": "tlg0018.tlg013.1st1K-grc1",
+    "locator": "109",
+    "wordPositionInUnit": 9,
+    "form": "πολιτεύματι",
+    "window": "οἱ μὲν ἀστεῖοι τῷ τῆς προτέρας πολιτεύματι τῶν δὲ φαύλων ἡ πληθὺς τὴν"
+   },
+   {
+    "work": "tlg0018.tlg021.1st1K-grc1",
+    "locator": "69",
+    "wordPositionInUnit": 25,
+    "form": "πολιτεύματι",
+    "window": "τῆς ἐν τῷ μεγίστῳ καὶ ἀρίστῳ πολιτεύματι τοῦδε τοῦ κόσμου"
+   },
+   {
+    "work": "tlg0018.tlg024.1st1K-grc1",
+    "locator": "2.45",
+    "wordPositionInUnit": 87,
+    "form": "πολίτευμα",
+    "window": "ἀρετῆς ἐγγραφούσης ἣ πεπίστευται τὸ κοινὸν πολίτευμα πρυτανεύειν"
+   }
+  ]
+ }
+}
