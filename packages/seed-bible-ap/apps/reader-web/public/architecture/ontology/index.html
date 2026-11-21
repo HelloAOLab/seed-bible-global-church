@@ -48,6 +48,7 @@
         <a href="#nt-coverage">Release coverage</a>
         <a href="#ask-and-translation">Ask and translation</a>
         <a href="#check-the-record">Verify the evidence</a>
+        <a href="#analyst-packet">Offline analyst guide</a>
         <a href="#stack">The stack</a>
         <a href="#prov">PROV-O</a>
         <a href="#pplan">P-Plan</a>
@@ -228,6 +229,10 @@
 
       <section class="scripture-study" aria-labelledby="check-the-record">
         <h2 id="check-the-record">Check the evidence yourself</h2>
+        <p id="analyst-packet"><a href="seed-ontology-analyst-guide.pdf" download>Download the offline ontology guide for Ask and translation (PDF)</a>.
+          It includes the full article, the classes and relationships, and worked cases for an Ask harness review.
+          The <a href="seed-ontology-analyst-files.zip" download>accompanying schemas, RDF, proposed query plan and verification scripts (ZIP)</a>
+          are also attached inside the PDF.</p>
         <p><a href="evidence/2026-11-21/phil4-5-review.zip" download>Download the Philippians 4:5 review pack</a>.
           It contains the Greek words, both alternatives, the actual reviewer input and assessment, the compact RDF
           excerpt, compiled Ask documents and the historical English. Unzip it and run <code>python3 verify.py</code>
@@ -770,9 +775,9 @@
           Scripture holds the 66 books and the witnesses that carry their text.
           Every other writing the Bible is read with (the Apocrypha, the Dead
           Sea Scroll compositions, Josephus, the Fathers, rabbinic works) is a
-          separate <strong>writings</strong> domain. Both build on one shared
-          vocabulary for texts, and neither imports the other. How the books are
-          divided, and why:
+          separate <strong>writings</strong> domain. The graphs identify which corpus supplies each record.
+          The Writings 1.6.0 schema declares imports of Textual Sources, Scripture and Doctrine.
+          The collection follows the project's working canon.
           <a href="/architecture/ontology/domains/"
             >Scripture and the writings →</a
           >
