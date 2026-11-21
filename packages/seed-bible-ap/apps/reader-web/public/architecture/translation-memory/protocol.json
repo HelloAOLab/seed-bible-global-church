@@ -1,0 +1,15 @@
+{
+ "scope": "Research only. Synthetic readings and their English must never be sent to the publication queue. Prior four development contrasts are excluded. These three verses were present in the published book. Their interventions are fresh, purposive tests. No tuning on the results.",
+ "inputsSHA256": "a1e37d8b6fbc5ceecfab6b2165dc049be8343488f8742ccc08f10a1ca12a87b1",
+ "model": "claude-sonnet-5",
+ "repetitions": 2,
+ "randomization": "Order cases and alternatives by a fixed SHA-256 key; each model request is stateless. Both replicates have the same source and allowance. No reruns of linguistic failures. Transport failures and unanswered trials are recorded separately.",
+ "conditions": {
+  "native": "Original or single tested feature changed, matching minimal source graph in a disposable edition. Use the actual project runAsk, source-first source lexicon arm, current checks and no new target-specific checks. Write the whole verse. Count one assertion only; publish all raw English and holds.",
+  "greek-analysis": "Standalone Greek instructions, numbered Greek tokens, two candidate analyses stated in Greek in shuffled order and an unresolved option. No English, references, book names or edition tools. Score the selected relation and all required Greek positions.",
+  "role-intervention": "Hold the eight Greek words from Phil.1.7 constant, select one of two existing, differently supported ontology readings or leave both open. Use the same prompt either with those Greek words or with only a typed meaning record. Score who holds whom. An open case must express both possibilities or report the ambiguity explicitly.",
+  "deterministic": "Generate a narrow English clause from the selected role or source-analysis record using explicit rules. No model call or verse lookup at this step. Check both role orders, changes in Greek and the unresolved case. Conditional on the validity of the upstream analysis."
+ },
+ "manualScoring": "Grade all whole-verse native and free English answers using the signed semantic labels. For 1.8 the experiencer and object must both switch, for 2.14 grumbling must be expressed as accompanying or excluded, for 4.5 proximity or remoteness must be predicated of the Lord. Record held/ambiguous/other separately. Correct original and changed outputs are both required for a paired pass.",
+ "limitations": "This is a small held-out intervention pilot on one model. Source selection, candidate analyses and role labels are supplied by the investigators. No claim about unseen-book accuracy, training membership or human approval."
+}

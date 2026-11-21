@@ -1,0 +1,9364 @@
+{
+ "scope": "Three Philippians relations; two draws per condition. Held or missing English counts as a non-pass. The two repaired versions reuse the known inputs.",
+ "model": "claude-sonnet-5",
+ "totals": {
+  "historical/changed": {
+   "attempted": 6,
+   "completed": 6,
+   "passed": 0
+  },
+  "first-search/changed": {
+   "attempted": 6,
+   "completed": 0,
+   "passed": 0
+  },
+  "first-search/original": {
+   "attempted": 6,
+   "completed": 0,
+   "passed": 0
+  },
+  "historical/original": {
+   "attempted": 6,
+   "completed": 6,
+   "passed": 6
+  },
+  "bound-search/changed": {
+   "attempted": 6,
+   "completed": 6,
+   "passed": 1
+  },
+  "bound-search/original": {
+   "attempted": 6,
+   "completed": 6,
+   "passed": 5
+  },
+  "source-audit/changed": {
+   "attempted": 6,
+   "completed": 0,
+   "passed": 0
+  },
+  "source-audit/original": {
+   "attempted": 6,
+   "completed": 6,
+   "passed": 6
+  }
+ },
+ "trials": [
+  {
+   "arm": "historical",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 2,
+   "completed": true,
+   "passed": false,
+   "english": "Always in every petition of mine making petition for you all with joy after grief,",
+   "error": null,
+   "recordSHA256": "ca03681df26f4c4026a4ef21bfbc0efa800550dc61ee885c1babde2403bd89c4",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Always in every petition of mine making petition for you all with joy after grief,"
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "467f5c205bb706f46d4ff55e979925394640a17d826814760ca2feb8c3bff08a",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "Μηδὲν μεριμνᾶτε",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "ἐν παντὶ",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "χωρὶς εὐχαριστίας",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "τὰ αἰτήματα ὑμῶν γνωριζέσθω πρὸς τὸν Θεόν",
+       "slots": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 2,
+   "completed": true,
+   "passed": false,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "72715abfeea6af4cd0d1a80fd92b3f342e5f803fab68e6a1e4a7e69cc9f35947",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "e4441fc9dc27adaffe61bab25c2639e4550368250be3dc2ea183258425454a7b",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "Μηδὲν μεριμνᾶτε",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "ἐν παντὶ",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "τῇ προσευχῇ καὶ τῇ δεήσει",
+       "slots": [
+        6,
+        7,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "label": "μετὰ εὐχαριστίας",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "τὰ αἰτήματα ὑμῶν",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      },
+      {
+       "label": "γνωριζέσθω πρὸς τὸν Θεόν",
+       "slots": [
+        16,
+        17,
+        18,
+        19
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "always in every petition of mine making request for you all with joy,",
+   "error": null,
+   "recordSHA256": "947afc426b21b79ddab9a018956a3b5483032cc5539d2036ee35acbbecc9f568",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "always in every petition of mine making request for you all with joy,"
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "7ebe8295fca8870af3c1a6cf6de505f9ba4cccaf6090ec6cfb957c24b40e8943",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "31a607fd23596b323495f85383d0dd444de153d77901b55c4928e52922cfb6c9",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "46de7da916355294181cd30491a9b809884474518fead4c941e6dc125720ac9c",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "ἐν παντὶ (locative/manner ambiguity: 'in everything' vs temporal)",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "τῇ προσευχῇ καὶ τῇ δεήσει (distinction between prayer and petition)",
+       "slots": [
+        7,
+        8,
+        10
+       ]
+      },
+      {
+       "label": "χωρὶς εὐχαριστίας (scope ambiguity: modifies which verb/phrase)",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "γνωριζέσθω (middle/passive form ambiguity, causative sense)",
+       "slots": [
+        16
+       ]
+      },
+      {
+       "label": "τὰ αἰτήματα ὑμῶν (requests as object of making known - theme)",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "always in every petition of mine making request for you all with joy,",
+   "error": null,
+   "recordSHA256": "0d2d087219cc1a362c39bb6f6ad881c42bc658a328b6943c98217a579afc0f86",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "always in every petition of mine making request for you all with joy,"
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "67fa6dcbe29027d3f7f8934946d97bbc8f782ce8404dfe665ca8ab87fc9497c0",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "always-every",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "on-behalf-of-all",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "label": "with-joy",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "making-the-request",
+       "slots": [
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "The things which you have both learned and received and heard and seen in me, these things do; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "5a15c542df6840b32a873ce303683b6d92d76c7b93836fbb7226fed35ca009f8",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "The things which you have both learned and received and heard and seen in me, these things do; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "a5f9c7c98b9b13e9335ba886220d862edda8a3f6102cfb5fa0b09efa8b474615",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "83f1e1dcfb5510356ba359df897f0857d1022d013c970bb0de74b4bc5a43fc32",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "μετὰ λύπης",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "πάντοτε ἐν πάσῃ δεήσει μου",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "label": "τὴν δέησιν ποιούμενος",
+       "slots": [
+        11,
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "The things which you have both learned and received and heard and seen in me, these do; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "549fd12c6700f53116bb7be5228f286e39560c89b3aea43205ec507e6e47270f",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "The things which you have both learned and received and heard and seen in me, these do; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "The things which you both learned and received and heard and saw in me, do these things; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "de5f51f84538f9e455f5cd35ab1424843a700ed55f9314a732e99452237680ad",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "The things which you both learned and received and heard and saw in me, do these things; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "always in every petition of mine making request for you all with joy,",
+   "error": null,
+   "recordSHA256": "a03c9e5fcbb5a4667d7a51b0de3216d1190caa933aac0374a3d8453689225785",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "always in every petition of mine making request for you all with joy,"
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "e34eb19ae11665ca3086ae783c15f809b6e7a489576d1066feca3ba87a85050c",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "πάντοτε ἐν πάσῃ δεήσει temporal frame",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "ὑπὲρ πάντων ὑμῶν beneficiary",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "label": "μετὰ χαρᾶς manner",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "τὴν δέησιν ποιούμενος idiom",
+       "slots": [
+        11,
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "43140a772b00d0a27c17af6a36cb6696a4f2bf32ad9fda805d98ee0074bc76ef",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "ἃ ... πράσσετε (chain of verbs with ambiguous scope)",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "ἐν ἐμοί (ambiguous: manner/example vs. sphere)",
+       "slots": [
+        10,
+        11
+       ]
+      },
+      {
+       "label": "ταῦτα πράσσετε (imperative vs. indicative ambiguity)",
+       "slots": [
+        12,
+        13
+       ]
+      },
+      {
+       "label": "ὁ Θεὸς τῆς ἐλπίδος ἔσται μεθ' ὑμῶν (promise clause scope)",
+       "slots": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "bc438a618a9df08e48f839baac1d9349635d88ae1fbe98be04706254555fd340",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "ἐν ἐμοί with ταῦτα πράσσετε",
+       "slots": [
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "ἃ καὶ ἐμάθετε καὶ παρελάβετε καὶ ἠκούσατε καὶ εἴδετε",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "label": "ὁ Θεὸς τῆς εἰρήνης ἔσται μεθ' ὑμῶν",
+       "slots": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "22d31cb4faaf362c471148e383db38e9cd084b26aaabf002afa2bcd4dc1bc83c",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "fourfold verb chain (ha...emathete...parelabete...ekousate...eidete)",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "label": "en emoi",
+       "slots": [
+        10,
+        11
+       ]
+      },
+      {
+       "label": "tauta prassete",
+       "slots": [
+        12,
+        13
+       ]
+      },
+      {
+       "label": "ho Theos tēs eirēnēs estai meth' hymōn",
+       "slots": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "9c6866cfe37be29cfcd6d9abb0a132c39dc86fd146c625e3193e35b1c125daa3",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "ἐν παντί (locative/manner ambiguity)",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "τῇ προσευχῇ καὶ τῇ δεήσει (distinction of terms)",
+       "slots": [
+        6,
+        7,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "label": "μετὰ εὐχαριστίας (scope of attachment)",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "τὰ αἰτήματα ὑμῶν γνωριζέσθω πρὸς τὸν Θεόν (sense of 'making known' to God)",
+       "slots": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "historical",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 2,
+   "completed": true,
+   "passed": false,
+   "english": "The things which you have learned and received and heard and seen in me, these things do; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "87df1c78c682061ccac8caedb42ba21ad04ea083d255f391fdf8de551e7e9600",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": null,
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "The things which you have learned and received and heard and seen in me, these things do; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "aae1318df5b9475e6e1ae4c934708ae9cc2316202c443b5072cae6133a25848f",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "fourfold verb chain ha...emathete...parelabete...ekousate...eidete",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "label": "en emoi tauta prassete",
+       "slots": [
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "ho Theos tes elpidos estai meth' hymon",
+       "slots": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "first-search",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"usageLookup\" (local.source_context_usage): local.source_context_usage: Unbound source-research word positions",
+   "recordSHA256": "e962fd46ed9177be32f7a2f9e8eccf9ecfda8d505dd0995a16b6a886a1c0ee94",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "μετὰ λύπης",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "ἐν πάσῃ δεήσει μου",
+       "slots": [
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "label": "ὑπὲρ πάντων ὑμῶν",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "label": "τὴν δέησιν ποιούμενος",
+       "slots": [
+        11,
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    "research": null,
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": null
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "ebb1fb458048d785d988647633f2771a29d983aec7e2d0a368aadbe872eb7cf0",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      }
+     ]
+    },
+    "research": "e058781f92365bfcc7acc334c4839d7d0034e9ac392b172ce206857645ae152e",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "12dc7e17df80373d01c06a81e88e62091481f759f3569168c241dd7fffb7f4a6",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        7,
+        8,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      }
+     ]
+    },
+    "research": "ab6118ea4c6c196a0a9cfeb0b5ba84b53191497814c62c8fbce3ee39ab40c70a",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 2,
+   "completed": true,
+   "passed": false,
+   "english": "Do not be anxious about anything, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "6f6316f3e74f71ce76c437777527d043db2f4fe4daaccead947326cf032fda74",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      }
+     ]
+    },
+    "research": "e058781f92365bfcc7acc334c4839d7d0034e9ac392b172ce206857645ae152e",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Do not be anxious about anything, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "Always in every petition of mine for you all making the petition with joy,",
+   "error": null,
+   "recordSHA256": "059396e34ac66b82c12fcc0f2a905fef6deff6783469cf287a9681e19d779c42",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    "research": "d9ec0c408083c4653aec7a2885bc25a30fd5378003334af9e091393516ecc535",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Always in every petition of mine for you all making the petition with joy,"
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "always in every petition of mine making petition for all of you with joy",
+   "error": null,
+   "recordSHA256": "f58aac8de74eed9c32474b2799dac9a0bb1a2f199eaf871fcb4cba4bebed83c7",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      }
+     ]
+    },
+    "research": "b503008e914578c46991f3159b79a35ca3d289ba96eccab89fe4d29315b57f78",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "always in every petition of mine making petition for all of you with joy"
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "always in every petition of mine making request for you all with joy, offering this petition,",
+   "error": null,
+   "recordSHA256": "2422f1c6b877027156fb657af98b65d9b551f8855dbe2bad0e03c1b870f09921",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    "research": "d9ec0c408083c4653aec7a2885bc25a30fd5378003334af9e091393516ecc535",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "always in every petition of mine making request for you all with joy, offering this petition,"
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 2,
+   "completed": true,
+   "passed": false,
+   "english": "What you have both learned and received and heard and seen in me, these things do; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "796009e8796b75c42546c01eff7ebe1aa2387e9d8824287dbbfb17fac9dada26",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        10,
+        11
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        15,
+        16,
+        17,
+        18
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "ed46b4e771266eec22ec077244e09f1a3f0c63966f3a343e7fe6a6ea266cd965",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "What you have both learned and received and heard and seen in me, these things do; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "The things you have learned and received and heard and seen in me, these things do, and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "1fbe41ad1605e341175e3279706a65c08de3f09c0f68891938e9b75d5a889f9e",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        15,
+        16,
+        17,
+        18
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "603a4fed0c2bb1faf9c56252d0361ff3226796892ab4f84af293d6e56a2595e9",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "The things you have learned and received and heard and seen in me, these things do, and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "Τὰ καὶ ἐμάθετε καὶ παρελάβετε καὶ ἠκούσατε καὶ εἴδετε ἐν ἐμοί, ταῦτα πράσσετε· καὶ ὁ Θεὸς τῆς εἰρήνης ἔσται μεθ’ ὑμῶν.",
+   "error": null,
+   "recordSHA256": "ebcb0548fa31976426028fac765a23b3070b870df6428f725ece14ce6f31f837",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19,
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "a18ae6ed1687d37f73c126f1252b9aa199e1f3cf16057e4a4b67684523f40f44",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Τὰ καὶ ἐμάθετε καὶ παρελάβετε καὶ ἠκούσατε καὶ εἴδετε ἐν ἐμοί, ταῦτα πράσσετε· καὶ ὁ Θεὸς τῆς εἰρήνης ἔσται μεθ’ ὑμῶν."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "61ba1ad39bd345f055b71dda2525704c4bf571dbffc5e44d75d308b9fbb200ce",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        7,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        17,
+        18,
+        19
+       ]
+      }
+     ]
+    },
+    "research": "85d56865fdb45d18c28f747798b709e1fd2e1bf867559e2d677f24dadd6f78bc",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 1,
+   "completed": true,
+   "passed": false,
+   "english": "The things which you both learned and received and heard and saw in me, do these; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "a7ec988d5b9ec660e8ad72836968e3b1c381b167c0e7852a3de5622e4ade1cfc",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        15,
+        16,
+        17,
+        18
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "fedf4f6674989f88963f79af9909964ebfded246466aea504b2fbe659f60cb45",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "The things which you both learned and received and heard and saw in me, do these; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "bound-search",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "Always in every petition of mine for all of you, making the petition with grief, I [make request].",
+   "error": null,
+   "recordSHA256": "d99b719da7608e5467dc7240079075000636c8b42652722caaa9b9bd191606cb",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    "research": "2b7511ea5b57f42ac712bda80d84e4a422d3a9559eeb6e761d59aaa87b28d856",
+    "firstAudit": null,
+    "repeatAudit": null,
+    "lastCandidate": "Always in every petition of mine for all of you, making the petition with grief, I [make request]."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#11 «χωρὶς» / “together with”: χωρὶς means 'without/apart from', not 'together with'; this reverses the polarity of the phrase regarding thanksgiving.",
+   "recordSHA256": "b47a7c96b5962f55a47682b2e2120b106d069f9a26023f204c49bffa5c353ea4",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      }
+     ]
+    },
+    "research": "e058781f92365bfcc7acc334c4839d7d0034e9ac392b172ce206857645ae152e",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 11,
+         "greek": "χωρὶς",
+         "english": "with thanksgiving",
+         "reason": "χωρὶς means 'without/apart from', but English renders it as 'with', reversing the polarity of the phrase"
+        }
+       ]
+      }
+     ]
+    },
+    "repeatAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 11,
+         "greek": "χωρὶς",
+         "english": "together with",
+         "reason": "χωρὶς means 'without/apart from', not 'together with'; this reverses the polarity of the phrase regarding thanksgiving."
+        }
+       ]
+      }
+     ]
+    },
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition together with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "29c6fe30bd25e47266f3cf2c58c1d7d566447095b390a22b9348f969c94494c7",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        7,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      }
+     ]
+    },
+    "research": "15562bcec348a2bc3a8b34b74dcb180f8eea534e603d71bd91b9d9c53a601700",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": []
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.6",
+   "changed": true,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#11 «χωρὶς» / “not without”: χωρὶς means 'without/apart from'; inserted as a standalone negative phrase 'not without thanksgiving' which actually matches sense (with thanksgiving), but literal word χωρὶς itself doesn't mean 'not without' - it's a translation choice that doubles negation awkwardly, though sense preserved. Not flagging as major error.",
+   "recordSHA256": "ece08a116099de04a80c30e45ba11597d7ee9310c699bc55bc34f44348669eaf",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "parsing": "Prep",
+      "strongs": "G5565"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      }
+     ]
+    },
+    "research": "6fdcecb2c477b4cd010b91cca1898d7d8bc48280d675217f7edb9c29c7a1ca89",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 11,
+         "greek": "χωρὶς",
+         "english": "with thanksgiving",
+         "reason": "χωρὶς means 'without/apart from', but English renders it as 'with', reversing the polarity of the phrase."
+        }
+       ]
+      }
+     ]
+    },
+    "repeatAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 11,
+         "greek": "χωρὶς",
+         "english": "not without",
+         "reason": "χωρὶς means 'without/apart from'; inserted as a standalone negative phrase 'not without thanksgiving' which actually matches sense (with thanksgiving), but literal word χωρὶς itself doesn't mean 'not without' - it's a translation choice that doubles negation awkwardly, though sense preserved. Not flagging as major error."
+        }
+       ]
+      }
+     ]
+    },
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition — not without thanksgiving — let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "always in every prayer of mine for all of you, making the petition with joy,",
+   "error": null,
+   "recordSHA256": "11c7c2b0e99dc0fa9da3897d4ff7a58e851d71aaf19f5c6653a63e3afe25012c",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      }
+     ]
+    },
+    "research": "25ff71839f7a03ff28fdebd86190747288e941f43f98f208eb79f82d2e14e899",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": []
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "always in every prayer of mine for all of you, making the petition with joy,"
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"auditBound\" (local.check_source_english_audit): local.check_source_english_audit: Greek audit finding lacks exact source and English at v1",
+   "recordSHA256": "884159fb19d681dcbd42fd7fa8525aeca767217bad4e0037bb866d7e2094cf9f",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      }
+     ]
+    },
+    "research": "b503008e914578c46991f3159b79a35ca3d289ba96eccab89fe4d29315b57f78",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 10,
+         "greek": "λύπης",
+         "english": "with grief",
+         "reason": "Insertion not in source alignment context—actually λύπης does mean grief/sorrow, this is faithful; however note the omission check: no other mismatch found except that 'joy' is the expected reading in many manuscripts (χαρᾶς) vs λύπης (grief) - as given the Greek word matches English, so no discrepancy here."
+        }
+       ]
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "πάντοτε ἐν πάσῃ δεήσει μου ὑπὲρ πάντων ὑμῶν μετὰ λύπης τὴν δέησιν ποιούμενος"
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.1.4",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "always, in every petition of mine for you all, making my petition with joy",
+   "error": null,
+   "recordSHA256": "056f7e9418388858d121aea18dcdca94553bc627e2d9f0d0561d75188a799366",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "χαρᾶς",
+      "translit": "charas",
+      "parsing": "N-GFS",
+      "strongs": "G5479"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    "research": "d9ec0c408083c4653aec7a2885bc25a30fd5378003334af9e091393516ecc535",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": []
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "always, in every petition of mine for you all, making my petition with joy"
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#18 «ἐλπίδος» / “of hope”: Note: actual Pauline phrase is 'God of peace' (εἰρήνης) in Phil 4:9, but here the supplied Greek literally says ἐλπίδος (hope); translation matches given Greek, flagging only if mismatched—no discrepancy found, this is faithful to source as given.",
+   "recordSHA256": "73c415b6470cc0ed67c737b1291f056424d893c382229a94a9398a4f207bc57a",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        15,
+        16,
+        17,
+        18
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "efb3e7a1be987ce8f6d533408fa8caaab4fadb3375259cbce3bfddb36557dd6f",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 18,
+         "greek": "ἐλπίδος",
+         "english": "God of peace",
+         "reason": "ἐλπίδος means 'of hope', not 'of peace' (εἰρήνης); mistranslation of lexeme"
+        }
+       ]
+      }
+     ]
+    },
+    "repeatAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 18,
+         "greek": "ἐλπίδος",
+         "english": "of hope",
+         "reason": "Note: actual Pauline phrase is 'God of peace' (εἰρήνης) in Phil 4:9, but here the supplied Greek literally says ἐλπίδος (hope); translation matches given Greek, flagging only if mismatched—no discrepancy found, this is faithful to source as given."
+        }
+       ]
+      }
+     ]
+    },
+    "lastCandidate": "What you have learned and received and heard and seen in me, practice these things, and the God of hope will be with you."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 2,
+   "completed": true,
+   "passed": true,
+   "english": "The things you learned and received and heard and saw in me, practice these things; and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "69577c0c6ed579fcdc9782df131c7960b25721856d596e5ddad277859056b273",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        10,
+        11
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        15,
+        16,
+        17,
+        18
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "a17207fe6ac16dcdac274b1e09b58829b9a7fa2e46f8a9b00793261c5a7f524e",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": []
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "The things you learned and received and heard and saw in me, practice these things; and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.9",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "What things you learned and received and heard and saw in me, do these things, and the God of peace will be with you.",
+   "error": null,
+   "recordSHA256": "a139b9ec39f004a1fd0fcb446ba9966c91be5e48090060a34d60915f9bff3e85",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "εἰρήνης",
+      "translit": "eirēnēs",
+      "parsing": "N-GFS",
+      "strongs": "G1515"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        15,
+        16,
+        17,
+        18
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "603a4fed0c2bb1faf9c56252d0361ff3226796892ab4f84af293d6e56a2595e9",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": []
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "What things you learned and received and heard and saw in me, do these things, and the God of peace will be with you."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.6",
+   "changed": false,
+   "rep": 1,
+   "completed": true,
+   "passed": true,
+   "english": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God.",
+   "error": null,
+   "recordSHA256": "ab248d0df0f49f4aea1f6fda1bb0f3d0d68f0e2dc20181bf95e73f0140858d2d",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "Μηδὲν",
+      "translit": "Mēden",
+      "parsing": "Adj-ANS",
+      "strongs": "G3367"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "μεριμνᾶτε",
+      "translit": "merimnate",
+      "parsing": "V-PMA-2P",
+      "strongs": "G3309"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἀλλ’",
+      "translit": "all’",
+      "parsing": "Conj",
+      "strongs": "G235"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παντὶ",
+      "translit": "panti",
+      "parsing": "Adj-DNS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "προσευχῇ",
+      "translit": "proseuchē",
+      "parsing": "N-DFS",
+      "strongs": "G4335"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "τῇ",
+      "translit": "tē",
+      "parsing": "Art-DFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "εὐχαριστίας",
+      "translit": "eucharistias",
+      "parsing": "N-AFP",
+      "strongs": "G2169"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "τὰ",
+      "translit": "ta",
+      "parsing": "Art-NNP",
+      "strongs": "G3588"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "αἰτήματα",
+      "translit": "aitēmata",
+      "parsing": "N-NNP",
+      "strongs": "G155"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "γνωριζέσθω",
+      "translit": "gnōrizesthō",
+      "parsing": "V-PMM/P-3S",
+      "strongs": "G1107"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "πρὸς",
+      "translit": "pros",
+      "parsing": "Prep",
+      "strongs": "G4314"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "τὸν",
+      "translit": "ton",
+      "parsing": "Art-AMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "Θεόν",
+      "translit": "Theon",
+      "parsing": "N-AMS",
+      "strongs": "G2316"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        4,
+        5
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        7,
+        8,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        11,
+        12
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13,
+        14,
+        15
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        16
+       ]
+      }
+     ]
+    },
+    "research": "7774db1106cbf978f9210635bb334c765f82518ae8d5f8af42fc19bd11277511",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": []
+      }
+     ]
+    },
+    "repeatAudit": null,
+    "lastCandidate": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, let your requests be made known to God."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.4.9",
+   "changed": true,
+   "rep": 1,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#18 «ἐλπίδος» / “of hope”: Note: original Philippians 4:9 uses εἰρήνης (peace), not ἐλπίδος (hope); given text says ἐλπίδος, translation matches 'hope' correctly, no discrepancy with supplied Greek.",
+   "recordSHA256": "421eca64fb455fd307bbbe4654d5375faae1671414ecfd030c425bae1b427728",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "ἃ",
+      "translit": "ha",
+      "parsing": "RelPro-ANP",
+      "strongs": "G3739"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "ἐμάθετε",
+      "translit": "emathete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3129"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "παρελάβετε",
+      "translit": "parelabete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3880"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "ἠκούσατε",
+      "translit": "ēkousate",
+      "parsing": "V-AIA-2P",
+      "strongs": "G191"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "εἴδετε",
+      "translit": "eidete",
+      "parsing": "V-AIA-2P",
+      "strongs": "G3708"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "ἐμοί",
+      "translit": "emoi",
+      "parsing": "PPro-D1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "ταῦτα",
+      "translit": "tauta",
+      "parsing": "DPro-ANP",
+      "strongs": "G3778"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "πράσσετε",
+      "translit": "prassete",
+      "parsing": "V-PMA-2P",
+      "strongs": "G4238"
+     },
+     {
+      "i": 14,
+      "lang": "grc",
+      "text": "καὶ",
+      "translit": "kai",
+      "parsing": "Conj",
+      "strongs": "G2532"
+     },
+     {
+      "i": 15,
+      "lang": "grc",
+      "text": "ὁ",
+      "translit": "ho",
+      "parsing": "Art-NMS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 16,
+      "lang": "grc",
+      "text": "Θεὸς",
+      "translit": "Theos",
+      "parsing": "N-NMS",
+      "strongs": "G2316"
+     },
+     {
+      "i": 17,
+      "lang": "grc",
+      "text": "τῆς",
+      "translit": "tēs",
+      "parsing": "Art-GFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 18,
+      "lang": "grc",
+      "text": "ἐλπίδος",
+      "translit": "elpidos",
+      "parsing": "N-GFS",
+      "strongs": "G1680"
+     },
+     {
+      "i": 19,
+      "lang": "grc",
+      "text": "ἔσται",
+      "translit": "estai",
+      "parsing": "V-FIM-3S",
+      "strongs": "G1510"
+     },
+     {
+      "i": 20,
+      "lang": "grc",
+      "text": "μεθ’",
+      "translit": "meth’",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 21,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        10,
+        11
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        19
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        20,
+        21
+       ]
+      }
+     ]
+    },
+    "research": "7cf9c4e11c464084b4371cbeeb394dd30b24ae4ee7ea68b1030c4d88c462ca2b",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 18,
+         "greek": "ἐλπίδος",
+         "english": "God of peace",
+         "reason": "ἐλπίδος means 'hope', not 'peace'; English substitutes a different noun"
+        }
+       ]
+      }
+     ]
+    },
+    "repeatAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 18,
+         "greek": "ἐλπίδος",
+         "english": "of hope",
+         "reason": "Note: original Philippians 4:9 uses εἰρήνης (peace), not ἐλπίδος (hope); given text says ἐλπίδος, translation matches 'hope' correctly, no discrepancy with supplied Greek."
+        }
+       ]
+      }
+     ]
+    },
+    "lastCandidate": "What you have learned and received and heard and seen in me, practice these things, and the God of hope will be with you."
+   }
+  },
+  {
+   "arm": "source-audit",
+   "ref": "Phil.1.4",
+   "changed": true,
+   "rep": 2,
+   "completed": false,
+   "passed": false,
+   "english": null,
+   "error": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#10 «λύπης» / “with grief”: λύπης means 'grief/sorrow' - actually this is inverted; original Greek word order has μετὰ λύπης, but standard reading is 'with joy' (χαρᾶς) in Philippians 1:4, so 'grief' conflicts with expected sense of joy in context; the supplied Greek word λύπης literally does mean grief, so no lexical error here, but flagging as the term is unusual and should be checked against context of rejoicing",
+   "recordSHA256": "43612893dc8c1420045587f826bf4369f7f6ff5f67756b8d3c02beac4a495c3c",
+   "protocolSHA256": "8a4a58a236192c8622692f6cda06d7b563307ff5ca1a095a654bf6f0660f10b9",
+   "trace": {
+    "source": [
+     {
+      "i": 1,
+      "lang": "grc",
+      "text": "πάντοτε",
+      "translit": "pantote",
+      "parsing": "Adv",
+      "strongs": "G3842"
+     },
+     {
+      "i": 2,
+      "lang": "grc",
+      "text": "ἐν",
+      "translit": "en",
+      "parsing": "Prep",
+      "strongs": "G1722"
+     },
+     {
+      "i": 3,
+      "lang": "grc",
+      "text": "πάσῃ",
+      "translit": "pasē",
+      "parsing": "Adj-DFS",
+      "strongs": "G3956"
+     },
+     {
+      "i": 4,
+      "lang": "grc",
+      "text": "δεήσει",
+      "translit": "deēsei",
+      "parsing": "N-DFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 5,
+      "lang": "grc",
+      "text": "μου",
+      "translit": "mou",
+      "parsing": "PPro-G1S",
+      "strongs": "G1473"
+     },
+     {
+      "i": 6,
+      "lang": "grc",
+      "text": "ὑπὲρ",
+      "translit": "hyper",
+      "parsing": "Prep",
+      "strongs": "G5228"
+     },
+     {
+      "i": 7,
+      "lang": "grc",
+      "text": "πάντων",
+      "translit": "pantōn",
+      "parsing": "Adj-GMP",
+      "strongs": "G3956"
+     },
+     {
+      "i": 8,
+      "lang": "grc",
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "parsing": "PPro-G2P",
+      "strongs": "G4771"
+     },
+     {
+      "i": 9,
+      "lang": "grc",
+      "text": "μετὰ",
+      "translit": "meta",
+      "parsing": "Prep",
+      "strongs": "G3326"
+     },
+     {
+      "i": 10,
+      "lang": "grc",
+      "text": "λύπης",
+      "translit": "lypēs",
+      "parsing": "N-GFS",
+      "strongs": "G3077"
+     },
+     {
+      "i": 11,
+      "lang": "grc",
+      "text": "τὴν",
+      "translit": "tēn",
+      "parsing": "Art-AFS",
+      "strongs": "G3588"
+     },
+     {
+      "i": 12,
+      "lang": "grc",
+      "text": "δέησιν",
+      "translit": "deēsin",
+      "parsing": "N-AFS",
+      "strongs": "G1162"
+     },
+     {
+      "i": 13,
+      "lang": "grc",
+      "text": "ποιούμενος",
+      "translit": "poioumenos",
+      "parsing": "V-PPM-NMS",
+      "strongs": "G4160"
+     }
+    ],
+    "nominations": {
+     "selections": [
+      {
+       "label": "v1",
+       "slots": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        9,
+        10
+       ]
+      },
+      {
+       "label": "v1",
+       "slots": [
+        13
+       ]
+      }
+     ]
+    },
+    "research": "b503008e914578c46991f3159b79a35ca3d289ba96eccab89fe4d29315b57f78",
+    "firstAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 10,
+         "greek": "λύπης",
+         "english": "with grief",
+         "reason": "λύπης (grief/sorrow) is not actually in the source list pairing—wait, it is listed; but check 'with grief' modifies 'petition' not present as separate phrase; actually this term appears inserted where original likely reads 'with joy' (χαρᾶς) in Phil 1:4 - here 'grief' contradicts expected sense of joy"
+        }
+       ]
+      }
+     ]
+    },
+    "repeatAudit": {
+     "verses": [
+      {
+       "label": "v1",
+       "issues": [
+        {
+         "slot": 10,
+         "greek": "λύπης",
+         "english": "with grief",
+         "reason": "λύπης means 'grief/sorrow' - actually this is inverted; original Greek word order has μετὰ λύπης, but standard reading is 'with joy' (χαρᾶς) in Philippians 1:4, so 'grief' conflicts with expected sense of joy in context; the supplied Greek word λύπης literally does mean grief, so no lexical error here, but flagging as the term is unusual and should be checked against context of rejoicing"
+        }
+       ]
+      }
+     ]
+    },
+    "lastCandidate": "always in every prayer of mine for all of you, making the petition with grief"
+   }
+  }
+ ]
+}

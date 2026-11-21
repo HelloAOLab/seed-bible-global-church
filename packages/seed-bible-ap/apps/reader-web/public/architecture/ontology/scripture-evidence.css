@@ -1,0 +1,70 @@
+.scripture-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -5rem;
+  padding: .55rem .85rem;
+  background: var(--surface);
+  color: var(--link);
+  z-index: 5;
+}
+.scripture-skip:focus { inset-block-start: .5rem; }
+.scripture-study {
+  margin: 2.5rem 0;
+  scroll-margin-top: 1rem;
+}
+.scripture-study p { max-width: 76ch; }
+.scripture-study p a { text-underline-offset: .17em; }
+.greek-study {
+  padding: 1.15rem 1.4rem;
+  border-left: .3rem solid var(--accent);
+}
+.greek-study .greek-line {
+  font: 500 clamp(2rem, 5vw, 3.2rem)/1.25 Georgia, serif;
+  margin: 0 0 .7rem;
+}
+.greek-study mark {
+  background: var(--c-domain);
+  color: var(--c-domain-ink);
+  border-radius: .15em;
+  padding: 0 .12em;
+}
+.greek-study figcaption, .scripture-study .receipt-locator {
+  color: var(--muted);
+  font-size: .94rem;
+}
+.reading-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.reading-pair > div {
+  padding: .9rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+}
+.reading-pair h3, .reading-pair p { margin: .25rem 0 .55rem; }
+.scripture-coverage { margin: 1rem 0; }
+.scripture-coverage > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, .65fr) minmax(0, 2.35fr);
+  gap: 1.15rem;
+  padding: .85rem .25rem;
+  border-top: 1px solid var(--line);
+}
+.scripture-coverage dt { font-weight: 700; }
+.scripture-coverage dd { margin: 0; }
+.extraction-steps { max-width: 78ch; padding-inline-start: 1.5rem; }
+.extraction-steps li { padding-inline-start: .2rem; margin-bottom: .55rem; }
+.checkpoint-update { padding-inline-start: .9rem; border-inline-start: 3px solid var(--accent); }
+.scripture-study :focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .scripture-coverage > div, .reading-pair { grid-template-columns: 1fr; }
+  .scripture-coverage > div { gap: .2rem; }
+  .reading-pair { gap: .55rem; }
+  .greek-study { padding: .85rem 1rem; }
+}

@@ -1,0 +1,69 @@
+{
+  "completeRecord": "https://translation.faithnet.io/source-usage/27efcf377779284d91bca87387f414d7b374a053e6387e759454bd86083f0142",
+  "examples": {
+    "e6146014ffe44b020fa5991fb": {
+      "attribution": "Nestle 1904 Greek, positions and morphology from the frozen Berean source catalogue",
+      "genre": "canonical source",
+      "licence": "public-domain",
+      "locator": "Rom.10.8",
+      "period": "Greek New Testament",
+      "positions": [
+        4
+      ],
+      "possibleVerbalDependence": false,
+      "quote": "Ἀλλὰ τί λέγει Ἐγγύς σου τὸ ῥῆμά",
+      "scope": "otherNT",
+      "url": null
+    },
+    "ea84e2e3e300ecf453239cd4d": {
+      "attribution": "Plutarch. Moralia, Vol. 4. Babbitt, Frank Cole, editor. Cambridge, MA: Harvard University Press; London: William Heinemann Ltd., 1936 (printing).",
+      "genre": "biography and moral essays",
+      "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "locator": "Plutarch, De Alexandri magni fortuna aut virtute 1.12",
+      "period": "late first to early second century CE",
+      "positions": [
+        164
+      ],
+      "possibleVerbalDependence": false,
+      "quote": "φαντασίαι τῶν κινδύνων ἐγγὺς γενομένων φόβος γὰρ",
+      "scope": "period",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/a6eb0cc3e6f6e382934a2c8b33577d2fb4371e00/data/tlg0007/tlg087/tlg0007.tlg087.perseus-grc3.xml"
+    },
+    "ed3a8ef99ea3e066a206ee92d": {
+      "attribution": "Septuaginta. The Old Testament in Greek According to the Septuagint. Volume 3: Hosea-4 Maccabees, Psalms of Solomon, Enoch, The Odes. Swete, Henry Barclay, editor. Cambridge: Cambridge University Press, 1905",
+      "genre": "Greek scriptural witness",
+      "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "locator": "Septuaginta, Daniel (Theodotionis versio) 9.7",
+      "period": "Greek Old Testament, dates vary by work and witness",
+      "positions": [
+        26
+      ],
+      "possibleVerbalDependence": false,
+      "quote": "παντὶ Ἰσραήλ τοῖς ἐγγὺς καὶ τοῖς μακρὰν",
+      "scope": "greekOT",
+      "url": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0527/tlg057/tlg0527.tlg057.1st1K-grc1.xml"
+    }
+  },
+  "request": "27efcf377779284d91bca87387f414d7b374a053e6387e759454bd86083f0142",
+  "stage": "after-text-freeze",
+  "target": {
+    "counts": {
+      "greekOT": 47,
+      "otherNT": 29,
+      "period": 424,
+      "sameBook": 0
+    },
+    "examples": [
+      "e6146014ffe44b020fa5991fb",
+      "ed3a8ef99ea3e066a206ee92d",
+      "ea84e2e3e300ecf453239cd4d"
+    ],
+    "greek": "ἐγγύς",
+    "kind": "word",
+    "slots": [
+      9
+    ]
+  },
+  "textDigest": "0x001bba98bc1382913165bcc3ec46c87dfb37c364503708ca307db3159908f5e5",
+  "verse": "Phil.4.5"
+}
