@@ -2,6 +2,7 @@
 // translation, book and chapter is open, the chapter's content, the catalogue of translations and books, and
 // next/previous. Text comes from the Bible API straight into the browser (the one permitted third party) and every
 // chapter read is kept on the device, so a chapter read once reads again offline.
+import { isRollingEdition } from "../../../../../lib/scripture/rollingEdition";
 import { batch, computed, signal } from "@preact/signals";
 import type {
   FreeUseBibleAPI,
@@ -97,6 +98,15 @@ export function createReading(deps: ReadingDeps) {
       if (cached) return cached.books;
       throw e;
     }
+  }
+
+  async function refreshBooks() {
+    const t = translationId.value;
+    if (!isRollingEdition(t)) return;
+    const request = generation;
+    const list = await loadBooks(t).catch(() => undefined);
+    if (list && request === generation && translationId.value === t)
+      books.value = list;
   }
 
   async function goTo(
@@ -258,6 +268,7 @@ export function createReading(deps: ReadingDeps) {
     prev,
     setTranslation,
     loadTranslations,
+    refreshBooks,
     retry: () => goTo(translationId.value, bookId.value, chapterNumber.value),
   };
 }

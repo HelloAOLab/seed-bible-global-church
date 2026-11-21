@@ -1,3 +1,4 @@
+import { isRollingBiblePath, isRollingEdition } from "../../../../lib/scripture/rollingEdition";
 import { A2A_BASE } from "../api";
 import {
   pickVerseOfTheDay,
@@ -1499,7 +1500,8 @@ export class FreeUseBibleAPI {
   ): Promise<TranslationBooks> {
     const encodedTranslation = encodeURIComponent(translation);
     return this._getJson<TranslationBooks>(
-      `api/${encodedTranslation}/books.json`,
+      // Separate the live list from the day-long response held by older readers.
+      `api/${encodedTranslation}/books.json${isRollingEdition(translation) ? "?view=current" : ""}`,
       endpoint,
       options
     );
@@ -1706,7 +1708,8 @@ export class FreeUseBibleAPI {
     options?: ApiRequestOptions
   ): Promise<T> {
     const url = this._buildUrl(path, endpoint);
-    if (options?.refresh) {
+    const rolling = isRollingBiblePath(new URL(url).pathname);
+    if (options?.refresh || (rolling && !this._requestSubscriptions.has(url))) {
       this._responseCache.delete(url);
       this._resolvedResponses.delete(url);
     }
@@ -1723,7 +1726,10 @@ export class FreeUseBibleAPI {
     const controller = new AbortController();
     this._requestSubscriptions.set(url, { controller, subscriberCount: 0 });
 
-    const request = fetch(url, { signal: controller.signal })
+    const request = fetch(url, {
+      signal: controller.signal,
+      ...(rolling ? { cache: "no-store" as const } : {}),
+    })
       .then(async (response) => {
         if (response.status < 200 || response.status >= 300) {
           throw new Error(

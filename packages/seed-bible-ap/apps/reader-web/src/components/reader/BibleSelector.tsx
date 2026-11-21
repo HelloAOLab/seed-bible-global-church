@@ -221,6 +221,11 @@ export function BibleSelector({ state }: { state: ReaderState }) {
   const [apocryphaInfo, setApocryphaInfo] = useState(false);
   const [testament, setTestament] = useState<TestamentFilter>("all");
   const width = useViewportWidth();
+  const edition = reading.translationId.value;
+
+  useEffect(() => {
+    if (mode === "books") void reading.refreshBooks();
+  }, [mode, edition]);
 
   useEffect(() => {
     if (mode === "translations") void reading.loadTranslations();

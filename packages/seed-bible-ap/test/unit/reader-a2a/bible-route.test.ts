@@ -281,6 +281,26 @@ describe("the edge cache", () => {
     g.caches = before;
   });
 
+  it("reads a rolling edition from Scripture even when the edge still holds Philippians alone", async () => {
+    let matches = 0;
+    g.caches = { default: {
+      match: async () => { matches++; return Response.json({ books: ["PHP"] }); },
+      put: async () => { throw new Error("rolling release was written to the edge cache"); },
+    } };
+    const env: BibleEnv = { SCRIPTURE: { fetch: async (_input, init) => {
+      const body = JSON.parse(String(init?.body));
+      return Response.json({ jsonrpc: "2.0", id: body.id, result: { message: {
+        messageId: "m", role: "ROLE_AGENT", parts: [{ data: { books: ["JHN", "PHP"] } }],
+      } } });
+    } } };
+    const app = new Hono<{ Bindings: BibleEnv }>();
+    app.route("/", bibleRoutes);
+    const res = await app.fetch(new Request("https://reader.test/bible/api/rbs-1/books.json"), env);
+    expect(await res.json()).toEqual({ books: ["JHN", "PHP"] });
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(matches).toBe(0);
+  });
+
   it("gives a cached answer back its own lifetime, not the zone's four hours", async () => {
     // Cloudflare's Cache API hands a hit back with the zone's browser lifetime in place of the stored one.
     const stored = new Map<string, Response>();

@@ -13,6 +13,7 @@
 // Chapter pages are rendered on the edge per request, so the HTML is never precached: the last page seen is the
 // shell an offline open gets, and hydrate.tsx declines it for a different URL while the App renders the chapter
 // from the device's own stores. Ported from the old reader's standalone/sw.ts.
+import { isRollingBiblePath } from "../../../../lib/scripture/rollingEdition";
 import { clientsClaim } from "workbox-core";
 import { CacheableResponsePlugin } from "workbox-cacheable-response";
 import { ExpirationPlugin } from "workbox-expiration";
@@ -22,7 +23,7 @@ import {
   type PrecacheEntry,
 } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
-import { CacheFirst, StaleWhileRevalidate } from "workbox-strategies";
+import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from "workbox-strategies";
 import {
   getAppShellCacheKey,
   isAppShellNavigation,
@@ -128,6 +129,22 @@ registerRoute(
         maxAgeSeconds: 30 * DAY_SECONDS,
         purgeOnQuotaError: true,
       }),
+    ],
+  })
+);
+
+// A connected reader must see newly released books on the first open. Keep the
+// last successful response available in the same cache when reading offline.
+registerRoute(
+  ({ url }) =>
+    isRollingBiblePath(url.pathname) ||
+    url.pathname === "/bible/api/available_translations.json",
+  new NetworkFirst({
+    cacheName: BIBLE_CACHE,
+    fetchOptions: { cache: "no-store" },
+    plugins: [
+      new CacheableResponsePlugin({ statuses: [200] }),
+      new ExpirationPlugin({ maxEntries: 400, maxAgeSeconds: 30 * DAY_SECONDS, purgeOnQuotaError: true }),
     ],
   })
 );
