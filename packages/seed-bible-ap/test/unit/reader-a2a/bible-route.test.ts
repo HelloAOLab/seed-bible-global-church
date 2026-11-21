@@ -356,8 +356,8 @@ describe("the edge cache", () => {
     await Promise.all(pending);
     const second = await get();
     expect(asked).toBe(1);
-    expect(first.headers.get("cache-control")).toBe("public, max-age=300");
-    expect(second.headers.get("cache-control")).toBe("public, max-age=300");
+    expect(first.headers.get("cache-control")).toBe("public, max-age=30");
+    expect(second.headers.get("cache-control")).toBe("public, max-age=30");
     expect(await second.json()).toEqual({ translations: [{ id: "BSB" }] });
   });
 });
