@@ -3,15 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ontology</title>
+    <title>Scripture ontology and evidence for Ask and translation | Seed Bible Architecture</title>
     <meta
       name="description"
-      content="The layered ontology behind the reader's records: PROV-O, P-Plan, DOLCE+DnS, agentic-primitives, agentic-trust, faith, scripture and seed."
+      content="Trace an open question in Philippians 4:5 from its Greek word and two screened readings into Ask and the published RBS-1 English. Download the RDF, receipts and verification tools."
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/architecture/arch.css" />
+    <link rel="stylesheet" href="scripture-evidence.css" />
   </head>
   <body>
+    <a class="scripture-skip" href="#main-content">Skip to content</a>
     <header class="top">
       <div class="wrap">
         <a class="brand" href="/architecture/"><span>Architecture</span></a>
@@ -27,21 +29,25 @@
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="wrap" id="main-content">
       <div class="crumbs">
         <a href="/architecture/">Architecture</a> /
         <a href="/architecture/information/">Information Architecture</a> /
         Ontology
       </div>
-      <h1>Ontology: what the records mean</h1>
+      <h1>The ontology behind Seed Bible</h1>
       <p class="lede">
-        Every highlight, note, bookmark and reading plan is saved as a small
-        typed document. The type says what it is in words both people and
-        machines agree on. The reader does not invent those words from scratch:
-        it builds on layers of shared vocabulary, each one resting on the layer
-        below.
+        A word can be secure in the Greek text while its meaning in a particular sentence remains open.
+        Seed records the word, the proposed readings, the evidence for each and who reviewed it.
+        Ask and the translation agent can use that record for different tasks. Philippians 4:5 shows
+        what each actually received, and when.
       </p>
       <p class="toc">
+        <a href="#philippians-4-5">Philippians 4:5</a>
+        <a href="#greek-to-graph">From Greek to RDF</a>
+        <a href="#nt-coverage">Release coverage</a>
+        <a href="#ask-and-translation">Ask and translation</a>
+        <a href="#check-the-record">Verify the evidence</a>
         <a href="#stack">The stack</a>
         <a href="#prov">PROV-O</a>
         <a href="#pplan">P-Plan</a>
@@ -56,6 +62,177 @@
         <a href="#seed">Seed</a>
         <a href="#example">Worked example</a>
       </p>
+
+      <section class="scripture-study" aria-labelledby="philippians-4-5">
+        <h2 id="philippians-4-5">What does “near” mean in Philippians 4:5?</h2>
+        <figure class="greek-study">
+          <p lang="grc" class="greek-line">ὁ Κύριος <mark>ἐγγύς</mark></p>
+          <figcaption>Philippians 4:5, Greek words 7–9. Word 9 is an adverb, <span lang="grc">ἐγγύς</span>, indexed as <code>G1451</code>. The clause leaves the point of reference unstated.</figcaption>
+        </figure>
+        <p>The source review asks whether the Lord is near in presence or near in time. Both readings cite words
+          7, 8 and 9. An independent screening session retained each as <strong>plausible</strong>. The question
+          remains <strong>open</strong>. The graph gives each reading its own identifier so a later answer can show which one it uses.</p>
+        <div class="reading-pair">
+          <div><h3>Near in presence</h3><p>The Lord may be close at hand to the people being addressed.
+            The readers supply the reference point.</p><p class="receipt-locator">Screening option <code>20.1</code></p></div>
+          <div><h3>Near in time</h3><p>The Lord’s coming or action may be imminent.
+            The clause leaves that event implicit.</p><p class="receipt-locator">Screening option <code>20.2</code></p></div>
+        </div>
+        <p>The model recorded for both options is <code>gpt-6.2-sol</code>, with medium reasoning effort.
+          Each points to the same input batch and the same assessment receipt.
+          <a href="evidence/2026-11-21/phil4-5-greek.json">Nine Greek word positions</a> ·
+          <a href="evidence/2026-11-21/phil4-5-question.json">Question and both readings</a> ·
+          <a href="evidence/2026-11-21/review-assessment.json">Independent assessment</a></p>
+        <h3>What the English writer knew</h3>
+        <p>RBS-1 already read <q>The Lord is near.</q> The English passage closed on November 20, 2026 at
+          21:22 UTC with <code>claude-sonnet-5</code> as writer. Its receipt lists the earlier chapter and book graph revisions.
+          The original decision log left word 9 unresolved because the interpretation could not be tied to its exact
+          wording and evidence. The two newly screened readings entered the chapter graph on November 21 at 14:29 UTC.
+          They help a reader inspect the English today. The earlier writer did not have them.
+          <a href="evidence/2026-11-21/frozen-english.json">Original draft, decisions and model</a> ·
+          <a href="/en/rbs-1/philippians/4">Read RBS-1 Philippians 4</a></p>
+        <h3>What other Greek writing contributes</h3>
+        <p>Excluding this verse, the recorded search for <span lang="grc">ἐγγύς</span> returned
+          0 other matches in Philippians, 29 in the rest of the Greek NT, 47 in the Greek OT and 424 in the indexed
+          period writings. Romans 10:8 places a word near its hearer. Greek Daniel 9:7 contrasts those near and far.
+          Plutarch uses the term of dangers drawing near in <cite>On the Fortune or Virtue of Alexander</cite> 1.12,
+          a late-first- to early-second-century witness. These examples help a reviewer weigh the possible senses.
+          This search ran <strong>after the English was frozen</strong>. The original decision log cites no period
+          writing for this word. <a href="evidence/2026-11-21/usage-after-freeze.json">Greek excerpts, editors, dates, licences and counts</a> ·
+          <a href="https://translation.faithnet.io/source-usage/27efcf377779284d91bca87387f414d7b374a053e6387e759454bd86083f0142">Complete usage search for this verse</a></p>
+      </section>
+
+      <section class="scripture-study" aria-labelledby="greek-to-graph">
+        <h2 id="greek-to-graph">How Greek becomes a graph</h2>
+        <ol class="extraction-steps">
+          <li><strong>Fix the source and its addresses.</strong> The intake freezes a version of the Greek word table,
+            then assigns each occurrence a book, chapter, verse and word position. It attaches a lemma ID, morphology,
+            available syntactic roles and separately sourced textual variants. Each chapter packet has a content hash.
+            The same printed word elsewhere has its own address.</li>
+          <li><strong>Record what the passage says.</strong> An extractor proposes clause boundaries, who speaks
+            to whom, participants, events, places and arguments of verbs. A <em>predication</em> records what is
+            asserted, commanded, questioned or qualified. Claims point back to Greek words.
+            The records distinguish explicit textual markers, reviewer inferences and open questions.
+            For a directed clause relation, separate fields name the governing and dependent predications.</li>
+          <li><strong>Screen the possible readings.</strong> For a difficult attachment, word sense or referent,
+            the harness submits the proposed options and their Greek context to a fresh review session.
+            Each option receives a verdict, evidence positions and a reason. Supported and plausible readings
+            are retained. Weak and contradicted proposals remain inspectable in the batch assessment.
+            The receipt identifies the actual model, effort when recorded, method and input hash.</li>
+          <li><strong>Check and deliver the same records.</strong> SHACL shape checks validate the expected RDF
+            types and links. Coverage checks resolve token references and count the source phenomena represented.
+            The release writes the base and candidate named graphs to GraphDB, verifies the committed RDF bytes,
+            then reads the translation-store records back at their exact revision. Ask compiles its core and detail
+            documents from those revisions. These checks establish structure, coverage and delivery. Human Greek
+            reviewers can evaluate the proposed interpretations against their supporting words.</li>
+        </ol>
+        <p><strong>Philippians 4:4.</strong> The two occurrences of <span lang="grc">χαίρετε</span>, at words
+          1 and 7, have separate <code>scr:Predication</code> records. Each carries grammatical mood
+          <code>imperative</code> and the interpreted speech-act force <code>command</code>. The latter belongs to
+          the reviewer-inference layer. An Ask answer can report that Paul tells his audience to rejoice. Whether
+          they did so is a different question. The translation agent can preserve both commands.
+          <a href="philippians-4-rdf.zip">Inspect the full graph, schema and query</a></p>
+      </section>
+
+      <section class="scripture-study" aria-labelledby="nt-coverage">
+        <h2 id="nt-coverage">How much of the New Testament has reached each stage?</h2>
+        <p><time datetime="2026-11-21T14:38:02Z">November 21, 2026 at 14:38 UTC</time>. Counts describe this
+          saved checkpoint. A chapter can pass several stages. Adding these rows would count the same work twice.
+          <a href="evidence/2026-11-21/coverage.json">Checkpoint with chapter lists and hashes</a></p>
+        <dl class="scripture-coverage">
+          <div><dt>Frozen Greek words</dt><dd><strong>27 books · 260 chapters · 7,941 populated verses.</strong>
+            All 138,131 word positions have a surface form, a Strong’s lemma ID and a morphology code. The edition
+            key <code>wlc-ne1904</code> selects the project’s frozen Berean Greek word table for the NT.
+            The SBLGNT/Macula syntax alignment and the textual-variant register have separate source pins.
+            Syntax aligns fully in 7,437 verses, partly in 470, and is unavailable in 34.</dd></div>
+          <div><dt>Prepared for screening</dt><dd><strong>39 chapters</strong> had Greek candidate material prepared
+            and awaiting or undergoing independent screening. The work queue records each chapter by name.</dd></div>
+          <div><dt>Reviewed chapter graphs</dt><dd><strong>11 chapters</strong> had a GraphDB and translation-store
+            delivery receipt. They cover John 1–7 and Philippians 1–4. In Philippians 4 alone the base RDF has
+            9,100 triples, including 75 predications, 24 directed clause links, 47 participant mentions and 14 speech
+            spans. Its separate reading graph holds 186 questions and 270 retained readings across 23 verse addresses.
+            The 34 screening batches used Sol medium for 30 and Astra max for four.
+            <a href="evidence/2026-11-21/chapter-delivery.json">Philippians 4 delivery receipt</a></dd></div>
+          <div><dt>Ask</dt><dd><strong>John 2</strong> has a live readback for both its core and detail documents.
+            Ask also has older published material. The new corpus run had zero complete book reconciliations at
+            this checkpoint. On November 21 at 14:40 UTC the Philippians 4 documents were available for inspection
+            while full-book promotion was pending. <a href="evidence/2026-11-21/john2-ask-receipt.json">John 2 live receipt</a> ·
+            <a href="evidence/2026-11-21/ask-compiled.json">Philippians 4 compiled document hashes</a></dd></div>
+          <div><dt>Published English</dt><dd><strong>440 signed RBS-1 verses</strong> in John 1–7 and all four
+            chapters of Philippians. The saved edition is <code>nt-440-213cbbaef14f</code>. Its signed root
+            identifies these exact verses even as the public edition grows. <a href="evidence/2026-11-21/seed-release.json">Signed release and coverage</a></dd></div>
+        </dl>
+        <p class="checkpoint-update"><strong>Later that day, Philippians reached Ask.</strong> At 14:46 UTC all
+          four chapter reviews had been reconciled. The translation store returned 104 of 104 verse rows and 169
+          cross-chapter records. At 14:47 UTC the corpus had 13 delivered chapter graphs, including John 9 and 10.
+          At 14:50:26 UTC Ask verified the live readback of all eight Philippians core and detail documents.
+          That made four Philippians chapter scopes within the service’s combined 57 scopes. The public English
+          remained the earlier signed edition.
+          <a href="evidence/2026-11-21/post-book-coverage.json">Later chapter inventory</a> ·
+          <a href="evidence/2026-11-21/philippians-book-delivery.json">Whole-book translation-store receipt</a> ·
+          <a href="evidence/2026-11-21/philippians-ask-live.json">Live Ask receipt for four chapters</a></p>
+      </section>
+
+      <section class="scripture-study" aria-labelledby="ask-and-translation">
+        <h2 id="ask-and-translation">How the two agents use the graph</h2>
+        <h3>Ask follows claims back to the passage</h3>
+        <p>The core chapter document locates units, speakers, audiences, settings and participants. The detail
+          document adds specific claims, the Greek positions that support them and the alternatives still open.
+          In the Philippians 4 detail file, both readings at word 9 carry the same verdicts and reviewer receipts
+          as the RDF. A person asking whether Paul promises an imminent event can inspect why the graph also permits
+          nearness of presence. The later live release added the book graph to the detail document and preserved
+          both readings. Answer accuracy still needs testing on independently judged questions.
+          <a href="evidence/2026-11-21/ask-detail.json.gz">Compiled chapter before book reconciliation</a> ·
+          <a href="evidence/2026-11-21/ask-promoted-detail.json.gz">Verified live chapter with book context</a></p>
+        <p>John 11:39 supplies a separate replay control. Ask’s Greek research and the English and Spanish
+          translation inputs agreed that Jesus speaks, the command is plural and the audience is unnamed.
+          An earlier eight-graph audit counted 5,511 verb uses and found zero typed predications or directed clause links.
+          The 75 predications and 24 links in the new Philippians 4 delivery can now be inspected individually.
+          Other chapters and other kinds of question need their own checks. <a href="/architecture/information/scripture-ontology-audit/">Earlier audit, replay and source records</a></p>
+        <h3>Translation starts with Greek and freezes its draft</h3>
+        <p>The current harness gives the writer Greek forms and positions, morphology, source-grounded relationships,
+          available examples from Scripture and period writing, and explicit alternatives. It uses opaque passage
+          labels and excludes parallel English Bible wording from the drafting input. The writer links choices to
+          particular words and identifies outside evidence used. The harness then freezes the English and computes
+          its digest before comparing it with six English editions. Seed can display unresolved choices, competing
+          senses, citations and possible memory influence. For new translations that carry screening receipts,
+          Verse <strong>Interpretations</strong> verifies those identities against the signed release.
+          <a href="/architecture/translation-memory/prompt-audit.json">Drafting-input audit</a> ·
+          <a href="/architecture/translation-memory/">Source-dependence experiments</a></p>
+        <p><strong>Screening a Greek option.</strong> On six selected historical batches, Sol medium and Astra max
+          agreed on whether to retain 54 of 57 options. Sol rated three options weak that Astra had rated plausible,
+          including a potential ground for joy in Philippians 1:5. Both followed the change from the plural
+          <span lang="grc">Ἄρατε</span> to the singular <span lang="grc">Ἆρον</span> in the John 11:39 test,
+          preserving the speaker. This measures agreement and sensitivity to a specific Greek change.
+          <a href="evidence/2026-11-21/reviewer-calibration.json">Model comparison</a> ·
+          <a href="evidence/2026-11-21/reviewer-calibration-evidence.json.gz">Scored options and controls</a></p>
+        <p><strong>Writing the English.</strong> At Philippians 4:5 the post-freeze comparison found an 11-word consecutive match with the World English
+          Bible after normalization. Shared wording can arise from the same Greek, familiar English or model memory.
+          In a separate controlled study of three passages with two trials each, the whole-verse writer expressed
+          the target meaning on six of six original inputs and followed zero of six deliberately changed inputs.
+          A Greek-only choice task followed five of the six changes. Those results measure behavior in that study.
+          They leave the influence of training memory, translation accuracy and modern theological assumptions open.
+          <a href="/architecture/translation-memory/results.json">Trial results and limits</a></p>
+      </section>
+
+      <section class="scripture-study" aria-labelledby="check-the-record">
+        <h2 id="check-the-record">Check the evidence yourself</h2>
+        <p><a href="evidence/2026-11-21/phil4-5-review.zip" download>Download the Philippians 4:5 review pack</a>.
+          It contains the Greek words, both alternatives, the actual reviewer input and assessment, the compact RDF
+          excerpt, compiled Ask documents and the historical English. Unzip it and run <code>python3 verify.py</code>
+          in the extracted directory. The check uses Python’s standard library and works offline.</p>
+        <p>The excerpt contains 92 triples. To check that every one belongs to the complete reading graph, download
+          the <a href="evidence/2026-11-21/phil4-base.nt.gz" download>base RDF</a> and
+          <a href="evidence/2026-11-21/phil4-reading-candidates.nt.gz" download>reading RDF</a> into that same
+          directory and run <code>python3 verify.py --full-rdf</code>. It checks the uncompressed hashes and the
+          Git blob identifiers recorded at delivery. The complete graphs, schema and a sample query are also
+          available in the <a href="philippians-4-rdf.zip" download>Philippians 4 RDF archive</a>.</p>
+        <p><a href="evidence/2026-11-21/manifest.json">File hashes</a> ·
+          <a href="evidence/2026-11-21/phil4-5-fragment.nt">Plain-text RDF excerpt</a> ·
+          <a href="evidence/2026-11-21/review-receipt.json">Model receipt</a> ·
+          <a href="evidence/2026-11-21/seed-verse-proof.json">Seed verse proof</a> ·
+          <a href="evidence/2026-11-21/README.txt">Sources, licences and verification scope</a></p>
+      </section>
 
       <div class="note">
         <p>

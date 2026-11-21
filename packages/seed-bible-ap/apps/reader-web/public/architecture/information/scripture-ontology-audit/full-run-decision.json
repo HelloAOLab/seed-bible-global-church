@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-19",
+  "decision": {
+    "stagedProposalExtraction": "go",
+    "unattendedFullCorpus": "hold",
+    "automaticAdoption": "hold",
+    "humanAssessment": "outstanding",
+    "evidenceIsCorrelatedAndBounded": true
+  },
+  "inventory": {
+    "checkedChapters": 2,
+    "newRemaining": 209,
+    "historicalBackfill": 49,
+    "chapters": 260,
+    "verses": 7941,
+    "sourceWords": 138131,
+    "editionVariationUnits": 5261,
+    "additionalUniqueInflectionAnchors": 1465,
+    "unplacedInflectionPositions": 249,
+    "bothDryRunsModelCalls": 0
+  },
+  "chapters": {
+    "John 1": {
+      "graph": "urn:skills:context:scripture:discourse:reviews:John.c1:v4",
+      "explicitTriples": 21022,
+      "roles": 333,
+      "openRoles": 15,
+      "predications": 181,
+      "clauseLinks": 39,
+      "finiteAccounted": 159,
+      "variants": 33,
+      "graphSHA256": "c420e5a0e9e094cb6086ec0fd792c69852939f49cbfa02155a1c0aa5970009ad"
+    },
+    "Jude 1": {
+      "graph": "urn:skills:context:scripture:discourse:reviews:Jude:v4",
+      "explicitTriples": 11691,
+      "roles": 226,
+      "openRoles": 13,
+      "predications": 100,
+      "clauseLinks": 35,
+      "finiteAccounted": 38,
+      "variants": 20,
+      "graphSHA256": "7ef09c55beba191c300167816dd8ae3327bf500768e6d3843566f9590f08e097"
+    }
+  },
+  "pairedOutputs": 64,
+  "humanReview": "pending",
+  "regressionTests": {
+    "intakeAndProjectionPython": 22,
+    "runtime": 47,
+    "translationOrchestration": 261,
+    "translationHarness": 26,
+    "askTargeted": 56,
+    "knownPriorAskHarnessTypeErrors": [
+      "matthew-run.mts:173",
+      "matthew-run.mts:201",
+      "matthew-run.mts:243"
+    ]
+  },
+  "fidelity": {
+    "initial": {
+      "base": {
+        "pass": 71,
+        "fail": 1,
+        "outputs": 15
+      },
+      "enriched": {
+        "pass": 71,
+        "fail": 1,
+        "outputs": 15
+      }
+    },
+    "numberAndScope": {
+      "base": {
+        "pass": 60,
+        "fail": 0,
+        "outputs": 12
+      },
+      "enriched": {
+        "pass": 59,
+        "fail": 1,
+        "outputs": 12
+      }
+    },
+    "assumptionChallenge": {
+      "base": {
+        "pass": 8,
+        "fail": 0,
+        "outputs": 2
+      },
+      "enriched": {
+        "pass": 8,
+        "fail": 0,
+        "outputs": 2
+      }
+    },
+    "attribution": {
+      "base": {
+        "pass": 12,
+        "fail": 0,
+        "outputs": 3
+      },
+      "enriched": {
+        "pass": 12,
+        "fail": 0,
+        "outputs": 3
+      }
+    }
+  },
+  "translation": {
+    "url": "https://translation.faithnet.io",
+    "workerVersion": "4153bc6b-21a2-4a15-a3ce-ae87db60e002",
+    "publicMessageStored": true,
+    "languages": [
+      "en-US",
+      "es-419"
+    ],
+    "writingSourceRecords": 3,
+    "strictAdmitted": 0,
+    "correctedSpanishJude22And23": [
+      {
+        "id": "Jude.1.22",
+        "textFidelity": "supported",
+        "noteFidelity": "supported",
+        "reason": "The Spanish renders οὓς μὲν ἐλεᾶτε διακρινομένους accurately, with the accusative participle referring to those who doubt and receive compassion, and adds nothing. The notes match the evidence for word 4 (ἐλεᾶτε / ἐλέγχετε in Treg, Tyn) and word 5 (accusative base / nominative in Byz, TR), including edition groups, forms and parsings. The note states only the case and makes no claim about who performs the participle's action. ἐλεᾶτε is correctly called a plural imperative. The nominative is accented «διακρινομένοι» as in the supplied evidence (standard accentuation is διακρινόμενοι)."
+      },
+      {
+        "id": "Jude.1.23",
+        "textFidelity": "supported",
+        "noteFidelity": "supported",
+        "reason": "The Spanish renders both command clauses, the participles (ἁρπάζοντες, μισοῦντες), ἐν φόβῳ, καὶ as «incluso» and the stained tunic accurately, with no additions. The notes match the evidence: words 1–2 omitted in NE1904 and WH; τοῦ added only in TR after word 4 (ἐκ); words 7–9 omitted in Byz and TR. Edition groups are all correct, and σῴζετε and ἐλεᾶτε are correctly called plural imperatives."
+      }
+    ]
+  },
+  "resultsSHA256": "d529acffbbb0732b512bbf17010a84aae21423fd992fb3091ca287a3642fd695",
+  "deliverySHA256": "c7c40dd2e7c71cf6753b56fba190dccc7a03978041ad8f40093f48a90a468431"
+}

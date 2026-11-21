@@ -1,0 +1,104 @@
+{
+  "deliveredChapters": [
+    "John.1",
+    "John.2",
+    "John.3",
+    "John.4",
+    "John.5",
+    "John.6",
+    "John.7",
+    "Phil.1",
+    "Phil.2",
+    "Phil.3",
+    "Phil.4"
+  ],
+  "finishedBooks": [],
+  "greek": {
+    "books": 27,
+    "chapters": 260,
+    "greekPositions": 138131,
+    "manifest": "b308060b46b29a7cad27e65fc4779f49cd7147d4da773142cb94cc2d244188f5",
+    "originalLanguageFields": {
+      "morphology": 138131,
+      "strongsLemmaIds": 138131,
+      "surfaceForms": 138131
+    },
+    "source": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+    "syntaxVerseCoverage": {
+      "syntax_full": 7437,
+      "syntax_partial": 470,
+      "syntax_unavailable": 34
+    },
+    "verses": 7941
+  },
+  "phil4": {
+    "batches": 34,
+    "deliveryRevision": "9d6b2ee9a8020eb75d44f1fe6e1c2e485c163ce1",
+    "fragmentTriples": 92,
+    "graphs": {
+      "phil4-base.nt.gz": {
+        "gitBlobSHA1": "d01349cfcfd9ea0d1193819d603bd6dca3aa7e93",
+        "sourcePath": "ontology/graphdb/scripture.discourse-review/Phil.c4.nt",
+        "triples": 9100,
+        "uncompressedSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2"
+      },
+      "phil4-reading-candidates.nt.gz": {
+        "gitBlobSHA1": "2dc5467b04d6580adcec7a7aecdaabbad5a605e3",
+        "sourcePath": "ontology/graphdb/scripture.discourse-review/Phil.c4.reading-candidates.nt",
+        "triples": 14741,
+        "uncompressedSHA256": "6ecd13004f1dbee89294597c53d7e03851130446202c62d5e17cbbc1987726ed"
+      }
+    },
+    "questions": 186,
+    "rdfRevision": "a3f8b3cc4a95f43f3bb50a936fc3572003593532",
+    "retainedOptions": 270,
+    "studySHA256": "7eee051114eddd201f1ea9dd40cf391d90128b2a4a6587e3469ceb294bfb581f"
+  },
+  "preparedForReview": [
+    "3John.1",
+    "Acts.1",
+    "Acts.2",
+    "John.10",
+    "John.11",
+    "John.12",
+    "John.13",
+    "John.14",
+    "John.15",
+    "John.16",
+    "John.17",
+    "John.18",
+    "John.19",
+    "John.20",
+    "John.21",
+    "John.8",
+    "John.9",
+    "Luke.1",
+    "Luke.2",
+    "Luke.3",
+    "Mark.1",
+    "Mark.2",
+    "Mark.3",
+    "Mark.4",
+    "Matt.1",
+    "Matt.10",
+    "Matt.11",
+    "Matt.12",
+    "Matt.13",
+    "Matt.14",
+    "Matt.2",
+    "Matt.3",
+    "Matt.4",
+    "Matt.5",
+    "Matt.6",
+    "Matt.7",
+    "Matt.8",
+    "Matt.9",
+    "Phlm.1"
+  ],
+  "recordedAt": "2026-11-21T14:38:02.567958+00:00",
+  "seedRelease": {
+    "root": "0x213cbbaef14f929d1aee4016049c6005a70053933ace9705680a4e9ad24f87a1",
+    "verses": 440,
+    "version": "nt-440-213cbbaef14f"
+  }
+}
