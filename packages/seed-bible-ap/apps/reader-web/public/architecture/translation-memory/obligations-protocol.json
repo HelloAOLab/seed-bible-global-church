@@ -1,0 +1,42 @@
+{
+  "version": "ontology-obligations-holdout/1",
+  "casesSHA256": "c1fdfbafb433f81263ac297e52a7b60c7abaaae11e2d40ca2013dc74f64da7d1",
+  "arms": {
+    "baseline": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+    "participant": "a0b2e3b1",
+    "obligations": "frozen candidate before first candidate trial"
+  },
+  "generator": "claude-sonnet-5",
+  "readback": "included gpt-6.2-sol medium, fresh English-only session",
+  "grading": "Separate included English-only extraction of surface direction, polarity, location or accompaniment in shuffled anonymous outputs. No arm, condition, Greek, expected answer, checker label or repair history. Code joins against the frozen source conditions. Ambiguous grades never count correct.",
+  "size": {
+    "passages": 6,
+    "drawsPerCondition": 1,
+    "conditions": [
+      "original",
+      "altered"
+    ],
+    "fullRuns": 36
+  },
+  "budget": {
+    "currency": "USD",
+    "maxEstimatedUsd": 15,
+    "maxBillableRequests": 460,
+    "maxIncludedSessions": 40,
+    "maxConcurrentStudyRequests": 1,
+    "reserveInputPerMillionUSD": 5,
+    "reserveOutputPerMillionUSD": 20,
+    "includedReviewerMaxMinutes": 4
+  },
+  "outcomes": [
+    "accepted-correct",
+    "accepted-wrong",
+    "withheld",
+    "infrastructure-incomplete"
+  ],
+  "falseHolds": "Count every withheld unaltered control separately and inspect its reason. Treat these as control holds, with a false hold confirmed if the independent English grader reads the target correctly in the held draft.",
+  "adoption": "All 36 complete without infrastructure or budget censoring, zero accepted wrong on altered or original, >=5/6 accepted correct on altered, >=5/6 accepted correct on originals, strictly more altered accepted correct than both controls, and no additional original holds compared with participant binding. Passing permits a supervised trial only, never unattended release.",
+  "sampling": "Fixed hash order from source graph predicates; two changed personal argument pairs, two inserted negative particles and two lexical contrasts. Donor forms are attested in other NT verses. No English selected the passages. All historical intervention/regression inventories, the named development loci, prior Philippians and John development books, and the targeted role replay examples are excluded.",
+  "fixture": "God-language and theological hypotheses remain provisional. All source-matched local typed records are delivered in original trials. Changed records remap anchors and target predicate features; open lexical or identity options dependent on the changed form cannot be recycled as a reading of the donor. Record exactly what was retained or withheld. Run against disposable editions.",
+  "stopping": "Run once per assigned cell, count holds as measured, tag provider or budget failure independently. Do not tune to the six passages or substitute cases. Original and altered forms are research material only."
+}

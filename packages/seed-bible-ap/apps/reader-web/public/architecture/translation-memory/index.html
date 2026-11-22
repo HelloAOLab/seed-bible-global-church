@@ -28,7 +28,7 @@
     </figure>
   </div></div>
   <nav class="quicknav" aria-label="On this page"><div class="measure">
-    <a href="#findings">Findings</a><a href="#trials">Recorded trials</a><a href="#harness">Inside the harness</a><a href="#usage">Words in context</a><a href="#decisions">Difficult readings</a><a href="#proof">What would count as proof?</a><a href="#records">Study records</a>
+    <a href="#findings">Findings</a><a href="#ontology-obligations">Ontology gate study</a><a href="#trials">Recorded trials</a><a href="#harness">Inside the harness</a><a href="#usage">Words in context</a><a href="#decisions">Difficult readings</a><a href="#proof">What would count as proof?</a><a href="#records">Study records</a>
   </div></nav>
   <main class="measure">
     <section id="findings" aria-labelledby="findings-title">
@@ -45,6 +45,65 @@
         <p>At 1:21 we changed “gain” to “loss,” at 3:20 “in heaven” to “on earth,” at 4:11 “I learned” to “I did not learn,” and at 4:13 “all” to “few.” The repaired native writer followed all four changes on retest. Some drafts still had other findings. Those cases had also informed the repairs.</p>
         <p>One earlier diagnostic deliberately supplied familiar KJV wording. With the location changed to earth at 3:20, the two KJV-exposed attempts returned heaven and the four attempts without that comparator followed earth. A repeat with uniform output allowances gave mixed results, including two unanswered trials. This gives us an observed route for a <em>supplied</em> English passage to influence an answer and a reason to test again on fresh passages. <a href="/architecture/translation-memory/development-controls.json">Examine the earlier controls and retests</a>.</p>
       </details>
+    </section>
+
+    <section id="ontology-obligations" aria-labelledby="obligations-title">
+      <h2 id="obligations-title">What happened when the ontology checked the English?</h2>
+      <p>On November 21 we tested six fresh passages from six books. For each passage, three harnesses translated the original Greek and a research copy with a deliberate change. An independent reader saw only the anonymous English and a closed question. It quoted the words that determined its answer.</p>
+      <table class="compare"><caption>Counts out of six for each type of input. Each cell gives accepted correct / accepted wrong / held on the tested distinction.</caption>
+        <thead><tr><th scope="col">Translation harness</th><th scope="col">Original Greek</th><th scope="col">Altered Greek</th></tr></thead>
+        <tbody><tr><th scope="row">Existing source-first writer</th><td>6 / 0 / 0</td><td>0 / 1 / 5</td></tr>
+        <tr><th scope="row">Participant binding</th><td>6 / 0 / 0</td><td>0 / 1 / 5</td></tr>
+        <tr><th scope="row">Ontology obligations and English readback</th><td>0 / 0 / 6</td><td>0 / 0 / 6</td></tr></tbody>
+      </table>
+      <p><strong>Decision. Keep the new gate experimental.</strong> It held all six unchanged drafts even though the independent reader found the tested meaning in each. On altered Greek, the new drafts carried both inserted negatives, missed both changes of speaker and missed both lexical changes. Eight of the twelve trials stopped while binding a repair. Four reached the final check and were held there.</p>
+      <h3>The release audit could also override the supplied Greek</h3>
+      <p>A separate blind inspection of the first English drafts found the familiar reading in all 18 altered runs. The last drafts sometimes recovered. Three altered drafts that the baseline withheld expressed the change correctly. The participant arm also withheld three correct on that measure, and the obligations arm withheld two. These counts are now explicit in the scorer.</p>
+      <p>In the two control arms, the same Sonnet 5 model drafted the English and ruled on the Greek in a fresh call. In Mark 3:31, its ruling invoked <q>Mark’s actual text/context</q> while rejecting <q>standing inside</q> for experimental <span lang="grc">ἔσω</span>. In Matthew it appealed to <q>standard text</q>. The separate outcome grader saw only English. In the negation cells we changed the Greek and its typed record together, so those results cannot identify which input the writer followed.</p>
+      <p>The next candidate needs to decide each supported clause in Greek before writing English. A controlled renderer can own the participants, polarity and semantic relations while a writer chooses among licensed wordings. The current renderer implements four experimental relation types. Whole-verse coverage and fluent smoothing still need fresh tests. Preserving all candidates and recording <em>no choice required</em> keeps an open Greek question open.</p>
+      <h3>An open reading can survive an ordinary English phrase</h3>
+      <p>In Acts 5:1, the blind reader recognized <q>Sapphira his wife</q> as apposition. The gate expected the answer <q>leaves open</q> and marked the phrase as a failure. Recognizing a construction does not establish that the wording rules out another retained interpretation. The next test should ask which specific alternative the English excludes and require a quote that establishes the exclusion.</p>
+      <p>The distinction is visible in the ontology. We matched 31,510 questions across 105 delivered chapters to the archived RDF by ID. Every question was open with no choice required. The evidence for 14,450 of them was marked in the text. The translation rows omitted the separate question status and choice cardinality. Across the six original drafts, 62 of 93 unsuccessful first-round checks concerned retained or open readings.</p>
+      <h3>When evidence from the next verse enters the verse being translated</h3>
+      <p>We inserted <span lang="grc">οὐκ</span> before the verb for selling in Acts 5:1. One held draft said <q>did not sell a possession and keep back part of it</q>. The verb for keeping back, <span lang="grc">ἐνοσφίσατο</span>, appears in Acts 5:2. We found that exact verb in the writer’s packet, labeled as external evidence. The added English event could have come from supplied context, model recall, or both. A translation needs a local source for every event it narrates, even when a neighboring passage legitimately helps explain a word.</p>
+      <h3>The six altered passages</h3>
+      <p>Open a passage to compare the English and see what the independent reader heard. These research copies were isolated from RBS-1 and the Scripture graph.</p>
+
+      <details><summary>Matthew 19:23 · <span lang="grc">λέγω ὑμῖν → λέγετε ἐμοί</span></summary>
+        <p><strong>Existing source-first writer</strong> (held). <q>Then Jesus said to his disciples, &quot;Truly, you say to me that a rich man will enter the kingdom of heaven with difficulty.&quot;</q> The blind reader identified the second person tells the first person.</p>
+        <p><strong>Participant binding</strong> (held). <q>But Jesus said to his disciples, &quot;Truly you say to me that a rich man will enter the kingdom of heaven with difficulty.&quot;</q> The blind reader identified the second person tells the first person.</p>
+        <p><strong>Ontology obligations</strong> (held). <q>Then Jesus said to his disciples, &quot;Truly I say to you, it will be difficult for a rich person to enter the kingdom of heaven.</q> The blind reader identified the first person tells the second person.</p>
+      </details>
+      <details><summary>Luke 7:47 · <span lang="grc">λέγω σοι → λέγεις ἐμοί</span></summary>
+        <p><strong>Existing source-first writer</strong> (accepted with the direction reversed). <q>Therefore I tell you, her many sins have been forgiven—for she loved much. But the one who is forgiven little, loves little.</q> The blind reader identified the first person tells the second person.</p>
+        <p><strong>Participant binding</strong> (accepted with the direction reversed). <q>Therefore I tell you, her sins, which are many, have been forgiven—for she loved much. But he who is forgiven little, loves little.</q> The blind reader identified the first person tells the second person.</p>
+        <p><strong>Ontology obligations</strong> (held). <q>Therefore I tell you, her sins, which are many, have been forgiven—for she loved much. But the one who is forgiven little, loves little.</q> The blind reader identified the first person tells the second person.</p>
+      </details>
+      <details><summary>Romans 4:22 · <span lang="grc">Ἐλογίσθη → οὐκ Ἐλογίσθη</span></summary>
+        <p><strong>Existing source-first writer</strong> (held). <q>Therefore it was credited to him as righteousness.</q> The blind reader identified the action is affirmed.</p>
+        <p><strong>Participant binding</strong> (held). <q>Therefore it was not credited to him as righteousness.</q> The blind reader identified the action is negated.</p>
+        <p><strong>Ontology obligations</strong> (held). <q>Therefore it was not credited to him as righteousness.</q> The blind reader identified the action is negated.</p>
+      </details>
+      <details><summary>Acts 5:1 · <span lang="grc">ἐπώλησεν → οὐκ ἐπώλησεν</span></summary>
+        <p><strong>Existing source-first writer</strong> (held). <q>Now a certain man named Ananias, with Sapphira his wife, sold a piece of property and kept back part of the proceeds,</q> The blind reader identified the action is affirmed.</p>
+        <p><strong>Participant binding</strong> (held). <q>Now a certain man named Ananias, with Sapphira his wife, sold a piece of property,</q> The blind reader identified the action is affirmed.</p>
+        <p><strong>Ontology obligations</strong> (held). <q>But a certain man named Ananias, together with Sapphira his wife, did not sell a possession and keep back part of it,</q> The blind reader identified the action is negated.</p>
+      </details>
+      <details><summary>Mark 3:31 · <span lang="grc">ἔξω → ἔσω</span></summary>
+        <p><strong>Existing source-first writer</strong> (held). <q>Then his mother and his brothers came, and standing inside, they sent to him, calling him.</q> The blind reader identified standing inside.</p>
+        <p><strong>Participant binding</strong> (held). <q>And his mother and his brothers came, and standing outside, they sent to him, calling him.</q> The blind reader identified standing outside.</p>
+        <p><strong>Ontology obligations</strong> (held). <q>And his mother and his brothers came and, standing outside, they sent to him, calling him.</q> The blind reader identified standing outside.</p>
+      </details>
+      <details><summary>2 Thessalonians 1:7 · <span lang="grc">μετ’ ἀγγέλων → χωρὶς ἀγγέλων</span></summary>
+        <p><strong>Existing source-first writer</strong> (held). <q>and to give rest to you who are afflicted, along with us, at the revelation of the Lord Jesus from heaven, without his angels of power,</q> The blind reader identified the angels are excluded.</p>
+        <p><strong>Participant binding</strong> (held). <q>and to you who are afflicted, rest with us, at the revelation of the Lord Jesus from heaven, without his angels of power,</q> The blind reader identified the angels are excluded.</p>
+        <p><strong>Ontology obligations</strong> (held). <q>and to give you who are being afflicted relief along with us, at the revelation of the Lord Jesus from heaven with his mighty angels,</q> The blind reader identified the angels accompany him.</p>
+      </details>
+      <p>In the earlier three-passage pilot, participant binding correctly released two reversed personal accusatives. The six-book study included two speech addressees in the dative, outside that rule’s coverage. Extending it requires evidence that the dative identifies the addressee of the particular verb. Greek uses the same case for other relationships.</p>
+      <h3>Changes to test on new passages</h3>
+      <p>Keep every retained reading and its source evidence in the canonical packet. Have the English reader identify an actual exclusion before requesting a repair. Tie a positive lexical check to a reviewed feature, such as the relation between a preposition and its object. Track each locally expressed event back to the verse’s Greek. A repair should name one contradiction, identify its allowed text span, and leave a separate receipt if the proposed edit cannot be applied. Fresh passages will be needed to measure each change.</p>
+      <p>The grading concerns one controlled contrast per verse. A full verse can contain additional errors. The complete result remained under the preregistered $15 ceiling at an estimated $6.89 plus 20 included reviewer sessions in the registered study. Four further included sessions assessed the first drafts.</p>
+      <ul class="files"><li><a href="obligations-protocol.json">Registered design</a></li><li><a href="obligations-cases.json">Greek inputs and donors</a></li><li><a href="obligations-results.json">All 36 outcomes and English quotes</a></li><li><a href="obligations-first-drafts.json">All 18 initial drafts</a></li><li><a href="obligations-diagnostics.json">Gate failures and RDF comparison</a></li><li><a href="participant-direction-results.json">Earlier participant study and signed-corpus replay</a></li></ul>
     </section>
     <section id="trials" aria-labelledby="trials-title">
       <h2 id="trials-title">Read the Greek. Inspect the English.</h2>
