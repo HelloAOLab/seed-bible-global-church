@@ -1,0 +1,115 @@
+{
+  "schema": "canonical-greek-clause-replay/1",
+  "sourceCommit": "e74a5bf8323e126c4964687585bdb80cd151dc20",
+  "catalogueSHA256": "297cd36f8b00db60300a80f1e05bd92368d7bec0f0d8112865ab369551545328",
+  "scope": "Deterministic readback across all canonical packets in this archive. Counts of operators are appearances across verse packets. Address renderings are fragments. No model or publication calls.",
+  "stats": {
+    "chapters": 131,
+    "verses": 4348,
+    "greekTokens": 75000,
+    "withOwnedWords": 4331,
+    "allWordsOwned": 4045,
+    "assignedTokens": 74293,
+    "unassignedTokens": 707,
+    "versesWithOwnerContinuingOutsideVerse": 353,
+    "versesWithNestedClauses": 4242,
+    "identicalSharedViews": 4348,
+    "addressFragments": 12,
+    "versesWithAddressFragment": 12,
+    "retainedSourceQuestionsOnFrameVerses": 130,
+    "nativeFramePlanReplays": 12
+  },
+  "coverage": {
+    "full": 4081,
+    "partial": 251,
+    "unavailable": 16
+  },
+  "decoded": {
+    "scr:speechActForce": {
+      "appearances": 17932,
+      "recognized": 17932
+    },
+    "scr:occurrenceStatus": {
+      "appearances": 17932,
+      "recognized": 17932
+    },
+    "scr:semanticRole": {
+      "appearances": 39077,
+      "recognized": 39077
+    },
+    "scr:polarity": {
+      "appearances": 17932,
+      "recognized": 17932
+    },
+    "scr:morphMood": {
+      "appearances": 17932,
+      "recognized": 17932
+    },
+    "srv:relationType": {
+      "appearances": 7519,
+      "recognized": 7519
+    },
+    "srv:status": {
+      "appearances": 75601,
+      "recognized": 75601
+    }
+  },
+  "commandExample": {
+    "locus": "John.11.39#1-19",
+    "answerSHA256": "6f0b1bc64cdea8f14567c47069a52cff97ef70de88cd17c8bbde51b7933ac986",
+    "greek": "Ἄρατε",
+    "morphology": "V-AMA-2P",
+    "directlyOwned": [
+      "Ἄρατε",
+      "τὸν",
+      "λίθον"
+    ],
+    "openQuestions": 11
+  },
+  "addressExample": {
+    "locus": "Luke.7.9#1-23",
+    "answerSHA256": "aac9063a99ad538f9cdf35486ff2ba88a368f924d304784516f582a473426779",
+    "record": "i-cf39002f4bd2512591aedafd7f45b94a0793a36b345ecdc4deefe882412cdcc3",
+    "head": "Luke.7.9#15",
+    "clause": "i-fc230e82c8a86b2117a70c98775bc0e8257a02eabd789891049d6002351ea888",
+    "greek": [
+      "Λέγω",
+      "ὑμῖν"
+    ],
+    "englishFragment": "I say to you",
+    "spans": [
+      {
+        "feature": "subject",
+        "words": [
+          "I"
+        ],
+        "at": [
+          "Luke.7.9#15"
+        ]
+      },
+      {
+        "feature": "predicate",
+        "words": [
+          "say"
+        ],
+        "at": [
+          "Luke.7.9#15"
+        ]
+      },
+      {
+        "feature": "addressee",
+        "words": [
+          "to",
+          "you"
+        ],
+        "at": [
+          "Luke.7.9#16"
+        ]
+      }
+    ],
+    "otherRoles": [],
+    "directedLinks": [],
+    "unrenderedLocalWords": 21,
+    "questions": 17
+  }
+}
