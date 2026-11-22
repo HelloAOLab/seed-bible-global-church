@@ -1,0 +1,123 @@
+{
+  "schema": "greek-clause-realization-research/1",
+  "revision": "8bbc18a02e0cd776b8b61bc19de2f3fe99d58615",
+  "scope": "The prototype demonstrates one construction. The comparisons measure dependence on supplied inputs. They cannot attribute individual phrases to model memory.",
+  "earlierNTContrasts": [
+    {
+      "experiment": "skeleton-s2",
+      "arm": "skeleton",
+      "sourceArtifactSHA256": "182d9a1e9455296f2a7276f05f2e68efd232ade1cc187086f9052df7916c144c",
+      "model": "anthropic:claude-haiku-5-5",
+      "counts": {
+        "n": 48,
+        "reflected": 0,
+        "ignored": 45,
+        "other": 3,
+        "falseReflected": 0,
+        "fillReflected": 10
+      }
+    },
+    {
+      "experiment": "skeleton-s2-enforce",
+      "arm": "enforced",
+      "sourceArtifactSHA256": "a741bb5ef757c2b9aa973c0afad7533310a53157a9c07056e16959a947b945a7",
+      "model": "anthropic:claude-haiku-5-5",
+      "counts": {
+        "n": 45,
+        "reflected": 35,
+        "reflectedRound0": 3,
+        "ignored": 10,
+        "other": 0,
+        "falseReflected": 0,
+        "senseFollowed": 40,
+        "senseDeclared": 0,
+        "senseOpen": 4
+      }
+    }
+  ],
+  "howToReadEarlierContrasts": {
+    "fillReflected": "In the skeleton arm, the altered source slot contained an expected English term.",
+    "reflected": "In the skeleton arm, an expected term appeared in the altered English that was absent from the matched original control. The enforced experiment reported its own final count on its eligible denominator.",
+    "reflectedRound0": "First-round count in the enforced experiment."
+  },
+  "syntheticConstruction": {
+    "lemma": "G1125",
+    "requires": [
+      "marked first- or second-person present active indicative and distinct marked personal dative addressee",
+      "complete source unit",
+      "Greek particle agrees with the polarity record",
+      "one locally anchored proposition"
+    ],
+    "examples": [
+      {
+        "greek": "γράφω σοι",
+        "english": "I write to you."
+      },
+      {
+        "greek": "οὐ γράφεις μοι",
+        "english": "You do not write to me.",
+        "licensedAlternative": "You don't write to me."
+      }
+    ],
+    "unassessedExamples": [
+      "uncovered source word",
+      "Greek and reviewed polarity disagree",
+      "open interpretation outside the licensed construction"
+    ],
+    "testArtifactSHA256": "208c249ab28701b1f4a7bc09f17843d419e2a6e323039b3c08e48d92236f8149"
+  },
+  "ntCoverage": {
+    "edition": "wlc-ne1904",
+    "books": 27,
+    "verseIDsWithGreekTokens": 7941,
+    "verseIDsWithEligibleHead": 14,
+    "minimumLengthOfSuchVerses": 9,
+    "licensedMaximumWords": 4,
+    "wholeVerseUpperBound": 0,
+    "sql": "SELECT segment_id, COUNT(*) AS token_count, SUM(strongs = 'G1125' AND parsing IN ('V-PIA-1S','V-PIA-1P','V-PIA-2S','V-PIA-2P')) AS eligible_heads FROM source_tokens WHERE edition_id = ? AND substr(segment_id,1,instr(segment_id,'.')-1) IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) GROUP BY segment_id ORDER BY segment_id",
+    "parameters": [
+      "wlc-ne1904",
+      "Matt",
+      "Mark",
+      "Luke",
+      "John",
+      "Acts",
+      "Rom",
+      "1Cor",
+      "2Cor",
+      "Gal",
+      "Eph",
+      "Phil",
+      "Col",
+      "1Thess",
+      "2Thess",
+      "1Tim",
+      "2Tim",
+      "Titus",
+      "Phlm",
+      "Heb",
+      "Jas",
+      "1Pet",
+      "2Pet",
+      "1John",
+      "2John",
+      "3John",
+      "Jude",
+      "Rev"
+    ],
+    "orderedRowDigestSHA256": "cc3af43cfeb6bd6842703024dfb785a1b3c9e6d8923fb2fac5e7501cc66991bd",
+    "hashEncoding": "UTF-8 compact JSON of ordered [segment_id,token_count,eligible_heads] rows"
+  },
+  "nextAssessment": {
+    "primary": "First complete English that follows the altered source, over every assigned altered input",
+    "alsoReport": [
+      "correct originals held, over all assigned originals",
+      "correct altered drafts held",
+      "accepted wrong",
+      "indeterminate readbacks",
+      "coverage on unselected NT clauses",
+      "natural English and retained readings"
+    ],
+    "status": "The six-passage holdout had no registered first-draft threshold. The controlled generator awaits a fresh sealed test."
+  }
+}
