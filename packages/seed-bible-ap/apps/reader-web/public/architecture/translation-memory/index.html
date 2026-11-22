@@ -183,6 +183,17 @@
         <tbody><tr><th scope="row">Any of six editions</th><td>7</td><td>15</td></tr><tr><th scope="row">BSB</th><td>4</td><td>4</td></tr><tr><th scope="row">KJV</th><td>1</td><td>6</td></tr></tbody></table>
       <p>A signed release identifies the exact wording we measured. Neither a signature nor an overlap score identifies where a model learned a phrase. Seed can show a reader which words match, when that comparison happened, which Greek evidence supports the words and where an intervention failed. A percentage probability of copying would exceed the evidence. <a href="/architecture/translation-memory/edition-overlap.json">Inspect all 104 paired comparisons</a> · <a href="https://aclanthology.org/2025.coling-main.338/">Research on the limits of contamination detection</a>.</p>
     </section>
+    <section id="release-audit" aria-labelledby="release-audit-title">
+      <h2 id="release-audit-title">Wording overlap in 1,888 published RBS-1 verses</h2>
+      <p>On November 21, 2026, the signed English release <code>nt-1888-46c63a911a6f</code> covered 56 chapters across 16 New Testament books. We took its frozen English and independently reran the project's wording comparison against APB, ASV, BSB, KJV, LSV and WEB. All 1,888 results reproduced the comparison recorded for the verse.</p>
+      <table class="compare"><caption>Post-draft comparison for this release</caption><thead><tr><th scope="col">Observation</th><th scope="col">Verses</th><th scope="col">What it measures</th></tr></thead><tbody>
+        <tr><th scope="row">Exact match with one or more editions</th><td>216 of 1,888 (11.4%)</td><td>The entire normalized verse agrees. Each verse counts once.</td></tr>
+        <tr><th scope="row">Exact match with BSB</th><td>70 of 1,888 (3.7%)</td><td>Included in the 216 above. A verse can also agree with another edition.</td></tr>
+        <tr><th scope="row">Highest wording-overlap flag</th><td>939 of 1,888 (49.7%)</td><td>The diagnostic uses whole-verse agreement, shared word sequences and overlap between the comparison editions. A flag calls for examining the Greek.</td></tr>
+      </tbody></table>
+      <p>Philippians 1:2 shares a 14-word greeting with four editions. Philippians 2:14 fell below the overlap threshold in print, yet the whole-verse writer still missed both experimental changes to the Greek instruction about grumbling. A wording comparison can locate an echo. Changing the source tests whether the system follows the meaning when familiar English points elsewhere.</p>
+      <p>Each verse in the downloadable report names any exact matches and gives the length of its longest shared word sequence. The report also includes per-book totals, the thresholds, the signed release root and hashes for the comparison texts. The provenance of a phrase inside a model's training remains unknown. <a href="/architecture/translation-memory/nt-1888-46c63a911a6f-wording.json" download>Download the 1,888 verse results</a>.</p>
+    </section>
     <section id="proof" aria-labelledby="proof-title">
       <h2 id="proof-title">What would justify a stronger claim?</h2>
       <p><strong>For this release, we can document the inputs and readers can inspect the decisions. Independence from a pretrained model’s memory remains unproven.</strong> Our next tests need to locate the point where the familiar meaning takes over. These are proposed acceptance tests for a stronger claim about source dependence.</p>
