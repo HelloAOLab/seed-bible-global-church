@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { matchBookReferences } from "../../../apps/reader-web/src/components/reader/FloatingSearch";
 import type { TranslationBook } from "../../../apps/reader-web/src/backend/bible";
+import { bookHasChapter, publishedChapterNumbers } from "../../../lib/scripture/verseReferenceBounds";
 
 const book = (
   id: string,
@@ -29,6 +30,14 @@ const BOOKS = [
 ];
 
 describe("books in the floating search", () => {
+  it("shows exactly the published chapters when their numbers have gaps", () => {
+    const partial = { ...book("JHN", "John", 1, 2), firstChapterNumber: 3, lastChapterNumber: 8, chapterNumbers: [3, 8] };
+    expect(publishedChapterNumbers(partial)).toEqual([3, 8]);
+    expect(matchBookReferences("John 8", [partial])[0]?.chapterNumber).toBe(8);
+    expect(matchBookReferences("John 4", [partial])[0]?.chapterNumber).toBeNull();
+    expect(bookHasChapter(partial, 1)).toBe(false);
+    expect(publishedChapterNumbers({ firstChapterNumber: 3, numberOfChapters: 2 })).toEqual([3, 4]);
+  });
   it("matches a book and its chapter", () => {
     expect(matchBookReferences("Gen 2", BOOKS)).toEqual([
       { bookId: "GEN", bookName: "Genesis", chapterNumber: 2 },

@@ -156,6 +156,8 @@ export interface TranslationBooks {
 }
 
 export interface TranslationBook {
+  /** Actual chapter numbers in an edition published a chapter at a time. */
+  chapterNumbers?: number[];
   /**
    * The ID of the book.
    */

@@ -13,6 +13,7 @@ import {
 import type { TranslationBook } from "../../backend/bible";
 import type * as preact from "preact";
 import { TranslationPicker } from "./TranslationPicker";
+import { bookHasChapter, publishedChapterNumbers } from "../../../../../lib/scripture/verseReferenceBounds";
 
 /** The old reader's columns: Old Testament 3 + New 2 on a desktop, 2 + 1 below 1200 px, one each on a phone. */
 const MOBILE_BREAKPOINT = 480;
@@ -69,7 +70,7 @@ function BooksGrid(props: {
 
   const chapters = (b: TranslationBook) => {
     const list: preact.JSX.Element[] = [];
-    for (let c = 1; c <= b.numberOfChapters; c++) {
+    for (const c of publishedChapterNumbers(b)) {
       if (b.id === "PSA" && PSALM_STARTS.includes(c)) {
         const part = partOf(c);
         list.push(
@@ -459,12 +460,7 @@ export function BibleSelector({ state }: { state: ReaderState }) {
                           b.name.toLowerCase() === queryOf(typed) ||
                           b.commonName.toLowerCase() === queryOf(typed)
                       ) ?? found[0];
-                    if (
-                      top &&
-                      n &&
-                      Number(n) >= 1 &&
-                      Number(n) <= top.numberOfChapters
-                    )
+                    if (top && n && bookHasChapter(top, Number(n)))
                       goTo(top.id, Number(n));
                     else if (top) {
                       setSearch(top.name);

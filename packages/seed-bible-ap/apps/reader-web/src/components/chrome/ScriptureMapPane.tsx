@@ -1,6 +1,7 @@
 // THE SCRIPTURE MAP — a first cut of packages/scripture-map: every book as a row of its chapters, the chapter on
 // screen outlined, each chapter shaded by the days you read it (the history buckets on this device, pulled from
 // the Library when signed in) and dotted when it holds a highlight or note of yours.
+import { publishedChapterNumbers } from "../../../../../lib/scripture/verseReferenceBounds";
 import { useEffect, useState } from "preact/hooks";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
@@ -56,7 +57,7 @@ export function ScriptureMapPane({ state }: { state: ReaderState }) {
               {b.id}
             </div>
             <div className="sb-map-chapters">
-              {Array.from({ length: b.numberOfChapters }, (_, i) => i + 1).map(
+              {publishedChapterNumbers(b).map(
                 (c) => {
                   const key = `${b.id}.${c}`;
                   const n = marks[key] ?? 0;

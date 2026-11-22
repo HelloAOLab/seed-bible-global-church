@@ -59,6 +59,7 @@ export function chaptersOf(full: CompleteTranslation): {
       title: b.title ?? null,
       order: b.order,
       numberOfChapters: b.numberOfChapters,
+      chapterNumbers: nums,
       firstChapterNumber: first,
       firstChapterApiLink: link(t, b.id, first),
       lastChapterNumber: last,

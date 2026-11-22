@@ -3,6 +3,7 @@
 // next/previous. Text comes from the Bible API straight into the browser (the one permitted third party) and every
 // chapter read is kept on the device, so a chapter read once reads again offline.
 import { isRollingEdition } from "../../../../../lib/scripture/rollingEdition";
+import { bookHasChapter } from "../../../../../lib/scripture/verseReferenceBounds";
 import { batch, computed, signal } from "@preact/signals";
 import type {
   FreeUseBibleAPI,
@@ -233,10 +234,7 @@ export function createReading(deps: ReadingDeps) {
       if (target) {
         const first = target.firstChapterNumber ?? 1;
         const chapter = chapterNumber.value;
-        const inRange =
-          sameBook &&
-          chapter >= first &&
-          chapter <= (target.lastChapterNumber ?? target.numberOfChapters);
+        const inRange = sameBook && bookHasChapter(target, chapter);
         await goTo(t, target.id, inRange ? chapter : first, list);
         return;
       }

@@ -4,12 +4,18 @@ import {
 } from "./bookChapterVerseCounts";
 import type { TranslationBookLike as TranslationBook } from "./books";
 
-/** Whether the given chapter number falls within the book's chapter range. */
+/** Published chapters in reader order. Older catalogues describe a contiguous range. */
+export function publishedChapterNumbers(book: { chapterNumbers?: number[]; firstChapterNumber?: number; numberOfChapters: number }): number[] {
+  return book.chapterNumbers ?? Array.from({ length: book.numberOfChapters }, (_, i) => (book.firstChapterNumber ?? 1) + i);
+}
+
 /** A book shape without a chapter range cannot be checked and counts as in bounds. */
 export function bookHasChapter(
   book: TranslationBook,
   chapter: number
 ): boolean {
+  if (book.chapterNumbers) return book.chapterNumbers.includes(chapter);
+  if (!Number.isInteger(chapter)) return false;
   const first = book.firstChapterNumber;
   const count = book.numberOfChapters;
   if (first === undefined || count === undefined) return true;
