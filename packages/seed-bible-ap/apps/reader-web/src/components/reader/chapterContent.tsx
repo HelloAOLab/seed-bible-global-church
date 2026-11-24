@@ -161,10 +161,12 @@ export function renderInlineContent(
   showHeadings: boolean,
   showFootnotes: boolean,
   showRedLettering: boolean,
-  isBeforeFootnote = false
+  isBeforeFootnote = false,
+  decorate?: (text: string) => JSX.Element | string
 ): JSX.Element | null {
   if (typeof part === "string") {
-    return <span key={index}>{isBeforeFootnote ? part.trimEnd() : part}</span>;
+    const words = isBeforeFootnote ? part.trimEnd() : part;
+    return <span key={index}>{decorate ? decorate(words) : words}</span>;
   }
   if (!part || typeof part !== "object") return null;
   if ("text" in part && typeof part.text === "string") {
@@ -173,7 +175,7 @@ export function renderInlineContent(
     const text = isBeforeFootnote ? part.text.trimEnd() : part.text;
     return (
       <span key={index} className={className}>
-        {(index > 0 ? " " : "") + text}
+        {index > 0 ? " " : ""}{decorate ? decorate(text) : text}
       </span>
     );
   }
@@ -207,6 +209,7 @@ export function renderInlineContent(
 
 export interface ChapterContentOptions {
   selectedVerses: number[];
+  decorateWords?: (verse: number, text: string) => JSX.Element | string;
   /** The verse the recording or the voice is on, marked `sb-verse-playing`. */
   playingVerse?: number | null;
   highlights: ChapterHighlight[];
@@ -388,7 +391,8 @@ export function renderChapterContent(
       scriptureElements.showHeadings,
       scriptureElements.showFootnotes,
       scriptureElements.showRedLettering,
-      isFootnotePart(next)
+      isFootnotePart(next),
+      verse && opts.decorateWords ? (text) => opts.decorateWords!(verse.number, text) : undefined
     );
 
   const renderVerseNode = (value: ChapterVerse, entryIndex: number) => {

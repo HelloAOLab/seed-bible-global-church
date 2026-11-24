@@ -1,0 +1,507 @@
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { JSX } from "preact";
+import {
+  researchPhrases,
+  type SourceResearch,
+  type GreekDecision,
+  type ResearchPhrase,
+} from "@seed/scripture/sourceResearch";
+import type { TranslationBookChapter } from "../../backend/bible";
+import type { ReaderState } from "../../state";
+import { getVersePlainText } from "./chapterContent";
+import "./greek-study.css";
+
+interface StudyVerse {
+  text: string;
+  research: SourceResearch;
+  phrases: ResearchPhrase[];
+}
+type StudyMap = Map<number, StudyVerse>;
+interface Selection {
+  verse: number;
+  decision?: number;
+}
+
+export function useGreekStudy(
+  chapter: TranslationBookChapter | null,
+  store: ReaderState["stores"]["chapters"],
+  enabled: boolean
+) {
+  const available =
+    enabled && chapter?.translation.id === "rbs-1" && chapter.book.id === "PHP";
+  const [requested, setRequested] = useState<TranslationBookChapter | null>(
+    null
+  );
+  const [wordsOn, setWordsOn] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{
+    chapter: TranslationBookChapter;
+    verses: StudyMap;
+    failed: boolean;
+  } | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  useEffect(() => {
+    setSelection(null);
+    setWordsOn(false);
+  }, [chapter, available]);
+  useEffect(() => {
+    if (!available || !chapter || requested !== chapter) return;
+    let current = true;
+    setResult(null);
+    async function load(view: TranslationBookChapter) {
+      const { loadChapterInterpretations } =
+        await import("../../extensions/interpretations");
+      const root = (
+        view as TranslationBookChapter & {
+          verification?: { corpusRoot?: string };
+        }
+      ).verification?.corpusRoot;
+      if (!root) throw new Error("Chapter release identity is unavailable");
+      const doc = await loadChapterInterpretations(
+        view.translation.id,
+        view.book.id,
+        view.chapter.number,
+        store,
+        fetch,
+        true,
+        root
+      );
+      const verses: StudyMap = new Map();
+      if (
+        !doc ||
+        doc.edition !== view.translation.id ||
+        doc.book !== view.book.id ||
+        doc.chapter !== view.chapter.number
+      )
+        throw new Error("Chapter evidence is unavailable");
+      const words = new Map(
+        view.chapter.content.flatMap((v) =>
+          v?.type === "verse"
+            ? [[v.number, getVersePlainText(v.content)] as const]
+            : []
+        )
+      );
+      for (const v of doc.verses) {
+        const research = v.interpretation.sourceProposal?.sourceResearch;
+        if (
+          v.sourceResearchVerified &&
+          research &&
+          v.text === words.get(v.verse)
+        )
+          verses.set(v.verse, {
+            text: v.text,
+            research,
+            phrases: researchPhrases(v.text, research),
+          });
+      }
+      if (current)
+        setResult({
+          chapter: view,
+          verses,
+          failed: doc.verses.some(
+            (v) =>
+              v.interpretation.sourceProposal?.sourceResearch &&
+              (!v.sourceResearchVerified || v.text !== words.get(v.verse))
+          ),
+        });
+    }
+    void load(chapter).catch(() => {
+      if (current) setResult({ chapter, verses: new Map(), failed: true });
+    });
+    return () => {
+      current = false;
+    };
+  }, [chapter, available, store, attempt, requested]);
+  const data = result?.chapter === chapter && available ? result : null;
+  const entries = useMemo(
+    () => [...(data?.verses.keys() ?? [])].sort((a, b) => a - b),
+    [data]
+  );
+  const open = (verse?: number, decision?: number) => {
+    setRequested(chapter);
+    setSelection({ verse: verse ?? entries[0] ?? 1, decision });
+  };
+  const hasPhrases = [...(data?.verses.values() ?? [])].some(
+    (v) => v.phrases.length > 0
+  );
+
+  function decorate(verse: number, text: string): JSX.Element | string {
+    const record = data?.verses.get(verse);
+    // The English range is measured against the frozen whole verse. Split text parts remain available in the study.
+    if (!record?.phrases.length || record.text !== text) return text;
+    let end = 0;
+    const parts = [];
+    for (const p of record.phrases) {
+      const i = p.decisions[0]!;
+      const decision = record.research.greekDecisions[i]!;
+      const phrase = text.slice(p.start, p.end);
+      const readback = record.research.readback;
+      const observations =
+        readback?.observations.filter(
+          (o, index) =>
+            o.quote.includes(phrase) &&
+            readback.observed.some(
+              (r) =>
+                r.item === index + 1 &&
+                r.verdict === "supported" &&
+                r.slots.some((s) => decision.slots.includes(s))
+            )
+        ) ?? [];
+      const tip =
+        greekFor(record.research, decision.slots) +
+        " · " +
+        (observations.length === 1
+          ? "English readback of “" +
+            observations[0]!.quote +
+            "” · " +
+            observations[0]!.conveys
+          : decision.supported);
+      parts.push(
+        text.slice(end, p.start),
+        <button
+          key={p.start}
+          type="button"
+          className="sb-study-word"
+          aria-label={phrase + " · Greek study"}
+          aria-description={tip}
+          aria-haspopup="dialog"
+          data-explanation={tip}
+          title={tip}
+          onClick={(event: MouseEvent) => {
+            event.stopPropagation();
+            open(verse, i);
+          }}
+        >
+          {phrase}
+        </button>
+      );
+      end = p.end;
+    }
+    return (
+      <>
+        {parts}
+        {text.slice(end)}
+      </>
+    );
+  }
+  return {
+    available,
+    wordsOn: wordsOn && hasPhrases,
+    showWordControl: !data || hasPhrases,
+    checked: wordsOn,
+    wordsStatus:
+      !wordsOn || hasPhrases
+        ? ""
+        : !data
+          ? "Checking word notes…"
+          : "Word notes are unavailable for this chapter.",
+    setWordsOn: (checked: boolean) => {
+      setWordsOn(checked);
+      if (checked) setRequested(chapter);
+    },
+    decorate,
+    open,
+    dialog:
+      selection && available && chapter ? (
+        <StudyDialog
+          book={chapter.book.name}
+          chapter={chapter.chapter.number}
+          entries={entries}
+          selection={selection}
+          record={data?.verses.get(selection.verse)}
+          loading={!data}
+          failed={data?.failed ?? false}
+          onSelect={open}
+          close={() => setSelection(null)}
+          retry={() => setAttempt(attempt + 1)}
+        />
+      ) : null,
+  };
+}
+
+function greekFor(research: SourceResearch, slots: number[]) {
+  return research.greek
+    .filter((w) => slots.includes(w.slot))
+    .map((w) => w.text)
+    .join(" ");
+}
+function Decision({
+  research,
+  decision,
+}: {
+  research: SourceResearch;
+  decision: GreekDecision;
+}) {
+  return (
+    <article className="sb-study-decision">
+      <h4 lang="grc">{greekFor(research, decision.slots)}</h4>
+      {(
+        [
+          ["What the Greek supports", decision.supported],
+          ["What remains open", decision.open],
+          ["Meaning to preserve", decision.preserve],
+        ] as const
+      ).map(
+        ([label, words]) =>
+          words && (
+            <section key={label}>
+              <h5>{label}</h5>
+              <p lang="grc">{words}</p>
+            </section>
+          )
+      )}
+      {decision.witnesses.length > 0 && (
+        <details>
+          <summary>Ancient evidence ({decision.witnesses.length})</summary>
+          {decision.witnesses.map((w, i) => (
+            <figure key={i}>
+              <blockquote lang="grc">{w.quote}</blockquote>
+              <figcaption>
+                {w.locator}
+                {w.source?.startsWith("https://") ? (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <a href={w.source} target="_blank" rel="noreferrer">
+                      Source record
+                    </a>
+                  </>
+                ) : w.source ? (
+                  " · " + w.source
+                ) : (
+                  ""
+                )}
+                <small>
+                  {[w.attribution, w.period, w.genre, w.role, w.licence]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </small>
+                {w.possibleVerbalDependence && (
+                  <small>Shared wording may reflect literary dependence.</small>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </details>
+      )}
+    </article>
+  );
+}
+
+function SourceLink({
+  link,
+}: {
+  link: NonNullable<SourceResearch["sourceLink"]>;
+}) {
+  const { receipt } = link;
+  const review = receipt.review;
+  const cited = new Set(
+    receipt.reviewed && Array.isArray(review?.citations) ? review.citations : []
+  );
+  return (
+    <details className="sb-study-section">
+      <summary>Related passages</summary>
+      <p>{receipt.request.question.replaceAll("-", " ")}</p>
+      {receipt.request.anchor && (
+        <blockquote dir="auto" lang={receipt.request.anchor.language}>
+          {receipt.request.anchor.quote}
+        </blockquote>
+      )}
+      {receipt.request.decision && <p dir="auto">{receipt.request.decision}</p>}
+      {!receipt.reviewed && (
+        <p>The related passages were retrieved without a reviewed finding.</p>
+      )}
+      {receipt.reviewed && review && (
+        <p>Review outcome · {review.status.replaceAll("-", " ")}</p>
+      )}
+      {receipt.reviewed && review?.reading && (
+        <p dir="auto">{review.reading}</p>
+      )}
+      {receipt.witnesses.map((w, i) => (
+        <figure key={i}>
+          <blockquote dir="auto" lang={w.language}>
+            {w.quote}
+          </blockquote>
+          <figcaption>
+            {w.locator}
+            {w.source?.startsWith("https://") ? (
+              <>
+                {" "}
+                ·{" "}
+                <a href={w.source} target="_blank" rel="noreferrer">
+                  Source record
+                </a>
+              </>
+            ) : w.source ? (
+              " · " + w.source
+            ) : (
+              ""
+            )}
+            <small>
+              {[
+                w.attribution,
+                w.role,
+                cited.has(i) ? "Cited in review" : "Retrieved passage",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </small>
+          </figcaption>
+        </figure>
+      ))}
+    </details>
+  );
+}
+
+function StudyDialog(p: {
+  book: string;
+  chapter: number;
+  entries: number[];
+  selection: Selection;
+  record?: StudyVerse;
+  loading: boolean;
+  failed: boolean;
+  onSelect: (verse: number, decision?: number) => void;
+  close: () => void;
+  retry: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = dialog.current;
+    el?.showModal();
+    return () => {
+      el?.close();
+    };
+  }, []);
+  // A chapter may finish loading after its dialog was opened.
+  useEffect(() => {
+    if (p.entries.length && !p.entries.includes(p.selection.verse))
+      p.onSelect(p.entries[0]!);
+  }, [p.entries, p.selection.verse]);
+  const r = p.record?.research;
+  const selected = p.selection.decision;
+  return (
+    <dialog
+      ref={dialog}
+      className="sb-greek-study"
+      aria-label="Greek translation study"
+      onClose={p.close}
+      onClick={(e: MouseEvent) => {
+        if (e.target === dialog.current) {
+          const box = dialog.current!.getBoundingClientRect();
+          if (
+            e.clientX < box.left ||
+            e.clientX > box.right ||
+            e.clientY < box.top ||
+            e.clientY > box.bottom
+          )
+            p.close();
+        }
+      }}
+    >
+      <header>
+        <div>
+          <small>RBS-1 Greek study</small>
+          <h2>
+            {p.book} {p.chapter}
+            {r ? ":" + p.selection.verse : ""}
+          </h2>
+        </div>
+        <button
+          type="button"
+          className="sb-study-close"
+          aria-label="Close Greek study"
+          onClick={p.close}
+        >
+          ×
+        </button>
+      </header>
+      {p.loading ? (
+        <p role="status">Checking the signed chapter record…</p>
+      ) : !r ? (
+        <section>
+          <p role="status">
+            {p.failed
+              ? "Seed could not verify the Greek study for this chapter."
+              : "A signed Greek study for the wording on this page is not available yet."}
+          </p>
+          <button type="button" onClick={p.retry}>
+            Check again
+          </button>
+        </section>
+      ) : (
+        <>
+          <label className="sb-study-select">
+            Verse{" "}
+            <select
+              value={p.selection.verse}
+              onChange={(e) => p.onSelect(Number(e.currentTarget.value))}
+            >
+              {p.entries.map((n) => (
+                <option value={n} key={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+          <blockquote className="sb-study-english">{p.record!.text}</blockquote>
+          <p className="sb-study-original" lang="grc">
+            {r.greek.map((w) => w.text).join(" ")}
+          </p>
+          {selected !== undefined && (
+            <button type="button" onClick={() => p.onSelect(p.selection.verse)}>
+              Show all Greek decisions
+            </button>
+          )}
+          {r.greekDecisions.map(
+            (d, i) =>
+              (selected === undefined || selected === i) && (
+                <Decision key={i} research={r} decision={d} />
+              )
+          )}
+          {r.sourceLink && <SourceLink link={r.sourceLink} />}
+          {r.readback && (
+            <details className="sb-study-section">
+              <summary>English readback</summary>
+              <p>
+                An independent reader recorded what the English wording conveys.
+                The harness then compared those observations with the Greek.
+              </p>
+              {r.readback.observations.map((o, i) => (
+                <figure key={i}>
+                  <blockquote>{o.quote}</blockquote>
+                  <figcaption>
+                    {o.conveys}
+                    {r.readback?.observed
+                      .filter((r) => r.item === i + 1)
+                      .map((r, j) => (
+                        <small key={j}>
+                          Greek check · {r.verdict} · {r.reason}
+                        </small>
+                      ))}
+                  </figcaption>
+                </figure>
+              ))}
+              {r.readback.required.length > 0 && (
+                <>
+                  <h4>Greek requirements</h4>
+                  <ul>
+                    {r.readback.required.map((row, i) => (
+                      <li key={i}>
+                        {row.verdict} · {row.reason}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </details>
+          )}
+          <footer>
+            Seed verified this study and its English wording against the signed
+            RBS-1 chapter release.
+          </footer>
+        </>
+      )}
+    </dialog>
+  );
+}

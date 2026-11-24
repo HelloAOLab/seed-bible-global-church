@@ -20,6 +20,7 @@ import {
   type ChapterContentOptions,
 } from "./chapterContent";
 import { forwardRef } from "preact/compat";
+import { useGreekStudy } from "./GreekStudy";
 import { ChapterColumn } from "./ChapterColumn";
 import { ReferenceText } from "./ReferenceText";
 import { PlanBelongs } from "../library/PlanBelongs";
@@ -49,6 +50,11 @@ export function BibleReader({
   const { settings, ui, selection } = state;
   const chapter = reading.chapterData.value;
   const chapterRef = reading.chapterRef.value;
+  const study = useGreekStudy(
+    chapter,
+    state.stores.chapters,
+    active && !ui.embed.value && !reading.loading.value
+  );
   // An embed is someone else's page: the visitor's own highlights and notes are not drawn on it.
   const highlights = ui.embed.value
     ? []
@@ -524,6 +530,7 @@ export function BibleReader({
       >
         {renderChapterContent(chapter, {
           selectedVerses: active ? selection.verses.value : [],
+          ...(study.wordsOn ? { decorateWords: study.decorate } : {}),
           playingVerse: active
             ? (state.audio.currentVerse.value ?? state.tts.currentVerse.value)
             : null,
@@ -1023,6 +1030,21 @@ export function BibleReader({
                 {reading.chapterNumber.value}
               </span>
             </h2>
+            {study.available && (
+              <div className="sb-study-tools">
+                <button type="button" aria-haspopup="dialog" onClick={() => study.open(selection.verses.value[0])}>
+                  <span className="material-symbols-outlined" aria-hidden="true">menu_book</span> Greek study
+                </button>
+                {study.showWordControl && (
+                  <label>
+                    <input type="checkbox" checked={study.checked}
+                      onChange={(e) => study.setWordsOn(e.currentTarget.checked)} />
+                    Show word notes
+                  </label>
+                )}
+                {study.wordsStatus && <span role="status">{study.wordsStatus}</span>}
+              </div>
+            )}
             {body()}
           </div>
           {/* The old reader's Discover card in the chapter — not while a side pane is open: it would repeat the pane
@@ -1032,6 +1054,7 @@ export function BibleReader({
             ui.pane.value === "none" && <DiscoverPanel state={state} />}
         </div>
 
+        {study.dialog}
         {footnote && (
           <div
             className="sb-footnote-modal-overlay"
