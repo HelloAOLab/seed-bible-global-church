@@ -18,7 +18,19 @@ export interface GreekDecision {
   preserve: string;
   witnesses: ResearchWitness[];
 }
+export interface ChoiceWriting {
+  source: string;
+  locator: string;
+  quote: string;
+  attribution?: string;
+  role?: string;
+  period?: string;
+  licence?: string;
+  stance?: string;
+  contribution: string;
+}
 export interface RecordedChoice {
+  writings?: ChoiceWriting[];
   slot: number;
   wording: string;
   alternative: string;

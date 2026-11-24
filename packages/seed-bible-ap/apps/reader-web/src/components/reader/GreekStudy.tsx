@@ -382,6 +382,39 @@ function WordChoices({
                 <strong>Alternative considered</strong> · {c.alternative}
               </p>
               <p>{c.reason}</p>
+              {c.writings && c.writings.length > 0 && (
+                <details>
+                  <summary>
+                    Writings cited for this wording ({c.writings.length})
+                  </summary>
+                  {c.writings.map((w, i) => (
+                    <figure key={i}>
+                      <figcaption>
+                        {w.locator}
+                        {w.source?.startsWith("https://") && (
+                          <>
+                            {" "}
+                            ·{" "}
+                            <a href={w.source} target="_blank" rel="noreferrer">
+                              Source record
+                            </a>
+                          </>
+                        )}
+                        <small>
+                          {[w.attribution, w.period, w.role, w.licence]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </small>
+                      </figcaption>
+                      <blockquote lang="grc">{w.quote}</blockquote>
+                      <p>
+                        {w.stance && <strong>{w.stance} · </strong>}
+                        {w.contribution}
+                      </p>
+                    </figure>
+                  ))}
+                </details>
+              )}
             </figure>
           ))}
         </>
