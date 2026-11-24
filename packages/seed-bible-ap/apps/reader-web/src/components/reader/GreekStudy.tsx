@@ -19,6 +19,7 @@ interface StudyVerse {
 type StudyMap = Map<number, StudyVerse>;
 interface Selection {
   verse: number;
+  firstAvailable?: boolean;
   decision?: number;
 }
 
@@ -119,7 +120,11 @@ export function useGreekStudy(
   );
   const open = (verse?: number, decision?: number) => {
     setRequested(chapter);
-    setSelection({ verse: verse ?? entries[0] ?? 1, decision });
+    setSelection({
+      verse: verse ?? entries[0] ?? 1,
+      decision,
+      firstAvailable: verse === undefined,
+    });
   };
   const hasPhrases = [...(data?.verses.values() ?? [])].some(
     (v) => v.phrases.length > 0
@@ -375,9 +380,13 @@ function StudyDialog(p: {
   }, []);
   // A chapter may finish loading after its dialog was opened.
   useEffect(() => {
-    if (p.entries.length && !p.entries.includes(p.selection.verse))
+    if (
+      p.selection.firstAvailable &&
+      p.entries.length &&
+      !p.entries.includes(p.selection.verse)
+    )
       p.onSelect(p.entries[0]!);
-  }, [p.entries, p.selection.verse]);
+  }, [p.entries, p.selection.verse, p.selection.firstAvailable]);
   const r = p.record?.research;
   const selected = p.selection.decision;
   return (
@@ -404,7 +413,7 @@ function StudyDialog(p: {
           <small>RBS-1 Greek study</small>
           <h2>
             {p.book} {p.chapter}
-            {r ? ":" + p.selection.verse : ""}
+            {r || !p.selection.firstAvailable ? ":" + p.selection.verse : ""}
           </h2>
         </div>
         <button
@@ -425,6 +434,11 @@ function StudyDialog(p: {
               ? "Seed could not verify the Greek study for this chapter."
               : "A signed Greek study for the wording on this page is not available yet."}
           </p>
+          {p.entries.length > 0 && (
+            <button type="button" onClick={() => p.onSelect(p.entries[0]!)}>
+              Open the study for verse {p.entries[0]}
+            </button>
+          )}
           <button type="button" onClick={p.retry}>
             Check again
           </button>
