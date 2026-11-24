@@ -183,5 +183,55 @@
     "questions": 1609,
     "triggeredVerses": 97,
     "pairs": 105
+  },
+  "verseTrial": {
+    "passage": "Phil.1.1",
+    "text": "Paul and Timothy, slaves of Christ Jesus, to all the holy ones in Christ Jesus who are in Philippi, together with those responsible for care and those who serve:",
+    "notes": [
+      {
+        "wording": "those responsible for care and those who serve",
+        "alternative": "overseers and deacons",
+        "note": "The Greek terms can describe these people by the work they do, as on the page, or serve as recognized names for the two groups: “overseers and deacons.”",
+        "slots": [
+          18,
+          20
+        ]
+      }
+    ],
+    "packetDigest": "0x650f3cbfe82a24e1b5d28a9bf750a8944c9b2b50f842f71ebeef1497bceb60fd",
+    "readbackDigest": "0xcbc0363e6967b07e767212f19b8536df5a2ebb17c443b0befae00ff10bc0dcf3",
+    "readbackSchema": "source-english-readback-notes.v1",
+    "reviewModels": {
+      "render": "gpt-5.6-sol",
+      "blindReadback": "gpt-5.6-sol",
+      "reconciliation": "gpt-5.6-sol",
+      "translationNoteReview": "gpt-6.2-astra"
+    }
+  },
+  "unpairedControl": {
+    "passage": "1Cor.3.5",
+    "text": "What, then, is Apollos? And what is Paul? Servants through whom you came to trust, just as the Lord gave to each one.",
+    "notes": [],
+    "packetDigest": "0x073a54ab5c9e5e9ecf17221f3f5387fef755c5ddca858f8a970e182f8b04a044",
+    "readbackDigest": "0x259a38ba96658832d7bd6f17c389442162399104bd061e22a89afec43edab516",
+    "readbackSchema": "source-english-readback.v1",
+    "reviewModels": {
+      "render": "gpt-5.6-sol",
+      "blindReadback": "gpt-5.6-sol",
+      "reconciliation": "gpt-5.6-sol"
+    }
+  },
+  "earlierHarnessIsolatedTrial": {
+    "passage": "Phil.1.1",
+    "text": "Paul and Timothy, servants of Christ Jesus, to all the saints in Christ Jesus who are in Philippi, together with overseers and deacons.",
+    "notes": [],
+    "packetDigest": "0x92c14aa179b9b507e88af87e761632341a133d03c9b5cc0fc76fac6ffad854b6",
+    "readbackDigest": "0x12c952f202950a0f82a4024a0cc5b64fdf96cc72dac6e187c0d897325a640078",
+    "readbackSchema": "source-english-readback.v1",
+    "reviewModels": {
+      "render": "gpt-5.6-sol",
+      "blindReadback": "gpt-5.6-sol",
+      "reconciliation": "gpt-5.6-sol"
+    }
   }
 }
