@@ -209,6 +209,7 @@ export function renderInlineContent(
 
 export interface ChapterContentOptions {
   selectedVerses: number[];
+  translationNote?: (verse: number) => JSX.Element | null;
   decorateWords?: (verse: number, text: string) => JSX.Element | string;
   /** The verse the recording or the voice is on, marked `sb-verse-playing`. */
   playingVerse?: number | null;
@@ -318,6 +319,7 @@ export function renderChapterContent(
     <>
       {verseMark(verseNumber)}
       {friendMark(verseNumber)}
+      {opts.translationNote?.(verseNumber)}
     </>
   );
   const verseMark = (verseNumber: number) => {

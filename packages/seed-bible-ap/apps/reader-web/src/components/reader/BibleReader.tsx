@@ -53,7 +53,7 @@ export function BibleReader({
   const study = useGreekStudy(
     chapter,
     state.stores.chapters,
-    active && !ui.embed.value && !reading.loading.value
+    !reading.loading.value && ((active && !ui.embed.value) || Boolean(chapter?.chapter.translationNoteVerses?.length))
   );
   // An embed is someone else's page: the visitor's own highlights and notes are not drawn on it.
   const highlights = ui.embed.value
@@ -530,6 +530,7 @@ export function BibleReader({
       >
         {renderChapterContent(chapter, {
           selectedVerses: active ? selection.verses.value : [],
+          ...(study.available ? { translationNote: study.noteButton } : {}),
           ...(study.wordsOn ? { decorateWords: study.decorate } : {}),
           playingVerse: active
             ? (state.audio.currentVerse.value ?? state.tts.currentVerse.value)
@@ -1030,7 +1031,7 @@ export function BibleReader({
                 {reading.chapterNumber.value}
               </span>
             </h2>
-            {study.available && (
+            {study.available && active && !ui.embed.value && (
               <div className="sb-study-tools">
                 <button type="button" aria-haspopup="dialog" onClick={() => study.open(selection.verses.value[0])}>
                   <span className="material-symbols-outlined" aria-hidden="true">menu_book</span> Greek study
@@ -1042,7 +1043,7 @@ export function BibleReader({
                     Show word notes
                   </label>
                 )}
-                {study.wordsStatus && <span role="status">{study.wordsStatus}</span>}
+                {(study.noteStatus || study.wordsStatus) && <span role="status">{study.noteStatus || study.wordsStatus}</span>}
               </div>
             )}
             {body()}

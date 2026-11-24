@@ -29,7 +29,18 @@ interface Assessment {
   slots: number[];
   reason: string;
 }
+export interface TranslationNote {
+  openQuote?: string;
+  textOnly?: { verdict: string; reason: string; slots: number[] };
+  reason?: string;
+  wording: string;
+  alternative: string;
+  note: string;
+  slots: number[];
+  reviewer: { provider: string; model: string; revision?: string };
+}
 export interface SourceResearch {
+  translationNotes?: TranslationNote[];
   adjudication?: {
     reviewer: { provider: string; model: string; revision?: string };
     decisions: {
@@ -148,6 +159,31 @@ export async function chapterResearchMatches(
     );
   });
   return rows.length > 0 && (await sha256(canonical)) === signedHash;
+}
+
+/** A signed note can be shown only on the frozen wording and positions its reviewer identified. */
+export function translationNotesFor(
+  text: string,
+  research: SourceResearch
+): TranslationNote[] {
+  if (!Array.isArray(research.translationNotes)) return [];
+  return research.translationNotes.filter(
+    (n) =>
+      typeof n?.wording === "string" &&
+      n.wording.trim() &&
+      text.includes(n.wording) &&
+      typeof n.alternative === "string" &&
+      n.alternative.trim() &&
+      typeof n.note === "string" &&
+      n.note.trim() &&
+      Array.isArray(n.slots) &&
+      n.slots.length &&
+      n.slots.every((s) => research.greek.some((w) => w.slot === s)) &&
+      typeof n.reviewer?.model === "string" &&
+      n.reviewer.model.trim() &&
+      typeof n.reviewer.provider === "string" &&
+      n.reviewer.provider.trim()
+  );
 }
 
 export interface ResearchPhrase {

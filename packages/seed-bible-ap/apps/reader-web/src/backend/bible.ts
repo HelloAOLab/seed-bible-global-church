@@ -298,6 +298,8 @@ export interface TranslationBookChapter {
 }
 
 export interface ChapterData {
+  /** Discovery hint for signed RBS-1 wording notes; only the authenticated source study supplies their content. */
+  translationNoteVerses?: number[];
   /**
    * The number of the chapter.
    */

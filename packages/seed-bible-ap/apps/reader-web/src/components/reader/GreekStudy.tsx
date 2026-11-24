@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { JSX } from "preact";
 import {
   researchPhrases,
+  translationNotesFor,
+  type TranslationNote,
   type SourceResearch,
   type GreekDecision,
   type ResearchPhrase,
@@ -15,6 +17,7 @@ interface StudyVerse {
   text: string;
   research: SourceResearch;
   phrases: ResearchPhrase[];
+  notes: TranslationNote[];
 }
 type StudyMap = Map<number, StudyVerse>;
 interface Selection {
@@ -31,6 +34,11 @@ export function useGreekStudy(
 ) {
   const available =
     enabled && chapter?.translation.id === "rbs-1" && chapter.book.id === "PHP";
+  const hinted = Boolean(
+    chapter?.chapter.translationNoteVerses?.some(
+      (v) => Number.isInteger(v) && v > 0
+    )
+  );
   const [requested, setRequested] = useState<TranslationBookChapter | null>(
     null
   );
@@ -47,7 +55,7 @@ export function useGreekStudy(
     setWordsOn(false);
   }, [chapter, available]);
   useEffect(() => {
-    if (!available || !chapter || requested !== chapter) return;
+    if (!available || !chapter || (!hinted && requested !== chapter)) return;
     let current = true;
     setResult(null);
     async function load(view: TranslationBookChapter) {
@@ -94,6 +102,7 @@ export function useGreekStudy(
             text: v.text,
             research,
             phrases: researchPhrases(v.text, research),
+            notes: translationNotesFor(v.text, research),
           });
       }
       if (current)
@@ -113,14 +122,14 @@ export function useGreekStudy(
     return () => {
       current = false;
     };
-  }, [chapter, available, store, attempt, requested]);
+  }, [chapter, available, store, attempt, requested, hinted]);
   const data = result?.chapter === chapter && available ? result : null;
   const entries = useMemo(
     () => [...(data?.verses.keys() ?? [])].sort((a, b) => a - b),
     [data]
   );
   const open = (verse?: number, decision?: number, word?: number) => {
-    setRequested(chapter);
+    if (!hinted) setRequested(chapter);
     setSelection({
       verse: verse ?? entries[0] ?? 1,
       decision,
@@ -210,7 +219,32 @@ export function useGreekStudy(
           : "Word notes are unavailable for this chapter.",
     setWordsOn: (checked: boolean) => {
       setWordsOn(checked);
-      if (checked) setRequested(chapter);
+      if (checked && !hinted) setRequested(chapter);
+    },
+    noteStatus: hinted
+      ? !data
+        ? "Checking translation notes…"
+        : data.failed
+          ? "Seed could not verify all chapter notes."
+          : ""
+      : "",
+    noteButton: (verse: number) => {
+      if (!data?.verses.get(verse)?.notes.length) return null;
+      return (
+        <sup className="sb-translation-note-mark">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-label={`Translation note for ${chapter!.book.name} ${chapter!.chapter.number}:${verse}`}
+            onClick={(e: MouseEvent) => {
+              e.stopPropagation();
+              open(verse);
+            }}
+          >
+            Note
+          </button>
+        </sup>
+      );
     },
     decorate,
     open,
@@ -237,6 +271,45 @@ function greekFor(research: SourceResearch, slots: number[]) {
     .filter((w) => slots.includes(w.slot))
     .map((w) => w.text)
     .join(" ");
+}
+function TranslationNotes({ record }: { record: StudyVerse }) {
+  if (!record.notes.length) return null;
+  return (
+    <aside className="sb-study-note" aria-label="Translation notes">
+      <h3>
+        {record.notes.length === 1 ? "Translation note" : "Translation notes"}
+      </h3>
+      {record.notes.map((n, i) => (
+        <section key={i}>
+          <blockquote>{n.wording}</blockquote>
+          <p>{n.note}</p>
+          <p>
+            <strong>Alternative reading</strong> · {n.alternative}
+          </p>
+          {(n.openQuote || n.textOnly || n.reason) && (
+            <details>
+              <summary>Why the wording needs a note</summary>
+              {n.openQuote && <blockquote lang="grc">{n.openQuote}</blockquote>}
+              {n.textOnly && (
+                <p>
+                  English wording alone · {n.textOnly.verdict} ·{" "}
+                  {n.textOnly.reason}
+                </p>
+              )}
+              {n.reason && <p>{n.reason}</p>}
+            </details>
+          )}
+          <small>
+            <span lang="grc">{greekFor(record.research, n.slots)}</span> ·
+            Reviewed by{" "}
+            {[n.reviewer.model, n.reviewer.provider, n.reviewer.revision]
+              .filter(Boolean)
+              .join(" · ")}
+          </small>
+        </section>
+      ))}
+    </aside>
+  );
 }
 function WordChoices({
   research,
@@ -598,6 +671,7 @@ function StudyDialog(p: {
             </select>
           </label>
           <blockquote className="sb-study-english">{p.record!.text}</blockquote>
+          <TranslationNotes record={p.record!} />
           <p className="sb-study-original" lang="grc">
             {r.greek.map((w) => w.text).join(" ")}
           </p>

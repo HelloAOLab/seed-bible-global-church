@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   chapterResearchMatches,
   researchPhrases,
+  translationNotesFor,
   type SourceResearch,
 } from "@seed/scripture/sourceResearch";
 import {
@@ -183,5 +184,24 @@ describe("Greek chapter study", () => {
       "Παῦλος",
     ])
       expect(html).toContain(value);
+  });
+  it("shows a substantive note only when it identifies wording and real positions in this published verse", () => {
+    const note = {
+      wording: "Paul",
+      alternative: "Paulus",
+      note: "A note on the name.",
+      slots: [1],
+      reviewer: { provider: "test", model: "reviewer" },
+    };
+    const data = { ...research, translationNotes: [note] };
+    expect(translationNotesFor(words, data)).toEqual([note]);
+    expect(
+      translationNotesFor(words, {
+        ...research,
+        translationNotes: [{ ...note, slots: [7] }],
+      })
+    ).toEqual([]);
+    expect(translationNotesFor("A separate text", data)).toEqual([]);
+    expect(translationNotesFor(words, research)).toEqual([]);
   });
 });
