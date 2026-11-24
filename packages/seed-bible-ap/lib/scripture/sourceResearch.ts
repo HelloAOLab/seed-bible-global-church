@@ -18,7 +18,14 @@ export interface GreekDecision {
   preserve: string;
   witnesses: ResearchWitness[];
 }
+export interface RecordedChoice {
+  slot: number;
+  wording: string;
+  alternative: string;
+  reason: string;
+}
 export interface SourceResearch {
+  choices?: RecordedChoice[];
   schema: "rbs-source-research/1";
   greek: { slot: number; text: string }[];
   greekDecisions: GreekDecision[];
@@ -131,61 +138,78 @@ export interface ResearchPhrase {
   start: number;
   end: number;
   decisions: number[];
+  choiceSlot?: number;
 }
 
-/** Only a uniquely located English alignment attached to an assessed Greek slot can become a reader annotation. */
+const word = /[\p{L}\p{M}\p{N}_]/u;
+function uniqueSpan(text: string, english: string) {
+  if (!english || typeof english !== "string" || english.trim() !== english)
+    return null;
+  let match;
+  for (
+    let start = text.indexOf(english);
+    start >= 0;
+    start = text.indexOf(english, start + 1)
+  ) {
+    const end = start + english.length;
+    if (
+      (word.test(english[0]!) && word.test(text[start - 1] ?? "")) ||
+      (word.test(english[english.length - 1]!) && word.test(text[end] ?? ""))
+    )
+      continue;
+    if (match) return null;
+    match = { start, end };
+  }
+  return match;
+}
+const overlaps = (a: ResearchPhrase, b: ResearchPhrase) =>
+  a.start < b.end && b.start < a.end;
+
+/** A unique published phrase can identify a whole decision even when individual English words recur elsewhere. */
 export function researchPhrases(
   text: string,
   research: SourceResearch
 ): ResearchPhrase[] {
   const phrases = new Map<string, ResearchPhrase>();
-  const word = /[\p{L}\p{M}\p{N}_]/u;
-  for (const { slot, english } of research.alignments) {
-    if (!english || typeof english !== "string" || english.trim() !== english)
-      continue;
-    const decisions = research.greekDecisions.flatMap((d, i) =>
+  const decisionsAt = (slot: number) =>
+    research.greekDecisions.flatMap((d, i) =>
       d.slots.includes(slot) ? [i] : []
     );
-    if (!decisions.length) continue;
-    let start = -1;
-    let count = 0;
-    for (
-      let i = text.indexOf(english);
-      i >= 0;
-      i = text.indexOf(english, i + 1)
-    ) {
-      const end = i + english.length;
-      if (
-        (word.test(english[0]!) && word.test(text[i - 1] ?? "")) ||
-        (word.test(english[english.length - 1]!) && word.test(text[end] ?? ""))
-      )
-        continue;
-      start = i;
-      count++;
-    }
-    if (count !== 1) continue;
-    const end = start + english.length;
-    const key = start + "/" + end;
-    const prior = phrases.get(key);
+  for (const { slot, english } of research.alignments) {
+    const range = uniqueSpan(text, english),
+      decisions = decisionsAt(slot);
+    if (!range || !decisions.length) continue;
+    const key = range.start + "/" + range.end,
+      prior = phrases.get(key);
     if (prior)
       prior.decisions = [...new Set([...prior.decisions, ...decisions])];
-    else phrases.set(key, { start, end, decisions });
+    else phrases.set(key, { ...range, decisions });
   }
-  const all = [...phrases.values()].sort(
-    (a, b) => a.start - b.start || b.end - a.end
-  );
-  // Distinct overlapping spans cannot each be made an accurate tap target.
-  const distinct = all.filter(
-    (p) =>
-      !all.some(
-        (other) => p !== other && p.start < other.end && other.start < p.end
-      )
-  );
-  for (const phrase of distinct)
+  const aligned = [...phrases.values()];
+  const choices: ResearchPhrase[] = [];
+  for (const choice of research.choices ?? []) {
+    const range = uniqueSpan(text, choice.wording);
+    if (range && research.greek.some((w) => w.slot === choice.slot))
+      choices.push({
+        ...range,
+        decisions: decisionsAt(choice.slot),
+        choiceSlot: choice.slot,
+      });
+  }
+  const distinct = (items: ResearchPhrase[]) =>
+    items.filter(
+      (p) => !items.some((other) => other !== p && overlaps(p, other))
+    );
+  const markedChoices = distinct(choices);
+  const marked = [
+    ...markedChoices,
+    ...distinct(aligned.filter((p) => !choices.some((c) => overlaps(c, p)))),
+  ];
+  for (const phrase of marked)
     phrase.decisions.sort(
       (a, b) =>
         research.greekDecisions[a]!.slots.length -
         research.greekDecisions[b]!.slots.length
     );
-  return distinct;
+  return marked.sort((a, b) => a.start - b.start);
 }

@@ -21,6 +21,7 @@ interface Selection {
   verse: number;
   firstAvailable?: boolean;
   decision?: number;
+  word?: number;
 }
 
 export function useGreekStudy(
@@ -118,12 +119,13 @@ export function useGreekStudy(
     () => [...(data?.verses.keys() ?? [])].sort((a, b) => a - b),
     [data]
   );
-  const open = (verse?: number, decision?: number) => {
+  const open = (verse?: number, decision?: number, word?: number) => {
     setRequested(chapter);
     setSelection({
       verse: verse ?? entries[0] ?? 1,
       decision,
       firstAvailable: verse === undefined,
+      word,
     });
   };
   const hasPhrases = [...(data?.verses.values() ?? [])].some(
@@ -137,11 +139,16 @@ export function useGreekStudy(
     let end = 0;
     const parts = [];
     for (const p of record.phrases) {
-      const i = p.decisions[0]!;
-      const decision = record.research.greekDecisions[i]!;
+      const i = p.decisions[0];
+      const decision =
+        i === undefined ? undefined : record.research.greekDecisions[i];
       const phrase = text.slice(p.start, p.end);
+      const choice = record.research.choices?.find(
+        (c) => c.slot === p.choiceSlot && c.wording === phrase
+      );
       const readback = record.research.readback;
       const observations =
+        decision &&
         readback?.observations.filter(
           (o, index) =>
             o.quote.includes(phrase) &&
@@ -151,16 +158,17 @@ export function useGreekStudy(
                 r.verdict === "supported" &&
                 r.slots.some((s) => decision.slots.includes(s))
             )
-        ) ?? [];
-      const tip =
-        greekFor(record.research, decision.slots) +
-        " · " +
-        (observations.length === 1
-          ? "English readback of “" +
-            observations[0]!.quote +
-            "” · " +
-            observations[0]!.conveys
-          : decision.supported);
+        );
+      const tip = choice
+        ? choice.wording + " · " + choice.reason
+        : greekFor(record.research, decision?.slots ?? []) +
+          " · " +
+          (observations?.length === 1
+            ? "English readback of “" +
+              observations[0]!.quote +
+              "” · " +
+              observations[0]!.conveys
+            : (decision?.supported ?? ""));
       parts.push(
         text.slice(end, p.start),
         <button
@@ -174,7 +182,7 @@ export function useGreekStudy(
           title={tip}
           onClick={(event: MouseEvent) => {
             event.stopPropagation();
-            open(verse, i);
+            open(verse, i, p.choiceSlot);
           }}
         >
           {phrase}
@@ -230,6 +238,85 @@ function greekFor(research: SourceResearch, slots: number[]) {
     .map((w) => w.text)
     .join(" ");
 }
+function WordChoices({
+  research,
+  initial,
+}: {
+  research: SourceResearch;
+  initial?: number;
+}) {
+  const choices = research.choices ?? [];
+  const slots = research.greek.map((w) => ({
+    ...w,
+    english: [
+      ...new Set(
+        research.alignments
+          .filter((a) => a.slot === w.slot)
+          .map((a) => a.english)
+      ),
+    ].join(" / "),
+  }));
+  const [pos, setPos] = useState(initial ?? choices[0]?.slot ?? slots[0]?.slot);
+  const word = slots.find((w) => w.slot === pos);
+  const also = word?.english
+    ? slots.filter((w) => w.slot !== pos && w.english === word.english)
+    : [];
+  return (
+    <details className="sb-study-section" open={initial !== undefined}>
+      <summary>Greek words and translation alternatives</summary>
+      <label className="sb-study-select">
+        Greek word{" "}
+        <select
+          aria-label="Greek word"
+          value={pos}
+          onChange={(e) => setPos(Number(e.currentTarget.value))}
+        >
+          {slots.map((w) => (
+            <option key={w.slot} value={w.slot}>
+              {w.slot} · {w.text}
+              {w.english ? " · " + w.english : ""}
+            </option>
+          ))}
+        </select>
+      </label>
+      {word && (
+        <p>
+          Position {pos} · <span lang="grc">{word.text}</span>
+          {word.english && <> · {word.english}</>}
+        </p>
+      )}
+      {also.length > 0 && (
+        <p>
+          Also aligned to “{word?.english}”{" "}
+          {also.map((w) => (
+            <button key={w.slot} type="button" onClick={() => setPos(w.slot)}>
+              Position {w.slot} · <span lang="grc">{w.text}</span>
+            </button>
+          ))}
+        </p>
+      )}
+      {choices.length > 0 && (
+        <>
+          <h4>Recorded phrase choices</h4>
+          {choices.map((c, i) => (
+            <figure key={i}>
+              <figcaption>
+                Phrase anchored at position {c.slot} ·{" "}
+                <span lang="grc">{greekFor(research, [c.slot])}</span>
+              </figcaption>
+              <blockquote>{c.wording}</blockquote>
+              <p>
+                <strong>Alternative considered</strong> · {c.alternative}
+              </p>
+              <p>{c.reason}</p>
+            </figure>
+          ))}
+        </>
+      )}
+    </details>
+  );
+}
+
 function Decision({
   research,
   decision,
@@ -448,6 +535,7 @@ function StudyDialog(p: {
           <label className="sb-study-select">
             Verse{" "}
             <select
+              aria-label="Verse"
               value={p.selection.verse}
               onChange={(e) => p.onSelect(Number(e.currentTarget.value))}
             >
@@ -462,6 +550,11 @@ function StudyDialog(p: {
           <p className="sb-study-original" lang="grc">
             {r.greek.map((w) => w.text).join(" ")}
           </p>
+          <WordChoices
+            key={p.selection.verse + "." + String(p.selection.word)}
+            research={r}
+            initial={p.selection.word}
+          />
           {selected !== undefined && (
             <button type="button" onClick={() => p.onSelect(p.selection.verse)}>
               Show all Greek decisions

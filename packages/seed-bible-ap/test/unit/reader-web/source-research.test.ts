@@ -96,4 +96,44 @@ describe("Greek chapter study", () => {
       })
     ).toEqual([]);
   });
+  it("uses unique recorded phrases to distinguish repeated English words without guessing either word occurrence", () => {
+    const text =
+      "servants of Christ Jesus, together with overseers and servants";
+    const research: SourceResearch = {
+      schema: "rbs-source-research/1",
+      greek: [
+        { slot: 4, text: "δοῦλοι" },
+        { slot: 17, text: "σὺν" },
+        { slot: 20, text: "διακόνοις" },
+      ],
+      greekDecisions: [{ ...decision, slots: [4, 17, 20] }],
+      alignments: [
+        { slot: 4, english: "servants" },
+        { slot: 20, english: "servants" },
+      ],
+      choices: [
+        {
+          slot: 4,
+          wording: "servants of Christ Jesus",
+          alternative: "slaves of Christ Jesus",
+          reason: "test",
+        },
+        {
+          slot: 17,
+          wording: "together with overseers and servants",
+          alternative: "along with supervisors and deacons",
+          reason: "test",
+        },
+      ],
+    };
+    expect(
+      researchPhrases(text, research).map((x) => [
+        text.slice(x.start, x.end),
+        x.choiceSlot,
+      ])
+    ).toEqual([
+      ["servants of Christ Jesus", 4],
+      ["together with overseers and servants", 17],
+    ]);
+  });
 });
