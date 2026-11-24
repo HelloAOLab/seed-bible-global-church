@@ -281,7 +281,8 @@ export function TranslationNotes({
 }) {
   const groups = new Map<string, TranslationNote[]>();
   for (const note of notes) {
-    const key = JSON.stringify([note.wording, note.alternative, note.note]);
+    const positions = [...new Set(note.slots)].sort((a, b) => a - b);
+    const key = JSON.stringify([note.wording, note.alternative, positions]);
     const group = groups.get(key);
     if (group) group.push(note);
     else groups.set(key, [note]);
@@ -309,7 +310,9 @@ export function TranslationNotes({
             <p>
               <strong>Alternative reading</strong> · {n.alternative}
             </p>
-            {basis.some((b) => b.openQuote || b.textOnly || b.reason) && (
+            {basis.some(
+              (b) => b.openQuote || b.textOnly || b.reason || b.note !== n.note
+            ) && (
               <details>
                 <summary>Why the wording needs a note</summary>
                 {basis.map((b, j) => (
@@ -322,6 +325,7 @@ export function TranslationNotes({
                         {b.item}
                       </h5>
                     )}
+                    {b.note !== n.note && <p>{b.note}</p>}
                     {b.openQuote && (
                       <blockquote lang="grc">{b.openQuote}</blockquote>
                     )}

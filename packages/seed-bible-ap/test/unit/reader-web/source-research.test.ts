@@ -231,6 +231,7 @@ describe("Greek chapter study", () => {
           },
           {
             ...note,
+            note: "A second reviewer describes the same scope.",
             side: "required",
             item: 1,
             textOnly: {
@@ -243,6 +244,8 @@ describe("Greek chapter study", () => {
       })
     );
     expect(html.split(note.note)).toHaveLength(2);
+    expect(html.split("Alternative reading")).toHaveLength(2);
+    expect(html).toContain("A second reviewer describes the same scope.");
     expect(html).toContain("English observation 2");
     expect(html).toContain("Greek requirement 1");
     expect(html).toContain("The reader saw only one sense.");
