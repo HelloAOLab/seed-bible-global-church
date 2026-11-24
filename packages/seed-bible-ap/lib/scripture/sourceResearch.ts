@@ -87,6 +87,7 @@ export interface SourceResearch {
   sourceLink?: {
     slots: number[];
     receipt: {
+      key?: string;
       reviewed: boolean;
       request: {
         question: string;
