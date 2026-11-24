@@ -24,7 +24,23 @@ export interface RecordedChoice {
   alternative: string;
   reason: string;
 }
+interface Assessment {
+  verdict: string;
+  slots: number[];
+  reason: string;
+}
 export interface SourceResearch {
+  adjudication?: {
+    reviewer: { provider: string; model: string; revision?: string };
+    decisions: {
+      side: "observed" | "required";
+      item: number;
+      original: Assessment;
+      caseForConcern: string;
+      caseForReading: string;
+      final: Assessment;
+    }[];
+  };
   choices?: RecordedChoice[];
   schema: "rbs-source-research/1";
   greek: { slot: number; text: string }[];

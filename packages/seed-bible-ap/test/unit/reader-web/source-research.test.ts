@@ -1,3 +1,6 @@
+import { h } from "preact";
+import render from "preact-render-to-string";
+import { IndependentReview } from "../../../apps/reader-web/src/components/reader/GreekStudy";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
@@ -135,5 +138,50 @@ describe("Greek chapter study", () => {
       ["servants of Christ Jesus", 4],
       ["together with overseers and servants", 17],
     ]);
+  });
+  it("displays the first and final judgements and both arguments only for an adjudicated verse", () => {
+    expect(render(h(IndependentReview, { research }))).toBe("");
+    const assessment = {
+      verdict: "uncertain",
+      slots: [1],
+      reason: "Original question remains.",
+    };
+    const record: SourceResearch = {
+      ...research,
+      adjudication: {
+        reviewer: {
+          model: "review-model",
+          provider: "test",
+          revision: "test-revision",
+        },
+        decisions: [
+          {
+            side: "required",
+            item: 1,
+            original: assessment,
+            caseForConcern: "Argument about the disputed relation.",
+            caseForReading: "Argument for the wording.",
+            final: {
+              ...assessment,
+              verdict: "supported",
+              reason: "The evidence supports this wording.",
+            },
+          },
+        ],
+      },
+    };
+    const html = render(h(IndependentReview, { research: record }));
+    for (const value of [
+      "review-model",
+      "test-revision",
+      "Greek requirement 1",
+      "Original question remains.",
+      "Argument about the disputed relation.",
+      "Argument for the wording.",
+      "supported",
+      "The evidence supports this wording.",
+      "Παῦλος",
+    ])
+      expect(html).toContain(value);
   });
 });

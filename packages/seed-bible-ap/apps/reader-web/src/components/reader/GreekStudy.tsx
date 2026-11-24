@@ -380,6 +380,57 @@ function Decision({
   );
 }
 
+export function IndependentReview({ research }: { research: SourceResearch }) {
+  const review = research.adjudication;
+  if (!review?.decisions.length) return null;
+  return (
+    <details className="sb-study-section">
+      <summary>Independent review of disputed wording</summary>
+      <p>
+        Reviewed by{" "}
+        {[
+          review.reviewer.model,
+          review.reviewer.provider,
+          review.reviewer.revision,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
+      {review.decisions.map((d, i) => (
+        <article className="sb-study-decision" key={i}>
+          <h4>
+            {d.side === "observed"
+              ? "English observation"
+              : "Greek requirement"}{" "}
+            {d.item}
+          </h4>
+          {d.side === "observed" &&
+            research.readback?.observations[d.item - 1] && (
+              <blockquote>
+                {research.readback.observations[d.item - 1]!.quote}
+              </blockquote>
+            )}
+          {d.side === "required" && research.greekDecisions[d.item - 1] && (
+            <blockquote lang="grc">
+              {research.greekDecisions[d.item - 1]!.preserve}
+            </blockquote>
+          )}
+          <h5>Original assessment · {d.original.verdict}</h5>
+          <p lang="grc">{greekFor(research, d.original.slots)}</p>
+          <p dir="auto">{d.original.reason}</p>
+          <h5>Case for the concern</h5>
+          <p dir="auto">{d.caseForConcern}</p>
+          <h5>Case for the reading</h5>
+          <p dir="auto">{d.caseForReading}</p>
+          <h5>Final assessment · {d.final.verdict}</h5>
+          <p lang="grc">{greekFor(research, d.final.slots)}</p>
+          <p dir="auto">{d.final.reason}</p>
+        </article>
+      ))}
+    </details>
+  );
+}
+
 function SourceLink({
   link,
 }: {
@@ -603,6 +654,7 @@ function StudyDialog(p: {
               )}
             </details>
           )}
+          <IndependentReview research={r} />
           <footer>
             Seed verified this study and its English wording against the signed
             RBS-1 chapter release.
