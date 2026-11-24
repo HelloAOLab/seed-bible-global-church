@@ -70,6 +70,13 @@ export interface SourceResearch {
       side: "observed" | "required";
       item: number;
       original: Assessment;
+      clarification?: {
+        previous: Assessment;
+        quote: string;
+        caseForConcern: string;
+        caseForReading: string;
+        reason: string;
+      };
       caseForConcern: string;
       caseForReading: string;
       final: Assessment;

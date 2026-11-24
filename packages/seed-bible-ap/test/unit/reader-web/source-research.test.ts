@@ -166,6 +166,14 @@ describe("Greek chapter study", () => {
             original: assessment,
             caseForConcern: "Argument about the disputed relation.",
             caseForReading: "Argument for the wording.",
+            clarification: {
+              previous: assessment,
+              quote: "The tested English",
+              caseForConcern: "Previously uncertain.",
+              caseForReading:
+                "The exact wording leaves both readings available.",
+              reason: "Second check supports this wording.",
+            },
             final: {
               ...assessment,
               verdict: "supported",
@@ -177,6 +185,9 @@ describe("Greek chapter study", () => {
     };
     const html = render(h(IndependentReview, { research: record }));
     for (const value of [
+      "The tested English",
+      "Previously uncertain.",
+      "Second check supports this wording.",
       "review-model",
       "test-revision",
       "Greek requirement 1",

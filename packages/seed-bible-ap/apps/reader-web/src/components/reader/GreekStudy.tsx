@@ -592,6 +592,25 @@ export function IndependentReview({ research }: { research: SourceResearch }) {
           <p dir="auto">{d.caseForConcern}</p>
           <h5>Case for the reading</h5>
           <p dir="auto">{d.caseForReading}</p>
+          {d.clarification && (
+            <details>
+              <summary>Clarification of the published wording</summary>
+              <h5>
+                Previous source assessment · {d.clarification.previous.verdict}
+              </h5>
+              <p lang="grc">
+                {greekFor(research, d.clarification.previous.slots)}
+              </p>
+              <p>{d.clarification.previous.reason}</p>
+              <h5>Wording rechecked</h5>
+              <blockquote>{d.clarification.quote}</blockquote>
+              <h5>Concern rechecked</h5>
+              <p>{d.clarification.caseForConcern}</p>
+              <h5>Case for the wording</h5>
+              <p>{d.clarification.caseForReading}</p>
+              <p>{d.clarification.reason}</p>
+            </details>
+          )}
           <h5>Final assessment · {d.final.verdict}</h5>
           <p lang="grc">{greekFor(research, d.final.slots)}</p>
           <p dir="auto">{d.final.reason}</p>
