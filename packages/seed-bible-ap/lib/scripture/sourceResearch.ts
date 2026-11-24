@@ -88,6 +88,7 @@ export interface SourceResearch {
     slots: number[];
     receipt: {
       key?: string;
+      sha256?: string;
       reviewed: boolean;
       request: {
         question: string;

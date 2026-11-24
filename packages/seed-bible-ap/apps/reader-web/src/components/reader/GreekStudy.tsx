@@ -598,20 +598,27 @@ function SourceLink({
           </figcaption>
         </figure>
       ))}
-      {receipt.key && /^[0-9a-f]{64}$/.test(receipt.key) && (
-        <p>
-          <a
-            href={
-              "https://scripture.faithnet.io/ask/source-link-receipt?key=" +
-              receipt.key
-            }
-            target="_blank"
-            rel="noreferrer"
-          >
-            View the source receipt shared with Ask
-          </a>
-        </p>
-      )}
+      {receipt.reviewed &&
+        receipt.key &&
+        receipt.sha256 &&
+        [receipt.key, receipt.sha256].every((value) =>
+          /^[0-9a-f]{64}$/.test(value)
+        ) && (
+          <p>
+            <a
+              href={
+                "https://scripture.faithnet.io/ask/source-link-receipt?key=" +
+                receipt.key +
+                "&sha256=" +
+                receipt.sha256
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
+              View the source receipt shared with Ask
+            </a>
+          </p>
+        )}
     </details>
   );
 }
