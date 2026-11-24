@@ -2,6 +2,7 @@ import { h } from "preact";
 import render from "preact-render-to-string";
 import {
   IndependentReview,
+  MechanicalChecks,
   TranslationNotes,
 } from "../../../apps/reader-web/src/components/reader/GreekStudy";
 import { createHash } from "node:crypto";
@@ -250,5 +251,34 @@ describe("Greek chapter study", () => {
     expect(html).toContain("Greek requirement 1");
     expect(html).toContain("The reader saw only one sense.");
     expect(html).toContain("The source leaves two senses open.");
+  });
+  it("retains a mechanical flag alongside the accepted wording and its source-based readback", () => {
+    expect(render(h(MechanicalChecks, { research }))).toBe("");
+    const html = render(
+      h(MechanicalChecks, {
+        research: {
+          ...research,
+          checkReview: [
+            {
+              kind: "candidate-addition",
+              detail: "Original automated flag.",
+              wording: "in full",
+              slots: [1],
+              side: "required",
+              item: 2,
+              reason: "The recorded Greek permits this wording.",
+            },
+          ],
+        },
+      })
+    );
+    for (const words of [
+      "Original automated flag.",
+      "in full",
+      "Greek requirement 2",
+      "The recorded Greek permits this wording.",
+      "Παῦλος",
+    ])
+      expect(html).toContain(words);
   });
 });

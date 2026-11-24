@@ -525,6 +525,31 @@ function Decision({
   );
 }
 
+export function MechanicalChecks({ research }: { research: SourceResearch }) {
+  if (!research.checkReview?.length) return null;
+  return (
+    <details className="sb-study-section">
+      <summary>Mechanical checks reviewed</summary>
+      {research.checkReview.map((r, i) => (
+        <article key={i} className="sb-study-decision">
+          <h4>Original flag · {r.kind.replaceAll("-", " ")}</h4>
+          <p>{r.detail}</p>
+          <h5>Accepted wording</h5>
+          <blockquote>{r.wording}</blockquote>
+          <h5>
+            {r.side === "required"
+              ? "Greek requirement"
+              : "English observation"}{" "}
+            {r.item}
+          </h5>
+          <p lang="grc">{greekFor(research, r.slots)}</p>
+          <p>{r.reason}</p>
+        </article>
+      ))}
+    </details>
+  );
+}
+
 export function IndependentReview({ research }: { research: SourceResearch }) {
   const review = research.adjudication;
   if (!review?.decisions.length) return null;
@@ -822,6 +847,7 @@ function StudyDialog(p: {
             </details>
           )}
           <IndependentReview research={r} />
+          <MechanicalChecks research={r} />
           <footer>
             Seed verified this study and its English wording against the signed
             RBS-1 chapter release.

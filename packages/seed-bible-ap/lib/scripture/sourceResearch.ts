@@ -54,6 +54,15 @@ export interface TranslationNote {
   reviewer: { provider: string; model: string; revision?: string };
 }
 export interface SourceResearch {
+  checkReview?: {
+    kind: string;
+    detail: string;
+    wording: string;
+    slots: number[];
+    side: "required" | "observed";
+    item: number;
+    reason: string;
+  }[];
   translationNotes?: TranslationNote[];
   adjudication?: {
     reviewer: { provider: string; model: string; revision?: string };
