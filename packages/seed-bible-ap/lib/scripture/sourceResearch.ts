@@ -42,6 +42,8 @@ interface Assessment {
   reason: string;
 }
 export interface TranslationNote {
+  side?: "observed" | "required";
+  item?: number;
   openQuote?: string;
   textOnly?: { verdict: string; reason: string; slots: number[] };
   reason?: string;

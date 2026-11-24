@@ -272,42 +272,77 @@ function greekFor(research: SourceResearch, slots: number[]) {
     .map((w) => w.text)
     .join(" ");
 }
-function TranslationNotes({ record }: { record: StudyVerse }) {
-  if (!record.notes.length) return null;
+export function TranslationNotes({
+  notes,
+  research,
+}: {
+  notes: TranslationNote[];
+  research: SourceResearch;
+}) {
+  const groups = new Map<string, TranslationNote[]>();
+  for (const note of notes) {
+    const key = JSON.stringify([note.wording, note.alternative, note.note]);
+    const group = groups.get(key);
+    if (group) group.push(note);
+    else groups.set(key, [note]);
+  }
+  if (!groups.size) return null;
   return (
     <aside className="sb-study-note" aria-label="Translation notes">
-      <h3>
-        {record.notes.length === 1 ? "Translation note" : "Translation notes"}
-      </h3>
-      {record.notes.map((n, i) => (
-        <section key={i}>
-          <blockquote>{n.wording}</blockquote>
-          <p>{n.note}</p>
-          <p>
-            <strong>Alternative reading</strong> · {n.alternative}
-          </p>
-          {(n.openQuote || n.textOnly || n.reason) && (
-            <details>
-              <summary>Why the wording needs a note</summary>
-              {n.openQuote && <blockquote lang="grc">{n.openQuote}</blockquote>}
-              {n.textOnly && (
-                <p>
-                  English wording alone · {n.textOnly.verdict} ·{" "}
-                  {n.textOnly.reason}
-                </p>
-              )}
-              {n.reason && <p>{n.reason}</p>}
-            </details>
-          )}
-          <small>
-            <span lang="grc">{greekFor(record.research, n.slots)}</span> ·
-            Reviewed by{" "}
-            {[n.reviewer.model, n.reviewer.provider, n.reviewer.revision]
-              .filter(Boolean)
-              .join(" · ")}
-          </small>
-        </section>
-      ))}
+      <h3>{groups.size === 1 ? "Translation note" : "Translation notes"}</h3>
+      {[...groups.values()].map((basis, i) => {
+        const n = basis[0]!;
+        const slots = [...new Set(basis.flatMap((b) => b.slots))];
+        const reviewers = [
+          ...new Set(
+            basis.map((b) =>
+              [b.reviewer.model, b.reviewer.provider, b.reviewer.revision]
+                .filter(Boolean)
+                .join(" · ")
+            )
+          ),
+        ];
+        return (
+          <section key={i}>
+            <blockquote>{n.wording}</blockquote>
+            <p>{n.note}</p>
+            <p>
+              <strong>Alternative reading</strong> · {n.alternative}
+            </p>
+            {basis.some((b) => b.openQuote || b.textOnly || b.reason) && (
+              <details>
+                <summary>Why the wording needs a note</summary>
+                {basis.map((b, j) => (
+                  <section key={j}>
+                    {b.side && b.item && (
+                      <h5>
+                        {b.side === "observed"
+                          ? "English observation"
+                          : "Greek requirement"}{" "}
+                        {b.item}
+                      </h5>
+                    )}
+                    {b.openQuote && (
+                      <blockquote lang="grc">{b.openQuote}</blockquote>
+                    )}
+                    {b.textOnly && (
+                      <p>
+                        English wording alone · {b.textOnly.verdict} ·{" "}
+                        {b.textOnly.reason}
+                      </p>
+                    )}
+                    {b.reason && <p>{b.reason}</p>}
+                  </section>
+                ))}
+              </details>
+            )}
+            <small>
+              <span lang="grc">{greekFor(research, slots)}</span> · Reviewed by{" "}
+              {reviewers.join(", ")}
+            </small>
+          </section>
+        );
+      })}
     </aside>
   );
 }
@@ -725,7 +760,7 @@ function StudyDialog(p: {
             </select>
           </label>
           <blockquote className="sb-study-english">{p.record!.text}</blockquote>
-          <TranslationNotes record={p.record!} />
+          <TranslationNotes notes={p.record!.notes} research={r} />
           <p className="sb-study-original" lang="grc">
             {r.greek.map((w) => w.text).join(" ")}
           </p>

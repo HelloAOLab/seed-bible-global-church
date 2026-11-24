@@ -1,6 +1,9 @@
 import { h } from "preact";
 import render from "preact-render-to-string";
-import { IndependentReview } from "../../../apps/reader-web/src/components/reader/GreekStudy";
+import {
+  IndependentReview,
+  TranslationNotes,
+} from "../../../apps/reader-web/src/components/reader/GreekStudy";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
@@ -203,5 +206,46 @@ describe("Greek chapter study", () => {
     ).toEqual([]);
     expect(translationNotesFor("A separate text", data)).toEqual([]);
     expect(translationNotesFor(words, research)).toEqual([]);
+  });
+  it("prints identical public note wording once while preserving both of the signed readback judgements", () => {
+    const note = {
+      wording: "Paul",
+      alternative: "Paulus",
+      note: "The source names a particular person.",
+      slots: [1],
+      reviewer: { provider: "test", model: "reader" },
+    };
+    const html = render(
+      h(TranslationNotes, {
+        research,
+        notes: [
+          {
+            ...note,
+            side: "observed",
+            item: 2,
+            textOnly: {
+              verdict: "uncertain",
+              slots: [1],
+              reason: "The reader saw only one sense.",
+            },
+          },
+          {
+            ...note,
+            side: "required",
+            item: 1,
+            textOnly: {
+              verdict: "uncertain",
+              slots: [1],
+              reason: "The source leaves two senses open.",
+            },
+          },
+        ],
+      })
+    );
+    expect(html.split(note.note)).toHaveLength(2);
+    expect(html).toContain("English observation 2");
+    expect(html).toContain("Greek requirement 1");
+    expect(html).toContain("The reader saw only one sense.");
+    expect(html).toContain("The source leaves two senses open.");
   });
 });
