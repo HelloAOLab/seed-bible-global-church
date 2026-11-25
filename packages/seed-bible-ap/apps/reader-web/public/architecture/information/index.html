@@ -10,6 +10,26 @@
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/architecture/arch.css" />
+    <style>
+      #translation-harness-flow { scroll-margin-top: 1rem; }
+      #translation-harness-flow h3 { margin: 0; }
+      .execution-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .6rem 0; }
+      .execution-jumps { display: flex; gap: .35rem; flex-wrap: wrap; margin: .7rem 0; }
+      .execution-jumps[hidden] { display: none; }
+      .execution-jumps button { font: inherit; font-size: .9rem; line-height: 1.4; color: var(--text);
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: .35rem;
+        padding: .35rem .65rem; cursor: pointer; }
+      .execution-jumps button:hover { border-color: var(--muted); }
+      .execution-window { overflow: auto; max-height: min(72vh, 49rem); border: 1px solid var(--line);
+        border-radius: .35rem; background: #f2f7f7; }
+      .execution-window img { display: block; width: 100%; min-width: 960px; height: auto; max-width: none; }
+      #translation-harness-flow :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      @media print {
+        .execution-jumps, .execution-links { display: none; }
+        .execution-window { max-height: none; overflow: visible; }
+        .execution-window img { min-width: 0; }
+      }
+    </style>
   </head>
   <body>
     <header class="top">
@@ -41,14 +61,51 @@
       <section aria-labelledby="translation-harness">
         <h2 id="translation-harness">How RBS-1 translates from Greek</h2>
         <p>RBS-1 is the translation under development. RBS is the previous completed translation. The RBS-1 New Testament harness translates from a pinned Greek edition in small passages. The model can select expressions for investigation. The controller retrieves the evidence, records the Greek decisions before drafting, and checks what the resulting English actually conveys. The recorded examples below show how the system arrived at individual choices.</p>
-        <figure id="translation-harness-flow">
-          <a href="rbs-1-translation-agent-harness.png" style="display: block; cursor: zoom-in">
-            <img src="rbs-1-translation-agent-harness.png" width="1536" height="1024" decoding="async"
-              style="display: block; width: 100%; height: auto"
-              alt="RBS-1 translation harness. The controller retrieves the Greek text, ontology relationships and ancient writings, freezes a Greek judgment, then drafts aligned English. A fresh reader checks the meaning before revision or release to Seed." />
-          </a>
-          <figcaption>Select the diagram to open it at full size.</figcaption>
+        <figure id="translation-harness-flow" aria-labelledby="execution-title">
+          <h3 id="execution-title">Who calls what in Philippians 1:1</h3>
+          <p>The runner dispatches the domain MCP tools. Each model turn receives a prompt assembled from earlier results and returns one structured response. Follow step 08 into step 09 to see how a model’s Greek search question becomes a corpus lookup and a separate Greek judgment.</p>
+          <p class="execution-links"><a href="rbs-1-translation-execution.svg">Open the full-size sequence diagram</a>
+            <a href="philippians-1-1-execution.html">Read all 61 steps and inspect their inputs</a></p>
+          <nav class="execution-jumps" aria-label="Jump within the sequence diagram" hidden>
+            <button type="button" data-position="0" aria-controls="execution-window">Greek research</button>
+            <button type="button" data-position="848" aria-controls="execution-window">English drafting</button>
+            <button type="button" data-position="1617" aria-controls="execution-window">Blind review</button>
+            <button type="button" data-position="2386" aria-controls="execution-window">Study proposal</button>
+            <button type="button" data-position="2775" aria-controls="execution-window">Skill files</button>
+          </nav>
+          <div class="execution-window" id="execution-window" role="region" tabindex="0" aria-label="Scrollable translation sequence diagram">
+            <img src="rbs-1-translation-execution.svg" width="1200" height="3220"
+              alt="Sequence diagram of the RBS-1 chapter runner, local processing, MCP handlers, GPT-5.6 Sol and GPT-6.2 Astra. Each row identifies the caller, input and result. The linked execution trace gives all steps as text." />
+          </div>
+          <figcaption>The arrows show the logical calls retained across three attempts. Ten top-level model activities appear in the final plan. Seven produced fresh responses during those attempts. The step list marks reused responses, the nested Greek judgment, skipped branches and both times the readback gate held the verse.</figcaption>
         </figure>
+        <script>
+          (() => {
+            const figure = document.getElementById('translation-harness-flow');
+            const jumps = figure.querySelector('.execution-jumps');
+            const pane = figure.querySelector('.execution-window');
+            const diagram = pane.querySelector('img');
+            jumps.addEventListener('click', event => {
+              const button = event.target.closest('button[data-position]');
+              if (!button) return;
+              const scale = diagram.getBoundingClientRect().width / diagram.naturalWidth;
+              pane.scrollTo({ top: Number(button.dataset.position) * scale, left: 0 });
+              pane.focus({ preventScroll: true });
+            });
+            if (diagram.complete && diagram.naturalWidth) jumps.hidden = false;
+            else diagram.addEventListener('load', () => { jumps.hidden = false; }, { once: true });
+          })();
+        </script>
+        <p><strong>Which witnesses did the writer cite?</strong> For <span lang="grc">διακόνοις</span> at word 20, the writer recorded “those who serve” with “deacons” as an alternative. Its decision cites Colossians 1:23 (<code>w80</code>), 1 Clement 42 (<code>w108</code>) and Polycarp’s <i>To the Philippians</i> 5 (<code>w110</code>). The writer used the later Greek witnesses to assess whether the word could name a recognized group. The opening <span lang="grc">δοῦλοι</span> at word 4 had a different evidence trail. Its “slaves” decision cited two ontology findings and no writing witnesses. A separate lookup considered six witnesses for a different question about how the groups relate to the addressees. Its Greek reviewer left that question open and accepted zero citations. <a href="philippians-1-1-execution.html#step-render">Inspect the drafting step</a> · <a href="philippians-1-1-execution.html#source-link-judgment">Inspect the source-link judgment</a>.</p>
+        <details>
+          <summary>Which files supply instructions, ontology data and skill references?</summary>
+          <ul>
+            <li>The chapter runner registers the in-process <code>mcp.translation.*</code> handlers against its SQLite-backed Scripture store. The executor resolves dependencies and conditional steps. For a model turn it fills the stage’s prompt from earlier outputs and requests a named response schema. <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/scripts/rbs-1-translate-chapter.mts#L101">Chapter runner</a> · <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/packages/translation-orchestration/src/loop.ts#L149">Executor</a> · <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/packages/translation-orchestration/src/translate-plan.ts#L650">Stage prompts</a>.</li>
+            <li>The lookup searches a Greek concordance and a full-text index of original-language library editions. The study cached research by request digest and stored source-link judgments in separate local receipts. The resolver loads <code>resolve-referents/references/judge.grc.txt</code> as the Greek source-link judge’s system prompt. It can reuse an earlier judgment for the same evidence and revision. <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/scripts/lib/rbs-source-link.mts#L112">Greek judge adapter</a>.</li>
+            <li>The <code>person-designations.json</code> ontology inventory triggers a Greek instruction and a <code>roleContrast</code> response field when the harness detects paired role terms. In this verse it matched words 18 and 20. <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/packages/translation-orchestration/src/role-research.ts">Designation matching</a> · <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/packages/translation-orchestration/src/greek-research.ts#L120">Greek review schema</a>.</li>
+            <li>The runner loads <code>translate-from-source/SKILL.md</code>. For this source-first plan, the sense and render steps record its identity under <code>governedBySkill</code>. The text sent to the model comes from the stage templates. The clause-order reference file applies separately to Philippians 4:5. <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/scripts/rbs-1-translate-chapter.mts#L124">Skill registration</a> · <a href="https://github.com/agentictrustlabs/skills/blob/50d9d3c03d105b1a2e43c93592093b309b0d67c3/packages/translation-orchestration/src/translate-plan.ts#L728">Sense and render prompts</a>.</li>
+          </ul>
+        </details>
         <h3 id="reading-philippians-evidence">How to read the evidence in Philippians</h3>
         <p>This release covers all 104 verses and 1,631 Greek word positions. It records 351 English wording choices. Thirty distinct translation notes accompany 25 verses. Open <a href="/en/rbs-1/philippians/1">Philippians in RBS-1</a>, choose <strong>Greek study</strong> above the chapter, and select a verse. Its study pairs the published English with the original Greek. It identifies what the Greek reviewer judged supported, what remained open, and what the translator needed to preserve. Expand <strong>Ancient evidence</strong> where a decision cites another passage to read the quotation, its location and its attribution. <strong>Related passages</strong> shows evidence from an on-demand source lookup when the release includes one. Follow its source receipt to inspect the original-language record shared with Ask.</p>
         <p>Turn on <strong>Show word notes</strong> to underline wording that the signed study locates unambiguously. Hover for a brief explanation, or focus or tap the wording to open the decision. <strong>Greek words and translation alternatives</strong> lists numbered Greek words and the alternatives recorded for whole phrases.</p>
