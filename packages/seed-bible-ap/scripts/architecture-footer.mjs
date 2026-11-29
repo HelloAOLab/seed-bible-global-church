@@ -18,7 +18,7 @@ const titleOf = (html, dir) =>
 
 // Section order is the reading order; a page not named here still appears, under "More".
 const SECTIONS = [
-  ["The architecture", ["", "information", "agentic", "ux", "ontology"]],
+  ["The architecture", ["", "information", "agentic", "ux", "ontology", "ingest-ontology"]],
   [
     "The Scripture agent’s ask",
     [
@@ -37,7 +37,7 @@ const SECTIONS = [
     ],
   ],
 ];
-const LABEL = { "": "Overview" };
+const LABEL = { "": "Overview", "ingest-ontology": "Ontology ingest" };
 
 const dirs = readdirSync(root, { withFileTypes: true })
   .filter(
