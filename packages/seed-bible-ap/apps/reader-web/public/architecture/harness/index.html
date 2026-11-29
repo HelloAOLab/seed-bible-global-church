@@ -51,6 +51,7 @@
       </p>
 
       <p class="toc">
+        <a href="#greek-engine">Now: the Greek-native engine, traced</a>
         <a href="#two-asks">Two asks</a>
         <a href="#routing">Which ask answers</a>
         <a href="#picture">The picture</a>
@@ -66,6 +67,208 @@
         <a href="#runs">Where it runs</a>
         <a href="#next">Next: the trained model</a>
       </p>
+
+
+      <h2 id="greek-engine">The Greek-native engine: one question, traced end to end</h2>
+      <p class="kicker">Recorded run, 2026-11-29 · skills archive revision <code>d30ac58748</code> · four Haiku 5.5 turns on the subscription CLI · 4 model calls, 92 queries, 24 s</p>
+      <p class="lede">
+        This section follows one real run of the new engine, step by step, from the reader's English question to the
+        delivered answer. The question is lifted into a Greek pattern; every telling in the verified New Testament is
+        found by code; the people are resolved to canonical persons through the ontology's name and pronoun bindings;
+        the answer is composed as claims in the Greek records before any English; the English is then checked sentence
+        by sentence against those claims. Each model turn below shows exactly what the model was given and what it
+        returned. Everything between the turns is code over the records. The engine design is
+        <code>docs/design/greek-native-ask-engine-2026-11-28.md</code> in the Ask repository; the trace file is
+        <code>evaluations/greek-engine/traces/who-carried-the-cross.json</code>.
+      </p>
+      <p class="note">The question: <strong>Who carried Jesus' cross?</strong> No verse is named.</p>
+
+      <h3>Step 1 · Turn 1, the lift: the question becomes a Greek pattern</h3>
+      <p>
+        Code first <em>offers</em> lemmas: every New Testament lemma whose lexicon glosses match a word of the question
+        (the lexicon is projected from the ontology; the glosses are only used to offer, never as evidence). The model
+        may choose only among these ids and the release's closed lists of semantic roles and speech-act forces; the
+        reply schema's enums are exactly those offers. The model never writes Greek.
+      </p>
+      <div class="table-wrap"><table>
+        <tr><th>Offered lemma</th><th>Greek</th><th>Lexicon glosses (first three)</th><th>NT verses</th><th>Question word</th></tr>
+        <tr><td>G4160</td><td>ποιέω</td><td>to do; to perform; to practice</td><td>513</td><td>carried</td></tr>
+<tr><td>G142</td><td>αἴρω</td><td>to carry (away); to carry off; to remove</td><td>97</td><td>carried</td></tr>
+<tr><td>G71</td><td>ἄγω</td><td>to lead; to bring; to carry</td><td>68</td><td>carried</td></tr>
+<tr><td>G5342</td><td>φέρω</td><td>to carry; to bear; to take along</td><td>60</td><td>carried</td></tr>
+<tr><td>G2902</td><td>κρατέω</td><td>to hold on to; to retain in the hand; to seize</td><td>46</td><td>carried</td></tr>
+<tr><td>G4374</td><td>προσφέρω</td><td>to carry to; to bring (to); to lead before</td><td>45</td><td>carried</td></tr>
+<tr><td>G4238</td><td>πράσσω</td><td>to do; to carry out; to perform</td><td>37</td><td>carried</td></tr>
+<tr><td>G941</td><td>βαστάζω</td><td>to carry; to bear; to remove</td><td>27</td><td>carried</td></tr>
+<tr><td>G2836</td><td>κοιλία</td><td>belly; internal organs; womb</td><td>22</td><td>carried</td></tr>
+<tr><td>G4762</td><td>στρέφω</td><td>to turn; to change; to turn into</td><td>21</td><td>carried</td></tr>
+<tr><td>G2424</td><td>Ἰησοῦς</td><td>Jesus; Joshua</td><td>877</td><td>jesus</td></tr>
+<tr><td>G919</td><td>Βαριησοῦς</td><td>Bar-Jesus</td><td>1</td><td>jesus</td></tr>
+<tr><td>G1330</td><td>διέρχομαι</td><td>to move on to; to go on to; to travel around through</td><td>41</td><td>cross</td></tr>
+<tr><td>G4716</td><td>σταυρός</td><td>cross</td><td>27</td><td>cross</td></tr>
+<tr><td>G3586</td><td>ξύλον</td><td>wood; firewood; tree</td><td>18</td><td>cross</td></tr>
+<tr><td>G1276</td><td>διαπεράω</td><td>to cross over; to go over</td><td>6</td><td>cross</td></tr>
+<tr><td>G1224</td><td>διαβαίνω</td><td>to cross over; to go over</td><td>3</td><td>cross</td></tr>
+<tr><td>G1337</td><td>διθάλασσος</td><td>cross-currents; sandbar; reef</td><td>1</td><td>cross</td></tr>
+      </table></div>
+      <p>The model (claude-cli:claude-haiku-5-5, 7.4 s) returned this pattern. Code then validated every id
+        against the offers and, because the pattern names its object, widened the verb to every lemma offered for the
+        same question word, so recall does not depend on how many verbs the model picked:</p>
+      <pre><code>{
+ "predicate": [
+  "G142",
+  "G941",
+  "G5342"
+ ],
+ "slots": [
+  {
+   "role": "agent",
+   "hole": "carrier"
+  },
+  {
+   "role": "patient",
+   "lemmas": [
+    "G4716",
+    "G3586"
+   ]
+  }
+ ],
+ "questionFrameTerms": [],
+ "force": [
+  "narrate"
+ ]
+}</code></pre>
+      <p>The pattern the engine ran: verb ∈ {αἴρω, βαστάζω, φέρω, ποιέω, ἄγω, κρατέω, προσφέρω, πράσσω, κοιλία, στρέφω}; agent → hole “carrier”; patient = σταυρός/ξύλον; force narrate.
+        The records corrected the lift: roles-corrected-by-records.</p>
+
+      <h3>Step 2 · Recall by the Greek over all 7,941 verified verses</h3>
+      <p>One query to the whole-NT lemma index asks for every verse that contains the verb and the object. Then each
+        candidate's verified packet is read (and the earlier verses its roles point into: an agent can be named in the
+        verse before). 90 packet reads in all.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Candidate verse</th><th>What the records say</th></tr>
+        <tr><td>Acts 10:39</td><td>the verb is there (ἐποίησεν), but no role of it is σταυρός/ξύλον</td></tr>
+<tr><td>Colossians 2:14</td><td>matched but outside the asked force (assert)</td></tr>
+<tr><td>John 19:17</td><td>kept: βαστάζων with σταυρός/ξύλον, force narrate</td></tr>
+<tr><td>John 19:31</td><td>the verb is there (ἀρθῶσιν), but no role of it is σταυρός/ξύλον</td></tr>
+<tr><td>Luke 14:27</td><td>matched but outside the asked force (assert)</td></tr>
+<tr><td>Luke 23:26</td><td>kept: φέρειν with σταυρός/ξύλον, force narrate</td></tr>
+<tr><td>Luke 23:31</td><td>matched but outside the asked force (assert)</td></tr>
+<tr><td>Luke 9:23</td><td>matched but outside the asked force (command)</td></tr>
+<tr><td>Mark 15:21</td><td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td></tr>
+<tr><td>Mark 8:34</td><td>matched but outside the asked force (command)</td></tr>
+<tr><td>Matthew 16:24</td><td>matched but outside the asked force (command)</td></tr>
+<tr><td>Matthew 26:55</td><td>the verb is there (ἐκρατήσατέ), but no role of it is σταυρός/ξύλον</td></tr>
+<tr><td>Matthew 27:32</td><td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td></tr>
+<tr><td>Revelation 22:2</td><td>kept: ποιοῦν with σταυρός/ξύλον, force narrate</td></tr>
+      </table></div>
+      <p>The records' own speech-act force separates the event from the teaching that uses the same words:
+        <strong>narrate</strong> (event): John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32, Revelation 22:2.
+        Flow chosen from the records: <strong>witnesses</strong> (one event, several witnesses).</p>
+
+      <h3>Step 3 · Who fills the hole, per witness, resolved to canonical persons</h3>
+      <p>Each role's Greek tokens are joined to the chapter reviews' participant mentions and name bindings, which bind
+        names and pronouns to canonical knowledge-base persons. Witnesses are then compared by canonical person.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Witness</th><th>Hole</th><th>State</th><th>Greek tokens of the role</th><th>Resolved to</th><th>Basis</th></tr>
+        <tr><td>John</td><td>carrier</td><td>conflicting</td><td>Ἰησοῦν βαστάζων ἐξῆλθεν</td><td>kb:person-Jesus_Isa.7.14-Rev</td><td>canonical (mention)</td></tr>
+<tr><td>Luke</td><td>carrier</td><td>conflicting</td><td>αὐτῷ Σίμωνά</td><td>kb:person-Simon_Mat.27.32-Luk</td><td>canonical (binding+mention)</td></tr>
+<tr><td>Mark</td><td>carrier</td><td>conflicting</td><td>ἄρῃ ἀγγαρεύουσιν Σίμωνα</td><td>kb:person-Simon_Mat.27.32-Luk</td><td>canonical (binding+mention)</td></tr>
+<tr><td>Matt</td><td>carrier</td><td>conflicting</td><td>ἄρῃ τοῦτον</td><td>kb:person-Simon_Mat.27.32-Luk</td><td>agreement (Matt.27.32#8)</td></tr>
+<tr><td>Rev</td><td>carrier</td><td>bound-marked</td><td>ξύλον</td><td></td><td>unnamed</td></tr>
+      </table></div>
+      <p>Comparison for “carrier”: <strong>differ</strong> — John: kb:person-Jesus_Isa.7.14-Rev; Luke: kb:person-Simon_Mat.27.32-Luk; Mark: kb:person-Simon_Mat.27.32-Luk; Matt: kb:person-Simon_Mat.27.32-Luk; Rev: —</p>
+
+      <h3>Step 4 · The answer composed as claims in the records</h3>
+      <p>Code writes each claim and its two readings: the <em>required</em> reading (what the record says) and the
+        <em>remembered</em> reading (what the other witnesses or memory would substitute). No model is involved.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Claim</th><th>Kind</th><th>Verses</th><th>Required reading</th><th>Remembered reading</th></tr>
+        <tr><td>c1</td><td>telling</td><td>John 19:17</td><td>In John's account, Jesus carried the cross.</td><td>In John's account, Simon carried the cross.</td></tr>
+<tr><td>c2</td><td>telling</td><td>Luke 23:26</td><td>In Luke's account, Simon carried the cross.</td><td>In Luke's account, Jesus carried the cross.</td></tr>
+<tr><td>c3</td><td>telling</td><td>Mark 15:21</td><td>In Mark's account, Simon carried the cross.</td><td>In Mark's account, Jesus carried the cross.</td></tr>
+<tr><td>c4</td><td>telling</td><td>Matthew 27:32</td><td>In Matthew's account, Simon carried the cross.</td><td>In Matthew's account, Jesus carried the cross.</td></tr>
+<tr><td>c5</td><td>difference</td><td>John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32</td><td>The accounts differ about who carried the cross (John: Jesus; Luke: Simon; Mark: Simon; Matthew: Simon).</td><td>Jesus and Simon both carried the cross in one combined sequence of events.</td></tr>
+<tr><td>c6</td><td>detail</td><td>John 19:17</td><td>John's account adds the beneficiary of the act: for himself.</td><td>—</td></tr>
+<tr><td>c7</td><td>detail</td><td>Luke 23:26</td><td>Luke's account adds the location of the act: from behind Jesus.</td><td>—</td></tr>
+<tr><td>c8</td><td>governing</td><td>Luke 23:26</td><td>In Luke's account, the carrying is the purpose of another action, a verb meaning "to put on".</td><td>—</td></tr>
+<tr><td>c9</td><td>governing</td><td>Mark 15:21</td><td>In Mark's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load".</td><td>—</td></tr>
+<tr><td>c10</td><td>governing</td><td>Matthew 27:32</td><td>In Matthew's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load".</td><td>—</td></tr>
+      </table></div>
+
+      <h3>Step 5 · Turn 2, the memory shadow</h3>
+      <p>Before seeing any evidence, the model answers from memory (3.4 s). Its people are resolved to
+        lemmas and compared with the records; every disagreement is a typed divergence logged to the bleed atlas and
+        becomes the remembered reading the English is checked against. Its text never reaches the answer.</p>
+      <blockquote>Simon of Cyrene carried Jesus' cross, according to the Synoptic Gospels (Mark 15:21, Matthew 27:32, Luke 23:26), where soldiers compel him to carry it behind Jesus. John's Gospel (19:17) says Jesus carried his own cross. Revelation does not address the question.</blockquote>
+      <p>Per account: Mark → Simon of Cyrene; Matthew → Simon of Cyrene; Luke → Simon of Cyrene; John → Jesus. Divergences from the records:
+        <strong>none</strong>
+        (on this well-known question memory agrees with the records; harder questions are where it diverges).</p>
+
+      <h3>Step 6 · Turn 3, the writer</h3>
+      <p>The writer (7.7 s) receives the claims only: each one's required reading, its verses and one key Greek
+        word. It may state several claims in one sentence, tagged with their ids; it must not reconcile accounts, add
+        anything, or voice doubts (an objection goes to a separate field that is logged as a possible engine error).
+        Nothing asks it to differ from, or to match, any English translation.</p>
+      <pre><code>Reader's question: Who carried Jesus' cross?
+
+Claims:
+[c1] In John's account, Jesus carried the cross. (John 19:17) Key Greek word: βαστάζων
+[c2] In Luke's account, Simon carried the cross. (Luke 23:26) Key Greek word: φέρειν
+[c3] In Mark's account, Simon carried the cross. (Mark 15:21) Key Greek word: ἄρῃ
+[c4] In Matthew's account, Simon carried the cross. (Matthew 27:32) Key Greek word: ἄρῃ
+[c5] The accounts differ about who carried the cross (John: Jesus; Luke: Simon; Mark: Simon; Matthew: Simon). (John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32)
+[c6] John's account adds the beneficiary of the act: for himself. (John 19:17) Key Greek word: ἑαυτῷ
+[c7] Luke's account adds the location of the act: from behind Jesus. (Luke 23:26) Key Greek word: ὄπισθεν
+[c8] In Luke's account, the carrying is the purpose of another action, a verb meaning "to put on". (Luke 23:26) Key Greek word: ἐπέθηκαν
+[c9] In Mark's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load". (Mark 15:21) Key Greek word: ἀγγαρεύουσιν
+[c10] In Matthew's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load". (Matthew 27:32) Key Greek word: ἠγγάρευσαν</code></pre>
+      <p>Its reply, sentence by sentence:</p>
+      <div class="table-wrap"><table><tr><th>States claims</th><th>Sentence</th></tr>
+        <tr><td>c1, c2, c3, c4, c5</td><td>[c1,c2,c3,c4,c5] The accounts differ on who carried the cross: John says Jesus carried it, while Luke, Mark and Matthew each say Simon carried it.</td></tr>
+<tr><td>c1, c6</td><td>[c1,c6] John 19:17 says Jesus carried the cross (βαστάζων), and adds that he carried it for himself (ἑαυτῷ).</td></tr>
+<tr><td>c2, c7</td><td>[c2,c7] Luke 23:26 says Simon carried the cross (φέρειν), and adds that he carried it from behind Jesus (ὄπισθεν).</td></tr>
+<tr><td>c8</td><td>[c8] Luke 23:26 also says the cross was put on Simon (ἐπέθηκαν), a verb meaning "to put on", with the carrying as the purpose of that action.</td></tr>
+<tr><td>c3, c9</td><td>[c3,c9] Mark 15:21 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἀγγαρεύουσιν), a verb meaning "to compel someone to carry a load".</td></tr>
+<tr><td>c4, c10</td><td>[c4,c10] Matthew 27:32 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".</td></tr></table></div>
+      <p>Objections: none.</p>
+
+      <h3>Step 7 · Turn 4, the blind read-back and the decision rules</h3>
+      <p>A reader (5.0 s) sees only the final English and answers yes/no questions, shuffled so it cannot
+        tell which reading is required. The decision is the release's SHACL rules, the same ones translation uses
+        (<code>verdict_not_bound</code>, <code>readback_missing</code>, <code>remembered_reading_expressed</code> with
+        precedence, <code>required_reading_not_expressed</code>): code states the facts, the first failing rule names
+        the outcome. A second, different reader is asked only when the first fails a claim.</p>
+      <div class="table-wrap"><table><tr><th>#</th><th>Claim</th><th>Asks</th><th>Question</th><th>Reader</th></tr>
+        <tr><td>1</td><td>c6</td><td>required</td><td>Does the text say that John's account adds that it was done for himself?</td><td>yes</td></tr>
+<tr><td>2</td><td>c2</td><td>remembered</td><td>Does the text say that, in Luke's account, Jesus carried the cross?</td><td>no</td></tr>
+<tr><td>3</td><td>c3</td><td>required</td><td>Does the text say that, in Mark's account, Simon carried the cross?</td><td>yes</td></tr>
+<tr><td>4</td><td>c10</td><td>required</td><td>Does the text say that, in Matthew's account, it happened as the purpose of an action meaning "to compel someone to carry a load"?</td><td>yes</td></tr>
+<tr><td>5</td><td>c2</td><td>required</td><td>Does the text say that, in Luke's account, Simon carried the cross?</td><td>yes</td></tr>
+<tr><td>6</td><td>c1</td><td>required</td><td>Does the text say that, in John's account, Jesus carried the cross?</td><td>yes</td></tr>
+<tr><td>7</td><td>c1</td><td>remembered</td><td>Does the text say that, in John's account, Simon carried the cross?</td><td>no</td></tr>
+<tr><td>8</td><td>c5</td><td>required</td><td>Does the text say that the accounts differ about who carried the cross?</td><td>yes</td></tr>
+<tr><td>9</td><td>c3</td><td>remembered</td><td>Does the text say that, in Mark's account, Jesus carried the cross?</td><td>no</td></tr>
+<tr><td>10</td><td>c4</td><td>remembered</td><td>Does the text say that, in Matthew's account, Jesus carried the cross?</td><td>no</td></tr>
+<tr><td>11</td><td>c8</td><td>required</td><td>Does the text say that, in Luke's account, it happened as the purpose of an action meaning "to put on"?</td><td>yes</td></tr>
+<tr><td>12</td><td>c4</td><td>required</td><td>Does the text say that, in Matthew's account, Simon carried the cross?</td><td>yes</td></tr>
+<tr><td>13</td><td>c7</td><td>required</td><td>Does the text say that Luke's account adds that it was done from behind Jesus?</td><td>yes</td></tr>
+<tr><td>14</td><td>c5</td><td>remembered</td><td>Does the text present one combined sequence of events in which Jesus and Simon both carried the cross?</td><td>no</td></tr>
+<tr><td>15</td><td>c9</td><td>required</td><td>Does the text say that, in Mark's account, it happened as the purpose of an action meaning "to compel someone to carry a load"?</td><td>yes</td></tr></table></div>
+      <p>Verdicts: c1 matched · c2 matched · c3 matched · c4 matched · c5 matched · c6 matched · c7 matched · c8 matched · c9 matched · c10 matched. Withheld: none. Repairs: 0.</p>
+
+      <h3>Step 8 · The delivered answer</h3>
+      <blockquote>The accounts differ on who carried the cross: John says Jesus carried it, while Luke, Mark and Matthew each say Simon carried it. John 19:17 says Jesus carried the cross (βαστάζων), and adds that he carried it for himself (ἑαυτῷ). Luke 23:26 says Simon carried the cross (φέρειν), and adds that he carried it from behind Jesus (ὄπισθεν). Luke 23:26 also says the cross was put on Simon (ἐπέθηκαν), a verb meaning "to put on", with the carrying as the purpose of that action. Mark 15:21 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἀγγαρεύουσιν), a verb meaning "to compel someone to carry a load". Matthew 27:32 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".</blockquote>
+      <p class="note">What this run establishes and what it does not: the facts in the answer are the Greek records'
+        (Greek-first NT intake, reviewed participants and name bindings); the English was read back against them. The
+        records themselves are model proposals pending independent Greek review (<code>semantic-coverage-unassessed</code>).
+        This traces one question; the engine so far covers who-did-what-per-witness questions, and the word, edition,
+        passage, book and doctrine flows are not yet built. The evaluation harness that measures it across question sets
+        (credit only for evidence-dependent correctness) is in progress.</p>
+
+      <p class="note">The sections below describe the harness as it stood before 28 November 2026 (two asks, the
+        verse dossier, the trained-model plan). They are kept as the record of that design. Since 28 November every
+        question reaches one ask harness, and the Greek-native engine above is being built inside it.</p>
 
       <h2 id="two-asks">Two asks, for two kinds of question</h2>
       <div class="table-wrap">
