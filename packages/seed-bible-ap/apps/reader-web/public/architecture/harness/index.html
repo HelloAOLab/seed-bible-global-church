@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Scripture harness</title>
+    <title>Scripture ask: one harness, a graph of flows</title>
     <meta
       name="description"
-      content="How the Scripture agent answers a question from evidence: the sources of content, how they are published and indexed, the seven recorded steps, what comes out, the checks that make it robust, and the design for using the trained ancient-en model for retrieval, the ontology graph and composing."
+      content="How the Scripture agent answers every question with one ask: a graph of flows chosen by judging the question, all running on a Greek-native engine over the verified New Testament records, with one question traced through every turn and query."
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/architecture/arch.css" />
@@ -30,90 +30,731 @@
         <a href="/architecture/">Architecture</a> /
         <a href="/architecture/agentic/">Agentic</a> / Scripture harness
       </div>
-      <h1>Scripture harness: how a question is answered from evidence</h1>
+      <h1>
+        Scripture ask: one harness, a graph of flows over the Greek records
+      </h1>
       <p class="lede">
-        When someone asks the Scripture agent a question, the answer is not
-        written from a model's memory. It is built from evidence the agent
-        holds: the verse from a signed corpus, its source words, the story
-        around it, what the knowledge base knows about the people and places in
-        it, what this translation decided there and why, the manuscripts and
-        versions, the writings of the passage's own time, and what later readers
-        made of it. Code decides what is evidence, which layer it belongs to,
-        and which dates it may give. A model only relates the evidence to the
-        question. Code then checks the answer and strikes what does not hold.
-        There are two ways to ask, and only two: <code>ask-verse</code>, fast,
-        about a verse you have open, and <code>ask-writings</code>, broad, about
-        anything the agent holds. They are different harnesses with different
-        designs, and this page keeps them apart. A question gets
-        <code>ask-writings</code> unless it is anchored to a verse.
-        (<code>ask-scripture</code>, the first general ask, was retired on 29
-        October 2026 and is refused by name.)
+        Every question to the Scripture agent reaches one ask,
+        <code>ask-writings</code>. There is no second path. The ask is a graph:
+        a judging step reads the question and what the ontology records about
+        the passage, and chooses a <em>flow</em> from the playbook — one verse,
+        a passage, a book, several witnesses to one event, a Greek word, an
+        edition, or a tradition's reading. Each flow runs on the same
+        Greek-native engine: the question becomes a Greek pattern, code finds
+        every telling in the verified New Testament, the people are resolved to
+        canonical persons through the ontology, the answer is composed as claims
+        in the Greek records, and only then is English written and checked
+        against those claims. The model's memory is made explicit and checked,
+        never trusted. This page describes that design, says what is built and
+        what is live, and traces one real question through every turn and query.
       </p>
 
       <p class="toc">
-        <a href="#greek-engine">Now: the Greek-native engine, traced</a>
-        <a href="#two-asks">Two asks</a>
-        <a href="#routing">Which ask answers</a>
-        <a href="#picture">The picture</a>
-        <a href="#layers">Layers of evidence</a>
-        <a href="#verse">The verse ask</a>
-        <a href="#writings">The open ask</a>
-        <a href="#graph">The knowledge graph, projected</a>
-        <a href="#sources">Sources</a>
-        <a href="#indexes">Indexes</a>
-        <a href="#out">What comes out</a>
-        <a href="#checks">Checks, not intentions</a>
-        <a href="#measured">How it is measured</a>
-        <a href="#runs">Where it runs</a>
-        <a href="#next">Next: the trained model</a>
+        <a href="#graph-of-flows">The graph</a>
+        <a href="#judge">Judging the ask</a>
+        <a href="#flows">The flows</a>
+        <a href="#engine">The Greek-native engine</a>
+        <a href="#greek-engine">One question, traced</a>
+        <a href="#rules">Rules and measurement</a>
+        <a href="#status">What is built, what is live</a>
+        <a href="#history">Earlier design</a>
       </p>
 
+      <h2 id="graph-of-flows">The graph</h2>
+      <figure class="diagram">
+        <svg viewBox="0 0 1000 730" role="img" aria-labelledby="flow-t flow-d">
+          <title id="flow-t">One ask as a graph of flows</title>
+          <desc id="flow-d">
+            A question enters one ask; a judging step chooses a flow; every flow
+            runs the Greek-native engine: the lift, recall by Greek lemmas,
+            records resolved to canonical persons, a hole ledger that re-plans,
+            a claim graph, the memory shadow, the writer and the blind
+            read-back; divergences and objections feed a learning loop back into
+            the ontology.
+          </desc>
+          <defs>
+            <marker
+              id="ah"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path class="arrow" d="M0,0 L10,5 L0,10 z" />
+            </marker>
+          </defs>
+          <rect
+            class="box plain"
+            x="380"
+            y="16"
+            width="240"
+            height="46"
+            rx="10"
+          />
+          <text class="title" x="500" y="38" text-anchor="middle">
+            Reader's question
+          </text>
+          <text class="sub" x="500" y="54" text-anchor="middle">
+            any client · A2A · no route by page
+          </text>
+          <path class="edge" d="M500,62 L500,86" marker-end="url(#ah)" />
+          <rect
+            class="box seed"
+            x="330"
+            y="88"
+            width="340"
+            height="46"
+            rx="10"
+          />
+          <text class="title" x="500" y="110" text-anchor="middle">
+            One ask: ask-writings
+          </text>
+          <text class="sub" x="500" y="126" text-anchor="middle">
+            every question · the playbook pinned by digest
+          </text>
+          <path class="edge" d="M500,134 L500,160" marker-end="url(#ah)" />
+          <rect
+            class="box plain"
+            x="230"
+            y="162"
+            width="540"
+            height="64"
+            rx="10"
+          />
+          <text class="title" x="500" y="184" text-anchor="middle">
+            Judge the ask → choose a flow skill
+          </text>
+          <text class="sub" x="500" y="201" text-anchor="middle">
+            Greek lift (built) · the passage's records: voice, force, witnesses
+            (planned)
+          </text>
+          <text class="sub" x="500" y="217" text-anchor="middle">
+            intent cards (not yet acting) · one clarifying question when it
+            changes the tools
+          </text>
+          <path class="edge" d="M300,226 L95,262" marker-end="url(#ah)" />
+          <path class="edge hot" d="M400,226 L215,262" marker-end="url(#ah)" />
+          <path class="edge" d="M460,226 L335,262" marker-end="url(#ah)" />
+          <path class="edge" d="M500,226 L455,262" marker-end="url(#ah)" />
+          <path class="edge" d="M540,226 L575,262" marker-end="url(#ah)" />
+          <path class="edge" d="M600,226 L695,262" marker-end="url(#ah)" />
+          <path class="edge" d="M660,226 L815,262" marker-end="url(#ah)" />
+          <path class="edge" d="M720,226 L935,262" marker-end="url(#ah)" />
+          <rect
+            class="box found"
+            x="40"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="95" y="286" text-anchor="middle">Verse</text>
+          <text class="lbl" x="95" y="303" text-anchor="middle">live</text>
+          <rect
+            class="box found"
+            x="160"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="215" y="286" text-anchor="middle">
+            Witnesses
+          </text>
+          <text class="lbl" x="215" y="303" text-anchor="middle">built</text>
+          <rect
+            class="box plain"
+            x="280"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="335" y="286" text-anchor="middle">Voice</text>
+          <text class="lbl" x="335" y="303" text-anchor="middle">planned</text>
+          <rect
+            class="box plain"
+            x="400"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="455" y="286" text-anchor="middle">
+            Passage
+          </text>
+          <text class="lbl" x="455" y="303" text-anchor="middle">planned</text>
+          <rect
+            class="box plain"
+            x="520"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="575" y="286" text-anchor="middle">Book</text>
+          <text class="lbl" x="575" y="303" text-anchor="middle">planned</text>
+          <rect
+            class="box plain"
+            x="640"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="695" y="286" text-anchor="middle">Word</text>
+          <text class="lbl" x="695" y="303" text-anchor="middle">planned</text>
+          <rect
+            class="box plain"
+            x="760"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="815" y="286" text-anchor="middle">
+            Edition
+          </text>
+          <text class="lbl" x="815" y="303" text-anchor="middle">planned</text>
+          <rect
+            class="box plain"
+            x="880"
+            y="264"
+            width="110"
+            height="50"
+            rx="9"
+          />
+          <text class="title" x="935" y="286" text-anchor="middle">
+            Tradition
+          </text>
+          <text class="lbl" x="935" y="303" text-anchor="middle">planned</text>
+          <path class="edge hot" d="M215,314 L215,370" marker-end="url(#ah)" />
+          <rect class="zone" x="40" y="340" width="920" height="270" rx="14" />
+          <text class="lbl" x="58" y="598">
+            The Greek-native engine, shared by every flow
+          </text>
+          <rect
+            class="box agent"
+            x="60"
+            y="372"
+            width="200"
+            height="60"
+            rx="9"
+          />
+          <text class="title" x="160" y="396" text-anchor="middle">Lift</text>
+          <text class="lbl" x="160" y="413" text-anchor="middle">
+            question → Greek pattern
+          </text>
+          <text class="lbl" x="160" y="426" text-anchor="middle">
+            model picks offered lemma ids
+          </text>
+          <rect
+            class="box found"
+            x="285"
+            y="372"
+            width="200"
+            height="60"
+            rx="9"
+          />
+          <text class="title" x="385" y="396" text-anchor="middle">
+            Recall by the Greek
+          </text>
+          <text class="lbl" x="385" y="413" text-anchor="middle">
+            whole-NT lemma index
+          </text>
+          <text class="lbl" x="385" y="426" text-anchor="middle">
+            grouped by the records' force
+          </text>
+          <rect
+            class="box found"
+            x="510"
+            y="372"
+            width="200"
+            height="60"
+            rx="9"
+          />
+          <text class="title" x="610" y="396" text-anchor="middle">
+            Records → persons
+          </text>
+          <text class="lbl" x="610" y="413" text-anchor="middle">
+            roles: marked · inferred · open
+          </text>
+          <text class="lbl" x="610" y="426" text-anchor="middle">
+            → canonical persons
+          </text>
+          <rect
+            class="box found"
+            x="735"
+            y="372"
+            width="205"
+            height="60"
+            rx="9"
+          />
+          <text class="title" x="837" y="396" text-anchor="middle">
+            Hole ledger
+          </text>
+          <text class="lbl" x="837" y="413" text-anchor="middle">
+            bound · open · conflicting
+          </text>
+          <text class="lbl" x="837" y="426" text-anchor="middle">
+            re-plans by the records
+          </text>
+          <path class="edge" d="M260,402 L283,402" marker-end="url(#ah)" />
+          <path class="edge" d="M485,402 L508,402" marker-end="url(#ah)" />
+          <path class="edge" d="M710,402 L733,402" marker-end="url(#ah)" />
+          <path
+            class="edge"
+            d="M837,372 C837,350 385,350 385,370"
+            marker-end="url(#ah)"
+          />
+          <path class="edge" d="M837,432 L837,452" marker-end="url(#ah)" />
+          <rect
+            class="box found"
+            x="700"
+            y="454"
+            width="240"
+            height="54"
+            rx="9"
+          />
+          <text class="title" x="820" y="477" text-anchor="middle">
+            Claim graph
+          </text>
+          <text class="lbl" x="820" y="494" text-anchor="middle">
+            written by code from the ledger
+          </text>
+          <rect
+            class="box agent"
+            x="430"
+            y="454"
+            width="240"
+            height="54"
+            rx="9"
+          />
+          <text class="title" x="550" y="477" text-anchor="middle">
+            Memory shadow
+          </text>
+          <text class="lbl" x="550" y="494" text-anchor="middle">
+            model answers from memory first
+          </text>
+          <path class="edge" d="M670,481 L698,481" marker-end="url(#ah)" />
+          <rect
+            class="box agent"
+            x="60"
+            y="454"
+            width="240"
+            height="54"
+            rx="9"
+          />
+          <text class="title" x="180" y="477" text-anchor="middle">Writer</text>
+          <text class="lbl" x="180" y="494" text-anchor="middle">
+            model writes from claims only
+          </text>
+          <path
+            class="edge"
+            d="M820,508 L820,526 L260,526 L260,510"
+            marker-end="url(#ah)"
+          />
+          <path class="edge" d="M130,508 L130,540" marker-end="url(#ah)" />
+          <rect
+            class="box agent"
+            x="60"
+            y="542"
+            width="420"
+            height="40"
+            rx="9"
+          />
+          <text class="title" x="270" y="567" text-anchor="middle">
+            Blind read-back · release SHACL rules decide
+          </text>
+          <rect
+            class="box seed"
+            x="520"
+            y="542"
+            width="420"
+            height="40"
+            rx="9"
+          />
+          <text class="title" x="730" y="567" text-anchor="middle">
+            Answer + receipts (claims bound to records)
+          </text>
+          <path class="edge hot" d="M480,562 L518,562" marker-end="url(#ah)" />
+          <rect
+            class="box domain"
+            x="250"
+            y="640"
+            width="500"
+            height="64"
+            rx="10"
+          />
+          <text class="title" x="500" y="662" text-anchor="middle">
+            Learning in the symbolic layer
+          </text>
+          <text class="sub" x="500" y="679" text-anchor="middle">
+            bleed atlas (memory vs record) · writer objections · unresolved
+            references
+          </text>
+          <text class="sub" x="500" y="695" text-anchor="middle">
+            → ontology, rule and tool proposals, adopted only by a release whose
+            tests pass
+          </text>
+          <path class="edge" d="M730,582 L620,638" marker-end="url(#ah)" />
+          <path
+            class="edge"
+            d="M750,672 C985,668 985,440 942,420"
+            marker-end="url(#ah)"
+          />
+        </svg>
+        <figcaption>
+          Blue boxes are code over the verified records; green boxes are model
+          turns, each given only what code offers; the dashed area is the engine
+          every flow shares. The curved arrow from the hole ledger back to
+          recall is re-planning: when a pattern matches nothing, the records
+          correct it. The arrow from learning back into the engine is the
+          learning loop: adopted proposals change the ontology, rules and tools
+          the engine reads. The highlighted path is the one built end to end
+          (the witnesses flow), traced below. "Planned" flows are designed, not
+          yet built.
+        </figcaption>
+      </figure>
 
-      <h2 id="greek-engine">The Greek-native engine: one question, traced end to end</h2>
-      <p class="kicker">Recorded run, 2026-11-29 · skills archive revision <code>d30ac58748</code> · four Haiku 5.5 turns on the subscription CLI · 4 model calls, 92 queries, 24 s</p>
+      <h2 id="judge">Judging the ask</h2>
+      <p>
+        The first step decides which flow fits. It reads three things, in this
+        order: <strong>code facts</strong> about the passage (the named or
+        on-screen verses; what the ontology records there — narrative mode, who
+        speaks to whom, whether a verb is narrated, commanded or conditional,
+        whether other writers tell the same event);
+        <strong>the Greek lift</strong> (the question as Greek lemmas and roles,
+        built); and <strong>the intent cards</strong> of the playbook (built,
+        recorded, not yet acting). A question may have several parts — what the
+        passage says, how an edition renders it, how a tradition has read it —
+        and each part gets its own flow. When one consequential ambiguity
+        remains, the ask asks one clarifying question; it never falls into a
+        blind "insufficient evidence" answer. The judging step is designed and
+        not yet built: today the lift and the records' own force already choose
+        between the witnesses flow and the teaching (see the traced run).
+      </p>
+
+      <h2 id="flows">The flows</h2>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Flow</th>
+            <th>Chosen when</th>
+            <th>What it must preserve</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>Witnesses</td>
+            <td>
+              one event told by several writers; "how do the accounts differ"
+            </td>
+            <td>
+              each writer's own claims, agreement / difference / silence per
+              detail, no harmonization stated as text
+            </td>
+            <td>built (Greek engine, local)</td>
+          </tr>
+          <tr>
+            <td>Verse</td>
+            <td>one verse or a short range</td>
+            <td>voice, force, polarity, open readings, edition variants</td>
+            <td>canonical plan, live</td>
+          </tr>
+          <tr>
+            <td>Voice</td>
+            <td>who said this, to whom; did it happen or was it commanded</td>
+            <td>
+              speech nesting, hypothetical speakers, a command is not an event
+            </td>
+            <td>planned</td>
+          </tr>
+          <tr>
+            <td>Passage</td>
+            <td>a scene, pericope or chapter</td>
+            <td>
+              participants across verses, clause links across verse boundaries
+            </td>
+            <td>planned</td>
+          </tr>
+          <tr>
+            <td>Book</td>
+            <td>a book's argument or structure</td>
+            <td>reconciled participants, argument links, coverage gaps</td>
+            <td>planned</td>
+          </tr>
+          <tr>
+            <td>Word</td>
+            <td>a Greek word or construction across uses</td>
+            <td>occurrence-level evidence; usage is not a sense judgment</td>
+            <td>planned</td>
+          </tr>
+          <tr>
+            <td>Edition</td>
+            <td>how an edition renders it; a variant</td>
+            <td>
+              the base reading, the variant findings, which edition an answer
+              rests on
+            </td>
+            <td>planned</td>
+          </tr>
+          <tr>
+            <td>Tradition</td>
+            <td>doctrine, a tradition's reading, application</td>
+            <td>
+              attributed teaching sources, kept apart from what the Greek
+              establishes; 1st–4th-century writings first
+            </td>
+            <td>planned</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        Each flow is a skill in the playbook: it declares its steps, the tools
+        it may call, the evidence it must have and the decision rules that judge
+        it, and it acts only when pinned.
+      </p>
+
+      <h2 id="engine">The Greek-native engine</h2>
+      <p>
+        Every flow runs on the same engine. Its steps, and what holds each one:
+      </p>
+      <ol class="steps">
+        <li>
+          <strong>Lift.</strong> The question becomes a Greek pattern: a verb by
+          lemma, roles constrained by lemma, holes on what the question asks.
+          Code offers the lemmas (from the ontology's lexicon); the model only
+          chooses among them and the release's closed role and force lists.
+        </li>
+        <li>
+          <strong>Recall by the Greek.</strong> One query to a
+          whole-New-Testament lemma index finds every verse with the verb and
+          the object; each verified packet is read. Recall does not depend on
+          English search or on how many verbs the model picked.
+        </li>
+        <li>
+          <strong>Records to persons.</strong> Each predication's roles (who
+          does what, with what force, marked, inferred or open) are joined
+          through their Greek words to the chapter reviews' mentions and name
+          bindings, which resolve names and pronouns to canonical persons across
+          books.
+        </li>
+        <li>
+          <strong>Hole ledger.</strong> Every hole, per witness: bound (marked
+          or inferred), open in the Greek, not realized, conflicting between
+          witnesses, or absent from the searched scope. When a pattern matches
+          nothing, the records correct it (a wrong role guess, an over-tight
+          constraint), never by dropping the question's object.
+        </li>
+        <li>
+          <strong>Claim graph.</strong> Code writes the claims — each witness's
+          telling, the stated difference, the details a witness adds, the action
+          that governs — each with the reading the record requires and the
+          reading memory or a harmonization would substitute.
+        </li>
+        <li>
+          <strong>Memory shadow.</strong> Before seeing evidence, the model
+          answers from memory; every disagreement with the records is logged and
+          becomes a reading the English is checked against.
+        </li>
+        <li>
+          <strong>Writer.</strong> The model writes English from the claims
+          only. It never reconciles accounts and never voices doubts; an
+          objection goes to a separate channel that audits the engine. Nothing
+          asks it to differ from, or match, any English translation.
+        </li>
+        <li>
+          <strong>Read-back.</strong> A blind reader answers yes/no questions
+          about the exact final English; the release's SHACL rules (the same
+          ones the translation agent uses) decide each claim; a failing sentence
+          is repaired at most twice, then withheld.
+        </li>
+        <li>
+          <strong>Learning.</strong> Divergences, objections and unresolved
+          references become proposals for the ontology, the rules and the tools,
+          adopted only by a release whose tests pass.
+        </li>
+      </ol>
+      <h2 id="greek-engine">One question, traced end to end</h2>
+      <p class="kicker">
+        Recorded run, 2026-11-29 · skills archive revision
+        <code>d30ac58748</code> · four Haiku 5.5 turns on the subscription CLI ·
+        4 model calls, 92 queries, 24 s
+      </p>
       <p class="lede">
-        This section follows one real run of the new engine, step by step, from the reader's English question to the
-        delivered answer. The question is lifted into a Greek pattern; every telling in the verified New Testament is
-        found by code; the people are resolved to canonical persons through the ontology's name and pronoun bindings;
-        the answer is composed as claims in the Greek records before any English; the English is then checked sentence
-        by sentence against those claims. Each model turn below shows exactly what the model was given and what it
-        returned. Everything between the turns is code over the records. The engine design is
-        <code>docs/design/greek-native-ask-engine-2026-11-28.md</code> in the Ask repository; the trace file is
+        This section follows one real run of the new engine, step by step, from
+        the reader's English question to the delivered answer. The question is
+        lifted into a Greek pattern; every telling in the verified New Testament
+        is found by code; the people are resolved to canonical persons through
+        the ontology's name and pronoun bindings; the answer is composed as
+        claims in the Greek records before any English; the English is then
+        checked sentence by sentence against those claims. Each model turn below
+        shows exactly what the model was given and what it returned. Everything
+        between the turns is code over the records. The engine design is
+        <code>docs/design/greek-native-ask-engine-2026-11-28.md</code> in the
+        Ask repository; the trace file is
         <code>evaluations/greek-engine/traces/who-carried-the-cross.json</code>.
       </p>
-      <p class="note">The question: <strong>Who carried Jesus' cross?</strong> No verse is named.</p>
+      <p class="note">
+        The question: <strong>Who carried Jesus' cross?</strong> No verse is
+        named.
+      </p>
 
       <h3>Step 1 · Turn 1, the lift: the question becomes a Greek pattern</h3>
       <p>
-        Code first <em>offers</em> lemmas: every New Testament lemma whose lexicon glosses match a word of the question
-        (the lexicon is projected from the ontology; the glosses are only used to offer, never as evidence). The model
-        may choose only among these ids and the release's closed lists of semantic roles and speech-act forces; the
-        reply schema's enums are exactly those offers. The model never writes Greek.
+        Code first <em>offers</em> lemmas: every New Testament lemma whose
+        lexicon glosses match a word of the question (the lexicon is projected
+        from the ontology; the glosses are only used to offer, never as
+        evidence). The model may choose only among these ids and the release's
+        closed lists of semantic roles and speech-act forces; the reply schema's
+        enums are exactly those offers. The model never writes Greek.
       </p>
-      <div class="table-wrap"><table>
-        <tr><th>Offered lemma</th><th>Greek</th><th>Lexicon glosses (first three)</th><th>NT verses</th><th>Question word</th></tr>
-        <tr><td>G4160</td><td>ποιέω</td><td>to do; to perform; to practice</td><td>513</td><td>carried</td></tr>
-<tr><td>G142</td><td>αἴρω</td><td>to carry (away); to carry off; to remove</td><td>97</td><td>carried</td></tr>
-<tr><td>G71</td><td>ἄγω</td><td>to lead; to bring; to carry</td><td>68</td><td>carried</td></tr>
-<tr><td>G5342</td><td>φέρω</td><td>to carry; to bear; to take along</td><td>60</td><td>carried</td></tr>
-<tr><td>G2902</td><td>κρατέω</td><td>to hold on to; to retain in the hand; to seize</td><td>46</td><td>carried</td></tr>
-<tr><td>G4374</td><td>προσφέρω</td><td>to carry to; to bring (to); to lead before</td><td>45</td><td>carried</td></tr>
-<tr><td>G4238</td><td>πράσσω</td><td>to do; to carry out; to perform</td><td>37</td><td>carried</td></tr>
-<tr><td>G941</td><td>βαστάζω</td><td>to carry; to bear; to remove</td><td>27</td><td>carried</td></tr>
-<tr><td>G2836</td><td>κοιλία</td><td>belly; internal organs; womb</td><td>22</td><td>carried</td></tr>
-<tr><td>G4762</td><td>στρέφω</td><td>to turn; to change; to turn into</td><td>21</td><td>carried</td></tr>
-<tr><td>G2424</td><td>Ἰησοῦς</td><td>Jesus; Joshua</td><td>877</td><td>jesus</td></tr>
-<tr><td>G919</td><td>Βαριησοῦς</td><td>Bar-Jesus</td><td>1</td><td>jesus</td></tr>
-<tr><td>G1330</td><td>διέρχομαι</td><td>to move on to; to go on to; to travel around through</td><td>41</td><td>cross</td></tr>
-<tr><td>G4716</td><td>σταυρός</td><td>cross</td><td>27</td><td>cross</td></tr>
-<tr><td>G3586</td><td>ξύλον</td><td>wood; firewood; tree</td><td>18</td><td>cross</td></tr>
-<tr><td>G1276</td><td>διαπεράω</td><td>to cross over; to go over</td><td>6</td><td>cross</td></tr>
-<tr><td>G1224</td><td>διαβαίνω</td><td>to cross over; to go over</td><td>3</td><td>cross</td></tr>
-<tr><td>G1337</td><td>διθάλασσος</td><td>cross-currents; sandbar; reef</td><td>1</td><td>cross</td></tr>
-      </table></div>
-      <p>The model (claude-cli:claude-haiku-5-5, 7.4 s) returned this pattern. Code then validated every id
-        against the offers and, because the pattern names its object, widened the verb to every lemma offered for the
-        same question word, so recall does not depend on how many verbs the model picked:</p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Offered lemma</th>
+            <th>Greek</th>
+            <th>Lexicon glosses (first three)</th>
+            <th>NT verses</th>
+            <th>Question word</th>
+          </tr>
+          <tr>
+            <td>G4160</td>
+            <td>ποιέω</td>
+            <td>to do; to perform; to practice</td>
+            <td>513</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G142</td>
+            <td>αἴρω</td>
+            <td>to carry (away); to carry off; to remove</td>
+            <td>97</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G71</td>
+            <td>ἄγω</td>
+            <td>to lead; to bring; to carry</td>
+            <td>68</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G5342</td>
+            <td>φέρω</td>
+            <td>to carry; to bear; to take along</td>
+            <td>60</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G2902</td>
+            <td>κρατέω</td>
+            <td>to hold on to; to retain in the hand; to seize</td>
+            <td>46</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G4374</td>
+            <td>προσφέρω</td>
+            <td>to carry to; to bring (to); to lead before</td>
+            <td>45</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G4238</td>
+            <td>πράσσω</td>
+            <td>to do; to carry out; to perform</td>
+            <td>37</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G941</td>
+            <td>βαστάζω</td>
+            <td>to carry; to bear; to remove</td>
+            <td>27</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G2836</td>
+            <td>κοιλία</td>
+            <td>belly; internal organs; womb</td>
+            <td>22</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G4762</td>
+            <td>στρέφω</td>
+            <td>to turn; to change; to turn into</td>
+            <td>21</td>
+            <td>carried</td>
+          </tr>
+          <tr>
+            <td>G2424</td>
+            <td>Ἰησοῦς</td>
+            <td>Jesus; Joshua</td>
+            <td>877</td>
+            <td>jesus</td>
+          </tr>
+          <tr>
+            <td>G919</td>
+            <td>Βαριησοῦς</td>
+            <td>Bar-Jesus</td>
+            <td>1</td>
+            <td>jesus</td>
+          </tr>
+          <tr>
+            <td>G1330</td>
+            <td>διέρχομαι</td>
+            <td>to move on to; to go on to; to travel around through</td>
+            <td>41</td>
+            <td>cross</td>
+          </tr>
+          <tr>
+            <td>G4716</td>
+            <td>σταυρός</td>
+            <td>cross</td>
+            <td>27</td>
+            <td>cross</td>
+          </tr>
+          <tr>
+            <td>G3586</td>
+            <td>ξύλον</td>
+            <td>wood; firewood; tree</td>
+            <td>18</td>
+            <td>cross</td>
+          </tr>
+          <tr>
+            <td>G1276</td>
+            <td>διαπεράω</td>
+            <td>to cross over; to go over</td>
+            <td>6</td>
+            <td>cross</td>
+          </tr>
+          <tr>
+            <td>G1224</td>
+            <td>διαβαίνω</td>
+            <td>to cross over; to go over</td>
+            <td>3</td>
+            <td>cross</td>
+          </tr>
+          <tr>
+            <td>G1337</td>
+            <td>διθάλασσος</td>
+            <td>cross-currents; sandbar; reef</td>
+            <td>1</td>
+            <td>cross</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        The model (claude-cli:claude-haiku-5-5, 7.4 s) returned this pattern.
+        Code then validated every id against the offers and, because the pattern
+        names its object, widened the verb to every lemma offered for the same
+        question word, so recall does not depend on how many verbs the model
+        picked:
+      </p>
       <pre><code>{
  "predicate": [
   "G142",
@@ -138,78 +779,303 @@
   "narrate"
  ]
 }</code></pre>
-      <p>The pattern the engine ran: verb ∈ {αἴρω, βαστάζω, φέρω, ποιέω, ἄγω, κρατέω, προσφέρω, πράσσω, κοιλία, στρέφω}; agent → hole “carrier”; patient = σταυρός/ξύλον; force narrate.
-        The records corrected the lift: roles-corrected-by-records.</p>
+      <p>
+        The pattern the engine ran: verb ∈ {αἴρω, βαστάζω, φέρω, ποιέω, ἄγω,
+        κρατέω, προσφέρω, πράσσω, κοιλία, στρέφω}; agent → hole “carrier”;
+        patient = σταυρός/ξύλον; force narrate. The records corrected the lift:
+        roles-corrected-by-records.
+      </p>
 
       <h3>Step 2 · Recall by the Greek over all 7,941 verified verses</h3>
-      <p>One query to the whole-NT lemma index asks for every verse that contains the verb and the object. Then each
-        candidate's verified packet is read (and the earlier verses its roles point into: an agent can be named in the
-        verse before). 90 packet reads in all.</p>
-      <div class="table-wrap"><table>
-        <tr><th>Candidate verse</th><th>What the records say</th></tr>
-        <tr><td>Acts 10:39</td><td>the verb is there (ἐποίησεν), but no role of it is σταυρός/ξύλον</td></tr>
-<tr><td>Colossians 2:14</td><td>matched but outside the asked force (assert)</td></tr>
-<tr><td>John 19:17</td><td>kept: βαστάζων with σταυρός/ξύλον, force narrate</td></tr>
-<tr><td>John 19:31</td><td>the verb is there (ἀρθῶσιν), but no role of it is σταυρός/ξύλον</td></tr>
-<tr><td>Luke 14:27</td><td>matched but outside the asked force (assert)</td></tr>
-<tr><td>Luke 23:26</td><td>kept: φέρειν with σταυρός/ξύλον, force narrate</td></tr>
-<tr><td>Luke 23:31</td><td>matched but outside the asked force (assert)</td></tr>
-<tr><td>Luke 9:23</td><td>matched but outside the asked force (command)</td></tr>
-<tr><td>Mark 15:21</td><td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td></tr>
-<tr><td>Mark 8:34</td><td>matched but outside the asked force (command)</td></tr>
-<tr><td>Matthew 16:24</td><td>matched but outside the asked force (command)</td></tr>
-<tr><td>Matthew 26:55</td><td>the verb is there (ἐκρατήσατέ), but no role of it is σταυρός/ξύλον</td></tr>
-<tr><td>Matthew 27:32</td><td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td></tr>
-<tr><td>Revelation 22:2</td><td>kept: ποιοῦν with σταυρός/ξύλον, force narrate</td></tr>
-      </table></div>
-      <p>The records' own speech-act force separates the event from the teaching that uses the same words:
-        <strong>narrate</strong> (event): John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32, Revelation 22:2.
-        Flow chosen from the records: <strong>witnesses</strong> (one event, several witnesses).</p>
+      <p>
+        One query to the whole-NT lemma index asks for every verse that contains
+        the verb and the object. Then each candidate's verified packet is read
+        (and the earlier verses its roles point into: an agent can be named in
+        the verse before). 90 packet reads in all.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Candidate verse</th>
+            <th>What the records say</th>
+          </tr>
+          <tr>
+            <td>Acts 10:39</td>
+            <td>
+              the verb is there (ἐποίησεν), but no role of it is σταυρός/ξύλον
+            </td>
+          </tr>
+          <tr>
+            <td>Colossians 2:14</td>
+            <td>matched but outside the asked force (assert)</td>
+          </tr>
+          <tr>
+            <td>John 19:17</td>
+            <td>kept: βαστάζων with σταυρός/ξύλον, force narrate</td>
+          </tr>
+          <tr>
+            <td>John 19:31</td>
+            <td>
+              the verb is there (ἀρθῶσιν), but no role of it is σταυρός/ξύλον
+            </td>
+          </tr>
+          <tr>
+            <td>Luke 14:27</td>
+            <td>matched but outside the asked force (assert)</td>
+          </tr>
+          <tr>
+            <td>Luke 23:26</td>
+            <td>kept: φέρειν with σταυρός/ξύλον, force narrate</td>
+          </tr>
+          <tr>
+            <td>Luke 23:31</td>
+            <td>matched but outside the asked force (assert)</td>
+          </tr>
+          <tr>
+            <td>Luke 9:23</td>
+            <td>matched but outside the asked force (command)</td>
+          </tr>
+          <tr>
+            <td>Mark 15:21</td>
+            <td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td>
+          </tr>
+          <tr>
+            <td>Mark 8:34</td>
+            <td>matched but outside the asked force (command)</td>
+          </tr>
+          <tr>
+            <td>Matthew 16:24</td>
+            <td>matched but outside the asked force (command)</td>
+          </tr>
+          <tr>
+            <td>Matthew 26:55</td>
+            <td>
+              the verb is there (ἐκρατήσατέ), but no role of it is σταυρός/ξύλον
+            </td>
+          </tr>
+          <tr>
+            <td>Matthew 27:32</td>
+            <td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td>
+          </tr>
+          <tr>
+            <td>Revelation 22:2</td>
+            <td>kept: ποιοῦν with σταυρός/ξύλον, force narrate</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        The records' own speech-act force separates the event from the teaching
+        that uses the same words: <strong>narrate</strong> (event): John 19:17,
+        Luke 23:26, Mark 15:21, Matthew 27:32, Revelation 22:2. Flow chosen from
+        the records: <strong>witnesses</strong> (one event, several witnesses).
+      </p>
 
-      <h3>Step 3 · Who fills the hole, per witness, resolved to canonical persons</h3>
-      <p>Each role's Greek tokens are joined to the chapter reviews' participant mentions and name bindings, which bind
-        names and pronouns to canonical knowledge-base persons. Witnesses are then compared by canonical person.</p>
-      <div class="table-wrap"><table>
-        <tr><th>Witness</th><th>Hole</th><th>State</th><th>Greek tokens of the role</th><th>Resolved to</th><th>Basis</th></tr>
-        <tr><td>John</td><td>carrier</td><td>conflicting</td><td>Ἰησοῦν βαστάζων ἐξῆλθεν</td><td>kb:person-Jesus_Isa.7.14-Rev</td><td>canonical (mention)</td></tr>
-<tr><td>Luke</td><td>carrier</td><td>conflicting</td><td>αὐτῷ Σίμωνά</td><td>kb:person-Simon_Mat.27.32-Luk</td><td>canonical (binding+mention)</td></tr>
-<tr><td>Mark</td><td>carrier</td><td>conflicting</td><td>ἄρῃ ἀγγαρεύουσιν Σίμωνα</td><td>kb:person-Simon_Mat.27.32-Luk</td><td>canonical (binding+mention)</td></tr>
-<tr><td>Matt</td><td>carrier</td><td>conflicting</td><td>ἄρῃ τοῦτον</td><td>kb:person-Simon_Mat.27.32-Luk</td><td>agreement (Matt.27.32#8)</td></tr>
-<tr><td>Rev</td><td>carrier</td><td>bound-marked</td><td>ξύλον</td><td></td><td>unnamed</td></tr>
-      </table></div>
-      <p>Comparison for “carrier”: <strong>differ</strong> — John: kb:person-Jesus_Isa.7.14-Rev; Luke: kb:person-Simon_Mat.27.32-Luk; Mark: kb:person-Simon_Mat.27.32-Luk; Matt: kb:person-Simon_Mat.27.32-Luk; Rev: —</p>
+      <h3>
+        Step 3 · Who fills the hole, per witness, resolved to canonical persons
+      </h3>
+      <p>
+        Each role's Greek tokens are joined to the chapter reviews' participant
+        mentions and name bindings, which bind names and pronouns to canonical
+        knowledge-base persons. Witnesses are then compared by canonical person.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Witness</th>
+            <th>Hole</th>
+            <th>State</th>
+            <th>Greek tokens of the role</th>
+            <th>Resolved to</th>
+            <th>Basis</th>
+          </tr>
+          <tr>
+            <td>John</td>
+            <td>carrier</td>
+            <td>conflicting</td>
+            <td>Ἰησοῦν βαστάζων ἐξῆλθεν</td>
+            <td>kb:person-Jesus_Isa.7.14-Rev</td>
+            <td>canonical (mention)</td>
+          </tr>
+          <tr>
+            <td>Luke</td>
+            <td>carrier</td>
+            <td>conflicting</td>
+            <td>αὐτῷ Σίμωνά</td>
+            <td>kb:person-Simon_Mat.27.32-Luk</td>
+            <td>canonical (binding+mention)</td>
+          </tr>
+          <tr>
+            <td>Mark</td>
+            <td>carrier</td>
+            <td>conflicting</td>
+            <td>ἄρῃ ἀγγαρεύουσιν Σίμωνα</td>
+            <td>kb:person-Simon_Mat.27.32-Luk</td>
+            <td>canonical (binding+mention)</td>
+          </tr>
+          <tr>
+            <td>Matt</td>
+            <td>carrier</td>
+            <td>conflicting</td>
+            <td>ἄρῃ τοῦτον</td>
+            <td>kb:person-Simon_Mat.27.32-Luk</td>
+            <td>agreement (Matt.27.32#8)</td>
+          </tr>
+          <tr>
+            <td>Rev</td>
+            <td>carrier</td>
+            <td>bound-marked</td>
+            <td>ξύλον</td>
+            <td></td>
+            <td>unnamed</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        Comparison for “carrier”: <strong>differ</strong> — John:
+        kb:person-Jesus_Isa.7.14-Rev; Luke: kb:person-Simon_Mat.27.32-Luk; Mark:
+        kb:person-Simon_Mat.27.32-Luk; Matt: kb:person-Simon_Mat.27.32-Luk; Rev:
+        —
+      </p>
 
       <h3>Step 4 · The answer composed as claims in the records</h3>
-      <p>Code writes each claim and its two readings: the <em>required</em> reading (what the record says) and the
-        <em>remembered</em> reading (what the other witnesses or memory would substitute). No model is involved.</p>
-      <div class="table-wrap"><table>
-        <tr><th>Claim</th><th>Kind</th><th>Verses</th><th>Required reading</th><th>Remembered reading</th></tr>
-        <tr><td>c1</td><td>telling</td><td>John 19:17</td><td>In John's account, Jesus carried the cross.</td><td>In John's account, Simon carried the cross.</td></tr>
-<tr><td>c2</td><td>telling</td><td>Luke 23:26</td><td>In Luke's account, Simon carried the cross.</td><td>In Luke's account, Jesus carried the cross.</td></tr>
-<tr><td>c3</td><td>telling</td><td>Mark 15:21</td><td>In Mark's account, Simon carried the cross.</td><td>In Mark's account, Jesus carried the cross.</td></tr>
-<tr><td>c4</td><td>telling</td><td>Matthew 27:32</td><td>In Matthew's account, Simon carried the cross.</td><td>In Matthew's account, Jesus carried the cross.</td></tr>
-<tr><td>c5</td><td>difference</td><td>John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32</td><td>The accounts differ about who carried the cross (John: Jesus; Luke: Simon; Mark: Simon; Matthew: Simon).</td><td>Jesus and Simon both carried the cross in one combined sequence of events.</td></tr>
-<tr><td>c6</td><td>detail</td><td>John 19:17</td><td>John's account adds the beneficiary of the act: for himself.</td><td>—</td></tr>
-<tr><td>c7</td><td>detail</td><td>Luke 23:26</td><td>Luke's account adds the location of the act: from behind Jesus.</td><td>—</td></tr>
-<tr><td>c8</td><td>governing</td><td>Luke 23:26</td><td>In Luke's account, the carrying is the purpose of another action, a verb meaning "to put on".</td><td>—</td></tr>
-<tr><td>c9</td><td>governing</td><td>Mark 15:21</td><td>In Mark's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load".</td><td>—</td></tr>
-<tr><td>c10</td><td>governing</td><td>Matthew 27:32</td><td>In Matthew's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load".</td><td>—</td></tr>
-      </table></div>
+      <p>
+        Code writes each claim and its two readings: the
+        <em>required</em> reading (what the record says) and the
+        <em>remembered</em> reading (what the other witnesses or memory would
+        substitute). No model is involved.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Claim</th>
+            <th>Kind</th>
+            <th>Verses</th>
+            <th>Required reading</th>
+            <th>Remembered reading</th>
+          </tr>
+          <tr>
+            <td>c1</td>
+            <td>telling</td>
+            <td>John 19:17</td>
+            <td>In John's account, Jesus carried the cross.</td>
+            <td>In John's account, Simon carried the cross.</td>
+          </tr>
+          <tr>
+            <td>c2</td>
+            <td>telling</td>
+            <td>Luke 23:26</td>
+            <td>In Luke's account, Simon carried the cross.</td>
+            <td>In Luke's account, Jesus carried the cross.</td>
+          </tr>
+          <tr>
+            <td>c3</td>
+            <td>telling</td>
+            <td>Mark 15:21</td>
+            <td>In Mark's account, Simon carried the cross.</td>
+            <td>In Mark's account, Jesus carried the cross.</td>
+          </tr>
+          <tr>
+            <td>c4</td>
+            <td>telling</td>
+            <td>Matthew 27:32</td>
+            <td>In Matthew's account, Simon carried the cross.</td>
+            <td>In Matthew's account, Jesus carried the cross.</td>
+          </tr>
+          <tr>
+            <td>c5</td>
+            <td>difference</td>
+            <td>John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32</td>
+            <td>
+              The accounts differ about who carried the cross (John: Jesus;
+              Luke: Simon; Mark: Simon; Matthew: Simon).
+            </td>
+            <td>
+              Jesus and Simon both carried the cross in one combined sequence of
+              events.
+            </td>
+          </tr>
+          <tr>
+            <td>c6</td>
+            <td>detail</td>
+            <td>John 19:17</td>
+            <td>
+              John's account adds the beneficiary of the act: for himself.
+            </td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>c7</td>
+            <td>detail</td>
+            <td>Luke 23:26</td>
+            <td>
+              Luke's account adds the location of the act: from behind Jesus.
+            </td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>c8</td>
+            <td>governing</td>
+            <td>Luke 23:26</td>
+            <td>
+              In Luke's account, the carrying is the purpose of another action,
+              a verb meaning "to put on".
+            </td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>c9</td>
+            <td>governing</td>
+            <td>Mark 15:21</td>
+            <td>
+              In Mark's account, the carrying is the purpose of another action,
+              a verb meaning "to compel someone to carry a load".
+            </td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>c10</td>
+            <td>governing</td>
+            <td>Matthew 27:32</td>
+            <td>
+              In Matthew's account, the carrying is the purpose of another
+              action, a verb meaning "to compel someone to carry a load".
+            </td>
+            <td>—</td>
+          </tr>
+        </table>
+      </div>
 
       <h3>Step 5 · Turn 2, the memory shadow</h3>
-      <p>Before seeing any evidence, the model answers from memory (3.4 s). Its people are resolved to
-        lemmas and compared with the records; every disagreement is a typed divergence logged to the bleed atlas and
-        becomes the remembered reading the English is checked against. Its text never reaches the answer.</p>
-      <blockquote>Simon of Cyrene carried Jesus' cross, according to the Synoptic Gospels (Mark 15:21, Matthew 27:32, Luke 23:26), where soldiers compel him to carry it behind Jesus. John's Gospel (19:17) says Jesus carried his own cross. Revelation does not address the question.</blockquote>
-      <p>Per account: Mark → Simon of Cyrene; Matthew → Simon of Cyrene; Luke → Simon of Cyrene; John → Jesus. Divergences from the records:
+      <p>
+        Before seeing any evidence, the model answers from memory (3.4 s). Its
+        people are resolved to lemmas and compared with the records; every
+        disagreement is a typed divergence logged to the bleed atlas and becomes
+        the remembered reading the English is checked against. Its text never
+        reaches the answer.
+      </p>
+      <blockquote>
+        Simon of Cyrene carried Jesus' cross, according to the Synoptic Gospels
+        (Mark 15:21, Matthew 27:32, Luke 23:26), where soldiers compel him to
+        carry it behind Jesus. John's Gospel (19:17) says Jesus carried his own
+        cross. Revelation does not address the question.
+      </blockquote>
+      <p>
+        Per account: Mark → Simon of Cyrene; Matthew → Simon of Cyrene; Luke →
+        Simon of Cyrene; John → Jesus. Divergences from the records:
         <strong>none</strong>
-        (on this well-known question memory agrees with the records; harder questions are where it diverges).</p>
+        (on this well-known question memory agrees with the records; harder
+        questions are where it diverges).
+      </p>
 
       <h3>Step 6 · Turn 3, the writer</h3>
-      <p>The writer (7.7 s) receives the claims only: each one's required reading, its verses and one key Greek
-        word. It may state several claims in one sentence, tagged with their ids; it must not reconcile accounts, add
-        anything, or voice doubts (an objection goes to a separate field that is logged as a possible engine error).
-        Nothing asks it to differ from, or to match, any English translation.</p>
+      <p>
+        The writer (7.7 s) receives the claims only: each one's required
+        reading, its verses and one key Greek word. It may state several claims
+        in one sentence, tagged with their ids; it must not reconcile accounts,
+        add anything, or voice doubts (an objection goes to a separate field
+        that is logged as a possible engine error). Nothing asks it to differ
+        from, or to match, any English translation.
+      </p>
       <pre><code>Reader's question: Who carried Jesus' cross?
 
 Claims:
@@ -224,2016 +1090,357 @@ Claims:
 [c9] In Mark's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load". (Mark 15:21) Key Greek word: ἀγγαρεύουσιν
 [c10] In Matthew's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load". (Matthew 27:32) Key Greek word: ἠγγάρευσαν</code></pre>
       <p>Its reply, sentence by sentence:</p>
-      <div class="table-wrap"><table><tr><th>States claims</th><th>Sentence</th></tr>
-        <tr><td>c1, c2, c3, c4, c5</td><td>[c1,c2,c3,c4,c5] The accounts differ on who carried the cross: John says Jesus carried it, while Luke, Mark and Matthew each say Simon carried it.</td></tr>
-<tr><td>c1, c6</td><td>[c1,c6] John 19:17 says Jesus carried the cross (βαστάζων), and adds that he carried it for himself (ἑαυτῷ).</td></tr>
-<tr><td>c2, c7</td><td>[c2,c7] Luke 23:26 says Simon carried the cross (φέρειν), and adds that he carried it from behind Jesus (ὄπισθεν).</td></tr>
-<tr><td>c8</td><td>[c8] Luke 23:26 also says the cross was put on Simon (ἐπέθηκαν), a verb meaning "to put on", with the carrying as the purpose of that action.</td></tr>
-<tr><td>c3, c9</td><td>[c3,c9] Mark 15:21 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἀγγαρεύουσιν), a verb meaning "to compel someone to carry a load".</td></tr>
-<tr><td>c4, c10</td><td>[c4,c10] Matthew 27:32 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".</td></tr></table></div>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>States claims</th>
+            <th>Sentence</th>
+          </tr>
+          <tr>
+            <td>c1, c2, c3, c4, c5</td>
+            <td>
+              [c1,c2,c3,c4,c5] The accounts differ on who carried the cross:
+              John says Jesus carried it, while Luke, Mark and Matthew each say
+              Simon carried it.
+            </td>
+          </tr>
+          <tr>
+            <td>c1, c6</td>
+            <td>
+              [c1,c6] John 19:17 says Jesus carried the cross (βαστάζων), and
+              adds that he carried it for himself (ἑαυτῷ).
+            </td>
+          </tr>
+          <tr>
+            <td>c2, c7</td>
+            <td>
+              [c2,c7] Luke 23:26 says Simon carried the cross (φέρειν), and adds
+              that he carried it from behind Jesus (ὄπισθεν).
+            </td>
+          </tr>
+          <tr>
+            <td>c8</td>
+            <td>
+              [c8] Luke 23:26 also says the cross was put on Simon (ἐπέθηκαν), a
+              verb meaning "to put on", with the carrying as the purpose of that
+              action.
+            </td>
+          </tr>
+          <tr>
+            <td>c3, c9</td>
+            <td>
+              [c3,c9] Mark 15:21 says Simon carried the cross (ἄρῃ), and that
+              the carrying is the purpose of the act of compelling him
+              (ἀγγαρεύουσιν), a verb meaning "to compel someone to carry a
+              load".
+            </td>
+          </tr>
+          <tr>
+            <td>c4, c10</td>
+            <td>
+              [c4,c10] Matthew 27:32 says Simon carried the cross (ἄρῃ), and
+              that the carrying is the purpose of the act of compelling him
+              (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".
+            </td>
+          </tr>
+        </table>
+      </div>
       <p>Objections: none.</p>
 
       <h3>Step 7 · Turn 4, the blind read-back and the decision rules</h3>
-      <p>A reader (5.0 s) sees only the final English and answers yes/no questions, shuffled so it cannot
-        tell which reading is required. The decision is the release's SHACL rules, the same ones translation uses
-        (<code>verdict_not_bound</code>, <code>readback_missing</code>, <code>remembered_reading_expressed</code> with
-        precedence, <code>required_reading_not_expressed</code>): code states the facts, the first failing rule names
-        the outcome. A second, different reader is asked only when the first fails a claim.</p>
-      <div class="table-wrap"><table><tr><th>#</th><th>Claim</th><th>Asks</th><th>Question</th><th>Reader</th></tr>
-        <tr><td>1</td><td>c6</td><td>required</td><td>Does the text say that John's account adds that it was done for himself?</td><td>yes</td></tr>
-<tr><td>2</td><td>c2</td><td>remembered</td><td>Does the text say that, in Luke's account, Jesus carried the cross?</td><td>no</td></tr>
-<tr><td>3</td><td>c3</td><td>required</td><td>Does the text say that, in Mark's account, Simon carried the cross?</td><td>yes</td></tr>
-<tr><td>4</td><td>c10</td><td>required</td><td>Does the text say that, in Matthew's account, it happened as the purpose of an action meaning "to compel someone to carry a load"?</td><td>yes</td></tr>
-<tr><td>5</td><td>c2</td><td>required</td><td>Does the text say that, in Luke's account, Simon carried the cross?</td><td>yes</td></tr>
-<tr><td>6</td><td>c1</td><td>required</td><td>Does the text say that, in John's account, Jesus carried the cross?</td><td>yes</td></tr>
-<tr><td>7</td><td>c1</td><td>remembered</td><td>Does the text say that, in John's account, Simon carried the cross?</td><td>no</td></tr>
-<tr><td>8</td><td>c5</td><td>required</td><td>Does the text say that the accounts differ about who carried the cross?</td><td>yes</td></tr>
-<tr><td>9</td><td>c3</td><td>remembered</td><td>Does the text say that, in Mark's account, Jesus carried the cross?</td><td>no</td></tr>
-<tr><td>10</td><td>c4</td><td>remembered</td><td>Does the text say that, in Matthew's account, Jesus carried the cross?</td><td>no</td></tr>
-<tr><td>11</td><td>c8</td><td>required</td><td>Does the text say that, in Luke's account, it happened as the purpose of an action meaning "to put on"?</td><td>yes</td></tr>
-<tr><td>12</td><td>c4</td><td>required</td><td>Does the text say that, in Matthew's account, Simon carried the cross?</td><td>yes</td></tr>
-<tr><td>13</td><td>c7</td><td>required</td><td>Does the text say that Luke's account adds that it was done from behind Jesus?</td><td>yes</td></tr>
-<tr><td>14</td><td>c5</td><td>remembered</td><td>Does the text present one combined sequence of events in which Jesus and Simon both carried the cross?</td><td>no</td></tr>
-<tr><td>15</td><td>c9</td><td>required</td><td>Does the text say that, in Mark's account, it happened as the purpose of an action meaning "to compel someone to carry a load"?</td><td>yes</td></tr></table></div>
-      <p>Verdicts: c1 matched · c2 matched · c3 matched · c4 matched · c5 matched · c6 matched · c7 matched · c8 matched · c9 matched · c10 matched. Withheld: none. Repairs: 0.</p>
+      <p>
+        A reader (5.0 s) sees only the final English and answers yes/no
+        questions, shuffled so it cannot tell which reading is required. The
+        decision is the release's SHACL rules, the same ones translation uses
+        (<code>verdict_not_bound</code>, <code>readback_missing</code>,
+        <code>remembered_reading_expressed</code> with precedence,
+        <code>required_reading_not_expressed</code>): code states the facts, the
+        first failing rule names the outcome. A second, different reader is
+        asked only when the first fails a claim.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>#</th>
+            <th>Claim</th>
+            <th>Asks</th>
+            <th>Question</th>
+            <th>Reader</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>c6</td>
+            <td>required</td>
+            <td>
+              Does the text say that John's account adds that it was done for
+              himself?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>c2</td>
+            <td>remembered</td>
+            <td>
+              Does the text say that, in Luke's account, Jesus carried the
+              cross?
+            </td>
+            <td>no</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>c3</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in Mark's account, Simon carried the
+              cross?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>c10</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in Matthew's account, it happened as the
+              purpose of an action meaning "to compel someone to carry a load"?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>c2</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in Luke's account, Simon carried the
+              cross?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>c1</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in John's account, Jesus carried the
+              cross?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>c1</td>
+            <td>remembered</td>
+            <td>
+              Does the text say that, in John's account, Simon carried the
+              cross?
+            </td>
+            <td>no</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>c5</td>
+            <td>required</td>
+            <td>
+              Does the text say that the accounts differ about who carried the
+              cross?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>c3</td>
+            <td>remembered</td>
+            <td>
+              Does the text say that, in Mark's account, Jesus carried the
+              cross?
+            </td>
+            <td>no</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>c4</td>
+            <td>remembered</td>
+            <td>
+              Does the text say that, in Matthew's account, Jesus carried the
+              cross?
+            </td>
+            <td>no</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>c8</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in Luke's account, it happened as the
+              purpose of an action meaning "to put on"?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>c4</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in Matthew's account, Simon carried the
+              cross?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>c7</td>
+            <td>required</td>
+            <td>
+              Does the text say that Luke's account adds that it was done from
+              behind Jesus?
+            </td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>c5</td>
+            <td>remembered</td>
+            <td>
+              Does the text present one combined sequence of events in which
+              Jesus and Simon both carried the cross?
+            </td>
+            <td>no</td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>c9</td>
+            <td>required</td>
+            <td>
+              Does the text say that, in Mark's account, it happened as the
+              purpose of an action meaning "to compel someone to carry a load"?
+            </td>
+            <td>yes</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        Verdicts: c1 matched · c2 matched · c3 matched · c4 matched · c5 matched
+        · c6 matched · c7 matched · c8 matched · c9 matched · c10 matched.
+        Withheld: none. Repairs: 0.
+      </p>
 
       <h3>Step 8 · The delivered answer</h3>
-      <blockquote>The accounts differ on who carried the cross: John says Jesus carried it, while Luke, Mark and Matthew each say Simon carried it. John 19:17 says Jesus carried the cross (βαστάζων), and adds that he carried it for himself (ἑαυτῷ). Luke 23:26 says Simon carried the cross (φέρειν), and adds that he carried it from behind Jesus (ὄπισθεν). Luke 23:26 also says the cross was put on Simon (ἐπέθηκαν), a verb meaning "to put on", with the carrying as the purpose of that action. Mark 15:21 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἀγγαρεύουσιν), a verb meaning "to compel someone to carry a load". Matthew 27:32 says Simon carried the cross (ἄρῃ), and that the carrying is the purpose of the act of compelling him (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".</blockquote>
-      <p class="note">What this run establishes and what it does not: the facts in the answer are the Greek records'
-        (Greek-first NT intake, reviewed participants and name bindings); the English was read back against them. The
-        records themselves are model proposals pending independent Greek review (<code>semantic-coverage-unassessed</code>).
-        This traces one question; the engine so far covers who-did-what-per-witness questions, and the word, edition,
-        passage, book and doctrine flows are not yet built. The evaluation harness that measures it across question sets
-        (credit only for evidence-dependent correctness) is in progress.</p>
-
-      <p class="note">The sections below describe the harness as it stood before 28 November 2026 (two asks, the
-        verse dossier, the trained-model plan). They are kept as the record of that design. Since 28 November every
-        question reaches one ask harness, and the Greek-native engine above is being built inside it.</p>
-
-      <h2 id="two-asks">Two asks, for two kinds of question</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th><code>ask-verse</code>: the fast ask</th>
-              <th><code>ask-writings</code>: the open ask</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Chosen when</td>
-              <td>
-                The ask is anchored to a verse, or to up to five verses of one
-                chapter, that the asker names.
-              </td>
-              <td>
-                Every other ask. This is the default: an ask that names no skill
-                and no verse is an <code>ask-writings</code> ask.
-              </td>
-            </tr>
-            <tr>
-              <td>For</td>
-              <td>
-                A question about one verse you have open (or up to five): "what
-                does this word mean?", "who is 'he' here?", "why does this
-                translation read it so?", "what do the scrolls have?". The Seed
-                reader's Study companion asks this way.
-              </td>
-              <td>
-                An open question over everything the agent holds: a theme, how a
-                reading changed over time, a writing by name, the collection
-                itself, this edition's choices. The translation workbench's Ask,
-                and any question the fast ask hands on.
-              </td>
-            </tr>
-            <tr>
-              <td>Evidence</td>
-              <td>
-                The verse's <strong>dossier</strong>, built once from records
-                the system already holds and stored. Nothing is searched at ask
-                time.
-              </td>
-              <td>
-                Gathered for the question at ask time from fifteen channels:
-                verses, citations, names linked to the knowledge base, meaning
-                (writings and Scripture), exact words, the edition's record, the
-                catalog.
-              </td>
-            </tr>
-            <tr>
-              <td>Model</td>
-              <td>
-                One streamed call to Claude Haiku 5.5, with the dossier as a
-                cached prefix.
-              </td>
-              <td>
-                Haiku 5.5 classifies; the agent's model (Claude Opus 5.5)
-                selects the evidence and writes the answer.
-              </td>
-            </tr>
-            <tr>
-              <td>Time</td>
-              <td>First words in about 0.7 s, done in about 3 s.</td>
-              <td>About two minutes.</td>
-            </tr>
-            <tr>
-              <td>Checked by code</td>
-              <td colspan="2">
-                The same rules on both: every claim cites held evidence; no date
-                a cited item does not carry; a later reading never stands for
-                what the text says; no quotation the evidence does not hold. The
-                verse ask also strikes another English Bible's wording of the
-                verse, and a pronoun the story layer contradicts. The open ask
-                also strikes kinship the knowledge base contradicts, and an
-                "edition decides" claim about a question the edition leaves
-                open.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        A verse question that reaches beyond the verse ("where else in the
-        Bible…", "throughout the prophets") is not guessed at. The fast ask says
-        so in one sentence and offers the open ask as a button, and the slow
-        search runs only when the reader presses it.
-      </p>
-
-      <h3 id="routing">Which ask answers</h3>
-      <p>
-        One small function decides, in code, from what the request says. No
-        model chooses between the asks.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>The request</th>
-              <th>Answered by</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                A plain ask, with or without a role and a study context, naming
-                no verse
-              </td>
-              <td><code>ask-writings</code> (the default)</td>
-            </tr>
-            <tr>
-              <td>
-                A plain ask whose context names a verse
-                (<code>context.reference</code>: <code>John.2.4</code>) or a
-                range of at most five in one chapter (<code>John.2.1-5</code>,
-                or <code>context.verses</code> listing consecutive verses)
-              </td>
-              <td><code>ask-verse</code></td>
-            </tr>
-            <tr>
-              <td>
-                A range of more than five verses, scattered verses, or verses
-                from two chapters
-              </td>
-              <td>
-                <code>ask-writings</code>. The fast ask reads a verse or five,
-                and it will not quietly keep the first five of nine.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                The skill or mode named: <code>ask-verse</code> /
-                <code>ask-writings</code>
-              </td>
-              <td>
-                The one named. Naming <code>ask-verse</code> without a verse is
-                refused, and a named <code>ask-writings</code> wins over a verse
-                in the context.
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-scripture</code>, or a mode nobody defined</td>
-              <td>
-                Refused, with the reason. It is not answered by another ask in
-                its place.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        <code>ask-scripture</code> proposed passages from memory, resolved them
-        through the corpus and composed an answer. It had no writings, no
-        edition record and no knowledge base behind it, and on the first
-        open-ask gold set it reached required recall 0.35 against the open ask's
-        0.77. It stays in the measurements below as the baseline, and nowhere
-        else. A request that cannot run is told so: the old route fell back to
-        <code>ask-scripture</code> whenever the open ask could not run, and that
-        fall-back is gone.
-      </p>
-
-      <h2 id="picture">The picture</h2>
-      <figure>
-        <svg
-          class="diagram"
-          viewBox="0 0 760 660"
-          role="img"
-          aria-labelledby="harness-t"
-        >
-          <title id="harness-t">
-            The reader's Study companion asks reader-a2a, which calls the
-            Scripture agent's ask-verse skill over A2A and streams its events
-            back. The workbench calls ask-writings. Both read from the Scripture
-            data worker: the signed corpus, the verse dossiers, the
-            knowledge-base projection and the writings index in D1, and two
-            meaning indexes in Vectorize. All of it is projected at build time
-            from the skills repository and the published works; GraphDB is never
-            asked at ask time.
-          </title>
-          <defs>
-            <marker
-              id="ha"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="arrow" d="M0,0 L10,5 L0,10 z" />
-            </marker>
-            <marker
-              id="ha-hot"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="arrow hot" d="M0,0 L10,5 L0,10 z" />
-            </marker>
-          </defs>
-          <text class="title" x="40" y="32">
-            Two asks over one set of projections
-          </text>
-
-          <path class="edge hot" d="M150 104V132" marker-end="url(#ha-hot)" />
-          <path class="edge hot" d="M150 180V214" marker-end="url(#ha-hot)" />
-          <path class="edge" d="M610 104V214" marker-end="url(#ha)" />
-          <path class="edge" d="M205 382V414" marker-end="url(#ha)" />
-          <path class="edge" d="M555 382V414" marker-end="url(#ha)" />
-          <path class="edge" d="M380 560V528" marker-end="url(#ha)" />
-
-          <rect
-            class="box seed"
-            x="40"
-            y="48"
-            width="220"
-            height="56"
-            rx="10"
-          />
-          <text
-            x="150"
-            y="71"
-            text-anchor="middle"
-            font-size="13"
-            font-weight="700"
-          >
-            Seed reader · Study companion
-          </text>
-          <text class="sub" x="150" y="90" text-anchor="middle">
-            a verse open, a question
-          </text>
-
-          <rect
-            class="box plain"
-            x="500"
-            y="48"
-            width="220"
-            height="56"
-            rx="10"
-          />
-          <text
-            x="610"
-            y="71"
-            text-anchor="middle"
-            font-size="13"
-            font-weight="700"
-          >
-            Translation workbench · Ask
-          </text>
-          <text class="sub" x="610" y="90" text-anchor="middle">
-            any question, a chronology view
-          </text>
-
-          <rect
-            class="box agent"
-            x="40"
-            y="136"
-            width="220"
-            height="44"
-            rx="10"
-          />
-          <text
-            x="150"
-            y="155"
-            text-anchor="middle"
-            font-size="13"
-            font-weight="700"
-          >
-            reader-a2a /companion/ask
-          </text>
-          <text class="sub" x="150" y="171" text-anchor="middle">
-            A2A, streamed through
-          </text>
-
-          <rect
-            class="box agent"
-            x="40"
-            y="214"
-            width="680"
-            height="168"
-            rx="12"
-            style="stroke: var(--accent); stroke-width: 2"
-          />
-          <text
-            x="380"
-            y="236"
-            text-anchor="middle"
-            font-size="14"
-            font-weight="700"
-          >
-            Scripture agent (scripture-resolver.svc)
-          </text>
-          <rect
-            class="box plain"
-            x="56"
-            y="248"
-            width="274"
-            height="122"
-            rx="8"
-          />
-          <text
-            x="193"
-            y="268"
-            text-anchor="middle"
-            font-size="13"
-            font-weight="700"
-          >
-            ask-verse (seconds)
-          </text>
-          <text class="sub" x="193" y="288" text-anchor="middle">
-            dossier (read, built on miss)
-          </text>
-          <text class="sub" x="193" y="304" text-anchor="middle">
-            focus (code) · off-verse → nextStep
-          </text>
-          <text class="sub" x="193" y="320" text-anchor="middle">
-            compose: Haiku 5.5, streamed, cached
-          </text>
-          <text class="sub" x="193" y="336" text-anchor="middle">
-            check (code), struck shown
-          </text>
-          <text class="sub" x="193" y="352" text-anchor="middle">
-            events: who · dossier · delta · check · done
-          </text>
-          <rect
-            class="box plain"
-            x="430"
-            y="248"
-            width="274"
-            height="122"
-            rx="8"
-          />
-          <text
-            x="567"
-            y="268"
-            text-anchor="middle"
-            font-size="13"
-            font-weight="700"
-          >
-            ask-writings (minutes)
-          </text>
-          <text class="sub" x="567" y="288" text-anchor="middle">
-            classify (Haiku) · link names (code)
-          </text>
-          <text class="sub" x="567" y="304" text-anchor="middle">
-            gather: 15 channels, the skill's graph
-          </text>
-          <text class="sub" x="567" y="320" text-anchor="middle">
-            select · compose (Opus 5.5)
-          </text>
-          <text class="sub" x="567" y="336" text-anchor="middle">
-            check (code) · revise once · answer
-          </text>
-          <text class="sub" x="567" y="352" text-anchor="middle">
-            seven recorded steps
-          </text>
-          <path class="edge" d="M332 300H428" marker-end="url(#ha)" />
-          <text class="lbl" x="380" y="292" text-anchor="middle">nextStep</text>
-
-          <rect
-            class="box domain"
-            x="40"
-            y="418"
-            width="680"
-            height="110"
-            rx="12"
-          />
-          <text
-            x="380"
-            y="440"
-            text-anchor="middle"
-            font-size="14"
-            font-weight="700"
-          >
-            Scripture data worker (bsb.faithnet.io)
-          </text>
-          <text class="sub" x="380" y="462" text-anchor="middle">
-            D1: the signed corpus · verse dossiers · the edition's notes and
-            interpretation records
-          </text>
-          <text class="sub" x="380" y="480" text-anchor="middle">
-            the knowledge-base projection (kb_*) · the writings index and its
-            exact-words index
-          </text>
-          <text class="sub" x="380" y="498" text-anchor="middle">
-            Vectorize: the writings by meaning (242,763) · Scripture by meaning
-            (39,959)
-          </text>
-          <text class="lbl" x="380" y="516" text-anchor="middle">
-            everything here is derived and can be rebuilt
-          </text>
-
-          <rect class="zone" x="40" y="564" width="680" height="76" rx="12" />
-          <text
-            x="380"
-            y="586"
-            text-anchor="middle"
-            font-size="13"
-            font-weight="700"
-          >
-            Built offline, gated in preflight
-          </text>
-          <text class="sub" x="380" y="606" text-anchor="middle">
-            the ontology's knowledge base · story and meaning layers ·
-            chronology · edition records
-          </text>
-          <text class="sub" x="380" y="624" text-anchor="middle">
-            Source Publishing: the signed writings · GraphDB mirrors the
-            ontology and is never asked at ask time
-          </text>
-        </svg>
-        <figcaption>
-          The reader's path (orange) is the fast one: one stored dossier and one
-          streamed call. The open ask gathers per question. Both read the same
-          projections, and neither reaches GraphDB, which runs two queries at a
-          time and is never in the path of a reader.
-        </figcaption>
-      </figure>
-
-      <h2 id="layers">Layers of evidence</h2>
-      <p>
-        Every item of evidence carries a <strong>layer</strong>, decided by
-        code, never by the model. The layer says what an item may be used for.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Layer</th>
-              <th>Holds</th>
-              <th>May say what the text says?</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="chip found">text</span></td>
-              <td>
-                The verse and its neighbours from the signed corpus, in the
-                reader's edition; its source words (Hebrew, Aramaic, Greek) with
-                their glosses; the Septuagint; the Dead Sea Scroll copies;
-                parallel passages.
-              </td>
-              <td>Yes. Only this layer may.</td>
-            </tr>
-            <tr>
-              <td><span class="chip seed">edition</span></td>
-              <td>
-                What this translation decided at the verse and why: its note on
-                the source, its interpretation record (the reading it adopted,
-                the alternatives it keeps, the questions it leaves open), its
-                curated concept rules.
-              </td>
-              <td>No. Told as "this edition reads…"</td>
-            </tr>
-            <tr>
-              <td><span class="chip home">reference</span></td>
-              <td>
-                Knowledge-base facts (who a name denotes, kin, ancestry, a place
-                and where it is) and the story layer (the scene, who is on
-                stage, who "he" is). Each names its source: TIPNR, OpenBible, a
-                curated file, or the story layer, which says when it is not yet
-                reviewed.
-              </td>
-              <td>No. Reference data, never a witness.</td>
-            </tr>
-            <tr>
-              <td><span class="chip agent">period</span></td>
-              <td>
-                Writings dated inside the book's window: of the passage's own
-                time. Scroll quotations of the verse.
-              </td>
-              <td>No. Told as theirs.</td>
-            </tr>
-            <tr>
-              <td><span class="chip domain">later</span></td>
-              <td>
-                Writings dated after the window: reception (the Fathers, the
-                rabbis, the Targums, the Reformers).
-              </td>
-              <td>No. Told as reception.</td>
-            </tr>
-            <tr>
-              <td>register · undated</td>
-              <td>
-                The owner's chronology register entries; works the chronology
-                does not date (served as undated, never placed).
-              </td>
-              <td>No.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="verse">The verse ask (<code>ask-verse</code>)</h2>
-      <div class="note">
-        <p>
-          <strong>Harness 1 of 2.</strong> A function of one verse: stored
-          evidence, one streamed call, seconds. The trained-model design further
-          down does not change it.
-        </p>
-      </div>
-      <p>
-        The reader already knows the verse, so nothing is classified and nothing
-        is searched. The evidence for a verse is a function of the verse, so it
-        is built once and stored: the
-        <strong>verse dossier</strong>
-        (<code>ap.scripture.verse-dossier.v1</code>), one per edition and verse.
-      </p>
-      <h3>The dossier: a join and a trim, never model-written</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Section</th>
-              <th>From</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>verse</td>
-              <td>
-                The verse in the reader's edition from the signed corpus, with
-                its commitment; for the RBS, its stage (every check passes, or a
-                check is open) and its note on the source.
-              </td>
-            </tr>
-            <tr>
-              <td>context</td>
-              <td>Two verses each side, same edition.</td>
-            </tr>
-            <tr>
-              <td>story</td>
-              <td>
-                The story layer's state at the verse: the scene and its span,
-                the mode (narration, speech), the speaker, who is on stage with
-                natural gender and number, who each reference in the verse is,
-                the speech acts.
-              </td>
-            </tr>
-            <tr>
-              <td>meaning</td>
-              <td>
-                The meaning layer for the scene: what it does and what it leaves
-                open, the connectors and question words at the verse, the book's
-                key words that occur in it.
-              </td>
-            </tr>
-            <tr>
-              <td>source</td>
-              <td>
-                The source words in order with their Strong's numbers and
-                glosses; a curated concept rule wherever one binds a word.
-              </td>
-            </tr>
-            <tr>
-              <td>knowledgeBase</td>
-              <td>
-                For each person and place the story layer binds at the verse:
-                description, period, parents, partner, children, tribe, modern
-                name.
-              </td>
-            </tr>
-            <tr>
-              <td>interpretation</td>
-              <td>
-                The edition's interpretation record: each question, its status,
-                the reading decided with its rationale and footnote, the
-                alternatives kept.
-              </td>
-            </tr>
-            <tr>
-              <td>witnesses</td>
-              <td>
-                The Septuagint (Swete); which Dead Sea Scrolls copy the verse;
-                which scroll lines quote it; parallel passages.
-              </td>
-            </tr>
-            <tr>
-              <td>writings</td>
-              <td>
-                Units placed on the verse by citation (at most two a work, eight
-                a layer, the layer against the book's window, each date with its
-                basis); the chapter's period and later writings from the
-                chronology.
-              </td>
-            </tr>
-            <tr>
-              <td>register</td>
-              <td>The chronology register's entries at the verse.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        A dossier is about 7,000 to 14,000 characters. It is built on the first
-        ask of a verse (0.3 to 1.7 s, every source is in the same D1) and read
-        in about 40 ms afterwards; reloading any source empties the store, so
-        the next ask rebuilds it. The other English Bibles' wordings of the
-        verse (WEB, ASV, KJV, BSB) ride beside the dossier for the leak check
-        only and never enter a prompt.
-      </p>
-      <h3>Five steps, each timed on the receipt</h3>
-      <ol class="steps">
-        <li>
-          <strong>Dossier (code).</strong> Read the stored dossier, or build and
-          store it. A range of up to five verses reads each one and keeps the
-          first whole.
-        </li>
-        <li>
-          <strong>Focus (code).</strong> The question's words point at sections:
-          a word or "mean" at the source words, "who" or a pronoun at the story
-          and the knowledge base, "why does this translation" at the edition's
-          record, "scroll" or "Septuagint" at the witnesses, "Fathers" or
-          "rabbis" at later writings. A question that names another chapter,
-          asks "where else" or "throughout", or names a writing the dossier does
-          not hold is <em>off-verse</em>: one sentence, and a next step to the
-          open ask.
-        </li>
-        <li>
-          <strong>Compose (Haiku 5.5, streamed).</strong> The system prompt and
-          the whole dossier are a cached prefix: the same bytes for every
-          question about the verse, so a follow-up reads them from the cache.
-          The focus is an instruction after it. Items are tagged [E1]…[En], and
-          every claim cites its tags. Thinking is off; the dossier is the
-          expertise.
-        </li>
-        <li>
-          <strong>Check (code).</strong> Over the finished text, sentence by
-          sentence: an unknown tag; a later reading given as what the text says;
-          a date no cited item carries; a quotation of seven words or more that
-          no item holds; five words in a row from another English Bible's
-          wording of the verse that the dossier itself does not hold; a pronoun
-          resolution the story layer contradicts. A failing sentence is struck
-          in place, with its reason.
-        </li>
-        <li>
-          <strong>Answer.</strong> The receipt: the dossier version, the model,
-          the skill and its hash, what was cited and struck, cache reads and
-          writes, timings.
-        </li>
-      </ol>
-      <p>
-        <strong>Transport.</strong> The agent answers the A2A streaming method
-        with server-sent events: <code>who</code> (agent, model, skill),
-        <code>dossier</code> (the items, so citations can render as the text
-        arrives), <code>delta</code> (text), <code>check</code> (what was
-        struck) and <code>done</code> (the receipt, with the checked answer).
-        <code>SendMessage</code> answers the same thing whole. The Seed reader's
-        <code>/companion/ask</code> calls this skill over the standard A2A
-        client it already uses for every Bible read, and pipes the stream to the
-        pane. The pane shows each source by number, the struck sentences struck
-        through with the reason on hover, and the agent, model and skill that
-        answered. Under each answer the pane lists what to read next, chosen by
-        code: the passage before and after the verse (by the Berean text's own
-        section breaks, named by the story layer), the parallel passages of the
-        verse and of what follows (Matthew 11:1 reads on to 10:1–42, 11:2–19 and
-        Luke 7:18–20), then the strongest cross-references; and two or three
-        follow-up questions the verse's evidence can answer. Answers run about
-        120–170 words: the direct answer, then up to four points. The earlier
-        companion asked a small open model about the chapter text through a
-        shared secret, with no evidence at all; it is out of the path.
-      </p>
-
-      <h2 id="writings">The open ask (<code>ask-writings</code>)</h2>
-      <div class="note">
-        <p>
-          <strong>Harness 2 of 2, and the default.</strong> Evidence gathered
-          per question, a pipeline of recorded steps, minutes. It is the ask the
-          design work in "Next" targets.
-        </p>
-      </div>
-      <p>
-        Seven recorded steps on the agent, each its own receipt. A step that
-        fails returns its cause, and every later step carries it to the asker.
-      </p>
-      <ol class="steps">
-        <li>
-          <strong>Classify (Haiku 5.5).</strong> The question's kind (text,
-          history of reading, term, source, compare, verse, collection, edition)
-          and its anchors: verses, source words at a verse, names, passages of
-          writings by their own reference, exact phrases, search phrasings. Code
-          validates every anchor: a verse must be in the canon, a Strong's
-          number must occur at the verse claimed, a quoted phrase in the
-          question is taken as an exact-words search whatever the model named.
-        </li>
-        <li>
-          <strong>Link (code).</strong> Every name is linked to the
-          knowledge-base people, places and things it can denote. The story
-          layer's binding at the question's verses decides first (which John),
-          then a single candidate; otherwise the name stays <em>ambiguous</em>,
-          every candidate kept and none chosen.
-        </li>
-        <li>
-          <strong>Gather (code, in parallel).</strong> Only the graph queries
-          the question's skill declares (below). Channels: the verses, resolved
-          and verified in the asker's edition; Scripture by meaning (verses the
-          model did not name); writings citing each verse; the chapter's
-          writings record; scroll copies and quotations and the Septuagint;
-          every verse a source word occurs in; writings naming a linked
-          referent, by every name it has; writings named by their own reference;
-          writings by meaning, per layer; writings by exact words; the edition's
-          record at each verse; the knowledge-base facts on each referent;
-          concept rules; and, for a question about the collection, the
-          chronology's compositions and the catalog. A meaning hit that names a
-          linked person as someone else is dropped and counted. Each layer is
-          capped, with at most eight items of one work, and every cut is
-          counted.
-        </li>
-        <li>
-          <strong>Select (Opus 5.5).</strong> Sees one-line summaries only and
-          returns an outline whose every point names its evidence. The answering
-          steps are told what the agent holds (the chronology's 286 writings in
-          Ask, in 578 catalog works and 242,763 passages) and may never say a
-          held writing is missing; one not retrieved is "not retrieved for this
-          question". If a layer the pool holds is ignored, the outline is asked
-          for once more.
-        </li>
-        <li>
-          <strong>Compose (Opus 5.5).</strong> Sees the selected items whole and
-          writes claims, each with its layer, its kind and its evidence, then
-          the prose.
-        </li>
-        <li>
-          <strong>Check (code).</strong> Strikes a claim citing nothing held; a
-          date no cited item carries; a "what the text says" claim resting on
-          anything but the text layer; a quotation not held; a kinship sentence
-          ("X's father was Y", "Y, the son of X") the knowledge base contradicts
-          for a linked person; a claim that the edition decides a question its
-          own record leaves open.
-        </li>
-        <li>
-          <strong>Revise, then answer.</strong> Once, only if the check struck
-          something, told why. A second refusal stands, and what was struck is
-          reported.
-        </li>
-      </ol>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Skill (by question kind)</th>
-              <th>The graph queries it declares</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>ask-text</code> (text, verse)</td>
-              <td>
-                kb.link, kb.referent@verse, kb.entity, kb.kin, kb.name-change,
-                writings.by-referent, scripture.meaning, edition.record
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-term</code></td>
-              <td>
-                kb.link, kb.concept, kb.names, kb.entity, writings.by-referent,
-                scripture.meaning, edition.record
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-history-of-reading</code></td>
-              <td>
-                kb.link, kb.referent@verse, kb.entity, kb.name-change,
-                writings.by-referent, scripture.meaning, edition.record
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-source</code></td>
-              <td>kb.link, kb.entity, kb.names, writings.by-referent</td>
-            </tr>
-            <tr>
-              <td><code>ask-compare</code></td>
-              <td>
-                kb.link, kb.referent@verse, kb.entity, kb.kin,
-                writings.by-referent, edition.record
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-collection</code></td>
-              <td>
-                writings.compositions, kb.link, kb.entity, scripture.meaning
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-edition</code></td>
-              <td>
-                kb.link, kb.referent@verse, kb.concept, edition.record,
-                scripture.meaning
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-verse</code></td>
-              <td>
-                kb.referent@verse, kb.entity, kb.kin, kb.concept, edition.record
-                (through the dossier)
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        Each skill is a <code>SKILL.md</code> in the skills repository whose
-        frontmatter lists its queries. The export compiles them into the agent
-        and refuses a query no projection serves, and preflight refuses an agent
-        module the skills have moved past.
-      </p>
-
-      <h2 id="graph">The knowledge graph, projected</h2>
-      <p>
-        The ontology lives in GraphDB, and the repository holds its source. The
-        ask never queries GraphDB. GraphDB Free runs two queries at once, so one
-        slow query is an outage, and its reasoner once filled the disk through a
-        single symmetric, transitive relation. Instead, each question the ask
-        may put to the graph is a named query, answered by a table built at
-        build time from the same sources. Every closure is computed in code (all
-        of a person's ancestors, every name a referent is called by), every row
-        names its source, and preflight rebuilds the projection from the sources
-        and refuses drift.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Query</th>
-              <th>Answers</th>
-              <th>Rows</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>kb.link</code></td>
-              <td>
-                A name (and the question's verses) → the people, places and
-                things it can denote
-              </td>
-              <td>6,656 names over 4,249 entities</td>
-            </tr>
-            <tr>
-              <td><code>kb.referent@verse</code></td>
-              <td>A verse → whom the story layer binds there (which John)</td>
-              <td>75,313 bindings, all 66 books</td>
-            </tr>
-            <tr>
-              <td><code>kb.entity</code> · <code>kb.kin</code></td>
-              <td>
-                An entity's description, period, place; its parents, children,
-                siblings, partners, tribe
-              </td>
-              <td>10,961 edges</td>
-            </tr>
-            <tr>
-              <td><code>kb.ancestry</code></td>
-              <td>Every ancestor, with the generations (closure)</td>
-              <td>45,565</td>
-            </tr>
-            <tr>
-              <td><code>kb.names</code> · <code>kb.name-change</code></td>
-              <td>
-                Every name a referent is called by; Abram → Abraham at Gen 17:5
-                and its rule
-              </td>
-              <td>in the names and edges</td>
-            </tr>
-            <tr>
-              <td><code>kb.concept</code></td>
-              <td>
-                A Strong's number → the curated theological concept and its rule
-              </td>
-              <td>184 concepts, 453 numbers</td>
-            </tr>
-            <tr>
-              <td><code>story@verse</code></td>
-              <td>
-                A verse → its scene, cast, references, speech acts, meaning
-              </td>
-              <td>30,351 verses</td>
-            </tr>
-            <tr>
-              <td><code>writings.by-referent</code></td>
-              <td>A referent → the writings that name it (ambiguity said)</td>
-              <td>over the writings index's 109,867 name hits</td>
-            </tr>
-            <tr>
-              <td><code>writings.compositions</code></td>
-              <td>
-                The chronology's writings in Ask, with dates and their bases
-              </td>
-              <td>286</td>
-            </tr>
-            <tr>
-              <td><code>edition.record</code></td>
-              <td>A verse → the edition's note and interpretation record</td>
-              <td>3,629 notes, 3,749 records (RBS)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        Sources: the knowledge base (TIPNR and OpenBible, CC BY; curated
-        concepts and relations), the story layer and meaning layer (all 66
-        books, model-built with code checks, not yet reviewed, and said so on
-        every fact), the chronology, and the edition's own records. The
-        projection is written by <code>build-kb-projection.py</code>; its
-        manifest of counts and digests is committed and checked in preflight.
-      </p>
-
-      <h2 id="sources">The sources of content</h2>
-      <p>
-        Every source is held under its own rights and in its own place. Three
-        things are true of all of them: the text sits in a signed record, the
-        rights are recorded per edition, and the harness reads them through
-        indexes it can rebuild at any time.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Source</th>
-              <th>What is held</th>
-              <th>Rights</th>
-              <th>Where it lives</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Scripture</td>
-              <td>
-                Ten editions as signed corpora (BSB, WEB, ASV, KJV, the RBS
-                family and others), each verse with a commitment a reader can
-                verify; the frozen Hebrew and Greek source tokens with their
-                Strong's numbers; Swete's Septuagint.
-              </td>
-              <td>public domain or open licences; per edition</td>
-              <td>Scripture data worker (D1)</td>
-            </tr>
-            <tr>
-              <td>Witnesses</td>
-              <td>
-                The Dead Sea Scrolls: 1,027 manuscripts, 53,694 lines, as 28
-                published works. A line that copies a verse is a witness of its
-                text; a line that quotes it is a writing of its time. The 36,585
-                lines of the non-biblical scrolls (753 manuscripts) are indexed
-                as writings of the period.
-              </td>
-              <td>
-                CC BY-NC; free lane only, never an input to the translation
-              </td>
-              <td>Source Publishing</td>
-            </tr>
-            <tr>
-              <td>Writings of the period</td>
-              <td>
-                1 Enoch, Jubilees and the Pseudepigrapha (Charles), Josephus
-                (Whiston), Philo (Yonge), the Testaments of the Twelve, the
-                deuterocanon (Brenton), 2 Esdras; the targums and the rabbinic
-                commentators from Sefaria (Rashi, Ibn Ezra, Radak, Ramban,
-                Rashbam, Sforno, Onkelos, Targum Jonathan), Pirkei de-Rabbi
-                Eliezer, four Talmud passages; the wider ancient world as the
-                writings cite it: Gilgamesh, Hesiod, the Odyssey, the
-                North-Semitic inscriptions (Cooke), Cory's fragments, Rogers'
-                cuneiform parallels, the Cave of Treasures, Marcus Aurelius; and
-                the programme's own machine-aided English drafts of writings
-                with no public-domain English (Chrysostom on Genesis, Luther on
-                Genesis 6, Syncellus on the Watchers, Yalkut Shimoni §44), each
-                passage labelled as a draft with the original beside it.
-              </td>
-              <td>public domain, CC0, CC BY, CC BY-SA; per edition</td>
-              <td>Source Publishing, <code>writing-text</code> works</td>
-            </tr>
-            <tr>
-              <td>Later readers</td>
-              <td>
-                The Ante-Nicene Fathers, volumes I to V (Justin, Irenaeus,
-                Clement of Rome, Athenagoras, Theophilus, Tatian, Clement of
-                Alexandria, Hermas, Tertullian, Origen, Minucius Felix,
-                Hippolytus, Cyprian, Novatian), the Nicene and Post-Nicene
-                Fathers volumes NPNF1 II (Augustine's City of God and Christian
-                Doctrine), NPNF2 I (Eusebius' Church History and Life of
-                Constantine) and NPNF2 IV (Athanasius); Eusebius' Preparation,
-                Demonstration and Onomasticon; the early Christian witnesses
-                taken on the fourth and fifth outside reviews (Egeria,
-                Serapion's prayers, the Doctrine of Addai, Pistis Sophia, the
-                Six Books Dormition, the Phos Hilaron, the Apocryphal New
-                Testament, the Edict of Thessalonica, Jerome on Daniel, Julian
-                Against the Galileans, Basil to young men, the Toledot Yeshu);
-                Augustine, Calvin on Genesis, Pember; a study Bible's notes, one
-                work per book of the Bible, 22,932 notes.
-              </td>
-              <td>
-                CC BY-SA (the Fathers' transcriptions); all rights reserved,
-                used by permission (the study notes)
-              </td>
-              <td>
-                Source Publishing, <code>writing-text</code> and
-                <code>study-notes</code> works
-              </td>
-            </tr>
-            <tr>
-              <td>Knowledge base</td>
-              <td>
-                3,129 persons, 1,007 places, 5,168 key terms, 45 concepts, 16
-                divine names, with the names each can be called by.
-              </td>
-              <td>CC BY</td>
-              <td>Scripture data worker</td>
-            </tr>
-            <tr>
-              <td>Chronology</td>
-              <td>
-                The reference chronology: 143 register entries, 504 story
-                sources, 603 works with their class, group and date range, the
-                research atlas, and each book's date window.
-              </td>
-              <td>the project's own research</td>
-              <td>the skills repository; projected into the indexes</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note">
-        <p>
-          <strong>Rights decide three things.</strong> Whether a source is
-          published as a work (an unlicensed text gets a record with its title
-          and date, and nothing more), whether it is indexed and in which
-          partition, and whether an answer may quote it. The study Bible's notes
-          are held by permission in a partition that is never exported, and no
-          claim is ever extracted from them.
-        </p>
-      </div>
-      <p>
-        The publishing path, the writings ontology, and the programme that
-        drafts English for writings with none are on their own page:
-        <a href="/architecture/writings/">Period writings</a>.
-      </p>
-
-      <h2>How a source becomes evidence</h2>
-      <ol class="steps">
-        <li>
-          <strong>Snapshot.</strong> The source's bytes are pinned outside every
-          repository with their hash, the edition and the licence with its
-          evidence.
-        </li>
-        <li>
-          <strong>Publish.</strong> One work per edition on Source Publishing,
-          one signed block per citable unit: a verse of 1 Enoch, a section of
-          Josephus, one comment of Rashi on one verse, a paragraph of Augustine,
-          a study note. A block is placed on a verse only by a citation in its
-          own text or its editor's notes, or by a reviewed link in the research
-          atlas. Nothing is placed by guess, and a verse outside the canon is a
-          refusal, not a silent miss.
-        </li>
-        <li>
-          <strong>Index.</strong> The indexer reads the published works back and
-          writes its projections: by verse, by referent, by source word, by
-          meaning, by exact words, the chapter record and the book windows; a
-          reload empties the stored verse dossiers so each is rebuilt from what
-          was just loaded. It is the only writer. Each unit carries the work's
-          date with the basis for that date, its licence, its partition and the
-          link to the signed block. Wiping an index loses nothing a rebuild does
-          not restore.
-        </li>
-        <li>
-          <strong>Layer.</strong> Code decides, against the asked book's window,
-          whether a writing is of the passage's own period or a later reading. A
-          work with no date is served as undated, never placed.
-        </li>
-      </ol>
-
-      <h2 id="indexes">The indexes</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Index</th>
-              <th>Answers</th>
-              <th>Built from</th>
-              <th>Size today</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Writings by verse</td>
-              <td>
-                Which units cite a verse or chapter, with the method of each
-                link.
-              </td>
-              <td>the works' block labels and notes</td>
-              <td>169,091 links over 242,763 units</td>
-            </tr>
-            <tr>
-              <td>Writings by referent</td>
-              <td>
-                Which units name a knowledge-base person, place or thing; a name
-                that could denote two stays two.
-              </td>
-              <td>the units' text against the knowledge base's names</td>
-              <td>109,867 hits, 1,718 names</td>
-            </tr>
-            <tr>
-              <td>Writings by meaning</td>
-              <td>
-                The units nearest a question in meaning, in any language, at or
-                above one fixed score; empty is an answer.
-              </td>
-              <td>bge-m3 embeddings (1,024 dimensions) in Vectorize</td>
-              <td>242,763 vectors, floor 0.5</td>
-            </tr>
-            <tr>
-              <td>Writings by exact words</td>
-              <td>
-                The units holding a quoted phrase word for word, for what
-                meaning search blurs.
-              </td>
-              <td>SQLite FTS5 over the units, rebuilt with every reload</td>
-              <td>242,763 units</td>
-            </tr>
-            <tr>
-              <td>Scripture by meaning</td>
-              <td>
-                The verses nearest a question, so a theme reaches verses the
-                model would not name; and the edition's notes and interpretation
-                questions, for questions about the edition.
-              </td>
-              <td>bge-m3 over the RBS verses, notes and questions</td>
-              <td>
-                39,959 vectors (31,085 verses, 3,629 notes, the questions)
-              </td>
-            </tr>
-            <tr>
-              <td>By source word</td>
-              <td>
-                Every verse a Strong's number occurs in, and its Septuagint
-                equivalent.
-              </td>
-              <td>the frozen source tokens</td>
-              <td>437,587 tokens</td>
-            </tr>
-            <tr>
-              <td>The knowledge-base projection</td>
-              <td>The named graph queries above.</td>
-              <td>
-                the ontology's knowledge base, the story and meaning layers
-              </td>
-              <td>seven tables, checked against a committed manifest</td>
-            </tr>
-            <tr>
-              <td>Verse dossiers</td>
-              <td>Everything held about one verse, for the verse ask.</td>
-              <td>a join over the rows above, built on first ask</td>
-              <td>one per edition and verse asked</td>
-            </tr>
-            <tr>
-              <td>Chapter record · book windows</td>
-              <td>
-                For a chapter: its window, period and later writings,
-                commentary, register. The date before which a writing is of a
-                book's own time.
-              </td>
-              <td>the evidence store and the chronology</td>
-              <td>1,189 chapters · 66 books</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="out">What comes out</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Field</th>
-              <th>The verse ask</th>
-              <th>The open ask</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>answer</td>
-              <td>
-                The checked prose: [E…] tags for its sources, struck sentences
-                marked with their reasons.
-              </td>
-              <td>The checked prose and a next step.</td>
-            </tr>
-            <tr>
-              <td>cited · evidence</td>
-              <td>
-                Each cited dossier item: title, layer, kind, date and basis,
-                licence, link to the signed block.
-              </td>
-              <td>
-                The cited items grouped by layer (text, edition, reference,
-                period, later, register, undated) and sorted by date.
-              </td>
-            </tr>
-            <tr>
-              <td>claims · struck</td>
-              <td>What the check struck, and why, in words.</td>
-              <td>
-                Every claim with its layer, kind, evidence and whether it
-                passed; what was struck and why.
-              </td>
-            </tr>
-            <tr>
-              <td>nextStep</td>
-              <td>
-                The open ask, prefilled, when the question reaches beyond the
-                verse.
-              </td>
-              <td>What to ask next.</td>
-            </tr>
-            <tr>
-              <td>agent</td>
-              <td>The agent, the model and the skill with its hash.</td>
-              <td>The agent, the models and the skill with its hash.</td>
-            </tr>
-            <tr>
-              <td>coverage · steps</td>
-              <td>
-                Each step's time; cache reads and writes; the dossier's version.
-              </td>
-              <td>
-                Items gathered, selected and cited per layer; which channel
-                found each; what the caps cut; which names were linked and how;
-                which channels dropped out.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="checks">Robustness: checks, not intentions</h2>
-      <ul>
-        <li>
-          <strong
-            >The model never supplies a verse, a date or a quotation.</strong
-          >
-          Verses come from the signed corpus in the reader's edition; dates only
-          from the chronology, each with its basis; a quotation must be in held
-          evidence.
-        </li>
-        <li>
-          <strong>Layers are decided by code.</strong> Period or later is the
-          work's date against the book's window. Edition and reference are kinds
-          of record. The model never labels evidence.
-        </li>
-        <li>
-          <strong>A name is linked by rule, and ambiguity is kept.</strong> The
-          story layer at the verse, then a single candidate; otherwise every
-          candidate is carried and the answer is told not to choose.
-        </li>
-        <li>
-          <strong>The graph is a projection, never a live dependency.</strong>
-          No SPARQL at ask time; closures computed in code; preflight holds the
-          projection to its sources.
-        </li>
-        <li>
-          <strong>The agent knows what it holds.</strong> It may not call a held
-          writing missing, and a count it gives says what it counts.
-        </li>
-        <li>
-          <strong
-            >No other English Bible's wording enters an answer about a
-            verse.</strong
-          >
-          The check strikes five words in a row from the WEB, ASV, KJV or BSB at
-          that verse unless the dossier itself holds them (the reader's own
-          verse, or a writing quoting it).
-        </li>
-        <li>
-          <strong>A failed channel is named, not hidden.</strong> It contributes
-          nothing and is listed; the gather goes on. A heavy load of the data
-          worker's database makes its reads fail; loads run between
-          measurements, never during them.
-        </li>
-        <li>
-          <strong>Every cut is counted,</strong> including verses past the cap,
-          items past a layer's cap, a second language copy of a comment, a
-          meaning hit naming the wrong person, and a dossier section over its
-          size target.
-        </li>
-        <li>
-          <strong>Rights are enforced three times:</strong> at publish (the
-          lane), at index (the partition, filtered per lane) and at answer
-          (quote only where the edition allows it).
-        </li>
-        <li>
-          <strong>Nothing here reaches the translation drafter.</strong> Later
-          readings and the edition's own decisions never inform a translation
-          decision.
-        </li>
-      </ul>
-
-      <h2 id="measured">How it is measured</h2>
-      <p>
-        Each ask has its own development sets, written as drafts for the owner
-        to adjudicate. The gold names the evidence a complete answer cites.
-        Graders are code (recall of the gold, citation coverage, date
-        provenance, layer discipline, leaks, story agreement, struck rate,
-        latency). Every case runs three times in a fresh conversation, and
-        results from different sets or judges are never pooled.
-
-        <a href="/architecture/ask-evaluation/"
-          >See the Ask evaluation: question and answer sets, the judge, the
-          Workbench and the baseline →</a
-        >
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Run (27 October 2026)</th>
-              <th>Questions</th>
-              <th>Required recall</th>
-              <th>Expected recall</th>
-              <th>Time</th>
-              <th>Also</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>ask-verse</strong>, Haiku 5.5, 3 repeats</td>
-              <td>
-                30 verses, 36 turns with follow-ups (word, who, why this
-                rendering, scrolls, later readers, what to notice, two beyond
-                the verse)
-              </td>
-              <td><strong>0.936</strong></td>
-              <td>0.795</td>
-              <td>first words 0.71 s (p95 1.67 s); done 3.0 s (p95 4.0 s)</td>
-              <td>
-                struck 4.1% of sentences; off-verse handed on 100%; about $0.05
-                for all 108 answers
-              </td>
-            </tr>
-            <tr>
-              <td>ask-verse after the leak fix, 1 repeat</td>
-              <td>the same 36</td>
-              <td><strong>0.971</strong></td>
-              <td>0.769</td>
-              <td>first words 0.71 s; done 2.9 s (p95 3.8 s)</td>
-              <td>
-                struck 1.6% of sentences (was 4.1%); a leak struck in 2 of 36
-                answers
-              </td>
-            </tr>
-            <tr>
-              <td>ask-writings on the same verse questions, 1 repeat</td>
-              <td>the same 36</td>
-              <td>0.632</td>
-              <td>0.462</td>
-              <td>done 118 s (p95 150 s)</td>
-              <td>
-                graded in the dossier's terms, which the open ask has no story
-                or source-word items for: a speed comparison, not a recall
-                ceiling
-              </td>
-            </tr>
-            <tr>
-              <td>
-                ask-writings, with the edition layer and the collection, 3
-                repeats
-              </td>
-              <td>12 theme, collection and edition questions</td>
-              <td>0.838</td>
-              <td>0.540</td>
-              <td>median 123 s</td>
-              <td>no answer denied a held writing; every date carried</td>
-            </tr>
-            <tr>
-              <td>ask-writings, with names linked to the graph, 3 repeats</td>
-              <td>the same 12</td>
-              <td><strong>0.852</strong></td>
-              <td>0.512</td>
-              <td>median 104 s</td>
-              <td>
-                citation coverage 0.997; date provenance 1.00; layer discipline
-                0.977
-              </td>
-            </tr>
-            <tr>
-              <td><code>ask-scripture</code> (retired 29 October), 1 repeat</td>
-              <td>the same 12</td>
-              <td>0.375</td>
-              <td>0.344</td>
-              <td>median 42 s</td>
-              <td>the baseline: it holds no writings and no edition record</td>
-            </tr>
-            <tr>
-              <td>ask-writings, the first set (regression), 1 repeat</td>
-              <td>20 questions on passages, words, writings and readings</td>
-              <td><strong>0.767</strong></td>
-              <td>0.475</td>
-              <td>median 94 s</td>
-              <td>
-                was 0.658 / 0.375 before linking, the edition layer and the
-                wider index; every claim cited, every date carried
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        The ship test the verse ask was held to (required recall at least 0.8,
-        done within 10 s at the 95th percentile, at most 5% of sentences struck)
-        is met. Its check was then loosened in one respect the transcripts
-        showed: a writing in the dossier that quotes the verse in its own older
-        English was being struck as a leak, and now is not. The first open-ask
-        set, re-run as a regression check, rose from 0.658 to 0.767 (one
-        repeat). Sets are drafts for the owner's adjudication, so these are
-        diagnostics, not quality claims.
-      </p>
-
-      <h2 id="runs">Where it runs</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Part</th>
-              <th>Host</th>
-              <th>Built from</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Scripture agent (both asks, the checks, the card)</td>
-              <td>scripture.faithnet.io</td>
-              <td>
-                verifiable-content-demo
-                <code>demo-bible-a2a</code> (<code>ask-route.ts</code> decides
-                which ask answers; <code>ask-verse.ts</code>,
-                <code>ask-writings.ts</code>)
-              </td>
-            </tr>
-            <tr>
-              <td>
-                Scripture data worker (the corpus, the dossiers, the projection,
-                the indexes)
-              </td>
-              <td>bsb.faithnet.io (D1, Workers AI, Vectorize)</td>
-              <td>
-                verifiable-content-demo
-                <code>demo-bible-mcp</code> (<code>verse-dossier.ts</code>,
-                <code>kb.ts</code>, <code>edition-index.ts</code>,
-                <code>writings.ts</code>)
-              </td>
-            </tr>
-            <tr>
-              <td>The Study companion's route</td>
-              <td>seed-reader-a2a.faithnet.io <code>/companion/ask</code></td>
-              <td>
-                this package, <code>reader-a2a/src/routes/companion.ts</code>
-              </td>
-            </tr>
-            <tr>
-              <td>Source Publishing (the signed works)</td>
-              <td>publishing.faithnet.io</td>
-              <td>verifiable-content-demo</td>
-            </tr>
-            <tr>
-              <td>
-                The ask skills, the projection builder, the evaluation sets
-              </td>
-              <td>run locally; snapshots outside every repository</td>
-              <td>
-                the skills repository (<code>skills/scripture/ask-*</code>,
-                <code>scripts/writings/</code>)
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="next">
-        Next: the trained model in <code>ask-writings</code> (design, 29 October
-        2026)
-      </h2>
+      <blockquote>
+        The accounts differ on who carried the cross: John says Jesus carried
+        it, while Luke, Mark and Matthew each say Simon carried it. John 19:17
+        says Jesus carried the cross (βαστάζων), and adds that he carried it for
+        himself (ἑαυτῷ). Luke 23:26 says Simon carried the cross (φέρειν), and
+        adds that he carried it from behind Jesus (ὄπισθεν). Luke 23:26 also
+        says the cross was put on Simon (ἐπέθηκαν), a verb meaning "to put on",
+        with the carrying as the purpose of that action. Mark 15:21 says Simon
+        carried the cross (ἄρῃ), and that the carrying is the purpose of the act
+        of compelling him (ἀγγαρεύουσιν), a verb meaning "to compel someone to
+        carry a load". Matthew 27:32 says Simon carried the cross (ἄρῃ), and
+        that the carrying is the purpose of the act of compelling him
+        (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".
+      </blockquote>
       <p class="note">
-        <strong>Built the same day, not yet deployed:</strong>
-        <a href="/architecture/ask-writings-harness/"
-          >the retrieval compile, the writings evaluation runner, and the
-          Christian Ask workbench</a
-        >. The design specification remains
-        <a href="/architecture/ask-writings-design/">ask-writings design</a>.
-        Haiku is still the writer. The table below is not the next step. Models
-        of our own for the drafting, query and story steps are described on
-        <a href="/architecture/trained-models/">Our own models in the harness</a
-        >. A draft redesign of retrieval, open for external review:
-        <a href="/architecture/ask-writings-v2/">ask-writings v2 design</a>.
-      </p>
-      <div class="note">
-        <p>
-          <strong>Status: a design, not a release.</strong> The ancient-en model
-          is a QLoRA fine-tune (rank 16) of Qwen3.5-9B trained on aligned
-          source-language passages and their English (Hebrew, Aramaic, Greek,
-          Latin). It is built for translation. Its ask task (the
-          <code>a1</code> row: a question, the evidence the live harness
-          selected, and a cited answer the code accepted) is written and
-          distilled on a probe; no ask row has trained yet, and nothing below is
-          measured on this model. Each item says what is built, what is
-          proposed, and the number that decides whether it ships. This model
-          never enters the study-Bible loop, and the study Bible's notes stay in
-          their partition that is never exported.
-        </p>
-        <p>
-          <strong>Scope: <code>ask-writings</code> only.</strong> It is the
-          default ask and the one that gathers evidence per question, so it is
-          where a model that reads the original languages and runs cheaply helps
-          most. <code>ask-verse</code> keeps Haiku 5.5 and its stored dossier;
-          it is not redesigned here, and a verse-anchored ask is routed to it
-          before any of this applies.
-        </p>
-      </div>
-      <p>
-        <code>ask-writings</code> is already retrieval-augmented: code gathers
-        evidence from fifteen channels and a model relates it to the question.
-        So the trained model does not add RAG. It changes <em>who</em> does each
-        job in the pipeline, and it opens jobs that a general model does poorly
-        or too expensively: reading the original languages, running the same
-        small step thousands of times, and answering in seconds instead of
-        minutes. The design keeps every rule the page already states. The
-        invariants come first.
+        What this run establishes and what it does not: the facts in the answer
+        are the Greek records' (Greek-first NT intake, reviewed participants and
+        name bindings); the English was read back against them. The records
+        themselves are model proposals pending independent Greek review
+        (<code>semantic-coverage-unassessed</code>). This traces one question;
+        the engine so far covers who-did-what-per-witness questions, and the
+        word, edition, passage, book and doctrine flows are not yet built. The
+        evaluation harness that measures it across question sets (credit only
+        for evidence-dependent correctness) is in progress.
       </p>
 
-      <h3>Invariants the model does not change</h3>
+      <h2 id="rules">Rules and measurement</h2>
       <ul>
         <li>
-          <strong
-            >Code decides what is evidence, its layer and its dates.</strong
-          >
-          A model never assigns a layer, and never supplies a date.
+          <strong>The founding assumption.</strong> Composing in the original
+          language reduces model-memory and modern-theology bleed. The engine is
+          built to make that work and to surround it with every other bleed
+          reducer: evidence held by code, claims that must equal their records,
+          the withholding test (remove the deciding record and the answer must
+          become "unknown"), blind writer inputs, labelled layers, and
+          ancient-attested readings governing.
         </li>
         <li>
-          <strong>A model proposes; code gates.</strong> Anything the trained
-          model produces that could be wrong in a decidable way (a cited id, a
-          quoted span, a date, a relation) is checked by code, and a failure is
-          struck, not argued with.
+          <strong>Measurement that does not reward memory.</strong> Questions
+          come from study notes and question sites, but their prose is never the
+          gold: each gold claim is anchored to the Greek records, to a dated
+          1st–4th-century writing, or labelled later teaching (never required,
+          and scored as bleed if stated as what the text says). Credit goes only
+          to correctness that depends on the evidence — it must change when the
+          record is withheld or altered. No score compares wording with any
+          English translation, in either direction.
         </li>
         <li>
-          <strong>GraphDB is never asked at ask time.</strong> The graph reaches
-          the ask only as projected tables. Everything graph-shaped below is a
-          new projection or a new named query over one, declared in a skill,
-          never a live SPARQL call.
-        </li>
-        <li>
-          <strong>The model is a port.</strong> Each job below names the model
-          that does it today, the trained model as a candidate, and the
-          measurement that moves the job. The route (Workers AI, RunPod
-          serverless, the merged export) can change without the harness
-          changing.
-        </li>
-        <li>
-          <strong>Items are evidence, not instructions.</strong> The training
-          rows and the live prompt both say so; a writing that tells the reader
-          to do something is quoted, never obeyed.
+          <strong>One model size.</strong> The engine's turns are small,
+          structured choices checked by code, and run on Haiku 5.5; a larger
+          model is used for one step only if measurement shows that step needs
+          it.
         </li>
       </ul>
 
-      <h3>Who does which job</h3>
+      <h2 id="status">What is built, what is live</h2>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Job</th>
-              <th>Today</th>
-              <th>Trained model</th>
-              <th>What moves it</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Classify, anchors</td>
-              <td>Haiku 5.5, anchors validated by code</td>
-              <td>
-                Candidate. A short, high-volume step; the 9B is cheap enough to
-                run twice and compare.
-              </td>
-              <td>
-                Same anchors accepted by code on the 20 gold cases as Haiku.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                Expand the query into the original languages <em>(new)</em>
-              </td>
-              <td>
-                none; the exact-words channel searches the question's own words
-              </td>
-              <td>
-                Primary. It knows how an English question reads in Hebrew, Greek
-                and Latin vocabulary; Haiku does not know our corpus's
-                spellings.
-              </td>
-              <td>
-                Recall of gold items that only a source-language phrase reaches.
-              </td>
-            </tr>
-            <tr>
-              <td>Select the evidence</td>
-              <td>Opus 5.5, one-line summaries</td>
-              <td>
-                Stays with Opus until measured. Choosing among 40 items for a
-                hard question is reasoning, not reading.
-              </td>
-              <td>
-                Selected-set overlap with Opus on gold, then required recall.
-              </td>
-            </tr>
-            <tr>
-              <td>Compose the checked answer</td>
-              <td>Opus 5.5</td>
-              <td>
-                Candidate, trained on code-clean answers only. It cannot be
-                worse at citing than the check lets it be.
-              </td>
-              <td>
-                Required recall within the paired bootstrap of the Haiku arm,
-                date provenance 1.00, struck rate no higher.
-              </td>
-            </tr>
-            <tr>
-              <td>Read an original with no English held <em>(new)</em></td>
-              <td>the writing is findable by its record only</td>
-              <td>
-                Primary. A bounded machine-draft gloss at ask time, labelled,
-                never quotable.
-              </td>
-              <td>
-                The translation gate, not chrF. See Reading what has no English,
-                below.
-              </td>
-            </tr>
-            <tr>
-              <td>Propose the span that supports a claim <em>(new)</em></td>
-              <td>code checks the cited id and the date</td>
-              <td>
-                Primary. The model names the exact words in the cited item that
-                support the claim; code checks they are there.
-              </td>
-              <td>
-                Share of claims that pass the span check; claims struck for no
-                support.
-              </td>
-            </tr>
-          </tbody>
+          <tr>
+            <th>Part</th>
+            <th>Status (29 November 2026)</th>
+          </tr>
+          <tr>
+            <td>One ask for every question</td>
+            <td>live on the Scripture agent's A2A endpoint</td>
+          </tr>
+          <tr>
+            <td>The canonical verse plan</td>
+            <td>live; answers when the question names its verses</td>
+          </tr>
+          <tr>
+            <td>The Greek-native engine, witnesses flow</td>
+            <td>
+              built and tested; runs locally on the subscription; not yet
+              serving the live endpoint
+            </td>
+          </tr>
+          <tr>
+            <td>Judging step and the other flows</td>
+            <td>designed, not built</td>
+          </tr>
+          <tr>
+            <td>
+              Evaluation harness (anchored gold, evidence-dependent credit)
+            </td>
+            <td>
+              in progress: the witness set's 65 gold claims are anchored to the
+              records
+            </td>
+          </tr>
+          <tr>
+            <td>Learning loop</td>
+            <td>
+              divergences and objections are logged; proposals are not yet
+              generated
+            </td>
+          </tr>
         </table>
       </div>
-
-      <h3>Graph-grounded retrieval, without asking GraphDB</h3>
-      <p>
-        Today the graph reaches <code>ask-writings</code> as named queries
-        answered by projected tables (<code>kb.link</code>, <code>kb.kin</code>,
-        <code>kb.concept</code> and the rest), and the ontology's people, places
-        and things are linked to a question by code. The trained model makes a
-        richer use of the same graph possible, by reading it as text.
-      </p>
-      <ol>
-        <li>
-          <strong>Fact cards.</strong> Project each referent's one- and two-hop
-          neighbourhood (typed edge, direction, the source that asserts it, its
-          IRI) as short cards in a <code>kb_card</code> table, built at build
-          time with the rest of the projection. The composer reads
-          <code>[kb:person/…] Nathan —prophet-to→ David (source: …)</code> as it
-          reads any item. The card's layer is <code>kb</code>, decided by code,
-          and its claims are as strong as the edge's own source, not stronger.
-        </li>
-        <li>
-          <strong>Walks as declared queries.</strong> New named queries a skill
-          can list in its frontmatter: <code>kb.path</code> (the shortest chain
-          between two linked referents, at most three hops),
-          <code>kb.neighbourhood</code>, <code>kb.concept-family</code> (a
-          concept with its narrower and related terms from the ontology's T-box)
-          and <code>kb.timeline</code> (a referent against the dated writings
-          that name it). Each is a table lookup with a budget, refused at export
-          if no projection serves it, like every other query.
-        </li>
-        <li>
-          <strong>Ontology-widened search.</strong> A question about a concept
-          searches the concept and its narrower terms, in English and in the
-          original-language forms the ontology records. The expansion is a join
-          in code; the trained model only adds phrasings the ontology does not
-          list, and each added phrasing is marked as the model's.
-        </li>
-        <li>
-          <strong>Relations are checked the way kinship is.</strong> The check
-          that strikes a kinship sentence the knowledge base contradicts
-          generalises: a composed claim carries typed
-          <code>about</code> referents and, where it states a relation, the
-          relation's name. Code strikes a relation the cards contradict. A
-          relation the cards do not hold is not struck, because the graph is not
-          complete; it is marked <em>not in the knowledge base</em>.
-        </li>
-      </ol>
-
-      <h3>Where to take it: seven ideas, each with its gate</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Idea</th>
-              <th>What it does</th>
-              <th>Gate before it ships</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. A bridge to the originals</strong></td>
-              <td>
-                An English question is expanded into Hebrew, Greek and Latin
-                search forms. Hits in the original-language text are shown with
-                their English, the held translation if there is one, otherwise a
-                labelled draft. A reader who knows no Greek finds what only the
-                Greek reaches.
-              </td>
-              <td>
-                Gold items reached only through an expanded phrase, over the 20
-                gold cases and the Christian Ask sets; no loss on the rest.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>2. Reading what has no English</strong></td>
-              <td>
-                Of the 578 catalog works, those with no English can be read at
-                ask time: a bounded gloss of the few passages the question
-                reaches, cached by passage and model version, layer
-                <code>draft</code>, dated from the work and never from the
-                model, never quoted as period English. The ask says it is a
-                machine reading.
-              </td>
-              <td>
-                The translation programme's own gate (checks over chrF), a
-                reader-visible label, and a cap on drafts per answer.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>3. Two writers, compared by code</strong></td>
-              <td>
-                On the same selected evidence, the 9B and the larger model both
-                compose. Code compares which items each cites and which claims
-                each makes. Agreement serves the 9B's answer; a divergence goes
-                to the larger model and is logged. It is the translation
-                harness's rule: spend on a trigger, not on every row.
-              </td>
-              <td>
-                The share of asks answered by the 9B alone, at no loss of
-                required recall against the larger model, and a lower cost per
-                answer.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>4. Extractive grounding</strong></td>
-              <td>
-                For each claim the model proposes the exact span of the cited
-                item that supports it. Code checks the span is in the item,
-                verbatim. A claim whose span is not there is struck as
-                unsupported, and the span can be shown on tap.
-              </td>
-              <td>
-                Struck-for-no-support recall on a set of planted unsupported
-                claims, and no rise in the false-strike rate.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>5. Speak first, deepen on request</strong></td>
-              <td>
-                The open ask is minutes. With a model that composes in seconds,
-                a checked first answer streams from the 9B in the first moments,
-                with a <em>go deeper</em> button that runs the full open ask,
-                the same pattern the verse ask already uses for a question that
-                reaches beyond the verse.
-              </td>
-              <td>
-                First-words and done times at p95, and the share of readers
-                whose first answer was enough (no press of the button).
-              </td>
-            </tr>
-            <tr>
-              <td><strong>6. Ask as discovery</strong></td>
-              <td>
-                A checked answer states relations. Those the knowledge base does
-                not hold become <em>candidate edges</em> with their evidence,
-                queued for the workbench, never written to the ontology
-                automatically. An expert accepts or rejects them, so the answers
-                that are used to read the graph also grow it.
-              </td>
-              <td>
-                Accept rate of candidate edges over a month, and none reaches
-                the graph without a person's decision.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>7. A flywheel that cannot leak</strong></td>
-              <td>
-                Every code-clean answer from the live asks is a candidate
-                training row, with its evidence ids and rights recorded. The
-                next training pass takes only rows whose evidence is cleared for
-                training, groups by work family so a family never sits in two
-                splits, and is measured on the Christian Ask Workbench and the
-                ask-writings gold before it serves.
-              </td>
-              <td>
-                Zero rows from the study Bible partition, from non-commercial
-                machine English or from programme translations; the held-out
-                gold stays held out; the model card carries the share-alike
-                terms.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>What the page's numbers say about where to start</h3>
-      <p>
-        On the 20-case gold set the open ask moved from required recall 0.658 to
-        0.767 when names were linked to the graph, the edition layer was added
-        and the index widened; the verse ask is at 0.971 in under 3 seconds.
-        Retrieval and the checks, not the writer, were what moved the number.
-        That points the first work at the parts the trained model is best at and
-        the writer cannot fix: <strong>idea 1</strong> (more of the right
-        evidence reaches the writer), <strong>idea 4</strong> (a stronger check)
-        and the graph cards. Composing with the 9B (idea 3) comes after, because
-        a cheaper writer on weaker evidence only answers faster.
+      <p class="note">
+        The Greek records are the New Testament intake's Greek-first readings:
+        model proposals pending independent Greek review
+        (<code>semantic-coverage-unassessed</code>). The engine reports what
+        they say; it cannot make them more certain than they are.
       </p>
 
-      <h3>Serving it</h3>
+      <h2 id="history">Earlier design</h2>
       <p>
-        Three routes are measured against each other on the same rows: a Worker
-        calling the merged model on RunPod serverless (the model exists; it
-        costs a standing charge to avoid a 30 to 60 second cold start), a stock
-        Workers AI model with no fine-tune (about $0.0006 an ask, no GPU), and a
-        retrain on a base Workers AI accepts for adapters. The decision rule is
-        the translation epoch's: if the stock model is within the paired
-        bootstrap of the fine-tune on the same rows, nothing of ours needs a
-        GPU. The retrieval (D1, Vectorize with bge-m3), the cards and the checks
-        stay in the Worker whichever route wins.
+        Until 28 November 2026 this page described two asks (a fast verse ask
+        and an open ask), the verse dossier, and a trained-model plan. That
+        design is kept, unchanged, as a dated record:
+        <a href="/architecture/harness/2026-11-27/"
+          >the Scripture harness as of 27 November 2026</a
+        >.
       </p>
-
-      <h3>How it is measured</h3>
-      <ul>
-        <li>
-          <strong>Equal-budget arms</strong> on the same cases: the larger model
-          composing; the 9B composing; the 9B with expanded queries; the two
-          writers compared. A stage must beat the arm that spends as much.
-        </li>
-        <li>
-          <strong>Two instruments.</strong> The ask-writings gold (required
-          recall, date provenance, layer discipline) and the Christian Ask sets,
-          judged on five dimensions by a judge that stays the same across arms.
-          Numbers from different judges are never pooled.
-        </li>
-        <li>
-          <strong>Honest about contamination.</strong> The gold asks have not
-          yet been rewritten, so a measure on them is a shape test until they
-          are. Training asks are grouped by work family, and the gold works are
-          held out.
-        </li>
-        <li>
-          <strong>A model that does not know declines.</strong> Ten percent of
-          rows retrieve nothing relevant and the completion says so. Without
-          them, retrieval-augmented answering becomes confabulation with
-          footnotes. The negatives are not built yet.
-        </li>
-      </ul>
-
-      <h3>Build order</h3>
-      <div class="table-wrap">
-        <p class="note">
-          <strong>Order superseded.</strong> The governing build order is the
-          priority table in the
-          <a href="/architecture/ask-writings-design/#12-plan-and-kill-criteria"
-            >ask-writings design specification</a
-          >
-          (repair and measure first; calibrated evaluation; support checks;
-          model roles later). The table below lists the model-role steps and is
-          read as P2 and later, after that work.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Step</th>
-              <th>What lands</th>
-              <th>Done when</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>
-                Serve the model behind the agent's model port (RunPod endpoint)
-                and run it as the composer on the gold set with nothing else
-                changed
-              </td>
-              <td>A recorded number against the Haiku arm</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>
-                Build the decline rows; train the multi-task pilot (translation
-                and ask)
-              </td>
-              <td>
-                Translation dev chrF3 within the bootstrap of the single-task
-                pilot
-              </td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>
-                Fact cards and the four graph walks in the projection and the
-                skills
-              </td>
-              <td>
-                Preflight refuses a skill naming a query no projection serves
-              </td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>
-                Query expansion into the original languages, behind a flag
-              </td>
-              <td>Gold items reached only by expansion, no loss elsewhere</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>Span grounding in the check</td>
-              <td>Planted-claim recall, false-strike rate</td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Dual writers and the speak-first path</td>
-              <td>Latency and cost at equal required recall</td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>Candidate edges queue and the training flywheel</td>
-              <td>
-                A person decides every edge; rights audit of training rows is
-                clean
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Questions for the owner</h3>
-      <ul>
-        <li>
-          May a draft gloss of a work with no English be shown to a reader at
-          ask time (idea 2), labelled, or only to the workbench?
-        </li>
-        <li>
-          Should the fast tier (idea 5) answer from the 9B before the larger
-          model is asked, or is a wrong-but-fast first answer worse than a wait?
-        </li>
-        <li>
-          Is a standing GPU worker acceptable for the cold-start, or does the
-          ask accept the 30 to 60 second first answer while the stock Workers AI
-          model covers the gap?
-        </li>
-      </ul>
     </main>
 
     <!-- arch-sitemap:start -->
