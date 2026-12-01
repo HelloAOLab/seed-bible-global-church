@@ -58,8 +58,8 @@
 
       <h2 id="public-ask">How an incoming Ask intent runs</h2>
       <p>
-        On 1 December 2026, FaithNet was serving Scripture Worker version
-        <code>0e339257-dbd9-4ac0-9b1d-21d0d7a36584</code>. Its ordinary path is
+        On 1 December 2026 the service switched to its assigned Scripture
+        playbook. The public execution path is
         <code>ask-writings → writings.run → runCanonicalPassagePlan</code>. Here
         “intent” first means the reader’s goal carried by the host. Inside the
         canonical plan, the question is interpreted a second time to decide
@@ -130,9 +130,18 @@
       <p>
         For “What does Philippians 4:5 say?” the live interpreter selected
         passage meaning, Phil.4.5, verse text, original words, clause structure
-        and reviewed discourse. These correspond to the Scripture skill’s
-        requirements. No new person or speech was asserted by interpreting that
+        and reviewed discourse. The requested participant or circumstance, when
+        present, comes from the Scripture semantic-role vocabulary. The resolver
+        checks that the wording shown for that role appears in the reader’s
         question.
+      </p>
+      <p>
+        “Who was imprisoned with Paul in Philippi?” identified Paul, Philippi
+        and the imprisonment. The unlocated search found no bounded passage. An
+        explicit Acts 16:25 request reopened Acts 16:23–26 and returned a
+        partial result. General discovery currently checks for Greek lexical IDs
+        together in one verse of the released New Testament index. A scene-level
+        search spanning those verses is a separate retrieval task.
       </p>
       <h3 id="playbook-and-archetype">
         Earlier public release and saved traces
