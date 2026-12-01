@@ -3,15 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Scripture Ask | Public request flow, skills and Greek evidence
-    </title>
+    <title>How Scripture Ask works | Seed Reader</title>
     <meta
       name="description"
-      content="Trace a public Scripture Ask intent through its host, playbook, published skills, Greek evidence and answer receipt. Includes the deployed Gen4 exception and a separate development trace."
+      content="Follow a connected Scripture question through the assigned playbook, intent chips, Greek evidence checks and reader response."
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/architecture/arch.css" />
+    <style>
+      .ask-flow {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .ask-flow li {
+        position: relative;
+        display: grid;
+        align-content: start;
+        gap: 0.4rem;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 0.4rem;
+        padding: 0.8rem;
+        background: var(--surface);
+      }
+      .ask-flow li span {
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .ask-flow li:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        left: 100%;
+        width: 1.5rem;
+        text-align: center;
+        top: 42%;
+        color: var(--accent);
+      }
+      @media (max-width: 760px) {
+        .ask-flow {
+          grid-template-columns: 1fr;
+        }
+        .ask-flow li:not(:last-child)::after {
+          content: "↓";
+          top: 100%;
+          left: 50%;
+          height: 1.5rem;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="top">
@@ -32,1880 +75,267 @@
         <a href="/architecture/">Architecture</a> /
         <a href="/architecture/agentic/">Agentic</a> / Scripture harness
       </div>
-      <h1>How the Scripture Agent answers an Ask request</h1>
+      <h1>How Scripture Ask works</h1>
       <p class="lede">
-        A question reaches <code>demo-bible-a2a</code> as an Ask intent. Follow
-        the public service from its fixed host planner into the Greek passage
-        records, the published skills that shape the investigation, and the
-        evidence attached to the answer. The second half traces the development
-        engine through a question about the cross.
+        Open <strong>Ask</strong> in Seed Reader after connecting. The Scripture
+        service shows how it read your question, checks the passages it can
+        locate, and returns an answer or an evidence gap in the same run.
+      </p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#public-ask">Request flow</a
+        ><a href="#playbook-and-archetype">Playbook and skills</a
+        ><a href="#reader-intent">Intent chips</a
+        ><a href="#canonical-request">Evidence and answer</a>
+      </nav>
+
+      <h2 id="public-ask">From the reader to the Scripture service</h2>
+      <figure aria-labelledby="request-caption" class="ask-figure">
+        <ol class="ask-flow">
+          <li>
+            <strong>Seed Reader</strong
+            ><span>The connected reader submits a question.</span>
+          </li>
+          <li>
+            <strong>Reader workspace</strong
+            ><span>Verifies the session and relays the question.</span>
+          </li>
+          <li>
+            <strong>Scripture Resolver</strong
+            ><span
+              >Loads its assigned playbook and runs
+              <code>writings.run</code>.</span
+            >
+          </li>
+          <li>
+            <strong>Reader feedback</strong
+            ><span>Receives intent chips, then the outcome.</span>
+          </li>
+        </ol>
+        <figcaption id="request-caption">
+          One request crosses the reader workspace and returns as a stream. The
+          interpretation and the answer share an execution.
+        </figcaption>
+      </figure>
+      <p>
+        The general Ask pane sends <code>POST /scripture/ask</code> to
+        <code>seed-reader.workspace</code>. A signed-out request receives HTTP
+        401. The workspace forwards the question, the answer language and up to
+        four prior reader questions through its Scripture service binding. You
+        can ask about any passage. Only a reference you supply travels with a
+        general Ask. The verse companion can supply its selected passage as
+        context.
       </p>
 
-      <p class="toc">
-        <a href="#public-ask">Public Ask flow</a>
-        <a href="#playbook-and-archetype">Playbook and archetype</a>
-        <a href="#canonical-request">Request to receipt</a>
-        <a href="#deployed-gen4">Gen4 in production</a>
-        <a href="#graph-of-flows">Development graph</a>
-        <a href="#judge">Judging the ask</a>
-        <a href="#flows">The flows</a>
-        <a href="#engine">The Greek-native engine</a>
-        <a href="#greek-engine">One question, traced</a>
-        <a href="#rules">Rules and measurement</a>
-        <a href="#status">What is built, what is live</a>
-        <a href="#history">Earlier design</a>
+      <section id="scripture-domain-assignment">
+        <h2 id="playbook-and-archetype">
+          The assigned playbook and its skills
+        </h2>
+        <p>
+          The Skills repository defines
+          <code>skill:archetypes/scripture-ask</code> in the
+          <code>scripture</code> domain. Ruth (<code>ruth.me</code>), custodian
+          of <code>scripture-resolver.svc</code>, has assigned version 1.0.0.
+          The service reads the compiled copy from its own vault, verifies the
+          approved digest and matches each offered skill to its published
+          content commitment. If the checks fail, the harness holds the request.
+          <a href="https://skills.faithnet.io/d/scripture/agents/archetypes"
+            >Scripture archetype and skills</a
+          >
+          ·
+          <a
+            href="https://www.faithnet.me/service/0xbbca45e426d95c46fcccac0185c8245d9c420dc5/playbook"
+            >Resolver playbook in FaithNet Home</a
+          >
+        </p>
+        <p>
+          The archetype supplies the <code>writings.run</code> contract for a
+          passage and its source tokens. Its seven evidence skills declare the
+          records they consume and which kinds of evidence the harness requires,
+          permits or excludes.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Reader’s question</th>
+                <th scope="col">Skill in the Scripture domain</th>
+                <th scope="col">Ontology inputs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Passage meaning</th>
+                <td><code>aspect-says</code></td>
+                <td>Clause, discourse unit, source token, verse</td>
+              </tr>
+              <tr>
+                <th scope="row">Word meaning</th>
+                <td><code>aspect-word</code></td>
+                <td>Clause, grammatical reading, source token</td>
+              </tr>
+              <tr>
+                <th scope="row">Who is speaking</th>
+                <td><code>aspect-speaker</code></td>
+                <td>Speech, clause, communication act</td>
+              </tr>
+              <tr>
+                <th scope="row">Competing readings</th>
+                <td><code>aspect-disputed</code></td>
+                <td>
+                  Evidence item, interpretation question, reading candidate
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Related passages</th>
+                <td><code>aspect-parallel</code></td>
+                <td>Discourse unit, evidence item, passage</td>
+              </tr>
+              <tr>
+                <th scope="row">Use of earlier Scripture</th>
+                <td><code>aspect-uses-scripture</code></td>
+                <td>Passage, quotation span, source token</td>
+              </tr>
+              <tr>
+                <th scope="row">Application</th>
+                <td><code>aspect-apply</code></td>
+                <td>Discourse unit, interpretive claim, verse</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <h2 id="reader-intent">What the intent chips tell you</h2>
+      <p>
+        The interpreter lifts the question into Greek and selects among the
+        admitted skill cards. It can identify the semantic role the reader wants
+        filled and quote the words that prompted it. The harness checks that
+        quoted mentions and role wording occur in the actual question.
+      </p>
+      <p>
+        For “Who was imprisoned with Paul in Philippi?”,
+        <strong>Looking for</strong> showed the role of someone taking part
+        alongside another, with the reader’s words “with Paul”. The person,
+        place and action chips showed <strong>Paul</strong>,
+        <strong>Philippi</strong> and <strong>imprisoned</strong>.
+        <strong>Evidence needed</strong> listed verse text, original words,
+        clause structure and reviewed discourse. At this point those are search
+        requirements. The outcome tells you which passages the service actually
+        examined.
+      </p>
+      <p>
+        Expand the ontology details to inspect the identifiers on the selected
+        skills. Choose <strong>Revise this question</strong> to edit the
+        original wording and submit a new run.
       </p>
 
-      <h2 id="public-ask">How an incoming Ask intent runs</h2>
-      <p>
-        On 1 December 2026 the service switched to its assigned Scripture
-        playbook. The public execution path is
-        <code>ask-writings → writings.run → runCanonicalPassagePlan</code>. Here
-        “intent” first means the reader’s goal carried by the host. Inside the
-        canonical plan, the question is interpreted a second time to decide
-        which Greek evidence it needs. Source-code links on this page require
-        repository access. The agent card and versioned skill records are
-        public.
-      </p>
-
-      <h3 id="scripture-domain-assignment">
-        The assigned Scripture domain playbook
-      </h3>
-      <p>
-        The skills repo defines <code>skill:archetypes/scripture-ask</code> in
-        the existing <code>scripture</code> domain. The same service that
-        receives the Ask, <code>scripture-resolver.svc</code>, runs
-        <code>writings.run</code>. Seven Scripture aspect skills declare the
-        evidence a question requires, permits or excludes. Their graph links
-        name 13 existing Scripture record classes. The speaker skill, for
-        example, consumes the clause, communication act and reviewed speech.
-        <a
-          href="https://github.com/agentictrustlabs/skills/blob/d12b1fa0/archetypes/scripture-ask/SKILL.md"
-          >Service archetype</a
-        >
-        ·
-        <a
-          href="https://github.com/agentictrustlabs/skills/blob/d12b1fa0/ontology/scripture.data.ttl"
-          >Scripture graph</a
-        >
-      </p>
-      <p>
-        The live Scripture Worker reads the service’s own vault assignment,
-        verifies the definition digest and offers only matching registry skills
-        to the question interpreter. The returned evidence receipt names the
-        approved archetype, selected skills and their ontology inputs. In a
-        test, removing a skill from the assignment removed it from the offered
-        set even though the registry still supplied it.
-        <a
-          href="https://github.com/rpedersen3/verifiable-content-demo/blob/d2de1f7/apps/demo-bible-a2a/test/assigned-playbook.test.ts"
-          >Assignment checks</a
-        >
+      <h2 id="canonical-request">How the harness checks an answer</h2>
+      <figure aria-labelledby="evidence-caption" class="ask-figure">
+        <ol class="ask-flow">
+          <li>
+            <strong>Locate passages</strong
+            ><span
+              >Use the question’s reference, applicable context or bounded
+              discovery.</span
+            >
+          </li>
+          <li>
+            <strong>Open records</strong
+            ><span
+              >Verify the release, chapter and Greek passage commitments.</span
+            >
+          </li>
+          <li>
+            <strong>Bind claims</strong
+            ><span
+              >Select Greek word spans and check the records supporting each
+              claim.</span
+            >
+          </li>
+          <li>
+            <strong>Check the wording</strong
+            ><span
+              >Render in the reader’s language, review and repair failing
+              rows.</span
+            >
+          </li>
+        </ol>
+        <figcaption id="evidence-caption">
+          Each delivered claim must survive its source and wording checks.
+          Missing passages can stop a run before a draft is written.
+        </figcaption>
+      </figure>
+      <p id="discovery-scope">
+        An explicit verse takes precedence. For an unlocated question the
+        canonical plan can search the released New Testament index for proposed
+        Greek lexical identifiers. It requires a bounded result and reopens the
+        tokens in each candidate passage. A person or action chip by itself
+        supplies no passage address.
       </p>
       <p>
-        FaithNet Home shows <strong>Assigned: scripture-ask v1.0.0</strong>
-        when Ruth opens the resolver’s Playbook. Its vault copy matches the
-        published Skills definition, including the eight contracts. The service
-        reads that assignment with a grant scoped to its own vault record.
-        <a
-          href="https://www.faithnet.me/service/0xbbca45e426d95c46fcccac0185c8245d9c420dc5/playbook"
-          >Resolver playbook</a
-        >
-        ·
-        <a href="https://skills.faithnet.io/d/scripture/agents/archetypes"
-          >Scripture archetypes and skills</a
-        >
-      </p>
-      <h3>What Seed Reader shows when you ask</h3>
-      <p>
-        Connect to Seed Reader and choose <strong>Ask</strong> in the main
-        toolbar. The reader sends an open question without attaching the current
-        chapter. The resolver streams the skills’ interpretation before it
-        retrieves evidence. The chips show the question’s focus, people, places,
-        words or actions quoted from the reader’s question, the passage or
-        search scope, and the types of evidence needed. Expand the ontology
-        details to see the class IRIs on the selected contracts. The answer
-        reports which source passages the resolver examined. An unresolved
-        request can retain its intent chips and report an evidence gap.
-      </p>
-      <p>
-        For “What does Philippians 4:5 say?” the live interpreter selected
-        passage meaning, Phil.4.5, verse text, original words, clause structure
-        and reviewed discourse. The requested participant or circumstance, when
-        present, comes from the Scripture semantic-role vocabulary. The resolver
-        checks that the wording shown for that role appears in the reader’s
-        question.
-      </p>
-      <p>
-        “Who was imprisoned with Paul in Philippi?” identified Paul, Philippi
-        and the imprisonment. The unlocated search found no bounded passage. An
-        explicit Acts 16:25 request reopened Acts 16:23–26 and returned a
-        partial result. General discovery currently checks for Greek lexical IDs
-        together in one verse of the released New Testament index. A scene-level
-        search spanning those verses is a separate retrieval task.
-      </p>
-      <h3 id="playbook-and-archetype">
-        Earlier public release and saved traces
-      </h3>
-      <p>
-        The table and run traces below document Worker version
-        <code>0e339257-dbd9-4ac0-9b1d-21d0d7a36584</code>. The 1 December
-        assignment release serves the canonical path for every public Ask,
-        including requests carrying the experimental Gen4 switches.
+        The selected skills control the evidence available to the writer.
+        Reviewed interpretations retain their attribution. A comparison may add
+        dated, source-linked Greek usage when the applicable skills and records
+        permit it. Code checks selected spans and graph links. A separate model
+        call checks the rendered claims against their Greek evidence. A failed
+        row can be repaired and checked again.
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th scope="col">Decision</th>
-              <th scope="col">What the running code uses</th>
+              <th scope="col">Outcome</th>
+              <th scope="col">What the reader can conclude</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Answering agent</th>
+              <th scope="row">Answer</th>
               <td>
-                The Scripture Agent, <code>scripture-resolver.svc</code>. Its
-                Worker supplies the configured agent identity, tool invokers and
-                run store. It selects <strong>no agent archetype</strong> for
-                the request. The skills repo’s
-                <code>archetypes/seed-reader/SKILL.md</code>
-                belongs to the reader’s own agent and describes its Library and
-                personal marks.
-                <a
-                  href="https://scripture.faithnet.io/.well-known/agent-card.json"
-                  >Public agent card</a
-                >
-                ·
-                <a
-                  href="https://github.com/agentictrustlabs/skills/blob/48f5af897df9d1ec75a488a8d150f48dc1688f62/archetypes/seed-reader/SKILL.md"
-                  >Seed Reader archetype</a
-                >
+                The delivered rows passed the configured checks. The reader can
+                inspect the passage addresses examined.
               </td>
             </tr>
             <tr>
-              <th scope="row">Host playbook</th>
+              <th scope="row">Partial answer</th>
               <td>
-                <code>createScriptureHost</code> supplies
-                <code>playbook: () =&gt; null</code>. Its
-                <code>singleSkillPlanner</code> constructs one step named
-                <code>answer</code> and calls <code>writings.run</code>. The
-                host does no playbook lookup by question, verse, or caller role.
-                <a
-                  href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/host.ts"
-                  >Host and planner</a
-                >
+                Some rows passed. The harness withheld claims that failed their
+                checks.
               </td>
             </tr>
             <tr>
-              <th scope="row">Harness playbook</th>
+              <th scope="row">Evidence gap</th>
               <td>
-                <strong><code>scripture-ask</code>, version 1</strong>, defined
-                in the A2A application. Its manifest pins 33 intent, scope, form
-                and reader artifacts by ID, version and content commitment. All
-                33 carry <code>acts: false</code>. A matching reader card can be
-                recorded in the receipt. None of those pins authorizes that card
-                to direct the writer.
-                <a
-                  href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/harness/playbook.ts"
-                  >Playbook definition</a
-                >
-                ·
-                <a
-                  href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/harness/playbook.pin.ts"
-                  >Exact pins</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Skills that shape the default answer</th>
-              <td>
-                The canonical plan selects published
-                <strong>aspect</strong> cards in the
-                <code>scripture</code> namespace. An aspect defines the kinds of
-                evidence a question requires, permits and excludes. The seven
-                cards below sit outside the 33-entry pin and are admitted at
-                their newest published version.
-                <a
-                  href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/scripture-skills.ts"
-                  >Registry reader and admission checks</a
-                >
+                The run could not locate adequate records or verify a
+                proposition. An empty search leaves the historical question
+                open.
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-
       <p>
-        In FaithNet, the Worker reads public skill records through its
-        <code>SKILLS_MCP</code> service binding to <code>skills-mcp</code>. It
-        verifies the canonical ID, namespace, published version, owner
-        (<code>scripture-294b.org</code>), content hash and artifact fields.
-        Entries in the pin must also match the pinned commitment. A successful
-        read is cached for one minute. A refresh failure can reuse the last good
-        set for ten additional minutes, marked stale. The local checkout is an
-        authoring source. The deployed Worker reads the registry over the
-        binding.
+        For a concrete example, an explicit request about Acts 16:25 opened Acts
+        16:23–26 and returned a partial result. The unlocated Paul and Philippi
+        question produced intent chips and stopped at passage discovery.
       </p>
-      <details>
-        <summary>All seven published aspect skills and their source</summary>
-        <p>
-          Each link opens the version 1 registry record with its content and
-          commitment. The December 1 check used the application’s own admission
-          code against the public registry.
-        </p>
-        <ul>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-says&amp;version=1"
-              >skill:scripture/aspect-says</a
-            >
-            — what the passage says
-          </li>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-word&amp;version=1"
-              >skill:scripture/aspect-word</a
-            >
-            — a word or expression in context
-          </li>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-speaker&amp;version=1"
-              >skill:scripture/aspect-speaker</a
-            >
-            — speaker, hearers and speech boundaries
-          </li>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-uses-scripture&amp;version=1"
-              >skill:scripture/aspect-uses-scripture</a
-            >
-            — use of an earlier passage
-          </li>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-parallel&amp;version=1"
-              >skill:scripture/aspect-parallel</a
-            >
-            — a parallel telling or passage
-          </li>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-disputed&amp;version=1"
-              >skill:scripture/aspect-disputed</a
-            >
-            — attested alternatives and open readings
-          </li>
-          <li>
-            <a
-              href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-apply&amp;version=1"
-              >skill:scripture/aspect-apply</a
-            >
-            — what the passage can support about the reader’s situation
-          </li>
-        </ul>
-        <p>
-          All seven published bodies matched the commitments computed from
-          <code>skills/scripture/aspect-*/SKILL.md</code> at commit
-          <code>92eab817</code> on the skills worktree branch
-          <code>scripture/aspect-skills</code>. The December 1
-          <code>~/skills</code> master at <code>48f5af89</code> lacks these
-          seven aspect files. It does contain seven <code>flow-*</code> files
-          for the Greek development engine. The same registry read admitted zero
-          flow cards.
-          <a
-            href="https://github.com/agentictrustlabs/skills/tree/48f5af897df9d1ec75a488a8d150f48dc1688f62/skills/scripture"
-            >Scripture domain at the audited master</a
-          >
-        </p>
-      </details>
-
-      <h3 id="canonical-request">From the question to its evidence receipt</h3>
-      <ol>
-        <li>
-          <strong>Accept the goal.</strong> <code>POST /ask</code> accepts a
-          question, edition and reader context. It puts the question in
-          <code>intent.goal</code> and passes the request to
-          <code>/harness/ask</code>. <code>POST /api/a2a</code> accepts an A2A
-          message. Its Ask handling carries the question and context into the
-          host; a legacy <code>ask-verse</code> request supplies its verse as
-          context. An explicit <code>ask-scripture</code> is refused as retired.
-          <a
-            href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/index.ts"
-            >Ingress handlers</a
-          >
-        </li>
-        <li>
-          <strong>Start the run.</strong> The service host supports public
-          admission and configured delegated callers. It records the run on its
-          <code>RUNS</code> Durable Object. The
-          <code>writings.run</code> invoker passes the cleaned question, edition
-          and context through <code>publicAskConfig</code> and
-          <code>runWritings</code>. The public settings select
-          <code>draft-prove</code> with the
-          <code>canonical-first</code> evidence profile.
-        </li>
-        <li>
-          <strong>Interpret the question in Greek.</strong> The default branch
-          opens the release-pinned canonical archive and reads the admitted
-          aspect cards. Code extracts explicit verse references. The model
-          receives the remaining question, relevant reader context and aspect
-          descriptions. It returns the question in Greek, one to four offered
-          aspects, a decision on using the screen passage and optional lexical
-          IDs. Code validates the script and card IDs.
-        </li>
-        <li>
-          <strong>Choose passages and evidence.</strong> Explicit references
-          take precedence, followed by a screen passage if the lift selected it,
-          then bounded discovery from proposed Greek lexical IDs. Code combines
-          the chosen cards’ evidence rules and projects the permitted fields
-          from the verified passage packets. A configured concordance can add
-          parallel and disputed-reading evidence for a usage study. Missing
-          coverage or an unresolved passage produces a recorded gap.
-        </li>
-        <li>
-          <strong>Bind the claims.</strong> The model may select up to five
-          propositions. Code checks their Greek word ranges, directed clause
-          links and open-reading references against the supplied records. It
-          builds and verifies the claim structure and its commitment. With zero
-          verified propositions the run returns
-          <code>no-verified-proposition</code>.
-        </li>
-        <li>
-          <strong>Write, check and return.</strong> The writer expresses the
-          bound rows in the requested language. A separate model call reviews
-          wording against the records. Failed rows get one revision and another
-          review; any still unsupported are withheld. The host returns the
-          answer and its run reference. The <code>canonicalAsk</code> receipt
-          exposes the archive revision and catalog digest, selected
-          <code>skills</code> with versions and commitments, requested and
-          provided passages, missing requirements, claim commitment and wording
-          verdicts.
-          <a
-            href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/harness/canonical-passage-plan.ts"
-            >Canonical plan and receipt</a
-          >
-        </li>
-      </ol>
-      <p class="note">
-        <strong>A recorded example.</strong> In the November 22 evaluation of
-        “the Lord is near” in Philippians 4:5, the lift chose
-        <code>says</code> and <code>word</code>. The concordance study added
-        <code>disputed</code> and <code>parallel</code>. The receipt records
-        <code>Phil.4.5</code> as the explicit passage and
-        <code>edition-decision</code> as a missing evidence requirement. The
-        wording was delivered with that gap visible. A reader can inspect
-        <code>lift.readerAspects</code>, <code>lift.aspects</code> and
-        <code>evidence.missingRequirements</code> to recover these decisions.
+      <p>
+        <a href="/">Open Seed Reader</a> ·
         <a
-          href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/evaluations/philippians-canonical-ask.json"
-          >Evaluation questions</a
+          href="https://github.com/rpedersen3/verifiable-content-demo/blob/master/apps/demo-bible-a2a/src/harness/canonical-passage-plan.ts"
+          >Canonical passage plan</a
         >
-      </p>
-
-      <h3 id="deployed-gen4">The deployed Gen4 exception</h3>
-      <p>
-        On the audited Worker, enabling
-        <code>context.scriptureABoxTrace</code> or
-        <code>context.earlyWritingsToWriter</code> bypasses the canonical plan’s
-        early return inside <code>runDraftProve</code>. Both default to false.
-        The first enables investigation of Scripture records and their
-        relationships. The second gathers dated early writings and applies the
-        chronology cutoff (400 CE by default). The host still records one
-        <code>writings.run</code> step.
+        ·
         <a
-          href="https://github.com/rpedersen3/verifiable-content-demo/blob/0f4ea062a1e73111c83059d98dc13d36ae061a33/apps/demo-bible-a2a/src/harness/draft-prove.ts"
-          >Gen4 implementation</a
+          href="https://github.com/agentictrustlabs/skills/blob/master/ontology/scripture.data.ttl"
+          >Scripture domain records</a
         >
-      </p>
-      <p>
-        A saved Gen4 run about Mary Magdalene recorded
-        <code>intent-biblical-profile</code> v2,
-        <code>scope-bible-subject</code> v1 and <code>form-profile</code> v1 in
-        <code>intentStage.artifacts</code>. The receipt marks scope and form as
-        record-only. Its chronology step read 61 units and kept 6. That count
-        measures evidence admission; the Scripture investigation and conclusion
-        bindings are in <code>executionTrace</code>.
-      </p>
-      <p>
-        The merged A2A <code>master</code> at <code>b848c21</code> closes this
-        public exception. Its production-invocation regression test exercises
-        all four flag combinations. The Greek flow engine traced below,
-        OntologyRAG selector and MeMo experiments have development entry points.
-        The production default described above uses the canonical passage plan.
-        <a
-          href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/test/harness-integrity.test.ts"
-          >Public routing checks on master</a
-        >
-      </p>
-
-      <h2 id="graph-of-flows">
-        The Greek development engine and its flow graph
-      </h2>
-      <figure class="diagram">
-        <svg viewBox="0 0 1000 730" role="img" aria-labelledby="flow-t flow-d">
-          <title id="flow-t">One ask as a graph of flows</title>
-          <desc id="flow-d">
-            A question enters one ask; a judging step chooses a flow; every flow
-            runs the Greek-native engine: the lift, recall by Greek lemmas,
-            records resolved to canonical persons, a hole ledger that re-plans,
-            a claim graph, the memory shadow, the writer and the blind
-            read-back; divergences and objections feed a learning loop back into
-            the ontology.
-          </desc>
-          <defs>
-            <marker
-              id="ah"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="arrow" d="M0,0 L10,5 L0,10 z" />
-            </marker>
-          </defs>
-          <rect
-            class="box plain"
-            x="380"
-            y="16"
-            width="240"
-            height="46"
-            rx="10"
-          />
-          <text class="title" x="500" y="38" text-anchor="middle">
-            Reader's question
-          </text>
-          <text class="sub" x="500" y="54" text-anchor="middle">
-            any client · A2A · no route by page
-          </text>
-          <path class="edge" d="M500,62 L500,86" marker-end="url(#ah)" />
-          <rect
-            class="box seed"
-            x="330"
-            y="88"
-            width="340"
-            height="46"
-            rx="10"
-          />
-          <text class="title" x="500" y="110" text-anchor="middle">
-            One ask: ask-writings
-          </text>
-          <text class="sub" x="500" y="126" text-anchor="middle">
-            every question · the playbook pinned by digest
-          </text>
-          <path class="edge" d="M500,134 L500,160" marker-end="url(#ah)" />
-          <rect
-            class="box plain"
-            x="230"
-            y="162"
-            width="540"
-            height="64"
-            rx="10"
-          />
-          <text class="title" x="500" y="184" text-anchor="middle">
-            Judge the ask → choose a flow skill
-          </text>
-          <text class="sub" x="500" y="201" text-anchor="middle">
-            Greek lift (built) · the passage's records: voice, force, witnesses
-            (planned)
-          </text>
-          <text class="sub" x="500" y="217" text-anchor="middle">
-            intent cards (not yet acting) · one clarifying question when it
-            changes the tools
-          </text>
-          <path class="edge" d="M300,226 L95,262" marker-end="url(#ah)" />
-          <path class="edge hot" d="M400,226 L215,262" marker-end="url(#ah)" />
-          <path class="edge" d="M460,226 L335,262" marker-end="url(#ah)" />
-          <path class="edge" d="M500,226 L455,262" marker-end="url(#ah)" />
-          <path class="edge" d="M540,226 L575,262" marker-end="url(#ah)" />
-          <path class="edge" d="M600,226 L695,262" marker-end="url(#ah)" />
-          <path class="edge" d="M660,226 L815,262" marker-end="url(#ah)" />
-          <path class="edge" d="M720,226 L935,262" marker-end="url(#ah)" />
-          <rect
-            class="box found"
-            x="40"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="95" y="286" text-anchor="middle">Verse</text>
-          <text class="lbl" x="95" y="303" text-anchor="middle">live</text>
-          <rect
-            class="box found"
-            x="160"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="215" y="286" text-anchor="middle">
-            Witnesses
-          </text>
-          <text class="lbl" x="215" y="303" text-anchor="middle">built</text>
-          <rect
-            class="box plain"
-            x="280"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="335" y="286" text-anchor="middle">Voice</text>
-          <text class="lbl" x="335" y="303" text-anchor="middle">planned</text>
-          <rect
-            class="box plain"
-            x="400"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="455" y="286" text-anchor="middle">
-            Passage
-          </text>
-          <text class="lbl" x="455" y="303" text-anchor="middle">planned</text>
-          <rect
-            class="box plain"
-            x="520"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="575" y="286" text-anchor="middle">Book</text>
-          <text class="lbl" x="575" y="303" text-anchor="middle">planned</text>
-          <rect
-            class="box plain"
-            x="640"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="695" y="286" text-anchor="middle">Word</text>
-          <text class="lbl" x="695" y="303" text-anchor="middle">planned</text>
-          <rect
-            class="box plain"
-            x="760"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="815" y="286" text-anchor="middle">
-            Edition
-          </text>
-          <text class="lbl" x="815" y="303" text-anchor="middle">planned</text>
-          <rect
-            class="box plain"
-            x="880"
-            y="264"
-            width="110"
-            height="50"
-            rx="9"
-          />
-          <text class="title" x="935" y="286" text-anchor="middle">
-            Tradition
-          </text>
-          <text class="lbl" x="935" y="303" text-anchor="middle">planned</text>
-          <path class="edge hot" d="M215,314 L215,370" marker-end="url(#ah)" />
-          <rect class="zone" x="40" y="340" width="920" height="270" rx="14" />
-          <text class="lbl" x="58" y="598">
-            The Greek-native engine, shared by every flow
-          </text>
-          <rect
-            class="box agent"
-            x="60"
-            y="372"
-            width="200"
-            height="60"
-            rx="9"
-          />
-          <text class="title" x="160" y="396" text-anchor="middle">Lift</text>
-          <text class="lbl" x="160" y="413" text-anchor="middle">
-            question → Greek pattern
-          </text>
-          <text class="lbl" x="160" y="426" text-anchor="middle">
-            model picks offered lemma ids
-          </text>
-          <rect
-            class="box found"
-            x="285"
-            y="372"
-            width="200"
-            height="60"
-            rx="9"
-          />
-          <text class="title" x="385" y="396" text-anchor="middle">
-            Recall by the Greek
-          </text>
-          <text class="lbl" x="385" y="413" text-anchor="middle">
-            whole-NT lemma index
-          </text>
-          <text class="lbl" x="385" y="426" text-anchor="middle">
-            grouped by the records' force
-          </text>
-          <rect
-            class="box found"
-            x="510"
-            y="372"
-            width="200"
-            height="60"
-            rx="9"
-          />
-          <text class="title" x="610" y="396" text-anchor="middle">
-            Records → persons
-          </text>
-          <text class="lbl" x="610" y="413" text-anchor="middle">
-            roles: marked · inferred · open
-          </text>
-          <text class="lbl" x="610" y="426" text-anchor="middle">
-            → canonical persons
-          </text>
-          <rect
-            class="box found"
-            x="735"
-            y="372"
-            width="205"
-            height="60"
-            rx="9"
-          />
-          <text class="title" x="837" y="396" text-anchor="middle">
-            Hole ledger
-          </text>
-          <text class="lbl" x="837" y="413" text-anchor="middle">
-            bound · open · conflicting
-          </text>
-          <text class="lbl" x="837" y="426" text-anchor="middle">
-            re-plans by the records
-          </text>
-          <path class="edge" d="M260,402 L283,402" marker-end="url(#ah)" />
-          <path class="edge" d="M485,402 L508,402" marker-end="url(#ah)" />
-          <path class="edge" d="M710,402 L733,402" marker-end="url(#ah)" />
-          <path
-            class="edge"
-            d="M837,372 C837,350 385,350 385,370"
-            marker-end="url(#ah)"
-          />
-          <path class="edge" d="M837,432 L837,452" marker-end="url(#ah)" />
-          <rect
-            class="box found"
-            x="700"
-            y="454"
-            width="240"
-            height="54"
-            rx="9"
-          />
-          <text class="title" x="820" y="477" text-anchor="middle">
-            Claim graph
-          </text>
-          <text class="lbl" x="820" y="494" text-anchor="middle">
-            written by code from the ledger
-          </text>
-          <rect
-            class="box agent"
-            x="430"
-            y="454"
-            width="240"
-            height="54"
-            rx="9"
-          />
-          <text class="title" x="550" y="477" text-anchor="middle">
-            Memory shadow
-          </text>
-          <text class="lbl" x="550" y="494" text-anchor="middle">
-            model answers from memory first
-          </text>
-          <path class="edge" d="M670,481 L698,481" marker-end="url(#ah)" />
-          <rect
-            class="box agent"
-            x="60"
-            y="454"
-            width="240"
-            height="54"
-            rx="9"
-          />
-          <text class="title" x="180" y="477" text-anchor="middle">Writer</text>
-          <text class="lbl" x="180" y="494" text-anchor="middle">
-            model writes from claims only
-          </text>
-          <path
-            class="edge"
-            d="M820,508 L820,526 L260,526 L260,510"
-            marker-end="url(#ah)"
-          />
-          <path class="edge" d="M130,508 L130,540" marker-end="url(#ah)" />
-          <rect
-            class="box agent"
-            x="60"
-            y="542"
-            width="420"
-            height="40"
-            rx="9"
-          />
-          <text class="title" x="270" y="567" text-anchor="middle">
-            Blind read-back · release SHACL rules decide
-          </text>
-          <rect
-            class="box seed"
-            x="520"
-            y="542"
-            width="420"
-            height="40"
-            rx="9"
-          />
-          <text class="title" x="730" y="567" text-anchor="middle">
-            Answer + receipts (claims bound to records)
-          </text>
-          <path class="edge hot" d="M480,562 L518,562" marker-end="url(#ah)" />
-          <rect
-            class="box domain"
-            x="250"
-            y="640"
-            width="500"
-            height="64"
-            rx="10"
-          />
-          <text class="title" x="500" y="662" text-anchor="middle">
-            Learning in the symbolic layer
-          </text>
-          <text class="sub" x="500" y="679" text-anchor="middle">
-            bleed atlas (memory vs record) · writer objections · unresolved
-            references
-          </text>
-          <text class="sub" x="500" y="695" text-anchor="middle">
-            → ontology, rule and tool proposals, adopted only by a release whose
-            tests pass
-          </text>
-          <path class="edge" d="M730,582 L620,638" marker-end="url(#ah)" />
-          <path
-            class="edge"
-            d="M750,672 C985,668 985,440 942,420"
-            marker-end="url(#ah)"
-          />
-        </svg>
-        <figcaption>
-          Blue boxes are code over the verified records; green boxes are model
-          turns, each given only what code offers; the dashed area is the engine
-          every flow shares. The curved arrow from the hole ledger back to
-          recall is re-planning: when a pattern matches nothing, the records
-          correct it. The arrow from learning back into the engine is the
-          learning loop: adopted proposals change the ontology, rules and tools
-          the engine reads. The highlighted path is the one built end to end
-          (the witnesses flow), traced below. "Planned" flows are designed, not
-          yet built.
-        </figcaption>
-      </figure>
-
-      <h2 id="judge">Judging the ask</h2>
-      <p>
-        The first step decides which flow fits. It reads three things, in this
-        order: <strong>code facts</strong> about the passage (the named or
-        on-screen verses; what the ontology records there — narrative mode, who
-        speaks to whom, whether a verb is narrated, commanded or conditional,
-        whether other writers tell the same event);
-        <strong>the Greek lift</strong> (the question as Greek lemmas and roles,
-        built); and <strong>the intent cards</strong> of the playbook (built,
-        recorded, not yet acting). A question may have several parts — what the
-        passage says, how an edition renders it, how a tradition has read it —
-        and each part gets its own flow. When one consequential ambiguity
-        remains, the ask asks one clarifying question; it never falls into a
-        blind "insufficient evidence" answer. The judging step is designed and
-        not yet built: today the lift and the records' own force already choose
-        between the witnesses flow and the teaching (see the traced run).
-      </p>
-
-      <h2 id="flows">The flows</h2>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>Flow</th>
-            <th>Chosen when</th>
-            <th>What it must preserve</th>
-            <th>Status</th>
-          </tr>
-          <tr>
-            <td>Witnesses</td>
-            <td>
-              one event told by several writers; "how do the accounts differ"
-            </td>
-            <td>
-              each writer's own claims, agreement / difference / silence per
-              detail, no harmonization stated as text
-            </td>
-            <td>built (Greek engine, local)</td>
-          </tr>
-          <tr>
-            <td>Verse</td>
-            <td>one verse or a short range</td>
-            <td>voice, force, polarity, open readings, edition variants</td>
-            <td>canonical plan, live</td>
-          </tr>
-          <tr>
-            <td>Voice</td>
-            <td>who said this, to whom; did it happen or was it commanded</td>
-            <td>
-              speech nesting, hypothetical speakers, a command is not an event
-            </td>
-            <td>planned</td>
-          </tr>
-          <tr>
-            <td>Passage</td>
-            <td>a scene, pericope or chapter</td>
-            <td>
-              participants across verses, clause links across verse boundaries
-            </td>
-            <td>planned</td>
-          </tr>
-          <tr>
-            <td>Book</td>
-            <td>a book's argument or structure</td>
-            <td>reconciled participants, argument links, coverage gaps</td>
-            <td>planned</td>
-          </tr>
-          <tr>
-            <td>Word</td>
-            <td>a Greek word or construction across uses</td>
-            <td>occurrence-level evidence; usage is not a sense judgment</td>
-            <td>planned</td>
-          </tr>
-          <tr>
-            <td>Edition</td>
-            <td>how an edition renders it; a variant</td>
-            <td>
-              the base reading, the variant findings, which edition an answer
-              rests on
-            </td>
-            <td>planned</td>
-          </tr>
-          <tr>
-            <td>Tradition</td>
-            <td>doctrine, a tradition's reading, application</td>
-            <td>
-              attributed teaching sources, kept apart from what the Greek
-              establishes; 1st–4th-century writings first
-            </td>
-            <td>planned</td>
-          </tr>
-        </table>
-      </div>
-      <p>
-        Each flow is a skill in the playbook: it declares its steps, the tools
-        it may call, the evidence it must have and the decision rules that judge
-        it, and it acts only when pinned.
-      </p>
-
-      <h2 id="engine">The Greek-native engine</h2>
-      <p>
-        Every flow runs on the same engine. Its steps, and what holds each one:
-      </p>
-      <ol class="steps">
-        <li>
-          <strong>Lift.</strong> The question becomes a Greek pattern: a verb by
-          lemma, roles constrained by lemma, holes on what the question asks.
-          Code offers the lemmas (from the ontology's lexicon); the model only
-          chooses among them and the release's closed role and force lists.
-        </li>
-        <li>
-          <strong>Recall by the Greek.</strong> One query to a
-          whole-New-Testament lemma index finds every verse with the verb and
-          the object; each verified packet is read. Recall does not depend on
-          English search or on how many verbs the model picked.
-        </li>
-        <li>
-          <strong>Records to persons.</strong> Each predication's roles (who
-          does what, with what force, marked, inferred or open) are joined
-          through their Greek words to the chapter reviews' mentions and name
-          bindings, which resolve names and pronouns to canonical persons across
-          books.
-        </li>
-        <li>
-          <strong>Hole ledger.</strong> Every hole, per witness: bound (marked
-          or inferred), open in the Greek, not realized, conflicting between
-          witnesses, or absent from the searched scope. When a pattern matches
-          nothing, the records correct it (a wrong role guess, an over-tight
-          constraint), never by dropping the question's object.
-        </li>
-        <li>
-          <strong>Claim graph.</strong> Code writes the claims — each witness's
-          telling, the stated difference, the details a witness adds, the action
-          that governs — each with the reading the record requires and the
-          reading memory or a harmonization would substitute.
-        </li>
-        <li>
-          <strong>Memory shadow.</strong> Before seeing evidence, the model
-          answers from memory; every disagreement with the records is logged and
-          becomes a reading the English is checked against.
-        </li>
-        <li>
-          <strong>Writer.</strong> The model writes English from the claims
-          only. It never reconciles accounts and never voices doubts; an
-          objection goes to a separate channel that audits the engine. Nothing
-          asks it to differ from, or match, any English translation.
-        </li>
-        <li>
-          <strong>Read-back.</strong> A blind reader answers yes/no questions
-          about the exact final English; the release's SHACL rules (the same
-          ones the translation agent uses) decide each claim; a failing sentence
-          is repaired at most twice, then withheld.
-        </li>
-        <li>
-          <strong>Learning.</strong> Divergences, objections and unresolved
-          references become proposals for the ontology, the rules and the tools,
-          adopted only by a release whose tests pass.
-        </li>
-      </ol>
-      <h2 id="greek-engine">One question, traced end to end</h2>
-      <p class="kicker">
-        Recorded run, 2026-11-29 · skills archive revision
-        <code>d30ac58748</code> · four Haiku 5.5 turns on the subscription CLI ·
-        4 model calls, 92 queries, 24 s
-      </p>
-      <p class="lede">
-        This section follows one real run of the new engine, step by step, from
-        the reader's English question to the delivered answer. The question is
-        lifted into a Greek pattern; every telling in the verified New Testament
-        is found by code; the people are resolved to canonical persons through
-        the ontology's name and pronoun bindings; the answer is composed as
-        claims in the Greek records before any English; the English is then
-        checked sentence by sentence against those claims. Each model turn below
-        shows exactly what the model was given and what it returned. Everything
-        between the turns is code over the records. The engine design is
-        <code>docs/design/greek-native-ask-engine-2026-11-28.md</code> in the
-        Ask repository; the trace file is
-        <code>evaluations/greek-engine/traces/who-carried-the-cross.json</code>.
-      </p>
-      <p class="note">
-        The question: <strong>Who carried Jesus' cross?</strong> No verse is
-        named.
-      </p>
-
-      <h3>Step 1 · Turn 1, the lift: the question becomes a Greek pattern</h3>
-      <p>
-        Code first <em>offers</em> lemmas: every New Testament lemma whose
-        lexicon glosses match a word of the question (the lexicon is projected
-        from the ontology; the glosses are only used to offer, never as
-        evidence). The model may choose only among these ids and the release's
-        closed lists of semantic roles and speech-act forces; the reply schema's
-        enums are exactly those offers. The model never writes Greek.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>Offered lemma</th>
-            <th>Greek</th>
-            <th>Lexicon glosses (first three)</th>
-            <th>NT verses</th>
-            <th>Question word</th>
-          </tr>
-          <tr>
-            <td>G4160</td>
-            <td>ποιέω</td>
-            <td>to do; to perform; to practice</td>
-            <td>513</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G142</td>
-            <td>αἴρω</td>
-            <td>to carry (away); to carry off; to remove</td>
-            <td>97</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G71</td>
-            <td>ἄγω</td>
-            <td>to lead; to bring; to carry</td>
-            <td>68</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G5342</td>
-            <td>φέρω</td>
-            <td>to carry; to bear; to take along</td>
-            <td>60</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G2902</td>
-            <td>κρατέω</td>
-            <td>to hold on to; to retain in the hand; to seize</td>
-            <td>46</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G4374</td>
-            <td>προσφέρω</td>
-            <td>to carry to; to bring (to); to lead before</td>
-            <td>45</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G4238</td>
-            <td>πράσσω</td>
-            <td>to do; to carry out; to perform</td>
-            <td>37</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G941</td>
-            <td>βαστάζω</td>
-            <td>to carry; to bear; to remove</td>
-            <td>27</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G2836</td>
-            <td>κοιλία</td>
-            <td>belly; internal organs; womb</td>
-            <td>22</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G4762</td>
-            <td>στρέφω</td>
-            <td>to turn; to change; to turn into</td>
-            <td>21</td>
-            <td>carried</td>
-          </tr>
-          <tr>
-            <td>G2424</td>
-            <td>Ἰησοῦς</td>
-            <td>Jesus; Joshua</td>
-            <td>877</td>
-            <td>jesus</td>
-          </tr>
-          <tr>
-            <td>G919</td>
-            <td>Βαριησοῦς</td>
-            <td>Bar-Jesus</td>
-            <td>1</td>
-            <td>jesus</td>
-          </tr>
-          <tr>
-            <td>G1330</td>
-            <td>διέρχομαι</td>
-            <td>to move on to; to go on to; to travel around through</td>
-            <td>41</td>
-            <td>cross</td>
-          </tr>
-          <tr>
-            <td>G4716</td>
-            <td>σταυρός</td>
-            <td>cross</td>
-            <td>27</td>
-            <td>cross</td>
-          </tr>
-          <tr>
-            <td>G3586</td>
-            <td>ξύλον</td>
-            <td>wood; firewood; tree</td>
-            <td>18</td>
-            <td>cross</td>
-          </tr>
-          <tr>
-            <td>G1276</td>
-            <td>διαπεράω</td>
-            <td>to cross over; to go over</td>
-            <td>6</td>
-            <td>cross</td>
-          </tr>
-          <tr>
-            <td>G1224</td>
-            <td>διαβαίνω</td>
-            <td>to cross over; to go over</td>
-            <td>3</td>
-            <td>cross</td>
-          </tr>
-          <tr>
-            <td>G1337</td>
-            <td>διθάλασσος</td>
-            <td>cross-currents; sandbar; reef</td>
-            <td>1</td>
-            <td>cross</td>
-          </tr>
-        </table>
-      </div>
-      <p>
-        The model (claude-cli:claude-haiku-5-5, 7.4 s) returned this pattern.
-        Code then validated every id against the offers and, because the pattern
-        names its object, widened the verb to every lemma offered for the same
-        question word, so recall does not depend on how many verbs the model
-        picked:
-      </p>
-      <pre><code>{
- "predicate": [
-  "G142",
-  "G941",
-  "G5342"
- ],
- "slots": [
-  {
-   "role": "agent",
-   "hole": "carrier"
-  },
-  {
-   "role": "patient",
-   "lemmas": [
-    "G4716",
-    "G3586"
-   ]
-  }
- ],
- "questionFrameTerms": [],
- "force": [
-  "narrate"
- ]
-}</code></pre>
-      <p>
-        The pattern the engine ran: verb ∈ {αἴρω, βαστάζω, φέρω, ποιέω, ἄγω,
-        κρατέω, προσφέρω, πράσσω, κοιλία, στρέφω}; agent → hole “carrier”;
-        patient = σταυρός/ξύλον; force narrate. The records corrected the lift:
-        roles-corrected-by-records.
-      </p>
-
-      <h3>Step 2 · Recall by the Greek over all 7,941 verified verses</h3>
-      <p>
-        One query to the whole-NT lemma index asks for every verse that contains
-        the verb and the object. Then each candidate's verified packet is read
-        (and the earlier verses its roles point into: an agent can be named in
-        the verse before). 90 packet reads in all.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>Candidate verse</th>
-            <th>What the records say</th>
-          </tr>
-          <tr>
-            <td>Acts 10:39</td>
-            <td>
-              the verb is there (ἐποίησεν), but no role of it is σταυρός/ξύλον
-            </td>
-          </tr>
-          <tr>
-            <td>Colossians 2:14</td>
-            <td>matched but outside the asked force (assert)</td>
-          </tr>
-          <tr>
-            <td>John 19:17</td>
-            <td>kept: βαστάζων with σταυρός/ξύλον, force narrate</td>
-          </tr>
-          <tr>
-            <td>John 19:31</td>
-            <td>
-              the verb is there (ἀρθῶσιν), but no role of it is σταυρός/ξύλον
-            </td>
-          </tr>
-          <tr>
-            <td>Luke 14:27</td>
-            <td>matched but outside the asked force (assert)</td>
-          </tr>
-          <tr>
-            <td>Luke 23:26</td>
-            <td>kept: φέρειν with σταυρός/ξύλον, force narrate</td>
-          </tr>
-          <tr>
-            <td>Luke 23:31</td>
-            <td>matched but outside the asked force (assert)</td>
-          </tr>
-          <tr>
-            <td>Luke 9:23</td>
-            <td>matched but outside the asked force (command)</td>
-          </tr>
-          <tr>
-            <td>Mark 15:21</td>
-            <td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td>
-          </tr>
-          <tr>
-            <td>Mark 8:34</td>
-            <td>matched but outside the asked force (command)</td>
-          </tr>
-          <tr>
-            <td>Matthew 16:24</td>
-            <td>matched but outside the asked force (command)</td>
-          </tr>
-          <tr>
-            <td>Matthew 26:55</td>
-            <td>
-              the verb is there (ἐκρατήσατέ), but no role of it is σταυρός/ξύλον
-            </td>
-          </tr>
-          <tr>
-            <td>Matthew 27:32</td>
-            <td>kept: ἄρῃ with σταυρός/ξύλον, force narrate</td>
-          </tr>
-          <tr>
-            <td>Revelation 22:2</td>
-            <td>kept: ποιοῦν with σταυρός/ξύλον, force narrate</td>
-          </tr>
-        </table>
-      </div>
-      <p>
-        The records' own speech-act force separates the event from the teaching
-        that uses the same words: <strong>narrate</strong> (event): John 19:17,
-        Luke 23:26, Mark 15:21, Matthew 27:32, Revelation 22:2. Flow chosen from
-        the records: <strong>witnesses</strong> (one event, several witnesses).
-      </p>
-
-      <h3>
-        Step 3 · Who fills the hole, per witness, resolved to canonical persons
-      </h3>
-      <p>
-        Each role's Greek tokens are joined to the chapter reviews' participant
-        mentions and name bindings, which bind names and pronouns to canonical
-        knowledge-base persons. Witnesses are then compared by canonical person.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>Witness</th>
-            <th>Hole</th>
-            <th>State</th>
-            <th>Greek tokens of the role</th>
-            <th>Resolved to</th>
-            <th>Basis</th>
-          </tr>
-          <tr>
-            <td>John</td>
-            <td>carrier</td>
-            <td>conflicting</td>
-            <td>Ἰησοῦν βαστάζων ἐξῆλθεν</td>
-            <td>kb:person-Jesus_Isa.7.14-Rev</td>
-            <td>canonical (mention)</td>
-          </tr>
-          <tr>
-            <td>Luke</td>
-            <td>carrier</td>
-            <td>conflicting</td>
-            <td>αὐτῷ Σίμωνά</td>
-            <td>kb:person-Simon_Mat.27.32-Luk</td>
-            <td>canonical (binding+mention)</td>
-          </tr>
-          <tr>
-            <td>Mark</td>
-            <td>carrier</td>
-            <td>conflicting</td>
-            <td>ἄρῃ ἀγγαρεύουσιν Σίμωνα</td>
-            <td>kb:person-Simon_Mat.27.32-Luk</td>
-            <td>canonical (binding+mention)</td>
-          </tr>
-          <tr>
-            <td>Matt</td>
-            <td>carrier</td>
-            <td>conflicting</td>
-            <td>ἄρῃ τοῦτον</td>
-            <td>kb:person-Simon_Mat.27.32-Luk</td>
-            <td>agreement (Matt.27.32#8)</td>
-          </tr>
-          <tr>
-            <td>Rev</td>
-            <td>carrier</td>
-            <td>bound-marked</td>
-            <td>ξύλον</td>
-            <td></td>
-            <td>unnamed</td>
-          </tr>
-        </table>
-      </div>
-      <p>
-        Comparison for “carrier”: <strong>differ</strong> — John:
-        kb:person-Jesus_Isa.7.14-Rev; Luke: kb:person-Simon_Mat.27.32-Luk; Mark:
-        kb:person-Simon_Mat.27.32-Luk; Matt: kb:person-Simon_Mat.27.32-Luk; Rev:
-        —
-      </p>
-
-      <h3>Step 4 · The answer composed as claims in the records</h3>
-      <p>
-        Code writes each claim and its two readings: the
-        <em>required</em> reading (what the record says) and the
-        <em>remembered</em> reading (what the other witnesses or memory would
-        substitute). No model is involved.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>Claim</th>
-            <th>Kind</th>
-            <th>Verses</th>
-            <th>Required reading</th>
-            <th>Remembered reading</th>
-          </tr>
-          <tr>
-            <td>c1</td>
-            <td>telling</td>
-            <td>John 19:17</td>
-            <td>In John's account, Jesus carried the cross.</td>
-            <td>In John's account, Simon carried the cross.</td>
-          </tr>
-          <tr>
-            <td>c2</td>
-            <td>telling</td>
-            <td>Luke 23:26</td>
-            <td>In Luke's account, Simon carried the cross.</td>
-            <td>In Luke's account, Jesus carried the cross.</td>
-          </tr>
-          <tr>
-            <td>c3</td>
-            <td>telling</td>
-            <td>Mark 15:21</td>
-            <td>In Mark's account, Simon carried the cross.</td>
-            <td>In Mark's account, Jesus carried the cross.</td>
-          </tr>
-          <tr>
-            <td>c4</td>
-            <td>telling</td>
-            <td>Matthew 27:32</td>
-            <td>In Matthew's account, Simon carried the cross.</td>
-            <td>In Matthew's account, Jesus carried the cross.</td>
-          </tr>
-          <tr>
-            <td>c5</td>
-            <td>difference</td>
-            <td>John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32</td>
-            <td>
-              The accounts differ about who carried the cross (John: Jesus;
-              Luke: Simon; Mark: Simon; Matthew: Simon).
-            </td>
-            <td>
-              Jesus and Simon both carried the cross in one combined sequence of
-              events.
-            </td>
-          </tr>
-          <tr>
-            <td>c6</td>
-            <td>detail</td>
-            <td>John 19:17</td>
-            <td>
-              John's account adds the beneficiary of the act: for himself.
-            </td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>c7</td>
-            <td>detail</td>
-            <td>Luke 23:26</td>
-            <td>
-              Luke's account adds the location of the act: from behind Jesus.
-            </td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>c8</td>
-            <td>governing</td>
-            <td>Luke 23:26</td>
-            <td>
-              In Luke's account, the carrying is the purpose of another action,
-              a verb meaning "to put on".
-            </td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>c9</td>
-            <td>governing</td>
-            <td>Mark 15:21</td>
-            <td>
-              In Mark's account, the carrying is the purpose of another action,
-              a verb meaning "to compel someone to carry a load".
-            </td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>c10</td>
-            <td>governing</td>
-            <td>Matthew 27:32</td>
-            <td>
-              In Matthew's account, the carrying is the purpose of another
-              action, a verb meaning "to compel someone to carry a load".
-            </td>
-            <td>—</td>
-          </tr>
-        </table>
-      </div>
-
-      <h3>Step 5 · Turn 2, the memory shadow</h3>
-      <p>
-        Before seeing any evidence, the model answers from memory (3.4 s). Its
-        people are resolved to lemmas and compared with the records; every
-        disagreement is a typed divergence logged to the bleed atlas and becomes
-        the remembered reading the English is checked against. Its text never
-        reaches the answer.
-      </p>
-      <blockquote>
-        Simon of Cyrene carried Jesus' cross, according to the Synoptic Gospels
-        (Mark 15:21, Matthew 27:32, Luke 23:26), where soldiers compel him to
-        carry it behind Jesus. John's Gospel (19:17) says Jesus carried his own
-        cross. Revelation does not address the question.
-      </blockquote>
-      <p>
-        Per account: Mark → Simon of Cyrene; Matthew → Simon of Cyrene; Luke →
-        Simon of Cyrene; John → Jesus. Divergences from the records:
-        <strong>none</strong>
-        (on this well-known question memory agrees with the records; harder
-        questions are where it diverges).
-      </p>
-
-      <h3>Step 6 · Turn 3, the writer</h3>
-      <p>
-        The writer (7.7 s) receives the claims only: each one's required
-        reading, its verses and one key Greek word. It may state several claims
-        in one sentence, tagged with their ids; it must not reconcile accounts,
-        add anything, or voice doubts (an objection goes to a separate field
-        that is logged as a possible engine error). Nothing asks it to differ
-        from, or to match, any English translation.
-      </p>
-      <pre><code>Reader's question: Who carried Jesus' cross?
-
-Claims:
-[c1] In John's account, Jesus carried the cross. (John 19:17) Key Greek word: βαστάζων
-[c2] In Luke's account, Simon carried the cross. (Luke 23:26) Key Greek word: φέρειν
-[c3] In Mark's account, Simon carried the cross. (Mark 15:21) Key Greek word: ἄρῃ
-[c4] In Matthew's account, Simon carried the cross. (Matthew 27:32) Key Greek word: ἄρῃ
-[c5] The accounts differ about who carried the cross (John: Jesus; Luke: Simon; Mark: Simon; Matthew: Simon). (John 19:17, Luke 23:26, Mark 15:21, Matthew 27:32)
-[c6] John's account adds the beneficiary of the act: for himself. (John 19:17) Key Greek word: ἑαυτῷ
-[c7] Luke's account adds the location of the act: from behind Jesus. (Luke 23:26) Key Greek word: ὄπισθεν
-[c8] In Luke's account, the carrying is the purpose of another action, a verb meaning "to put on". (Luke 23:26) Key Greek word: ἐπέθηκαν
-[c9] In Mark's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load". (Mark 15:21) Key Greek word: ἀγγαρεύουσιν
-[c10] In Matthew's account, the carrying is the purpose of another action, a verb meaning "to compel someone to carry a load". (Matthew 27:32) Key Greek word: ἠγγάρευσαν</code></pre>
-      <p>Its reply, sentence by sentence:</p>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>States claims</th>
-            <th>Sentence</th>
-          </tr>
-          <tr>
-            <td>c1, c2, c3, c4, c5</td>
-            <td>
-              [c1,c2,c3,c4,c5] The accounts differ on who carried the cross:
-              John says Jesus carried it, while Luke, Mark and Matthew each say
-              Simon carried it.
-            </td>
-          </tr>
-          <tr>
-            <td>c1, c6</td>
-            <td>
-              [c1,c6] John 19:17 says Jesus carried the cross (βαστάζων), and
-              adds that he carried it for himself (ἑαυτῷ).
-            </td>
-          </tr>
-          <tr>
-            <td>c2, c7</td>
-            <td>
-              [c2,c7] Luke 23:26 says Simon carried the cross (φέρειν), and adds
-              that he carried it from behind Jesus (ὄπισθεν).
-            </td>
-          </tr>
-          <tr>
-            <td>c8</td>
-            <td>
-              [c8] Luke 23:26 also says the cross was put on Simon (ἐπέθηκαν), a
-              verb meaning "to put on", with the carrying as the purpose of that
-              action.
-            </td>
-          </tr>
-          <tr>
-            <td>c3, c9</td>
-            <td>
-              [c3,c9] Mark 15:21 says Simon carried the cross (ἄρῃ), and that
-              the carrying is the purpose of the act of compelling him
-              (ἀγγαρεύουσιν), a verb meaning "to compel someone to carry a
-              load".
-            </td>
-          </tr>
-          <tr>
-            <td>c4, c10</td>
-            <td>
-              [c4,c10] Matthew 27:32 says Simon carried the cross (ἄρῃ), and
-              that the carrying is the purpose of the act of compelling him
-              (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".
-            </td>
-          </tr>
-        </table>
-      </div>
-      <p>Objections: none.</p>
-
-      <h3>Step 7 · Turn 4, the blind read-back and the decision rules</h3>
-      <p>
-        A reader (5.0 s) sees only the final English and answers yes/no
-        questions, shuffled so it cannot tell which reading is required. The
-        decision is the release's SHACL rules, the same ones translation uses
-        (<code>verdict_not_bound</code>, <code>readback_missing</code>,
-        <code>remembered_reading_expressed</code> with precedence,
-        <code>required_reading_not_expressed</code>): code states the facts, the
-        first failing rule names the outcome. A second, different reader is
-        asked only when the first fails a claim.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>#</th>
-            <th>Claim</th>
-            <th>Asks</th>
-            <th>Question</th>
-            <th>Reader</th>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>c6</td>
-            <td>required</td>
-            <td>
-              Does the text say that John's account adds that it was done for
-              himself?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>c2</td>
-            <td>remembered</td>
-            <td>
-              Does the text say that, in Luke's account, Jesus carried the
-              cross?
-            </td>
-            <td>no</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>c3</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in Mark's account, Simon carried the
-              cross?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>c10</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in Matthew's account, it happened as the
-              purpose of an action meaning "to compel someone to carry a load"?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>c2</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in Luke's account, Simon carried the
-              cross?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td>c1</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in John's account, Jesus carried the
-              cross?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>7</td>
-            <td>c1</td>
-            <td>remembered</td>
-            <td>
-              Does the text say that, in John's account, Simon carried the
-              cross?
-            </td>
-            <td>no</td>
-          </tr>
-          <tr>
-            <td>8</td>
-            <td>c5</td>
-            <td>required</td>
-            <td>
-              Does the text say that the accounts differ about who carried the
-              cross?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>9</td>
-            <td>c3</td>
-            <td>remembered</td>
-            <td>
-              Does the text say that, in Mark's account, Jesus carried the
-              cross?
-            </td>
-            <td>no</td>
-          </tr>
-          <tr>
-            <td>10</td>
-            <td>c4</td>
-            <td>remembered</td>
-            <td>
-              Does the text say that, in Matthew's account, Jesus carried the
-              cross?
-            </td>
-            <td>no</td>
-          </tr>
-          <tr>
-            <td>11</td>
-            <td>c8</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in Luke's account, it happened as the
-              purpose of an action meaning "to put on"?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>12</td>
-            <td>c4</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in Matthew's account, Simon carried the
-              cross?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>13</td>
-            <td>c7</td>
-            <td>required</td>
-            <td>
-              Does the text say that Luke's account adds that it was done from
-              behind Jesus?
-            </td>
-            <td>yes</td>
-          </tr>
-          <tr>
-            <td>14</td>
-            <td>c5</td>
-            <td>remembered</td>
-            <td>
-              Does the text present one combined sequence of events in which
-              Jesus and Simon both carried the cross?
-            </td>
-            <td>no</td>
-          </tr>
-          <tr>
-            <td>15</td>
-            <td>c9</td>
-            <td>required</td>
-            <td>
-              Does the text say that, in Mark's account, it happened as the
-              purpose of an action meaning "to compel someone to carry a load"?
-            </td>
-            <td>yes</td>
-          </tr>
-        </table>
-      </div>
-      <p>
-        Verdicts: c1 matched · c2 matched · c3 matched · c4 matched · c5 matched
-        · c6 matched · c7 matched · c8 matched · c9 matched · c10 matched.
-        Withheld: none. Repairs: 0.
-      </p>
-
-      <h3>Step 8 · The delivered answer</h3>
-      <blockquote>
-        The accounts differ on who carried the cross: John says Jesus carried
-        it, while Luke, Mark and Matthew each say Simon carried it. John 19:17
-        says Jesus carried the cross (βαστάζων), and adds that he carried it for
-        himself (ἑαυτῷ). Luke 23:26 says Simon carried the cross (φέρειν), and
-        adds that he carried it from behind Jesus (ὄπισθεν). Luke 23:26 also
-        says the cross was put on Simon (ἐπέθηκαν), a verb meaning "to put on",
-        with the carrying as the purpose of that action. Mark 15:21 says Simon
-        carried the cross (ἄρῃ), and that the carrying is the purpose of the act
-        of compelling him (ἀγγαρεύουσιν), a verb meaning "to compel someone to
-        carry a load". Matthew 27:32 says Simon carried the cross (ἄρῃ), and
-        that the carrying is the purpose of the act of compelling him
-        (ἠγγάρευσαν), a verb meaning "to compel someone to carry a load".
-      </blockquote>
-      <p class="note">
-        What this run establishes and what it does not: the facts in the answer
-        are the Greek records' (Greek-first NT intake, reviewed participants and
-        name bindings); the English was read back against them. The records
-        themselves are model proposals pending independent Greek review
-        (<code>semantic-coverage-unassessed</code>). This traces one question;
-        the engine so far covers who-did-what-per-witness questions, and the
-        word, edition, passage, book and doctrine flows are not yet built. The
-        evaluation harness that measures it across question sets (credit only
-        for evidence-dependent correctness) is in progress.
-      </p>
-
-      <h2 id="rules">Rules and measurement</h2>
-      <ul>
-        <li>
-          <strong>The founding assumption.</strong> Composing in the original
-          language reduces model-memory and modern-theology bleed. The engine is
-          built to make that work and to surround it with every other bleed
-          reducer: evidence held by code, claims that must equal their records,
-          the withholding test (remove the deciding record and the answer must
-          become "unknown"), blind writer inputs, labelled layers, and
-          ancient-attested readings governing.
-        </li>
-        <li>
-          <strong>Measurement that does not reward memory.</strong> Questions
-          come from study notes and question sites, but their prose is never the
-          gold: each gold claim is anchored to the Greek records, to a dated
-          1st–4th-century writing, or labelled later teaching (never required,
-          and scored as bleed if stated as what the text says). Credit goes only
-          to correctness that depends on the evidence — it must change when the
-          record is withheld or altered. No score compares wording with any
-          English translation, in either direction.
-        </li>
-        <li>
-          <strong>One model size.</strong> The engine's turns are small,
-          structured choices checked by code, and run on Haiku 5.5; a larger
-          model is used for one step only if measurement shows that step needs
-          it.
-        </li>
-      </ul>
-
-      <h2 id="status">What is built, what is live</h2>
-      <div class="table-wrap">
-        <table>
-          <tr>
-            <th>Part</th>
-            <th>Status (29 November 2026)</th>
-          </tr>
-          <tr>
-            <td>One ask for every question</td>
-            <td>live on the Scripture agent's A2A endpoint</td>
-          </tr>
-          <tr>
-            <td>The canonical verse plan</td>
-            <td>
-              public default; uses explicit references, an applicable screen
-              passage, or bounded Greek discovery
-            </td>
-          </tr>
-          <tr>
-            <td>The Greek-native engine, witnesses flow</td>
-            <td>
-              built and tested; runs locally on the subscription; not yet
-              serving the live endpoint
-            </td>
-          </tr>
-          <tr>
-            <td>Judging step and the other flows</td>
-            <td>
-              seven Greek flow contracts are in the skills repo; exercised
-              through development entry points
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Evaluation harness (anchored gold, evidence-dependent credit)
-            </td>
-            <td>
-              in progress: the witness set's 65 gold claims are anchored to the
-              records
-            </td>
-          </tr>
-          <tr>
-            <td>Learning loop</td>
-            <td>
-              divergences and objections are logged; proposals are not yet
-              generated
-            </td>
-          </tr>
-        </table>
-      </div>
-      <p class="note">
-        The Greek records are the New Testament intake's Greek-first readings:
-        model proposals pending independent Greek review
-        (<code>semantic-coverage-unassessed</code>). The engine reports what
-        they say; it cannot make them more certain than they are.
-      </p>
-
-      <h2 id="history">Earlier design</h2>
-      <p>
-        Until 28 November 2026 this page described two asks (a fast verse ask
-        and an open ask), the verse dossier, and a trained-model plan. That
-        design is kept, unchanged, as a dated record:
-        <a href="/architecture/harness/2026-11-27/"
-          >the Scripture harness as of 27 November 2026</a
-        >.
       </p>
     </main>
 
-    <!-- arch-sitemap:start -->
-    <footer>
-      <div class="wrap">
-        <nav class="sitemap" aria-label="All architecture pages">
-          <div>
-            <h2>The architecture</h2>
-            <ul>
-              <li><a href="/architecture/">Overview</a></li>
-              <li>
-                <a href="/architecture/information/"
-                  >Information Architecture</a
-                >
-              </li>
-              <li><a href="/architecture/agentic/">Agents</a></li>
-              <li><a href="/architecture/ux/">Reader Experience</a></li>
-              <li><a href="/architecture/ontology/">Ontology</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>The Scripture agent’s ask</h2>
-            <ul>
-              <li><span aria-current="page">Scripture harness</span></li>
-              <li>
-                <a href="/architecture/ask-evaluation/">Ask evaluation</a>
-              </li>
-              <li><a href="/architecture/writings/">Period writings</a></li>
-              <li>
-                <a href="/architecture/ask-writings-design/"
-                  >ask-writings design</a
-                >
-              </li>
-              <li>
-                <a href="/architecture/ask-writings-test-report/"
-                  >ask-writings test report</a
-                >
-              </li>
-              <li>
-                <a href="/architecture/ask-writings-harness/"
-                  >ask-writings harness</a
-                >
-              </li>
-              <li>
-                <a href="/architecture/ask-writings-v2/"
-                  >ask-writings v2 design</a
-                >
-              </li>
-              <li>
-                <a href="/architecture/ask-writings-next/"
-                  >ask-writings: measured, built, next</a
-                >
-              </li>
-              <li>
-                <a href="/architecture/ask-writings-brief/"
-                  >ask-writings planning brief</a
-                >
-              </li>
-              <li>
-                <a href="/architecture/trained-models/"
-                  >Our own models in the harness</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h2>Reader</h2>
-            <ul>
-              <li><a href="/">Open the reader</a></li>
-            </ul>
-          </div>
-        </nav>
-        <p class="credit">
-          Built on the agenticprimitives substrate · faithnet estate ·
-          <a href="/">seed-reader.faithnet.io</a>
-        </p>
-      </div>
+    <footer class="wrap">
+      <a href="/architecture/">Architecture overview</a> ·
+      <a href="/">Seed Reader</a>
     </footer>
-    <!-- arch-sitemap:end -->
   </body>
 </html>
