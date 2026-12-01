@@ -101,3 +101,16 @@
   text-decoration: underline;
   padding: 0.3rem 0;
 }
+
+.sb-ask-choice {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.65rem;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  background: transparent;
+  cursor: pointer;
+}

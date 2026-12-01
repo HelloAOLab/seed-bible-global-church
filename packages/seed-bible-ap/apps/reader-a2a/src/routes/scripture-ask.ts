@@ -1,15 +1,56 @@
+import { SignJWT, jwtVerify } from "jose";
+import type { Reader } from "../session";
 import type { BibleEnv } from "./bible";
 
-/** Only the reader's question and recent user turns travel to the public writings harness. */
+// The workspace authenticates the reader on every turn. A signed transcript excerpt
+// lets it relay its own prior replies without writing conversations into an agent vault.
+type ChatEnv = BibleEnv & { A2A_INTERNAL_MARKER?: string };
+type Reply = {
+  question: string;
+  answer: string;
+  passages: string[];
+  followUps: string[];
+};
+const encoder = new TextEncoder();
+const purpose = "seed-reader.scripture-conversation.v1";
+async function receiptKey(marker: string) {
+  const material = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(marker),
+    "HKDF",
+    false,
+    ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: "HKDF",
+      hash: "SHA-256",
+      salt: encoder.encode(purpose),
+      info: encoder.encode("turn receipt"),
+    },
+    material,
+    256
+  );
+  return new Uint8Array(bits);
+}
+function strings(value: unknown, limit: number, size: number): string[] {
+  return Array.isArray(value)
+    ? value
+        .filter((v): v is string => typeof v === "string" && v.length <= size)
+        .slice(0, limit)
+    : [];
+}
 export async function streamScriptureAsk(
-  env: BibleEnv,
+  env: ChatEnv,
   input: unknown,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  reader?: Reader
 ) {
   const body = input as {
     question?: unknown;
     history?: unknown;
     locale?: unknown;
+    receipts?: unknown;
   } | null;
   const question =
     typeof body?.question === "string" ? body.question.trim() : "";
@@ -18,7 +59,12 @@ export async function streamScriptureAsk(
       { error: "Enter a question of up to 2,000 characters." },
       { status: 400 }
     );
-  const history = Array.isArray(body?.history)
+  const history: {
+    role: string;
+    text: string;
+    passages?: string[];
+    followUps?: string[];
+  }[] = Array.isArray(body?.history)
     ? body.history
         .slice(-4)
         .filter(
@@ -26,6 +72,38 @@ export async function streamScriptureAsk(
         )
         .map((text) => ({ role: "user", text: text.slice(0, 2000) }))
     : [];
+  const audience = reader
+    ? reader.estate + "/" + reader.agent.toLowerCase()
+    : undefined;
+  const key =
+    audience && env.A2A_INTERNAL_MARKER
+      ? await receiptKey(env.A2A_INTERNAL_MARKER)
+      : undefined;
+  const receipts = strings(body?.receipts, 4, 28000);
+  if (receipts.length && audience && key) {
+    history.length = 0;
+    for (const ticket of receipts) {
+      try {
+        const { payload } = await jwtVerify(ticket, key, {
+          algorithms: ["HS256"],
+          issuer: purpose,
+          audience,
+        });
+        const turn = payload.turn as Reply;
+        history.push(
+          { role: "user", text: turn.question },
+          {
+            role: "agent",
+            text: turn.answer,
+            passages: turn.passages,
+            followUps: turn.followUps,
+          }
+        );
+      } catch {
+        /* Expired receipts or another reader's exchange supply no context. */
+      }
+    }
+  }
   const locale =
     typeof body?.locale === "string" && body.locale.startsWith("es")
       ? "es"
@@ -59,7 +137,52 @@ export async function streamScriptureAsk(
       { error: "The Scripture service could not open the question." },
       { status: 502 }
     );
-  return new Response(upstream.body, {
+  let stream = upstream.body;
+  if (key && audience) {
+    const decoder = new TextDecoder();
+    let pending = "";
+    async function line(
+      raw: string,
+      c: TransformStreamDefaultController<Uint8Array>
+    ) {
+      if (!raw.trim()) return;
+      const e = JSON.parse(raw);
+      if (
+        e.event === "answer" &&
+        (e.ok || e.reason) &&
+        typeof e.answer === "string"
+      ) {
+        const turn: Reply = {
+          question,
+          answer: e.answer.slice(0, 2000),
+          passages: strings(e.conversationPassages ?? e.passages, 12, 45),
+          followUps: strings(e.followUps, 4, 320),
+        };
+        e.continuation = await new SignJWT({ turn })
+          .setProtectedHeader({ alg: "HS256" })
+          .setIssuer(purpose)
+          .setAudience(audience!)
+          .setIssuedAt()
+          .setExpirationTime("8h")
+          .sign(key!);
+      }
+      c.enqueue(encoder.encode(JSON.stringify(e) + "\n"));
+    }
+    stream = stream.pipeThrough(
+      new TransformStream<Uint8Array, Uint8Array>({
+        async transform(chunk, c) {
+          pending += decoder.decode(chunk, { stream: true });
+          const lines = pending.split("\n");
+          pending = lines.pop()!;
+          for (const text of lines) await line(text, c);
+        },
+        async flush(c) {
+          await line(pending + decoder.decode(), c);
+        },
+      })
+    );
+  }
+  return new Response(stream, {
     headers: {
       "content-type": "application/x-ndjson",
       "cache-control": "no-store",

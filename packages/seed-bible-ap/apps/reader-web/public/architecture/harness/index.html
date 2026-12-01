@@ -121,10 +121,13 @@
         The general Ask pane sends <code>POST /scripture/ask</code> to
         <code>seed-reader.workspace</code>. A signed-out request receives HTTP
         401. The workspace forwards the question, the answer language and up to
-        four prior reader questions through its Scripture service binding. You
-        can ask about any passage. Only a reference you supply travels with a
-        general Ask. The verse companion can supply its selected passage as
-        context.
+        four recent question-and-answer turns through its Scripture service
+        binding. The workspace verifies each returned turn belongs to the
+        signed-in reader. The Scripture service uses the prior citations to
+        reopen source records. The reader can close and reopen Ask on the same
+        page or choose “Start a new conversation.” You can ask about any
+        passage. Only a reference you supply travels with a general Ask. The
+        verse companion can supply its selected passage as context.
       </p>
 
       <section id="scripture-domain-assignment">
@@ -282,15 +285,37 @@
         Scripture people index and checked the spouse-or-partner relationship in
         both directions. The index records no spouse for that person. The
         service reports that finding as an evidence gap and leaves the
-        historical question open.
+        historical question open. A separate follow-up offers a study of
+        <span lang="grc">γάμος</span> in Hebrews 13:4 and in other Greek
+        writings. Selecting it starts a new question with its own evidence
+        requirements.
       </p>
       <p>
-        The selected skills control the evidence available to the writer.
-        Reviewed interpretations retain their attribution. A comparison may add
-        dated, source-linked Greek usage when the applicable skills and records
-        permit it. Code checks selected spans and graph links. A separate model
-        call checks the rendered claims against their Greek evidence. A failed
-        row can be repaired and checked again.
+        A follow-up about Simon after the list of the Twelve reopens the cited
+        passages. Matthew 10:2 and 10:4 identify two people with that name. The
+        reader can choose either passage. A place-qualified question about a
+        shared event uses the scene index and checks a chapter review’s
+        participant assignments against the Greek tokens. A chapter review’s
+        standing travels with the answer.
+      </p>
+      <p>
+        For an event-location question, two lookups can run together. Ask checks
+        each candidate against the person, event and location roles of the same
+        Greek predication. Matthew 2:1 assigns Bethlehem to the birth and
+        Jerusalem to the visitors’ arrival. For a shared event, an unsuccessful
+        scene lookup can reopen a chapter through a second passage lookup.
+      </p>
+      <p>
+        When the lift selects several aspects of a passage, Ask opens the source
+        window once and runs up to two assigned skills at a time. Each skill
+        receives its permitted evidence. The service records missing
+        requirements, validates each branch’s wording and combines surviving
+        rows with their citations. Identical rows with the same evidence appear
+        once. Reviewed interpretations retain their attribution. A comparison
+        may add dated, source-linked Greek usage when the applicable skills and
+        records permit it. Code checks selected spans and graph links. A
+        separate model call checks the rendered claims against their Greek
+        evidence. A failed row can be repaired and checked again.
       </p>
       <div class="table-wrap">
         <table>

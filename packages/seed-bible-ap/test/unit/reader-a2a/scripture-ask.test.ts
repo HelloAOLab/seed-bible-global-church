@@ -61,3 +61,55 @@ it("emits the intent before the answer even with split Greek characters and repo
     "before"
   );
 });
+
+it("resumes a completed reply and its citations only for the reader who received it", async () => {
+  const requests: any[] = [];
+  const env = {
+    A2A_INTERNAL_MARKER: "unit-test-workspace-secret",
+    SCRIPTURE: {
+      fetch: async (_: RequestInfo | URL, init?: RequestInit) => {
+        requests.push(JSON.parse(String(init?.body)));
+        return new Response(
+          JSON.stringify({
+            event: "answer",
+            ok: true,
+            answer: "Two names.",
+            passages: ["Matt.10.5"],
+            conversationPassages: ["Matt.10.2", "Matt.10.4"],
+          }) + "\n",
+          { headers: { "content-type": "application/x-ndjson" } }
+        );
+      },
+    },
+  };
+  const a = {
+    agent: "0x0000000000000000000000000000000000000001",
+    name: "A",
+    estate: "faithnet",
+    via: "home",
+  } as const;
+  const b = {
+    ...a,
+    agent: "0x0000000000000000000000000000000000000002",
+  } as const;
+  const call = async (reader: typeof a | typeof b, receipts: string[] = []) => {
+    const res = await streamScriptureAsk(
+      env,
+      { question: "Who?", receipts },
+      undefined,
+      reader
+    );
+    return JSON.parse(await res.text());
+  };
+  const { continuation } = await call(a);
+  await call(a, [continuation]);
+  expect(requests[1].context.history).toMatchObject([
+    { role: "user", text: "Who?" },
+    { role: "agent", text: "Two names.", passages: ["Matt.10.2", "Matt.10.4"] },
+  ]);
+  expect(JSON.stringify(requests[1])).not.toContain(a.agent);
+  await call(b, [continuation]);
+  expect(requests[2].context.history).toEqual([]);
+  await call(a, ["bad." + continuation]);
+  expect(requests[3].context.history).toEqual([]);
+});

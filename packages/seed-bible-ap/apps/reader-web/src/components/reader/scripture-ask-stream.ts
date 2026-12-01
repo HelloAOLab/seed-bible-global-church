@@ -1,5 +1,11 @@
 export type Intent = {
   aspects: string[];
+  situationRequest?: {
+    kind: "condition" | "event-location";
+    wording: string;
+    predicate: string;
+    targetClass: string;
+  };
   recordLookup?: {
     kind: "personal-relation" | "group-members";
     wording: string;
@@ -12,6 +18,15 @@ export type Intent = {
   requires: string[];
   ontologyClasses: string[];
 };
+export type WritingExample = {
+  locator: string;
+  period: string;
+  attribution: string;
+  licence: string;
+  quote: string;
+  url: string | null;
+  matched: string[];
+};
 type Event =
   | { event: "intent"; intent: Intent }
   | {
@@ -19,8 +34,12 @@ type Event =
       ok: boolean;
       answer: string;
       reason?: string;
+      openAspects?: string[];
       status?: string;
       passages?: string[];
+      followUps?: string[];
+      continuation?: string;
+      comparisons?: WritingExample[];
     };
 
 /** Fetch may split a line or a Greek character at any byte. */

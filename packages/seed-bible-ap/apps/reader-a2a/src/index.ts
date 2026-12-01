@@ -199,7 +199,8 @@ app.post("/scripture/ask", async (c) => {
   return streamScriptureAsk(
     c.env,
     await c.req.json().catch(() => null),
-    c.req.raw.signal
+    c.req.raw.signal,
+    reader
   );
 });
 

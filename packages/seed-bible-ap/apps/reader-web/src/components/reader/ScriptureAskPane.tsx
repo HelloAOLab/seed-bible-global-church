@@ -4,17 +4,26 @@ import { useI18n } from "../../i18n";
 import type { ReaderState } from "../../state";
 import "./scripture-ask.css";
 
-import { readAskStream, type Intent } from "./scripture-ask-stream";
+import {
+  readAskStream,
+  type Intent,
+  type WritingExample,
+} from "./scripture-ask-stream";
 
 type Turn = {
   question: string;
   intent?: Intent;
   answer?: string;
   reason?: string;
+  openAspects?: string[];
   status?: string;
   passages?: string[];
   error?: string;
+  continuation?: string;
+  followUps?: string[];
+  comparisons?: WritingExample[];
 };
+const conversations = new WeakMap<object, Turn[]>();
 function IntentChips({ intent }: { intent: Intent }) {
   const { t } = useI18n();
   const labels: Record<string, string> = {
@@ -27,6 +36,8 @@ function IntentChips({ intent }: { intent: Intent }) {
     "uses-scripture": t("ask-chip-uses-scripture"),
     "search-writings": t("ask-chip-search-writings"),
     "people-index": t("ask-chip-people-index"),
+    "conversation-passages": t("ask-chip-conversation"),
+    "scene-index": t("ask-chip-scenes"),
     "section-index": t("ask-chip-section-index"),
     "verse-text": t("ask-chip-verse-text"),
     "source-tokens": t("ask-chip-source-tokens"),
@@ -54,6 +65,17 @@ function IntentChips({ intent }: { intent: Intent }) {
     experiencer: t("ask-role-experiencer"),
   };
   const groups = [
+    ...(intent.situationRequest
+      ? [
+          {
+            title:
+              intent.situationRequest.kind === "condition"
+                ? t("ask-condition")
+                : t("ask-event-location"),
+            values: [intent.situationRequest.wording],
+          },
+        ]
+      : []),
     ...(intent.recordLookup
       ? [
           {
@@ -84,7 +106,13 @@ function IntentChips({ intent }: { intent: Intent }) {
         word: t("ask-mention-word"),
         action: t("ask-mention-action"),
       }[kind],
-      values: intent.mentions.filter((m) => m.kind === kind).map((m) => m.text),
+      values: intent.mentions
+        .filter(
+          (m) =>
+            m.kind === kind &&
+            !(kind === "action" && intent.situationRequest?.wording === m.text)
+        )
+        .map((m) => m.text),
     })),
     {
       title: t("ask-scope"),
@@ -132,15 +160,24 @@ function IntentChips({ intent }: { intent: Intent }) {
 export function ScriptureAskPane({ state }: { state: ReaderState }) {
   const { t, language } = useI18n();
   const [question, setQuestion] = useState("");
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const owner = state.session.value!;
+  const [turns, setTurns] = useState<Turn[]>(
+    () => conversations.get(owner) ?? []
+  );
+  useEffect(() => {
+    conversations.set(
+      owner,
+      turns.filter((t) => t.answer || t.error).slice(-12)
+    );
+  }, [owner, turns]);
   const [busy, setBusy] = useState(false);
   const active = useRef<AbortController | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => () => active.current?.abort(), []);
 
-  async function submit() {
+  async function submit(next?: string) {
     const session = state.session.value;
-    const text = question.trim();
+    const text = (next ?? question).trim();
     if (!session || !text || active.current) return;
     const controller = new AbortController();
     active.current = controller;
@@ -168,6 +205,10 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             .filter((v) => v.intent)
             .slice(-4)
             .map((v) => v.question),
+          receipts: turns
+            .filter((v) => v.continuation)
+            .slice(-4)
+            .map((v) => v.continuation),
           locale: language,
         }),
         signal: controller.signal,
@@ -183,8 +224,12 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           update({
             answer: event.answer,
             reason: event.reason,
+            openAspects: event.openAspects,
             status: event.status,
             passages: event.passages,
+            continuation: event.continuation,
+            followUps: event.followUps,
+            comparisons: event.comparisons,
           });
         else update({ error: event.answer });
       });
@@ -220,23 +265,57 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             <h3 className="sb-ask-question">{turn.question}</h3>
             {turn.intent && <IntentChips intent={turn.intent} />}
             {turn.answer && <p className="sb-ask-answer">{turn.answer}</p>}
-            {turn.status === "partial" && <p>{t("ask-partial")}</p>}
-            {turn.reason && turn.reason !== "relation-unattested" && (
+            {!!turn.openAspects?.length && (
               <p>
-                {t("ask-gap")}{" "}
-                {turn.reason === "no-bounded-source-locus"
-                  ? t("ask-gap-no-bounded-source-locus")
-                  : turn.reason === "canonical-coverage-missing"
-                    ? t("ask-gap-canonical-coverage-missing")
-                    : turn.reason.replaceAll("-", " ")}
+                {t("ask-aspects-open")} {turn.openAspects.join(", ")}
               </p>
             )}
+            {!!turn.comparisons?.length && (
+              <section aria-label={t("ask-writing-matches")}>
+                <h4>{t("ask-writing-matches")}</h4>
+                <p>{t("ask-writing-context")}</p>
+                {turn.comparisons.map((w) => (
+                  <details key={w.locator}>
+                    <summary>
+                      {w.locator} · {w.period}
+                    </summary>
+                    <p lang="grc">{w.quote}</p>
+                    <p>
+                      {w.attribution} · {w.licence}
+                    </p>
+                  </details>
+                ))}
+              </section>
+            )}
+            {turn.reason &&
+              !["relation-unattested", "joint-event-unverified"].includes(
+                turn.reason
+              ) && (
+                <p>
+                  {t("ask-gap")}{" "}
+                  {turn.reason === "no-bounded-source-locus"
+                    ? t("ask-gap-no-bounded-source-locus")
+                    : turn.reason === "canonical-coverage-missing"
+                      ? t("ask-gap-canonical-coverage-missing")
+                      : turn.reason.replaceAll("-", " ")}
+                </p>
+              )}
             {!!turn.passages?.length && (
               <p>
                 <strong>{t("ask-records")}</strong> {turn.passages.join(" · ")}
               </p>
             )}
             {turn.error && <p role="alert">{turn.error}</p>}
+            {!busy &&
+              turn.followUps?.map((q) => (
+                <button
+                  className="sb-ask-choice"
+                  onClick={() => void submit(q)}
+                  key={q}
+                >
+                  {q}
+                </button>
+              ))}
             {!busy && (
               <button
                 className="sb-ask-revise"
@@ -254,6 +333,18 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           <p role="status">
             {turns.at(-1)?.intent ? t("ask-reading") : t("ask-interpreting")}
           </p>
+        )}
+        {turns.length > 0 && !busy && (
+          <button
+            className="sb-ask-revise"
+            onClick={() => {
+              setTurns([]);
+              setQuestion("");
+              input.current?.focus();
+            }}
+          >
+            {t("ask-new-conversation")}
+          </button>
         )}
         <form
           onSubmit={(e) => {
