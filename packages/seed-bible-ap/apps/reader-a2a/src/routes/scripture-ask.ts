@@ -10,6 +10,11 @@ type Reply = {
   answer: string;
   passages: string[];
   followUps: string[];
+  researchFocus?: {
+    person: string;
+    subject: string;
+    predicate: "hasPartner" | "hasParent" | "hasSibling" | "hasChild";
+  };
 };
 const encoder = new TextEncoder();
 const purpose = "seed-reader.scripture-conversation.v1";
@@ -64,6 +69,7 @@ export async function streamScriptureAsk(
     text: string;
     passages?: string[];
     followUps?: string[];
+    researchFocus?: Reply["researchFocus"];
   }[] = Array.isArray(body?.history)
     ? body.history
         .slice(-4)
@@ -97,6 +103,7 @@ export async function streamScriptureAsk(
             text: turn.answer,
             passages: turn.passages,
             followUps: turn.followUps,
+            researchFocus: turn.researchFocus,
           }
         );
       } catch {
@@ -157,6 +164,19 @@ export async function streamScriptureAsk(
           answer: e.answer.slice(0, 2000),
           passages: strings(e.conversationPassages ?? e.passages, 12, 45),
           followUps: strings(e.followUps, 4, 320),
+          ...(["hasPartner", "hasParent", "hasSibling", "hasChild"].includes(
+            e.researchFocus?.predicate
+          ) &&
+          typeof e.researchFocus.person === "string" &&
+          typeof e.researchFocus.subject === "string"
+            ? {
+                researchFocus: {
+                  predicate: e.researchFocus.predicate,
+                  person: e.researchFocus.person.slice(0, 80),
+                  subject: e.researchFocus.subject.slice(0, 250),
+                },
+              }
+            : {}),
         };
         e.continuation = await new SignJWT({ turn })
           .setProtectedHeader({ alg: "HS256" })

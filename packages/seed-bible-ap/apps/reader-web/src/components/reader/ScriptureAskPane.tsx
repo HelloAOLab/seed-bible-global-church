@@ -24,7 +24,15 @@ type Turn = {
   comparisons?: WritingExample[];
 };
 const conversations = new WeakMap<object, Turn[]>();
-function IntentChips({ intent }: { intent: Intent }) {
+function IntentChips({
+  intent,
+  explore,
+  busy,
+}: {
+  intent: Intent;
+  explore: (q: string) => void;
+  busy: boolean;
+}) {
   const { t } = useI18n();
   const labels: Record<string, string> = {
     says: t("ask-chip-says"),
@@ -52,6 +60,7 @@ function IntentChips({ intent }: { intent: Intent }) {
     "greek-ot-usage": t("ask-chip-greek-ot-usage"),
     "discourse-review": t("ask-chip-discourse-review"),
     parallels: t("ask-chip-parallels"),
+    "writing-index": t("ask-scope-writing-index"),
     "story-state": t("ask-chip-story-state"),
     "kb-fact": t("ask-chip-kb-fact"),
   };
@@ -101,6 +110,14 @@ function IntentChips({ intent }: { intent: Intent }) {
           },
         ]
       : []),
+    ...(intent.conversationSubject
+      ? [
+          {
+            title: t("ask-conversation-subject"),
+            values: [intent.conversationSubject],
+          },
+        ]
+      : []),
     { title: t("ask-focus"), values: intent.aspects.map(label) },
     ...(["person", "place", "word", "action"] as const).map((kind) => ({
       title: {
@@ -144,6 +161,22 @@ function IntentChips({ intent }: { intent: Intent }) {
             </div>
           ))}
       </dl>
+      {!!intent.relatedPeople?.length && (
+        <div className="sb-ask-related">
+          <strong>{t("ask-related-person")}</strong>{" "}
+          {intent.relatedPeople.map((p) => (
+            <button
+              key={p.subject}
+              disabled={busy}
+              className="sb-ask-choice"
+              title={p.work}
+              onClick={() => explore(p.question)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      )}
       {!!intent.ontologyClasses.length && (
         <details>
           <summary>{t("ask-ontology")}</summary>
@@ -266,7 +299,13 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
         {turns.map((turn, i) => (
           <article key={i}>
             <h3 className="sb-ask-question">{turn.question}</h3>
-            {turn.intent && <IntentChips intent={turn.intent} />}
+            {turn.intent && (
+              <IntentChips
+                intent={turn.intent}
+                busy={busy}
+                explore={(q) => void submit(q)}
+              />
+            )}
             {turn.answer && <p className="sb-ask-answer">{turn.answer}</p>}
             {!!turn.openAspects?.length && (
               <p>

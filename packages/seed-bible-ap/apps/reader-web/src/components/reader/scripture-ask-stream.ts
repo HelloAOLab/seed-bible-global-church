@@ -1,4 +1,11 @@
 export type Intent = {
+  relatedPeople?: {
+    subject: string;
+    label: string;
+    work: string;
+    question: string;
+  }[];
+  conversationSubject?: string;
   aspects: string[];
   situationRequest?: {
     kind: "condition" | "event-location" | "person-history";
