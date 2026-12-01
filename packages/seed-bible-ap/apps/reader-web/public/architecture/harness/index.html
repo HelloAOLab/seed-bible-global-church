@@ -78,8 +78,9 @@
       <h1>How Scripture Ask works</h1>
       <p class="lede">
         Open <strong>Ask</strong> in Seed Reader after connecting. The Scripture
-        service shows how it read your question, checks the passages it can
-        locate, and returns an answer or an evidence gap in the same run.
+        service shows how it read your question and where it will look. It then
+        returns checked claims, a partial answer or an explanation of the
+        evidence gap.
       </p>
       <nav class="toc" aria-label="On this page">
         <a href="#public-ask">Request flow</a
@@ -214,14 +215,13 @@
       </p>
       <p>
         For “Who was imprisoned with Paul in Philippi?”,
-        <strong>Looking for</strong> showed the role of someone taking part
-        alongside another, with the reader’s words “with Paul”. The person,
-        place and action chips showed <strong>Paul</strong>,
+        <strong>Looking for</strong> identifies someone taking part alongside
+        another, with the reader’s words “with Paul”. The person, place and
+        action chips identify <strong>Paul</strong>,
         <strong>Philippi</strong> and <strong>imprisoned</strong>.
-        <strong>Evidence needed</strong> listed verse text, original words,
-        clause structure and reviewed discourse. At this point those are search
-        requirements. The outcome tells you which passages the service actually
-        examined.
+        <strong>Evidence needed</strong> lists verse text, original words,
+        clause structure and reviewed discourse. These chips describe the
+        request. The outcome tells you which passages the service examined.
       </p>
       <p>
         Expand the ontology details to inspect the identifiers on the selected
@@ -233,10 +233,10 @@
       <figure aria-labelledby="evidence-caption" class="ask-figure">
         <ol class="ask-flow">
           <li>
-            <strong>Locate passages</strong
+            <strong>Locate the evidence</strong
             ><span
-              >Use the question’s reference, applicable context or bounded
-              discovery.</span
+              >Start with a passage reference or use the index selected for the
+              question.</span
             >
           </li>
           <li>
@@ -261,16 +261,28 @@
           </li>
         </ol>
         <figcaption id="evidence-caption">
-          Each delivered claim must survive its source and wording checks.
-          Missing passages can stop a run before a draft is written.
+          A passage answer follows all four steps. A family lookup can stop at
+          the people index and report exactly which relationship it checked.
         </figcaption>
       </figure>
       <p id="discovery-scope">
-        An explicit verse takes precedence. For an unlocated question the
-        canonical plan can search the released New Testament index for proposed
-        Greek lexical identifiers. It requires a bounded result and reopens the
-        tokens in each candidate passage. A person or action chip by itself
-        supplies no passage address.
+        An explicit reference takes precedence. Otherwise, the service can use
+        the current reading context or search by Greek lexical identifiers. For
+        a group-membership question it can find a Greek plural form of
+        <span lang="grc">ὄνομα</span> (“name”) alongside a term for the
+        requested group. GraphDB supplies the boundaries of the section
+        containing those words. The service reopens the Greek records across
+        that section and checks the words and their grammatical form before
+        sending the passage to the claim selector. In Matthew 10:2 the word
+        <span lang="grc">ὀνόματά</span> (“names”) locates the list. The indexed
+        section covers Matthew 10:1–4.
+      </p>
+      <p>
+        For “Did Jesus have a wife?”, the service identified Jesus in the
+        Scripture people index and checked the spouse-or-partner relationship in
+        both directions. The index records no spouse for that person. The
+        service reports that finding as an evidence gap and leaves the
+        historical question open.
       </p>
       <p>
         The selected skills control the evidence available to the writer.
@@ -314,11 +326,6 @@
           </tbody>
         </table>
       </div>
-      <p>
-        For a concrete example, an explicit request about Acts 16:25 opened Acts
-        16:23–26 and returned a partial result. The unlocated Paul and Philippi
-        question produced intent chips and stopped at passage discovery.
-      </p>
       <p>
         <a href="/">Open Seed Reader</a> ·
         <a

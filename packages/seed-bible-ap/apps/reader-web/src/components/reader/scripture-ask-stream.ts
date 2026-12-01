@@ -1,5 +1,10 @@
 export type Intent = {
   aspects: string[];
+  recordLookup?: {
+    kind: "personal-relation" | "group-members";
+    wording: string;
+    predicate?: string;
+  };
   requestedRole?: { notation: string; label: string; wording: string };
   mentions: { kind: string; text: string }[];
   references: string[];

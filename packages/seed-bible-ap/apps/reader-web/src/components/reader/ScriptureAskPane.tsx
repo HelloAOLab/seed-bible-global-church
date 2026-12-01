@@ -26,6 +26,8 @@ function IntentChips({ intent }: { intent: Intent }) {
     apply: t("ask-chip-apply"),
     "uses-scripture": t("ask-chip-uses-scripture"),
     "search-writings": t("ask-chip-search-writings"),
+    "people-index": t("ask-chip-people-index"),
+    "section-index": t("ask-chip-section-index"),
     "verse-text": t("ask-chip-verse-text"),
     "source-tokens": t("ask-chip-source-tokens"),
     "source-senses": t("ask-chip-source-senses"),
@@ -52,6 +54,17 @@ function IntentChips({ intent }: { intent: Intent }) {
     experiencer: t("ask-role-experiencer"),
   };
   const groups = [
+    ...(intent.recordLookup
+      ? [
+          {
+            title:
+              intent.recordLookup.kind === "personal-relation"
+                ? t("ask-relationship")
+                : t("ask-group-members"),
+            values: [intent.recordLookup.wording],
+          },
+        ]
+      : []),
     ...(role
       ? [
           {
@@ -208,7 +221,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             {turn.intent && <IntentChips intent={turn.intent} />}
             {turn.answer && <p className="sb-ask-answer">{turn.answer}</p>}
             {turn.status === "partial" && <p>{t("ask-partial")}</p>}
-            {turn.reason && (
+            {turn.reason && turn.reason !== "relation-unattested" && (
               <p>
                 {t("ask-gap")}{" "}
                 {turn.reason === "no-bounded-source-locus"
