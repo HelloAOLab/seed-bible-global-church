@@ -1,7 +1,7 @@
 export type Intent = {
   aspects: string[];
   situationRequest?: {
-    kind: "condition" | "event-location";
+    kind: "condition" | "event-location" | "person-history";
     wording: string;
     predicate: string;
     targetClass: string;

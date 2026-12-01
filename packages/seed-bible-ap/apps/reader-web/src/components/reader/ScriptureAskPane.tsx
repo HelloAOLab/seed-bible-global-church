@@ -38,6 +38,7 @@ function IntentChips({ intent }: { intent: Intent }) {
     "people-index": t("ask-chip-people-index"),
     "conversation-passages": t("ask-chip-conversation"),
     "scene-index": t("ask-chip-scenes"),
+    "person-history": t("ask-chip-timeline-index"),
     "section-index": t("ask-chip-section-index"),
     "verse-text": t("ask-chip-verse-text"),
     "source-tokens": t("ask-chip-source-tokens"),
@@ -71,7 +72,9 @@ function IntentChips({ intent }: { intent: Intent }) {
             title:
               intent.situationRequest.kind === "condition"
                 ? t("ask-condition")
-                : t("ask-event-location"),
+                : intent.situationRequest.kind === "person-history"
+                  ? t("ask-person-history")
+                  : t("ask-event-location"),
             values: [intent.situationRequest.wording],
           },
         ]
