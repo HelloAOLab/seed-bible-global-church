@@ -1,5 +1,6 @@
 export type Intent = {
   aspects: string[];
+  requestedRole?: { notation: string; label: string; wording: string };
   mentions: { kind: string; text: string }[];
   references: string[];
   scope: string;
@@ -13,6 +14,7 @@ type Event =
       ok: boolean;
       answer: string;
       reason?: string;
+      status?: string;
       passages?: string[];
     };
 

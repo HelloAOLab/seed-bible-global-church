@@ -11,6 +11,7 @@ type Turn = {
   intent?: Intent;
   answer?: string;
   reason?: string;
+  status?: string;
   passages?: string[];
   error?: string;
 };
@@ -41,7 +42,27 @@ function IntentChips({ intent }: { intent: Intent }) {
     "kb-fact": t("ask-chip-kb-fact"),
   };
   const label = (id: string) => labels[id] ?? id.replaceAll("-", " ");
+  const role = intent.requestedRole;
+  const roleLabels: Record<string, string> = {
+    comitative: t("ask-role-comitative"),
+    agent: t("ask-role-agent"),
+    patient: t("ask-role-patient"),
+    recipient: t("ask-role-recipient"),
+    addressee: t("ask-role-addressee"),
+    experiencer: t("ask-role-experiencer"),
+  };
   const groups = [
+    ...(role
+      ? [
+          {
+            title: t("ask-looking-for"),
+            values: [
+              roleLabels[role.notation] ?? role.label,
+              "“" + role.wording + "”",
+            ],
+          },
+        ]
+      : []),
     { title: t("ask-focus"), values: intent.aspects.map(label) },
     ...(["person", "place", "word", "action"] as const).map((kind) => ({
       title: {
@@ -149,6 +170,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           update({
             answer: event.answer,
             reason: event.reason,
+            status: event.status,
             passages: event.passages,
           });
         else update({ error: event.answer });
@@ -185,6 +207,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             <h3 className="sb-ask-question">{turn.question}</h3>
             {turn.intent && <IntentChips intent={turn.intent} />}
             {turn.answer && <p className="sb-ask-answer">{turn.answer}</p>}
+            {turn.status === "partial" && <p>{t("ask-partial")}</p>}
             {turn.reason && (
               <p>
                 {t("ask-gap")}{" "}
