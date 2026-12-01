@@ -16,12 +16,40 @@ type Turn = {
 };
 function IntentChips({ intent }: { intent: Intent }) {
   const { t } = useI18n();
-  const label = (id: string) =>
-    t("ask-chip-" + id, { defaultValue: id.replaceAll("-", " ") });
+  const labels: Record<string, string> = {
+    says: t("ask-chip-says"),
+    speaker: t("ask-chip-speaker"),
+    word: t("ask-chip-word"),
+    disputed: t("ask-chip-disputed"),
+    parallel: t("ask-chip-parallel"),
+    apply: t("ask-chip-apply"),
+    "uses-scripture": t("ask-chip-uses-scripture"),
+    "search-writings": t("ask-chip-search-writings"),
+    "verse-text": t("ask-chip-verse-text"),
+    "source-tokens": t("ask-chip-source-tokens"),
+    "source-senses": t("ask-chip-source-senses"),
+    "source-syntax": t("ask-chip-source-syntax"),
+    "source-discourse": t("ask-chip-source-discourse"),
+    "source-obligations": t("ask-chip-source-obligations"),
+    "context-verses": t("ask-chip-context-verses"),
+    "ancient-writing": t("ask-chip-ancient-writing"),
+    "ot-quotation": t("ask-chip-ot-quotation"),
+    "greek-ot-usage": t("ask-chip-greek-ot-usage"),
+    "discourse-review": t("ask-chip-discourse-review"),
+    parallels: t("ask-chip-parallels"),
+    "story-state": t("ask-chip-story-state"),
+    "kb-fact": t("ask-chip-kb-fact"),
+  };
+  const label = (id: string) => labels[id] ?? id.replaceAll("-", " ");
   const groups = [
     { title: t("ask-focus"), values: intent.aspects.map(label) },
     ...(["person", "place", "word", "action"] as const).map((kind) => ({
-      title: t("ask-mention-" + kind),
+      title: {
+        person: t("ask-mention-person"),
+        place: t("ask-mention-place"),
+        word: t("ask-mention-word"),
+        action: t("ask-mention-action"),
+      }[kind],
       values: intent.mentions.filter((m) => m.kind === kind).map((m) => m.text),
     })),
     {
@@ -160,9 +188,11 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             {turn.reason && (
               <p>
                 {t("ask-gap")}{" "}
-                {t("ask-gap-" + turn.reason, {
-                  defaultValue: turn.reason.replaceAll("-", " "),
-                })}
+                {turn.reason === "no-bounded-source-locus"
+                  ? t("ask-gap-no-bounded-source-locus")
+                  : turn.reason === "canonical-coverage-missing"
+                    ? t("ask-gap-canonical-coverage-missing")
+                    : turn.reason.replaceAll("-", " ")}
               </p>
             )}
             {!!turn.passages?.length && (
@@ -186,7 +216,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
         ))}
         {busy && (
           <p role="status">
-            {t(turns.at(-1)?.intent ? "ask-reading" : "ask-interpreting")}
+            {turns.at(-1)?.intent ? t("ask-reading") : t("ask-interpreting")}
           </p>
         )}
         <form
@@ -196,7 +226,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           }}
         >
           <label for="sb-scripture-question">
-            {t(turns.length ? "ask-followup" : "ask-question-label")}
+            {turns.length ? t("ask-followup") : t("ask-question-label")}
           </label>
           <textarea
             id="sb-scripture-question"
