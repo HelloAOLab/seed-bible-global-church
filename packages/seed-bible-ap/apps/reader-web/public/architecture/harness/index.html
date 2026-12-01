@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Scripture ask: one harness, a graph of flows</title>
+    <title>Scripture Ask | Public request flow, skills and Greek evidence</title>
     <meta
       name="description"
-      content="How the Scripture agent answers every question with one ask: a graph of flows chosen by judging the question, all running on a Greek-native engine over the verified New Testament records, with one question traced through every turn and query."
+      content="Trace a public Scripture Ask intent through its host, playbook, published skills, Greek evidence and answer receipt. Includes the deployed Gen4 exception and a separate development trace."
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/architecture/arch.css" />
@@ -30,27 +30,20 @@
         <a href="/architecture/">Architecture</a> /
         <a href="/architecture/agentic/">Agentic</a> / Scripture harness
       </div>
-      <h1>
-        Scripture ask: one harness, a graph of flows over the Greek records
-      </h1>
+      <h1>How the Scripture Agent answers an Ask request</h1>
       <p class="lede">
-        Every question to the Scripture agent reaches one ask,
-        <code>ask-writings</code>. There is no second path. The ask is a graph:
-        a judging step reads the question and what the ontology records about
-        the passage, and chooses a <em>flow</em> from the playbook — one verse,
-        a passage, a book, several witnesses to one event, a Greek word, an
-        edition, or a tradition's reading. Each flow runs on the same
-        Greek-native engine: the question becomes a Greek pattern, code finds
-        every telling in the verified New Testament, the people are resolved to
-        canonical persons through the ontology, the answer is composed as claims
-        in the Greek records, and only then is English written and checked
-        against those claims. The model's memory is made explicit and checked,
-        never trusted. This page describes that design, says what is built and
-        what is live, and traces one real question through every turn and query.
+        A question reaches <code>demo-bible-a2a</code> as an Ask intent. Follow the public
+        service from its fixed host planner into the Greek passage records, the published
+        skills that shape the investigation, and the evidence attached to the answer.
+        The second half traces the development engine through a question about the cross.
       </p>
 
       <p class="toc">
-        <a href="#graph-of-flows">The graph</a>
+        <a href="#public-ask">Public Ask flow</a>
+        <a href="#playbook-and-archetype">Playbook and archetype</a>
+        <a href="#canonical-request">Request to receipt</a>
+        <a href="#deployed-gen4">Gen4 in production</a>
+        <a href="#graph-of-flows">Development graph</a>
         <a href="#judge">Judging the ask</a>
         <a href="#flows">The flows</a>
         <a href="#engine">The Greek-native engine</a>
@@ -60,7 +53,142 @@
         <a href="#history">Earlier design</a>
       </p>
 
-      <h2 id="graph-of-flows">The graph</h2>
+      <h2 id="public-ask">How an incoming Ask intent runs</h2>
+      <p>
+        On 1 December 2026, FaithNet was serving Scripture Worker version
+        <code>0e339257-dbd9-4ac0-9b1d-21d0d7a36584</code>. Its ordinary path is
+        <code>ask-writings → writings.run → runCanonicalPassagePlan</code>.
+        Here “intent” first means the reader’s goal carried by the host. Inside the
+        canonical plan, the question is interpreted a second time to decide which
+        Greek evidence it needs. Source-code links on this page require repository access. The agent card and versioned skill records are public.
+      </p>
+
+      <h3 id="playbook-and-archetype">Which playbook and agent archetype does it use?</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Decision</th><th scope="col">What the running code uses</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Answering agent</th><td>The Scripture Agent, <code>scripture-resolver.svc</code>.
+              Its Worker supplies the configured agent identity, tool invokers and run store. It selects
+              <strong>no agent archetype</strong> for the request. The skills repo’s <code>archetypes/seed-reader/SKILL.md</code>
+              belongs to the reader’s own agent and describes its Library and personal marks.
+              <a href="https://scripture.faithnet.io/.well-known/agent-card.json">Public agent card</a> ·
+              <a href="https://github.com/agentictrustlabs/skills/blob/48f5af897df9d1ec75a488a8d150f48dc1688f62/archetypes/seed-reader/SKILL.md">Seed Reader archetype</a></td></tr>
+            <tr><th scope="row">Host playbook</th><td><code>createScriptureHost</code> supplies
+              <code>playbook: () =&gt; null</code>. Its <code>singleSkillPlanner</code> constructs one
+              step named <code>answer</code> and calls <code>writings.run</code>. The host does no
+              playbook lookup by question, verse, or caller role.
+              <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/host.ts">Host and planner</a></td></tr>
+            <tr><th scope="row">Harness playbook</th><td><strong><code>scripture-ask</code>, version 1</strong>,
+              defined in the A2A application. Its manifest pins 33 intent, scope, form and reader artifacts by ID,
+              version and content commitment. All 33 carry <code>acts: false</code>. A matching reader card can be
+              recorded in the receipt. None of those pins authorizes that card to direct the writer.
+              <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/harness/playbook.ts">Playbook definition</a> ·
+              <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/harness/playbook.pin.ts">Exact pins</a></td></tr>
+            <tr><th scope="row">Skills that shape the default answer</th><td>The canonical plan selects
+              published <strong>aspect</strong> cards in the <code>scripture</code> namespace. An aspect
+              defines the kinds of evidence a question requires, permits and excludes.
+              The seven cards below sit outside the 33-entry pin and are admitted at their newest published version.
+              <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/scripture-skills.ts">Registry reader and admission checks</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        In FaithNet, the Worker reads public skill records through its <code>SKILLS_MCP</code>
+        service binding to <code>skills-mcp</code>. It verifies the canonical ID, namespace,
+        published version, owner (<code>scripture-294b.org</code>), content hash and artifact
+        fields. Entries in the pin must also match the pinned commitment. A successful read is
+        cached for one minute. A refresh failure can reuse the last good set for ten additional
+        minutes, marked stale. The local checkout is an authoring source. The deployed Worker
+        reads the registry over the binding.
+      </p>
+      <details>
+        <summary>All seven published aspect skills and their source</summary>
+        <p>Each link opens the version 1 registry record with its content and commitment. The
+          December 1 check used the application’s own admission code against the public registry.</p>
+        <ul>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-says&amp;version=1">skill:scripture/aspect-says</a> — what the passage says</li>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-word&amp;version=1">skill:scripture/aspect-word</a> — a word or expression in context</li>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-speaker&amp;version=1">skill:scripture/aspect-speaker</a> — speaker, hearers and speech boundaries</li>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-uses-scripture&amp;version=1">skill:scripture/aspect-uses-scripture</a> — use of an earlier passage</li>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-parallel&amp;version=1">skill:scripture/aspect-parallel</a> — a parallel telling or passage</li>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-disputed&amp;version=1">skill:scripture/aspect-disputed</a> — attested alternatives and open readings</li>
+          <li><a href="https://skills-a2a-production.richardpedersen3.workers.dev/skill?skillset=public&amp;id=skill%3Ascripture%2Faspect-apply&amp;version=1">skill:scripture/aspect-apply</a> — what the passage can support about the reader’s situation</li>
+        </ul>
+        <p>All seven published bodies matched the commitments computed from
+          <code>skills/scripture/aspect-*/SKILL.md</code> at commit <code>92eab817</code>
+          on the skills worktree branch <code>scripture/aspect-skills</code>.
+          The December 1 <code>~/skills</code> master at <code>48f5af89</code> lacks these seven
+          aspect files. It does contain seven <code>flow-*</code> files for the Greek development
+          engine. The same registry read admitted zero flow cards.
+          <a href="https://github.com/agentictrustlabs/skills/tree/48f5af897df9d1ec75a488a8d150f48dc1688f62/skills/scripture">Scripture domain at the audited master</a></p>
+      </details>
+
+      <h3 id="canonical-request">From the question to its evidence receipt</h3>
+      <ol>
+        <li><strong>Accept the goal.</strong> <code>POST /ask</code> accepts a question, edition and
+          reader context. It puts the question in <code>intent.goal</code> and passes the request to
+          <code>/harness/ask</code>. <code>POST /api/a2a</code> accepts an A2A message. Its Ask
+          handling carries the question and context into the host; a legacy <code>ask-verse</code>
+          request supplies its verse as context. An explicit <code>ask-scripture</code> is refused as retired.
+          <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/index.ts">Ingress handlers</a></li>
+        <li><strong>Start the run.</strong> The service host supports public admission and configured
+          delegated callers. It records the run on its <code>RUNS</code> Durable Object. The
+          <code>writings.run</code> invoker passes the cleaned question, edition and context through
+          <code>publicAskConfig</code> and <code>runWritings</code>. The public settings select
+          <code>draft-prove</code> with the <code>canonical-first</code> evidence profile.</li>
+        <li><strong>Interpret the question in Greek.</strong> The default branch opens the
+          release-pinned canonical archive and reads the admitted aspect cards. Code extracts explicit verse
+          references. The model receives the remaining question, relevant reader context and aspect
+          descriptions. It returns the question in Greek, one to four offered aspects, a decision
+          on using the screen passage and optional lexical IDs. Code validates the script and card IDs.</li>
+        <li><strong>Choose passages and evidence.</strong> Explicit references take precedence,
+          followed by a screen passage if the lift selected it, then bounded discovery from proposed
+          Greek lexical IDs. Code combines the chosen cards’ evidence rules and projects the permitted
+          fields from the verified passage packets. A configured concordance can add parallel and
+          disputed-reading evidence for a usage study. Missing coverage or an unresolved passage
+          produces a recorded gap.</li>
+        <li><strong>Bind the claims.</strong> The model may select up to five propositions. Code checks
+          their Greek word ranges, directed clause links and open-reading references against the
+          supplied records. It builds and verifies the claim structure and its commitment.
+          With zero verified propositions the run returns <code>no-verified-proposition</code>.</li>
+        <li><strong>Write, check and return.</strong> The writer expresses the bound rows in the
+          requested language. A separate model call reviews wording against the records. Failed rows
+          get one revision and another review; any still unsupported are withheld. The host returns
+          the answer and its run reference. The <code>canonicalAsk</code> receipt exposes the archive
+          revision and catalog digest, selected <code>skills</code> with versions and commitments,
+          requested and provided passages, missing requirements, claim commitment and wording verdicts.
+          <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/src/harness/canonical-passage-plan.ts">Canonical plan and receipt</a></li>
+      </ol>
+      <p class="note"><strong>A recorded example.</strong> In the November 22 evaluation of
+        “the Lord is near” in Philippians 4:5, the lift chose <code>says</code> and <code>word</code>.
+        The concordance study added <code>disputed</code> and <code>parallel</code>.
+        The receipt records <code>Phil.4.5</code> as the explicit passage and
+        <code>edition-decision</code> as a missing evidence requirement. The wording was
+        delivered with that gap visible. A reader can inspect <code>lift.readerAspects</code>,
+        <code>lift.aspects</code> and <code>evidence.missingRequirements</code> to recover these decisions.
+        <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/evaluations/philippians-canonical-ask.json">Evaluation questions</a></p>
+
+      <h3 id="deployed-gen4">The deployed Gen4 exception</h3>
+      <p>On the audited Worker, enabling <code>context.scriptureABoxTrace</code> or
+        <code>context.earlyWritingsToWriter</code> bypasses the canonical plan’s early return
+        inside <code>runDraftProve</code>. Both default to false. The first enables investigation
+        of Scripture records and their relationships. The second gathers dated early writings and
+        applies the chronology cutoff (400 CE by default). The host still records one
+        <code>writings.run</code> step. <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/0f4ea062a1e73111c83059d98dc13d36ae061a33/apps/demo-bible-a2a/src/harness/draft-prove.ts">Gen4 implementation</a></p>
+      <p>A saved Gen4 run about Mary Magdalene recorded <code>intent-biblical-profile</code> v2,
+        <code>scope-bible-subject</code> v1 and <code>form-profile</code> v1 in
+        <code>intentStage.artifacts</code>. The receipt marks scope and form as record-only.
+        Its chronology step read 61 units and kept 6. That count measures evidence admission;
+        the Scripture investigation and conclusion bindings are in <code>executionTrace</code>.</p>
+      <p>The merged A2A <code>master</code> at <code>b848c21</code> closes this public exception.
+        Its production-invocation regression test exercises all four flag combinations. The Greek
+        flow engine traced below, OntologyRAG selector and MeMo experiments have development
+        entry points. The production default described above uses the canonical passage plan.
+        <a href="https://github.com/rpedersen3/verifiable-content-demo/blob/b848c218e7f58aeb7d904bfc0505bf7dd9bff53b/apps/demo-bible-a2a/test/harness-integrity.test.ts">Public routing checks on master</a></p>
+
+      <h2 id="graph-of-flows">The Greek development engine and its flow graph</h2>
       <figure class="diagram">
         <svg viewBox="0 0 1000 730" role="img" aria-labelledby="flow-t flow-d">
           <title id="flow-t">One ask as a graph of flows</title>
@@ -1394,7 +1522,7 @@ Claims:
           </tr>
           <tr>
             <td>The canonical verse plan</td>
-            <td>live; answers when the question names its verses</td>
+            <td>public default; uses explicit references, an applicable screen passage, or bounded Greek discovery</td>
           </tr>
           <tr>
             <td>The Greek-native engine, witnesses flow</td>
@@ -1405,7 +1533,7 @@ Claims:
           </tr>
           <tr>
             <td>Judging step and the other flows</td>
-            <td>designed, not built</td>
+            <td>seven Greek flow contracts are in the skills repo; exercised through development entry points</td>
           </tr>
           <tr>
             <td>
