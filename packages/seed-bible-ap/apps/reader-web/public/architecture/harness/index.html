@@ -69,7 +69,7 @@
       </p>
 
       <h3 id="scripture-domain-assignment">
-        Scripture domain playbook awaiting activation
+        The assigned Scripture domain playbook
       </h3>
       <p>
         The skills repo defines <code>skill:archetypes/scripture-ask</code> in
@@ -90,7 +90,7 @@
         >
       </p>
       <p>
-        The tested Worker revision reads the service’s own vault assignment,
+        The live Scripture Worker reads the service’s own vault assignment,
         verifies the definition digest and offers only matching registry skills
         to the question interpreter. The returned evidence receipt names the
         approved archetype, selected skills and their ontology inputs. In a
@@ -102,22 +102,47 @@
         >
       </p>
       <p>
-        On 1 December the registry held the public brief and seven aspect cards.
-        The Scripture domain steward’s graph publication and the service
-        custodian’s vault assignment were still pending. The FaithNet Home
-        release verified at 14:27 UTC includes Scripture in its playbook picker.
-        Home can offer the service archetype once the domain registry publishes
-        its compiled definition. The table below describes the Worker serving
-        readers at the time of the trace.
+        FaithNet Home shows <strong>Assigned: scripture-ask v1.0.0</strong>
+        when Ruth opens the resolver’s Playbook. Its vault copy matches the
+        published Skills definition, including the eight contracts. The service
+        reads that assignment with a grant scoped to its own vault record.
         <a
-          href="https://skills-a2a-production.richardpedersen3.workers.dev/context/contexts/scripture/archetypes"
-          >Live Scripture domain archetypes</a
+          href="https://www.faithnet.me/service/0xbbca45e426d95c46fcccac0185c8245d9c420dc5/playbook"
+          >Resolver playbook</a
+        >
+        ·
+        <a href="https://skills.faithnet.io/d/scripture/agents/archetypes"
+          >Scripture archetypes and skills</a
         >
       </p>
-
+      <h3>What Seed Reader shows when you ask</h3>
+      <p>
+        Connect to Seed Reader and choose <strong>Ask</strong> in the main
+        toolbar. The reader sends an open question without attaching the current
+        chapter. The resolver streams the skills’ interpretation before it
+        retrieves evidence. The chips show the question’s focus, people, places,
+        words or actions quoted from the reader’s question, the passage or
+        search scope, and the types of evidence needed. Expand the ontology
+        details to see the class IRIs on the selected contracts. The answer
+        reports which source passages the resolver examined. An unresolved
+        request can retain its intent chips and report an evidence gap.
+      </p>
+      <p>
+        For “What does Philippians 4:5 say?” the live interpreter selected
+        passage meaning, Phil.4.5, verse text, original words, clause structure
+        and reviewed discourse. These correspond to the Scripture skill’s
+        requirements. No new person or speech was asserted by interpreting that
+        question.
+      </p>
       <h3 id="playbook-and-archetype">
-        Which playbook and agent archetype does it use?
+        Earlier public release and saved traces
       </h3>
+      <p>
+        The table and run traces below document Worker version
+        <code>0e339257-dbd9-4ac0-9b1d-21d0d7a36584</code>. The 1 December
+        assignment release serves the canonical path for every public Ask,
+        including requests carrying the experimental Gen4 switches.
+      </p>
       <div class="table-wrap">
         <table>
           <thead>

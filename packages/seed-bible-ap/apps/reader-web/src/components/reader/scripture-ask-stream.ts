@@ -1,0 +1,53 @@
+export type Intent = {
+  aspects: string[];
+  mentions: { kind: string; text: string }[];
+  references: string[];
+  scope: string;
+  requires: string[];
+  ontologyClasses: string[];
+};
+type Event =
+  | { event: "intent"; intent: Intent }
+  | {
+      event: "answer";
+      ok: boolean;
+      answer: string;
+      reason?: string;
+      passages?: string[];
+    };
+
+/** Fetch may split a line or a Greek character at any byte. */
+export async function readAskStream(
+  body: ReadableStream<Uint8Array>,
+  receive: (event: Event) => void
+) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  let answered = false;
+  function consume(line: string) {
+    if (!line.trim()) return;
+    const value = JSON.parse(line) as Event;
+    if (answered || (value.event !== "intent" && value.event !== "answer"))
+      throw Error("Unexpected Scripture response.");
+    if (value.event === "answer") answered = true;
+    receive(value);
+  }
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      pending += decoder.decode(value, { stream: true });
+      const lines = pending.split("\n");
+      pending = lines.pop()!;
+      lines.forEach(consume);
+    }
+    consume(pending + decoder.decode());
+    if (!answered)
+      throw Error(
+        "The connection ended before the Scripture service finished."
+      );
+  } finally {
+    reader.releaseLock();
+  }
+}

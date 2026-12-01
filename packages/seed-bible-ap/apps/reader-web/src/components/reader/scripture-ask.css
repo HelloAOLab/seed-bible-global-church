@@ -1,0 +1,103 @@
+.sb-scripture-ask {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--sb-font-color);
+}
+.sb-ask-content {
+  width: min(100%, 48rem);
+  box-sizing: border-box;
+  margin-inline: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  padding-bottom: 6rem;
+}
+.sb-ask-content form {
+  display: grid;
+  gap: 0.65rem;
+}
+.sb-ask-content form label,
+.sb-ask-intent h3 {
+  font-weight: 600;
+}
+.sb-ask-content textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  color: inherit;
+  background: var(--sb-reader-background);
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+  padding: 0.8rem;
+}
+.sb-ask-content button {
+  font: inherit;
+  cursor: pointer;
+}
+.sb-ask-content button[type="submit"] {
+  justify-self: start;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1.3rem;
+  color: var(--sb-reader-background, #fff);
+  background: var(--sb-font-color, #24231f);
+}
+.sb-ask-content button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.sb-ask-content article {
+  margin: 0 0 1.6rem;
+}
+.sb-ask-question {
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.sb-ask-intent {
+  border-inline-start: 3px solid currentColor;
+  padding-inline-start: 1rem;
+}
+.sb-ask-intent h3 {
+  font-size: 1rem;
+}
+.sb-ask-intent dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-block: 0.4rem;
+}
+.sb-ask-intent dt {
+  font-size: 0.83rem;
+  min-width: 6rem;
+}
+.sb-ask-intent dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+}
+.sb-ask-chip {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 1rem;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.86rem;
+}
+.sb-ask-intent details {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.sb-ask-answer {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.sb-ask-revise {
+  color: inherit;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  padding: 0.3rem 0;
+}

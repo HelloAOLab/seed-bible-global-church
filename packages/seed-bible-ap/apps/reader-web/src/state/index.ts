@@ -608,6 +608,7 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
       | "account"
       | "content"
       | "today"
+      | "ask"
       | "discover"
       | "session"
       | "library"

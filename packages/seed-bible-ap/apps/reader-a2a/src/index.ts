@@ -29,6 +29,7 @@ import { agentFor, readBucket } from "./skills/vault";
 // itself is exported from worker.ts, the deploy entry.
 import { askingKeyAddress, type WireEnv } from "./wires";
 import { platformSend, type PlatformEnv } from "./clients/platform";
+import { streamScriptureAsk } from "./routes/scripture-ask";
 import { askCompanion, type CompanionAsk } from "./routes/companion";
 export { ReaderRunDO };
 
@@ -190,6 +191,17 @@ app.all(
     (await readerHost(c).fetch(c.req.raw)) ??
     c.json({ ok: false, error: "no such route" }, 404)
 );
+
+/** An open question has no implicit verse. The Scripture service emits the intent and answer from one run. */
+app.post("/scripture/ask", async (c) => {
+  const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+  if (!reader) return c.json({ error: "Connect to ask Scripture." }, 401);
+  return streamScriptureAsk(
+    c.env,
+    await c.req.json().catch(() => null),
+    c.req.raw.signal
+  );
+});
 
 /** The study companion: a signed-in reader's question about the verse they have open, answered by the scripture agent's
  *  ask-verse skill over A2A and streamed through (routes/companion.ts); the slow path (`mode: "writings"`) only when pressed. */

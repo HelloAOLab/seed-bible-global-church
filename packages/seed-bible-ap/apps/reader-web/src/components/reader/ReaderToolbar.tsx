@@ -76,6 +76,7 @@ function Item(props: {
 }
 
 type PaneId =
+  | "ask"
   | "notes"
   | "account"
   | "content"
@@ -137,6 +138,17 @@ export function toolbarActions(
         togglePane("faith");
       },
     },
+    ...(state.session.value
+      ? [
+          {
+            id: "ask",
+            icon: "forum",
+            label: t("ask-scripture-menu", { defaultValue: "Ask" }),
+            active: ui.pane.value === "ask",
+            onClick: () => togglePane("ask"),
+          },
+        ]
+      : []),
     {
       id: "discover",
       icon: "explore",
@@ -210,17 +222,8 @@ export function ReaderToolbar({ state }: { state: ReaderState }) {
   const pending = state.outbox.pending.value;
   const playingList = state.playlists.current.value;
   const dark = settings.resolvedTheme().id === "dark";
-  const togglePane = (
-    p:
-      | "notes"
-      | "account"
-      | "content"
-      | "today"
-      | "discover"
-      | "session"
-      | "library"
-      | "faith"
-  ) => (ui.pane.value = ui.pane.value === p ? "none" : p);
+  const togglePane = (p: PaneId) =>
+    (ui.pane.value = ui.pane.value === p ? "none" : p);
   const pb = state.playback.value;
   const audioPlaying = pb.isPlaying.value;
   const audioActive = state.listeningActive.value;

@@ -223,6 +223,7 @@ export function PhoneNav({ state }: { state: ReaderState }) {
   }).filter(
     (a) =>
       a.id !== "today" &&
+      a.id !== "ask" &&
       a.id !== "content" &&
       !(ui.chatFirst.value && a.id === "chat")
   );
@@ -332,6 +333,14 @@ export function PhoneNav({ state }: { state: ReaderState }) {
             }
           }}
         />
+        {signedIn && (
+          <Tab
+            label={t("ask-scripture-menu", { defaultValue: "Ask" })}
+            icon="forum"
+            active={pane === "ask" && !moreOpen}
+            onClick={() => show("ask")}
+          />
+        )}
         {ui.chatFirst.value ? (
           <Tab
             label={t("chat", { defaultValue: "Chat" })}
