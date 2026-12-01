@@ -1,0 +1,16 @@
+PREFIX rel: <https://skills.demo/scripture/relationships#>
+PREFIX scr: <https://skills.demo/scripture#>
+PREFIX verse: <https://skills.demo/scripture/structure#>
+SELECT ?host ?guests ?verb ?context WHERE {
+  GRAPH ?greek {
+    ?claim a rel:GreekRelationship ;
+           scr:attestedInVerse verse:verse-Acts-28-7 ;
+           rel:kind rel:kind-host-or-entertain ;
+           rel:left/rel:greekForm ?host ;
+           rel:right/rel:greekForm ?guests ;
+           rel:anchor ?verb ;
+           rel:contextAnchor ?context .
+  }
+  GRAPH ?index { <urn:skills:context:scripture:relationship-audit:manifest:f17ed5deeac6167a5b50f4b8412b3dbf1e24d0f2225d5a9a37921fa36182711e> <http://rdfs.org/ns/void#subset> ?greek }
+  FILTER(CONTAINS(STR(?greek), ":Acts-greek:"))
+} ORDER BY ?context

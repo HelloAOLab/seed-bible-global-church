@@ -79,7 +79,7 @@ apps/reader-web/
 ├── tsconfig.json                    (keep; add paths)
 ├── .env.faithnet                    VITE_A2A_BASE, VITE_CONNECT_DELEGATE (keep)
 ├── public/                          manifest.webmanifest, icons, robots.txt (new)
-│   └── architecture/ingest-ontology/ NT ingest history, book ledgers and archived RDF downloads
+│   └── architecture/ingest-ontology/ NT ingest history, book ledgers, relationship methods and archived RDF downloads
 ├── worker/                          Worker entry when deployed
 │   ├── index.ts                     assets + SSR render + sitemap + /a2a passthrough (prod)
 │   └── ssr.ts                       preact-render-to-string with the injected JSON seed
