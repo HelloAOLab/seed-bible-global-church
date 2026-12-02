@@ -54,6 +54,156 @@
           height: 1.5rem;
         }
       }
+
+      .dg-fig {
+        margin: 1.25rem 0 1.75rem;
+      }
+      .dg-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 0.6rem;
+        background: var(--surface);
+        padding: 0.75rem;
+        box-shadow: var(--shadow);
+      }
+      .dg {
+        display: block;
+        width: 100%;
+        min-width: 820px;
+        height: auto;
+        font:
+          13px/1.2 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      .dg-fig figcaption {
+        margin-top: 0.5rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .dg text {
+        fill: var(--text);
+      }
+      .dg .t {
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .dg .s {
+        font-size: 12.5px;
+      }
+      .dg .k {
+        font-size: 12.5px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        fill: var(--c-found-ink);
+      }
+      .dg .bl {
+        font-size: 12px;
+        font-weight: 600;
+        fill: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .dg .bx {
+        stroke-width: 1.2;
+      }
+      .dg .c-home {
+        fill: var(--c-home);
+        stroke: var(--c-home-ink);
+      }
+      .dg .c-play {
+        fill: var(--c-domain);
+        stroke: var(--c-domain-ink);
+      }
+      .dg .c-code {
+        fill: var(--c-agent);
+        stroke: var(--c-agent-ink);
+      }
+      .dg .c-llm {
+        fill: var(--c-seed);
+        stroke: var(--c-seed-ink);
+      }
+      .dg .c-data {
+        fill: var(--c-found);
+        stroke: var(--c-found-ink);
+      }
+      .dg .note {
+        fill-opacity: 0.85;
+      }
+      .dg .frame {
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.2;
+        stroke-dasharray: 6 4;
+      }
+      .dg .band {
+        fill: var(--surface-2);
+      }
+      .dg .life {
+        stroke: var(--line);
+        stroke-width: 1.2;
+        stroke-dasharray: 4 4;
+      }
+      .dg .boundary {
+        stroke: var(--accent);
+        stroke-width: 2;
+        stroke-dasharray: 10 6;
+      }
+      .dg .ln {
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .dg .dash {
+        stroke-dasharray: 6 4;
+      }
+      .dg .ln-a {
+        stroke: var(--muted);
+      }
+      .dg .mk-a {
+        fill: var(--muted);
+      }
+      .dg .ln-l {
+        stroke: var(--c-seed-ink);
+      }
+      .dg .mk-l {
+        fill: var(--c-seed-ink);
+      }
+      .dg .ln-d {
+        stroke: var(--c-found-ink);
+      }
+      .dg .mk-d {
+        fill: var(--c-found-ink);
+      }
+      .dg .ln-g {
+        stroke: var(--c-domain-ink);
+      }
+      .dg .mk-g {
+        fill: var(--c-domain-ink);
+      }
+      .dg .ln-r {
+        stroke: var(--accent);
+      }
+      .dg .mk-r {
+        fill: var(--accent);
+      }
+      .dg .num {
+        fill: var(--accent);
+      }
+      .dg .numt {
+        fill: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .fig-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.2rem;
+        margin: 0.6rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
@@ -83,42 +233,931 @@
         evidence gap.
       </p>
       <nav class="toc" aria-label="On this page">
-        <a href="#public-ask">Request flow</a
+        <a href="#at-a-glance">At a glance</a
+        ><a href="#turn-by-turn">Turn by turn</a
+        ><a href="#public-ask">Request flow</a
         ><a href="#playbook-and-archetype">Playbook and skills</a
         ><a href="#reader-intent">Intent chips</a
         ><a href="#canonical-request">Evidence and answer</a
         ><a href="#ontology-retrieval">Graph queries and inference</a
+        ><a href="#bleed">Keeping model bleed out</a
         ><a href="#conversation">Conversation memory</a>
       </nav>
 
-      <h2 id="public-ask">From the reader to the Scripture service</h2>
-      <figure aria-labelledby="request-caption" class="ask-figure">
-        <ol class="ask-flow">
-          <li>
-            <strong>Seed Reader</strong
-            ><span>The connected reader submits a question.</span>
-          </li>
-          <li>
-            <strong>Reader workspace</strong
-            ><span>Verifies the session and relays the question.</span>
-          </li>
-          <li>
-            <strong>Scripture Resolver</strong
-            ><span
-              >Loads its assigned playbook and runs
-              <code>writings.run</code>.</span
+      <h2 id="at-a-glance">The harness at a glance</h2>
+      <p>
+        Every question enters one harness. Code owns the order of work, the
+        admission rules and every check. Model turns are bounded jobs inside it:
+        lift the question into Greek, select Greek claims, write them for the
+        reader and check that writing. Graph queries and OntologyRAG propose
+        where to look; only reopened release records can support a claim.
+      </p>
+      <figure class="dg-fig" id="fig-map" aria-labelledby="fig-map-cap">
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 690"
+            role="img"
+            aria-labelledby="map-t map-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="map-t">The Scripture Ask harness at a glance</title>
+            <desc id="map-d">
+              Seed Reader sends a question through the reader workspace to the
+              Scripture Resolver. One harness loads its assigned playbook over
+              MCP, lifts the question into Greek, plans, retrieves Greek
+              evidence from GraphDB, the release archive and OntologyRAG,
+              selects Greek claims, writes them in the reader&#x27;s language,
+              checks them in a fresh model turn and streams the outcome back.
+            </desc>
+            <defs>
+              <marker
+                id="map-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="map-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="map-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="map-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="map-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <rect
+              x="325"
+              y="22"
+              width="450"
+              height="606"
+              rx="12"
+              class="frame"
+            />
+            <text x="550" y="46" class="t" text-anchor="middle">
+              scripture-resolver.svc · writings.run — one harness
+            </text>
+            <rect
+              x="345"
+              y="60"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="357" y="81" class="t">1 · Load the assigned playbook</text>
+            <text x="357" y="98" class="s">
+              verify vault digest and skill commitments
+            </text>
+            <rect
+              x="345"
+              y="130"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="357" y="151" class="t">
+              2 · Lift the question into Greek
+            </text>
+            <text x="357" y="168" class="s">
+              model turn → intent; code checks its wording
+            </text>
+            <path
+              d="M550 112 L550 129"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="345"
+              y="200"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="357" y="221" class="t">3 · Choose the plan</text>
+            <text x="357" y="238" class="s">
+              record lookup · Greek flow · aspect skills
+            </text>
+            <path
+              d="M550 182 L550 199"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="345"
+              y="270"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="357" y="291" class="t">4 · Find and reopen evidence</text>
+            <text x="357" y="308" class="s">
+              leads from graph and index; reopen the release
+            </text>
+            <path
+              d="M550 252 L550 269"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="345"
+              y="340"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="357" y="361" class="t">5 · Select Greek claims</text>
+            <text x="357" y="378" class="s">
+              model picks exact Greek spans; code verifies
+            </text>
+            <path
+              d="M550 322 L550 339"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="345"
+              y="410"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="357" y="431" class="t">
+              6 · Write in the reader’s language
+            </text>
+            <text x="357" y="448" class="s">
+              model renders only the checked claims
+            </text>
+            <path
+              d="M550 392 L550 409"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="345"
+              y="480"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="357" y="501" class="t">
+              7 · Independent check and repair
+            </text>
+            <text x="357" y="518" class="s">
+              fresh model turn reviews each row
+            </text>
+            <path
+              d="M550 462 L550 479"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="345"
+              y="550"
+              width="410"
+              height="52"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="357" y="571" class="t">8 · Outcome and run receipt</text>
+            <text x="357" y="588" class="s">
+              answer · partial answer · evidence gap
+            </text>
+            <path
+              d="M550 532 L550 549"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="20"
+              y="30"
+              width="250"
+              height="60"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="51" class="t">Seed Reader</text>
+            <text x="32" y="68" class="s">the connected reader asks</text>
+            <rect
+              x="20"
+              y="125"
+              width="250"
+              height="84"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="146" class="t">Reader workspace</text>
+            <text x="32" y="163" class="s">seed-reader.workspace</text>
+            <text x="32" y="179" class="s">
+              checks the session · signs turns
+            </text>
+            <rect
+              x="20"
+              y="250"
+              width="250"
+              height="84"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="32" y="271" class="t">Playbook (vault over MCP)</text>
+            <text x="32" y="288" class="s">edge.faithnet.io/mcp/vault</text>
+            <text x="32" y="304" class="s">skill:archetypes/scripture-ask</text>
+            <rect
+              x="20"
+              y="360"
+              width="250"
+              height="84"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="32" y="381" class="t">Skills MCP (service binding)</text>
+            <text x="32" y="398" class="s">
+              7 aspect skills · 7 Greek flows
+            </text>
+            <text x="32" y="414" class="s">content commitments checked</text>
+            <rect
+              x="20"
+              y="470"
+              width="250"
+              height="100"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="491" class="t">Conversation receipts</text>
+            <text x="32" y="508" class="s">up to 4 signed turns · 8 hours</text>
+            <text x="32" y="524" class="s">navigation only:</text>
+            <text x="32" y="540" class="s">
+              every turn reopens its evidence
+            </text>
+            <path
+              d="M145 90 L145 124"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <text x="155" y="112" class="s" text-anchor="start">
+              POST /scripture/ask
+            </text>
+            <path
+              d="M270 160 L343 156"
+              class="ln ln-a"
+              marker-end="url(#map-a)"
+            />
+            <path
+              d="M345 576 L288 576 L288 60 L272 60"
+              class="ln ln-a dash"
+              marker-end="url(#map-a)"
+            />
+            <text
+              x="282"
+              y="330"
+              class="s"
+              text-anchor="middle"
+              transform="rotate(-90 282 330)"
             >
-          </li>
-          <li>
-            <strong>Reader feedback</strong
-            ><span>Receives intent chips, then the outcome.</span>
-          </li>
-        </ol>
-        <figcaption id="request-caption">
-          One request crosses the reader workspace and returns as a stream. The
-          interpretation and the answer share an execution.
+              streamed back: intent chips, then the outcome
+            </text>
+            <path
+              d="M270 290 L304 290 L304 82 L343 82"
+              class="ln ln-g"
+              marker-end="url(#map-g)"
+            />
+            <path
+              d="M270 400 L314 400 L314 98 L343 98"
+              class="ln ln-g"
+              marker-end="url(#map-g)"
+            />
+            <path
+              d="M314 150 L343 150"
+              class="ln ln-g"
+              marker-end="url(#map-g)"
+            />
+            <path
+              d="M270 520 L322 520 L322 168 L343 168"
+              class="ln ln-a dash"
+              marker-end="url(#map-a)"
+            />
+            <rect
+              x="830"
+              y="125"
+              width="250"
+              height="100"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="842" y="146" class="t">Model turns</text>
+            <text x="842" y="163" class="s">
+              Amazon Ergo · Bedrock Converse
+            </text>
+            <text x="842" y="179" class="s">one structured job per turn</text>
+            <text x="842" y="195" class="s">schema-validated output</text>
+            <rect
+              x="830"
+              y="262"
+              width="250"
+              height="66"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="842" y="283" class="t">GraphDB scripture-kb</text>
+            <text x="842" y="300" class="s">
+              SPARQL · explicit and inferred
+            </text>
+            <rect
+              x="830"
+              y="345"
+              width="250"
+              height="66"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="842" y="366" class="t">Greek release archive</text>
+            <text x="842" y="383" class="s">
+              lemma index · packets · digests
+            </text>
+            <rect
+              x="830"
+              y="428"
+              width="250"
+              height="66"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="842" y="449" class="t">OntologyRAG</text>
+            <text x="842" y="466" class="s">
+              TrustGraph traversal · ≤10 leads
+            </text>
+            <path
+              d="M830 150 L757 156"
+              class="ln ln-l dash"
+              marker-end="url(#map-l)"
+              marker-start="url(#map-l)"
+            />
+            <path
+              d="M830 172 L757 366"
+              class="ln ln-l dash"
+              marker-end="url(#map-l)"
+              marker-start="url(#map-l)"
+            />
+            <path
+              d="M830 190 L757 436"
+              class="ln ln-l dash"
+              marker-end="url(#map-l)"
+              marker-start="url(#map-l)"
+            />
+            <path
+              d="M830 208 L757 506"
+              class="ln ln-l dash"
+              marker-end="url(#map-l)"
+              marker-start="url(#map-l)"
+            />
+            <path
+              d="M830 295 L757 290"
+              class="ln ln-d"
+              marker-end="url(#map-d)"
+              marker-start="url(#map-d)"
+            />
+            <path
+              d="M830 378 L757 296"
+              class="ln ln-d"
+              marker-end="url(#map-d)"
+              marker-start="url(#map-d)"
+            />
+            <path
+              d="M830 461 L757 302"
+              class="ln ln-d"
+              marker-end="url(#map-d)"
+              marker-start="url(#map-d)"
+            />
+            <text x="1080" y="526" class="t" text-anchor="end">
+              Models propose; code admits.
+            </text>
+            <text x="1080" y="546" class="s" text-anchor="end">
+              Every claim is bound to reopened
+            </text>
+            <text x="1080" y="562" class="s" text-anchor="end">
+              Greek records before it is written.
+            </text>
+            <rect
+              x="20"
+              y="653"
+              width="14"
+              height="14"
+              rx="3"
+              class="bx c-home"
+            />
+            <text x="40" y="664" class="s" text-anchor="start">
+              Reader and workspace
+            </text>
+            <rect
+              x="212.0"
+              y="653"
+              width="14"
+              height="14"
+              rx="3"
+              class="bx c-play"
+            />
+            <text x="232.0" y="664" class="s" text-anchor="start">
+              Playbook over MCP
+            </text>
+            <rect
+              x="381.8"
+              y="653"
+              width="14"
+              height="14"
+              rx="3"
+              class="bx c-code"
+            />
+            <text x="401.8" y="664" class="s" text-anchor="start">
+              Harness code
+            </text>
+            <rect
+              x="514.6"
+              y="653"
+              width="14"
+              height="14"
+              rx="3"
+              class="bx c-llm"
+            />
+            <text x="534.6" y="664" class="s" text-anchor="start">
+              Model turn
+            </text>
+            <rect
+              x="632.6"
+              y="653"
+              width="14"
+              height="14"
+              rx="3"
+              class="bx c-data"
+            />
+            <text x="652.6" y="664" class="s" text-anchor="start">
+              Graph and records
+            </text>
+          </svg>
+        </div>
+        <figcaption id="fig-map-cap">
+          The assigned playbook arrives over MCP and is verified before the
+          first model turn. Model turns (rose) propose; harness code (green)
+          admits; the graph and release records (indigo) supply leads and
+          evidence. The reader sees intent chips first, then the outcome.
         </figcaption>
       </figure>
+
+      <h2 id="turn-by-turn">One question, turn by turn</h2>
+      <p>
+        The sequence below follows one passage Ask across every party. Its four
+        model turns are lift, select, write and check; parallel skill branches
+        and repairs add turns, and the run receipt lists each one with its model
+        and token use. A record-shaped question can finish from the records: the
+        recorded Philippi run below made one model call.
+      </p>
+      <figure
+        class="dg-fig"
+        id="fig-sequence"
+        aria-labelledby="fig-sequence-cap"
+      >
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1110 914"
+            role="img"
+            aria-labelledby="seq-t seq-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="seq-t">One question, turn by turn</title>
+            <desc id="seq-d">
+              A sequence diagram of one Ask: the reader&#x27;s question reaches
+              the harness, which reads its playbook, makes a lift model turn,
+              checks it, streams intent chips, queries GraphDB, OntologyRAG and
+              the Greek archive, selects Greek claims in a model turn, verifies
+              them in code, renders and checks the wording in two further model
+              turns, and returns the outcome.
+            </desc>
+            <defs>
+              <marker
+                id="seq-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="seq-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="seq-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="seq-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="seq-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <rect x="6" y="242" width="1098" height="160" rx="6" class="band" />
+            <text x="1098" y="257" class="bl" text-anchor="end">Intent</text>
+            <rect x="6" y="402" width="1098" height="120" rx="6" class="band" />
+            <text x="1098" y="417" class="bl" text-anchor="end">Evidence</text>
+            <rect x="6" y="522" width="1098" height="120" rx="6" class="band" />
+            <text x="1098" y="537" class="bl" text-anchor="end">
+              Greek claims
+            </text>
+            <rect x="6" y="642" width="1098" height="120" rx="6" class="band" />
+            <text x="1098" y="657" class="bl" text-anchor="end">
+              Reader’s language
+            </text>
+            <rect x="6" y="762" width="1098" height="80" rx="6" class="band" />
+            <text x="1098" y="777" class="bl" text-anchor="end">Outcome</text>
+            <rect
+              x="8"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="70.0" y="45.0" class="s" text-anchor="middle">Reader</text>
+            <line x1="70" y1="60" x2="70" y2="884" class="life" />
+            <rect
+              x="148"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="210.0" y="45.0" class="s" text-anchor="middle">
+              Workspace
+            </text>
+            <line x1="210" y1="60" x2="210" y2="884" class="life" />
+            <rect
+              x="288"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="350.0" y="45.0" class="s" text-anchor="middle">
+              Harness code
+            </text>
+            <line x1="350" y1="60" x2="350" y2="884" class="life" />
+            <rect
+              x="428"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="490.0" y="45.0" class="s" text-anchor="middle">
+              Playbook MCP
+            </text>
+            <line x1="490" y1="60" x2="490" y2="884" class="life" />
+            <rect
+              x="568"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="630.0" y="45.0" class="s" text-anchor="middle">
+              Model (Ergo)
+            </text>
+            <line x1="630" y1="60" x2="630" y2="884" class="life" />
+            <rect
+              x="708"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="770.0" y="45.0" class="s" text-anchor="middle">
+              GraphDB
+            </text>
+            <line x1="770" y1="60" x2="770" y2="884" class="life" />
+            <rect
+              x="848"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="910.0" y="45.0" class="s" text-anchor="middle">
+              OntologyRAG
+            </text>
+            <line x1="910" y1="60" x2="910" y2="884" class="life" />
+            <rect
+              x="984"
+              y="20"
+              width="124"
+              height="40"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="1046.0" y="45.0" class="s" text-anchor="middle">
+              Greek archive
+            </text>
+            <line x1="1046" y1="60" x2="1046" y2="884" class="life" />
+            <path
+              d="M74 104 L205 104"
+              class="ln ln-a"
+              marker-end="url(#seq-a)"
+            />
+            <text x="140.0" y="97" class="s" text-anchor="middle">
+              question
+            </text>
+            <circle cx="54" cy="104" r="10" class="num" />
+            <text x="54" y="108" class="numt" text-anchor="middle">1</text>
+            <path
+              d="M214 144 L345 144"
+              class="ln ln-a"
+              marker-end="url(#seq-a)"
+            />
+            <text x="280.0" y="137" class="s" text-anchor="middle">
+              + ≤4 signed turns
+            </text>
+            <circle cx="194" cy="144" r="10" class="num" />
+            <text x="194" y="148" class="numt" text-anchor="middle">2</text>
+            <path
+              d="M354 184 L485 184"
+              class="ln ln-g"
+              marker-end="url(#seq-g)"
+            />
+            <text x="420.0" y="177" class="s" text-anchor="middle">
+              read archetype assignment
+            </text>
+            <circle cx="334" cy="184" r="10" class="num" />
+            <text x="334" y="188" class="numt" text-anchor="middle">3</text>
+            <path
+              d="M486 224 L355 224"
+              class="ln ln-g dash"
+              marker-end="url(#seq-g)"
+            />
+            <text x="420.0" y="217" class="s" text-anchor="middle">
+              playbook, skill cards (digests checked)
+            </text>
+            <circle cx="506" cy="224" r="10" class="num" />
+            <text x="506" y="228" class="numt" text-anchor="middle">4</text>
+            <path
+              d="M354 264 L625 264"
+              class="ln ln-l"
+              marker-end="url(#seq-l)"
+            />
+            <text x="490.0" y="257" class="s" text-anchor="middle">
+              lift_canonical_question
+            </text>
+            <circle cx="334" cy="264" r="10" class="num" />
+            <text x="334" y="268" class="numt" text-anchor="middle">5</text>
+            <path
+              d="M626 304 L355 304"
+              class="ln ln-l dash"
+              marker-end="url(#seq-l)"
+            />
+            <text x="490.0" y="297" class="s" text-anchor="middle">
+              Greek question, aspects, mentions, role
+            </text>
+            <circle cx="646" cy="304" r="10" class="num" />
+            <text x="646" y="308" class="numt" text-anchor="middle">6</text>
+            <rect
+              x="310"
+              y="329"
+              width="385.8"
+              height="24"
+              rx="5"
+              class="bx c-code note"
+            />
+            <text x="322" y="346" class="s" text-anchor="start">
+              Greek script only? mentions verbatim? skills admitted?
+            </text>
+            <circle cx="296" cy="341" r="10" class="num" />
+            <text x="296" y="345" class="numt" text-anchor="middle">7</text>
+            <path
+              d="M346 384 L75 384"
+              class="ln ln-a dash"
+              marker-end="url(#seq-a)"
+            />
+            <text x="210.0" y="377" class="s" text-anchor="middle">
+              intent chips (streamed)
+            </text>
+            <circle cx="366" cy="384" r="10" class="num" />
+            <text x="366" y="388" class="numt" text-anchor="middle">8</text>
+            <path
+              d="M354 424 L765 424"
+              class="ln ln-d"
+              marker-end="url(#seq-d)"
+            />
+            <text x="560.0" y="417" class="s" text-anchor="middle">
+              SPARQL: people, scenes, section bounds
+            </text>
+            <circle cx="334" cy="424" r="10" class="num" />
+            <text x="334" y="428" class="numt" text-anchor="middle">9</text>
+            <path
+              d="M354 464 L905 464"
+              class="ln ln-d"
+              marker-end="url(#seq-d)"
+            />
+            <text x="630.0" y="457" class="s" text-anchor="middle">
+              candidate addresses (leads)
+            </text>
+            <circle cx="334" cy="464" r="10" class="num" />
+            <text x="334" y="468" class="numt" text-anchor="middle">10</text>
+            <path
+              d="M354 504 L1041 504"
+              class="ln ln-d"
+              marker-end="url(#seq-d)"
+            />
+            <text x="698.0" y="497" class="s" text-anchor="middle">
+              lemma lookup; reopen packets; verify digests
+            </text>
+            <circle cx="334" cy="504" r="10" class="num" />
+            <text x="334" y="508" class="numt" text-anchor="middle">11</text>
+            <path
+              d="M354 544 L625 544"
+              class="ln ln-l"
+              marker-end="url(#seq-l)"
+            />
+            <text x="490.0" y="537" class="s" text-anchor="middle">
+              select_canonical_propositions (in Greek)
+            </text>
+            <circle cx="334" cy="544" r="10" class="num" />
+            <text x="334" y="548" class="numt" text-anchor="middle">12</text>
+            <path
+              d="M626 584 L355 584"
+              class="ln ln-l dash"
+              marker-end="url(#seq-l)"
+            />
+            <text x="490.0" y="577" class="s" text-anchor="middle">
+              exact Greek spans per claim
+            </text>
+            <circle cx="646" cy="584" r="10" class="num" />
+            <text x="646" y="588" class="numt" text-anchor="middle">13</text>
+            <rect
+              x="310"
+              y="609"
+              width="338.90000000000003"
+              height="24"
+              rx="5"
+              class="bx c-code note"
+            />
+            <text x="322" y="626" class="s" text-anchor="start">
+              verify spans; repair once; bind backbone digest
+            </text>
+            <circle cx="296" cy="621" r="10" class="num" />
+            <text x="296" y="625" class="numt" text-anchor="middle">14</text>
+            <path
+              d="M354 664 L625 664"
+              class="ln ln-l"
+              marker-end="url(#seq-l)"
+            />
+            <text x="490.0" y="657" class="s" text-anchor="middle">
+              render_canonical_wording → reader’s language
+            </text>
+            <circle cx="334" cy="664" r="10" class="num" />
+            <text x="334" y="668" class="numt" text-anchor="middle">15</text>
+            <path
+              d="M354 704 L625 704"
+              class="ln ln-l"
+              marker-end="url(#seq-l)"
+            />
+            <text x="490.0" y="697" class="s" text-anchor="middle">
+              check_canonical_wording (a fresh turn)
+            </text>
+            <circle cx="334" cy="704" r="10" class="num" />
+            <text x="334" y="708" class="numt" text-anchor="middle">16</text>
+            <rect
+              x="310"
+              y="729"
+              width="312.1"
+              height="24"
+              rx="5"
+              class="bx c-code note"
+            />
+            <text x="322" y="746" class="s" text-anchor="start">
+              repair failing rows once; withhold the rest
+            </text>
+            <circle cx="296" cy="741" r="10" class="num" />
+            <text x="296" y="745" class="numt" text-anchor="middle">17</text>
+            <path
+              d="M346 784 L215 784"
+              class="ln ln-a dash"
+              marker-end="url(#seq-a)"
+            />
+            <text x="280.0" y="777" class="s" text-anchor="middle">
+              outcome + run receipt
+            </text>
+            <circle cx="366" cy="784" r="10" class="num" />
+            <text x="366" y="788" class="numt" text-anchor="middle">18</text>
+            <path
+              d="M206 824 L75 824"
+              class="ln ln-a dash"
+              marker-end="url(#seq-a)"
+            />
+            <text x="140.0" y="817" class="s" text-anchor="middle">
+              answer (turn signed)
+            </text>
+            <circle cx="226" cy="824" r="10" class="num" />
+            <text x="226" y="828" class="numt" text-anchor="middle">19</text>
+            <text x="555" y="904" class="s" text-anchor="middle">
+              Steps 9–11 run concurrently where independent; GraphDB reads are
+              serialized per Ask (8 s deadline).
+            </text>
+          </svg>
+        </div>
+        <figcaption id="fig-sequence-cap">
+          Dashed arrows are replies or streamed output. Green notes are code
+          checks that can reject a model turn; a rejected output is retried once
+          with the reason, after which the stage fails rather than passing
+          unchecked text forward.
+        </figcaption>
+      </figure>
+
+      <h2 id="public-ask">From the reader to the Scripture service</h2>
       <p>
         The general Ask pane sends <code>POST /scripture/ask</code> to
         <code>seed-reader.workspace</code>. A signed-out request receives HTTP
@@ -223,6 +1262,308 @@
         filled and quote the words that prompted it. The harness checks that
         quoted mentions and role wording occur in the actual question.
       </p>
+      <figure class="dg-fig" id="fig-lift" aria-labelledby="fig-lift-cap">
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 506"
+            role="img"
+            aria-labelledby="lift-t lift-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="lift-t">
+              Lifting the reader&#x27;s question into Greek
+            </title>
+            <desc id="lift-d">
+              The reader&#x27;s English question, the playbook&#x27;s skill
+              cards, the question roles and the prior-reply menu go to one model
+              turn. It returns a Greek question, aspects, verbatim mentions, a
+              requested role and optional lexical hints. Code gates check the
+              output before it becomes the intent chips the reader sees.
+            </desc>
+            <defs>
+              <marker
+                id="lift-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="lift-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="lift-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="lift-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="lift-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <rect
+              x="20"
+              y="40"
+              width="260"
+              height="70"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="61" class="t">Reader asks</text>
+            <text x="32" y="78" class="s">“Who was imprisoned with Paul</text>
+            <text x="32" y="94" class="s">in Philippi?”</text>
+            <rect
+              x="20"
+              y="140"
+              width="260"
+              height="46"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="32" y="161" class="s">
+              skill cards: 7 aspects, 7 Greek flows
+            </text>
+            <rect
+              x="20"
+              y="196"
+              width="260"
+              height="46"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="32" y="217" class="s">
+              question roles: comitative, location, …
+            </text>
+            <rect
+              x="20"
+              y="252"
+              width="260"
+              height="46"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="273" class="s">
+              prior replies (navigation only)
+            </text>
+            <rect
+              x="340"
+              y="110"
+              width="250"
+              height="110"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="352" y="131" class="t">Model turn: lift</text>
+            <text x="352" y="148" class="s">lift_canonical_question</text>
+            <text x="352" y="164" class="s">rewrite the whole question in</text>
+            <text x="352" y="180" class="s">Greek; choose; copy; propose</text>
+            <path
+              d="M280 75 L310 75 L310 150 L338 150"
+              class="ln ln-a"
+              marker-end="url(#lift-a)"
+            />
+            <path
+              d="M280 163 L310 163 L310 180 L338 180"
+              class="ln ln-g"
+              marker-end="url(#lift-g)"
+            />
+            <path
+              d="M280 219 L310 219 L310 180 L338 180"
+              class="ln ln-g"
+              marker-end="url(#lift-g)"
+            />
+            <path
+              d="M280 275 L310 275 L310 180 L338 180"
+              class="ln ln-a dash"
+              marker-end="url(#lift-a)"
+            />
+            <path
+              d="M590 165 L648 165"
+              class="ln ln-l"
+              marker-end="url(#lift-l)"
+            />
+            <rect
+              x="650"
+              y="20"
+              width="430"
+              height="290"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="662" y="41" class="t">
+              Intent record (schema-validated)
+            </text>
+            <text x="666" y="72" class="k" text-anchor="start">question</text>
+            <text x="810" y="72" class="s" text-anchor="start">
+              Greek script only; verse references → [·]
+            </text>
+            <text x="666" y="97" class="k" text-anchor="start">aspects</text>
+            <text x="810" y="97" class="s" text-anchor="start">
+              1–4, from the admitted skill cards
+            </text>
+            <text x="666" y="122" class="k" text-anchor="start">mentions</text>
+            <text x="810" y="122" class="s" text-anchor="start">
+              person “Paul” · place “Philippi”
+            </text>
+            <text x="666" y="147" class="k" text-anchor="start"></text>
+            <text x="810" y="147" class="s" text-anchor="start">
+              action “imprisoned” (copied verbatim)
+            </text>
+            <text x="666" y="172" class="k" text-anchor="start">
+              requestedRole
+            </text>
+            <text x="810" y="172" class="s" text-anchor="start">
+              comitative — wording “with Paul”
+            </text>
+            <text x="666" y="197" class="k" text-anchor="start">
+              lexical IDs
+            </text>
+            <text x="810" y="197" class="s" text-anchor="start">
+              Strong’s IDs: query hints, never facts
+            </text>
+            <text x="666" y="222" class="k" text-anchor="start">flow</text>
+            <text x="810" y="222" class="s" text-anchor="start">
+              optional: one assigned Greek flow
+            </text>
+            <text x="666" y="247" class="k" text-anchor="start">
+              recordRequest
+            </text>
+            <text x="810" y="247" class="s" text-anchor="start">
+              optional: group members, family relation
+            </text>
+            <text x="666" y="272" class="k" text-anchor="start">
+              conversationTurn
+            </text>
+            <text x="810" y="272" class="s" text-anchor="start">
+              optional: which earlier reply
+            </text>
+            <line x1="20" y1="345" x2="1080" y2="345" class="life" />
+            <text x="20" y="370" class="t" text-anchor="start">
+              Code gates on the model’s output — malformed output is retried
+              once with the reason; unmatched mentions or flows are dropped
+            </text>
+            <rect
+              x="20"
+              y="385"
+              width="196"
+              height="40"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="118.0" y="410.0" class="s" text-anchor="middle">
+              ✓ Greek script only
+            </text>
+            <rect
+              x="234"
+              y="385"
+              width="196"
+              height="40"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="332.0" y="410.0" class="s" text-anchor="middle">
+              ✓ mentions occur verbatim
+            </text>
+            <rect
+              x="448"
+              y="385"
+              width="196"
+              height="40"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="546.0" y="410.0" class="s" text-anchor="middle">
+              ✓ role wording occurs
+            </text>
+            <rect
+              x="662"
+              y="385"
+              width="196"
+              height="40"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="760.0" y="410.0" class="s" text-anchor="middle">
+              ✓ aspects were admitted
+            </text>
+            <rect
+              x="876"
+              y="385"
+              width="196"
+              height="40"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="974.0" y="410.0" class="s" text-anchor="middle">
+              ✓ flow offered by playbook
+            </text>
+            <path
+              d="M865 310 L865 343"
+              class="ln ln-l"
+              marker-end="url(#lift-l)"
+            />
+            <rect
+              x="20"
+              y="440"
+              width="1060"
+              height="52"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="550.0" y="463.0" class="s" text-anchor="middle">
+              Intent chips the reader sees → Looking for: someone alongside
+              (“with Paul”) · Paul · Philippi · imprisoned
+            </text>
+            <text x="550.0" y="479.0" class="s" text-anchor="middle">
+              Evidence needed: verse text, original words, clause structure,
+              reviewed discourse
+            </text>
+          </svg>
+        </div>
+        <figcaption id="fig-lift-cap">
+          The lift is the only place English meets the model before evidence is
+          read, so it is the first bleed gate: the question is restated in
+          Greek, and anything the model copies from the reader must be found in
+          the reader’s own words.
+        </figcaption>
+      </figure>
       <p>
         For “Who was imprisoned with Paul in Philippi?”,
         <strong>Looking for</strong> identifies someone taking part alongside
@@ -248,39 +1589,261 @@
         to express it, then gives a fresh model turn the answer and the source
         checks. Its run receipt lists the model and token use for each turn.
       </p>
-      <figure aria-labelledby="evidence-caption" class="ask-figure">
-        <ol class="ask-flow">
-          <li>
-            <strong>Locate the evidence</strong
-            ><span
-              >Start with a passage reference or use the index selected for the
-              question.</span
-            >
-          </li>
-          <li>
-            <strong>Open records</strong
-            ><span
-              >Verify the release, chapter and Greek passage commitments.</span
-            >
-          </li>
-          <li>
-            <strong>Bind claims</strong
-            ><span
-              >Select Greek word spans and check the records supporting each
-              claim.</span
-            >
-          </li>
-          <li>
-            <strong>Check the wording</strong
-            ><span
-              >Render in the reader’s language, review and repair failing
-              rows.</span
-            >
-          </li>
-        </ol>
-        <figcaption id="evidence-caption">
-          A passage answer follows all four steps. A family lookup can stop at
-          the people index and report exactly which relationship it checked.
+      <figure
+        class="dg-fig"
+        id="fig-language"
+        aria-labelledby="fig-language-cap"
+      >
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 470"
+            role="img"
+            aria-labelledby="lang-t lang-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="lang-t">Greek in, the reader&#x27;s language out</title>
+            <desc id="lang-d">
+              Above the language boundary the model selects claims as exact
+              Greek spans and code verifies them and binds a digest. Only the
+              checked rows and their anchors cross the boundary. Below it, the
+              writer renders them in the reader&#x27;s language, a fresh model
+              turn checks each row, failing rows are repaired once and
+              still-failing rows are withheld.
+            </desc>
+            <defs>
+              <marker
+                id="lang-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="lang-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="lang-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="lang-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="lang-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <text x="20" y="30" class="t" text-anchor="start">In Greek</text>
+            <rect
+              x="20"
+              y="45"
+              width="190"
+              height="92"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="32" y="66" class="t">Greek question</text>
+            <text x="32" y="83" class="s">from the lift</text>
+            <text x="32" y="99" class="s">+ Greek source window</text>
+            <rect
+              x="250"
+              y="45"
+              width="230"
+              height="92"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="262" y="66" class="t">Select claims</text>
+            <text x="262" y="83" class="s">select_canonical_propositions</text>
+            <text x="262" y="99" class="s">≤5 claims, each exact</text>
+            <text x="262" y="115" class="s">contiguous Greek spans</text>
+            <rect
+              x="520"
+              y="45"
+              width="260"
+              height="92"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="532" y="66" class="t">Verify every selection</text>
+            <text x="532" y="83" class="s">spans inside the window</text>
+            <text x="532" y="99" class="s">links only as supplied</text>
+            <text x="532" y="115" class="s">application only if asked</text>
+            <rect
+              x="820"
+              y="45"
+              width="260"
+              height="92"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="832" y="66" class="t">Bind the backbone</text>
+            <text x="832" y="83" class="s">
+              propositions hashed; must equal
+            </text>
+            <text x="832" y="99" class="s">the verified evidence digest</text>
+            <path
+              d="M210 91 L248 91"
+              class="ln ln-a"
+              marker-end="url(#lang-a)"
+            />
+            <path
+              d="M480 91 L518 91"
+              class="ln ln-l"
+              marker-end="url(#lang-l)"
+            />
+            <path
+              d="M780 91 L818 91"
+              class="ln ln-a"
+              marker-end="url(#lang-a)"
+            />
+            <path
+              d="M650 137 L650 168 L380 168 L380 139"
+              class="ln ln-r dash"
+              marker-end="url(#lang-r)"
+            />
+            <text x="515" y="160" class="s" text-anchor="middle">
+              rejected: repair that one record once, else withhold
+            </text>
+            <line x1="20" y1="212" x2="1080" y2="212" class="boundary" />
+            <text x="550" y="205" class="bl" text-anchor="middle">
+              language boundary — only checked rows and their Greek anchors
+              cross
+            </text>
+            <path
+              d="M950 137 L950 232 L115 232 L115 253"
+              class="ln ln-a"
+              marker-end="url(#lang-a)"
+            />
+            <text x="1080" y="250" class="t" text-anchor="end">
+              In the reader’s language
+            </text>
+            <rect
+              x="20"
+              y="255"
+              width="190"
+              height="92"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="276" class="t">Write</text>
+            <text x="32" y="293" class="s">render_canonical_wording</text>
+            <text x="32" y="309" class="s">only the checked rows;</text>
+            <text x="32" y="325" class="s">no refs or internal ids</text>
+            <rect
+              x="250"
+              y="255"
+              width="260"
+              height="112"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="262" y="276" class="t">Check, in a fresh turn</text>
+            <text x="262" y="293" class="s">check_canonical_wording</text>
+            <text x="262" y="309" class="s">
+              each row vs its own Greek spans:
+            </text>
+            <text x="262" y="325" class="s">
+              polarity · direction · participant
+            </text>
+            <text x="262" y="341" class="s">
+              overclaim · unanchored · language
+            </text>
+            <rect
+              x="550"
+              y="255"
+              width="230"
+              height="92"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="562" y="276" class="t">Application guard</text>
+            <text x="562" y="293" class="s">present-day application in a</text>
+            <text x="562" y="309" class="s">text row → overclaim</text>
+            <rect
+              x="820"
+              y="255"
+              width="260"
+              height="92"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="832" y="276" class="t">Repair or withhold</text>
+            <text x="832" y="293" class="s">failing rows re-rendered once</text>
+            <text x="832" y="309" class="s">and re-checked; the rest</text>
+            <text x="832" y="325" class="s">are withheld</text>
+            <path
+              d="M210 301 L248 301"
+              class="ln ln-l"
+              marker-end="url(#lang-l)"
+            />
+            <path
+              d="M510 301 L548 301"
+              class="ln ln-a"
+              marker-end="url(#lang-a)"
+            />
+            <path
+              d="M780 301 L818 301"
+              class="ln ln-a"
+              marker-end="url(#lang-a)"
+            />
+            <path
+              d="M950 347 L950 400 L548 400"
+              class="ln ln-a"
+              marker-end="url(#lang-a)"
+            />
+            <rect
+              x="250"
+              y="385"
+              width="296"
+              height="70"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="262" y="406" class="t">Answer rows + citations</text>
+            <text x="262" y="423" class="s">or a partial answer naming</text>
+            <text x="262" y="439" class="s">the withheld claims</text>
+          </svg>
+        </div>
+        <figcaption id="fig-language-cap">
+          A passage answer crosses the language boundary once, carrying only
+          checked rows. A family lookup can stop at the people index and report
+          exactly which relationship it checked.
         </figcaption>
       </figure>
       <p id="discovery-scope">
@@ -334,6 +1897,500 @@
         a release revision and content commitment, so an answer can be checked
         against the text it actually used.
       </p>
+      <figure class="dg-fig" id="fig-plan" aria-labelledby="fig-plan-cap">
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 470"
+            role="img"
+            aria-labelledby="plan-t plan-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="plan-t">
+              How the harness chooses an orchestration plan
+            </title>
+            <desc id="plan-d">
+              From the checked intent, code chooses among routes: a record
+              lookup, scene and situation lookups, one assigned Greek flow, or
+              up to two aspect-skill branches at a time. A failed flow returns
+              control to the aspect plan; failed branches can fall back to the
+              passage skill. Every route reopens Greek records and ends in the
+              same claim, wording and check steps.
+            </desc>
+            <defs>
+              <marker
+                id="plan-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="plan-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="plan-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="plan-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="plan-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <rect
+              x="20"
+              y="185"
+              width="190"
+              height="90"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="32" y="206" class="t">Checked intent</text>
+            <text x="32" y="223" class="s">aspects · mentions · role</text>
+            <text x="32" y="239" class="s">flow nomination</text>
+            <text x="32" y="255" class="s">record request</text>
+            <rect
+              x="250"
+              y="175"
+              width="150"
+              height="110"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="262" y="196" class="t">Plan (code)</text>
+            <text x="262" y="213" class="s">the lift nominates;</text>
+            <text x="262" y="229" class="s">code decides what</text>
+            <text x="262" y="245" class="s">is admissible</text>
+            <path
+              d="M210 230 L248 230"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <rect
+              x="450"
+              y="20"
+              width="360"
+              height="86"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="462" y="41" class="t">Record lookup</text>
+            <text x="462" y="58" class="s">
+              people index, explicit SPARQL (infer=false)
+            </text>
+            <text x="462" y="74" class="s">
+              family relation · named group members
+            </text>
+            <path
+              d="M400 230 L425 230 L425 63 L448 63"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <rect
+              x="450"
+              y="130"
+              width="360"
+              height="86"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="462" y="151" class="t">
+              Scene, event and situation lookups
+            </text>
+            <text x="462" y="168" class="s">
+              scr:inScene (explicit) ∥ dul:satisfies (inferred)
+            </text>
+            <text x="462" y="184" class="s">
+              event location · personal timeline
+            </text>
+            <path
+              d="M400 230 L425 230 L425 173 L448 173"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <rect
+              x="450"
+              y="240"
+              width="360"
+              height="86"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="462" y="261" class="t">One assigned Greek flow</text>
+            <text x="462" y="278" class="s">
+              witnesses · verse · voice · written · person-event
+            </text>
+            <text x="462" y="294" class="s">
+              event-hour · scene-event — budget, obligations
+            </text>
+            <path
+              d="M400 230 L425 230 L425 283 L448 283"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <rect
+              x="450"
+              y="350"
+              width="360"
+              height="86"
+              rx="8"
+              class="bx c-play"
+            />
+            <text x="462" y="371" class="t">
+              Aspect skills, two branches at a time
+            </text>
+            <text x="462" y="388" class="s">
+              says · word · speaker · disputed · parallel
+            </text>
+            <text x="462" y="404" class="s">
+              uses-scripture · apply — reconcile shared verses
+            </text>
+            <path
+              d="M400 230 L425 230 L425 393 L448 393"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <path
+              d="M810 283 L835 283 L835 353 L812 353"
+              class="ln ln-r dash"
+              marker-end="url(#plan-r)"
+            />
+            <text x="842" y="322" class="s" text-anchor="start">
+              flow fails or
+            </text>
+            <text x="842" y="338" class="s" text-anchor="start">
+              read-back incomplete
+            </text>
+            <rect
+              x="870"
+              y="150"
+              width="210"
+              height="160"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="882" y="171" class="t">Every route converges</text>
+            <text x="882" y="188" class="s">reopen Greek records</text>
+            <text x="882" y="204" class="s">→ select Greek claims</text>
+            <text x="882" y="220" class="s">→ write → check</text>
+            <text x="882" y="236" class="s">→ answer, partial</text>
+            <text x="882" y="252" class="s">or evidence gap</text>
+            <path
+              d="M810 63 L850 63 L850 230 L868 230"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <path
+              d="M810 173 L850 173 L850 230 L868 230"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <path
+              d="M810 283 L850 283 L850 230 L868 230"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <path
+              d="M810 393 L850 393 L850 230 L868 230"
+              class="ln ln-a"
+              marker-end="url(#plan-a)"
+            />
+            <rect
+              x="20"
+              y="330"
+              width="380"
+              height="120"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="351" class="t">
+              Worked example · run ask_414afa57, 1 Dec
+            </text>
+            <text x="32" y="368" class="s">
+              “Who was imprisoned with Paul in Philippi?”
+            </text>
+            <text x="32" y="384" class="s">
+              Paths: scene cast and setting; situation history
+            </text>
+            <text x="32" y="400" class="s">
+              Verified: Acts 16:12, 19, 23, 24, 25 → “Silas”,
+            </text>
+            <text x="32" y="416" class="s">
+              with the chapter review’s link awaiting human review
+            </text>
+          </svg>
+        </div>
+        <figcaption id="fig-plan-cap">
+          The orchestration plan is chosen by code from the checked intent. A
+          nominated Greek flow that cannot establish an answer hands control
+          back to the aspect plan; an empty or unavailable lookup is reported
+          rather than filled in.
+        </figcaption>
+      </figure>
+      <figure
+        class="dg-fig"
+        id="fig-evidence"
+        aria-labelledby="fig-evidence-cap"
+      >
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 400"
+            role="img"
+            aria-labelledby="evid-t evid-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="evid-t">Where the graph and OntologyRAG enter</title>
+            <desc id="evid-d">
+              An explicit verse reference opens its released packet directly.
+              Otherwise GraphDB, the Greek lemma index and OntologyRAG propose
+              candidate addresses concurrently. Candidates are leads: each is
+              reopened against the release&#x27;s commitments and lexical
+              anchors before its Greek tokens reach the claim selector.
+            </desc>
+            <defs>
+              <marker
+                id="evid-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="evid-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="evid-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="evid-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="evid-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <rect
+              x="20"
+              y="150"
+              width="200"
+              height="100"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="32" y="171" class="t">From the intent</text>
+            <text x="32" y="188" class="s">mentions · lexical IDs</text>
+            <text x="32" y="204" class="s">requested role</text>
+            <text x="32" y="220" class="s">any verse reference</text>
+            <rect
+              x="290"
+              y="20"
+              width="330"
+              height="76"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="302" y="41" class="t">Explicit reference</text>
+            <text x="302" y="58" class="s">
+              goes straight to its released packet
+            </text>
+            <path
+              d="M220 200 L250 200 L250 58 L288 58"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <path
+              d="M620 58 L660 58 L660 200 L688 200"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <rect
+              x="290"
+              y="112"
+              width="330"
+              height="76"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="302" y="133" class="t">GraphDB scripture-kb</text>
+            <text x="302" y="150" class="s">
+              SPARQL: section bounds, people, scenes
+            </text>
+            <text x="302" y="166" class="s">
+              one read at a time · 8 s deadline
+            </text>
+            <path
+              d="M220 200 L250 200 L250 150 L288 150"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <path
+              d="M620 150 L660 150 L660 200 L688 200"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <rect
+              x="290"
+              y="204"
+              width="330"
+              height="76"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="302" y="225" class="t">Greek lemma index</text>
+            <text x="302" y="242" class="s">
+              release index of lexical identifiers
+            </text>
+            <path
+              d="M220 200 L250 200 L250 242 L288 242"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <path
+              d="M620 242 L660 242 L660 200 L688 200"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <rect
+              x="290"
+              y="296"
+              width="330"
+              height="76"
+              rx="8"
+              class="bx c-data"
+            />
+            <text x="302" y="317" class="t">OntologyRAG (TrustGraph)</text>
+            <text x="302" y="334" class="s">
+              ≤10 rows: role path or co-occurrence lead
+            </text>
+            <text x="302" y="350" class="s">
+              private service, release-scoped
+            </text>
+            <path
+              d="M220 200 L250 200 L250 334 L288 334"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <path
+              d="M620 334 L660 334 L660 200 L688 200"
+              class="ln ln-d"
+              marker-end="url(#evid-d)"
+            />
+            <text x="255" y="386" class="s" text-anchor="start">
+              concurrent where independent
+            </text>
+            <rect
+              x="690"
+              y="140"
+              width="180"
+              height="120"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="702" y="161" class="t">Candidate addresses</text>
+            <text x="702" y="178" class="s">leads, not facts</text>
+            <text x="702" y="194" class="s">timeout ≠ zero hits:</text>
+            <text x="702" y="210" class="s">recorded separately</text>
+            <path
+              d="M870 200 L898 200"
+              class="ln ln-a"
+              marker-end="url(#evid-a)"
+            />
+            <rect
+              x="900"
+              y="110"
+              width="180"
+              height="180"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="912" y="131" class="t">Reopen and check</text>
+            <text x="912" y="148" class="s">release revision</text>
+            <text x="912" y="164" class="s">chapter + passage</text>
+            <text x="912" y="180" class="s">commitments</text>
+            <text x="912" y="196" class="s">lexical anchors present</text>
+            <text x="912" y="212" class="s">→ Greek source window</text>
+            <text x="912" y="228" class="s">with reviewed discourse</text>
+          </svg>
+        </div>
+        <figcaption id="fig-evidence-cap">
+          Retrieval providers only propose addresses. A provider timeout is
+          recorded separately from zero hits, and nothing reaches the claim
+          selector until it has been reopened against the release.
+        </figcaption>
+      </figure>
       <div class="table-wrap">
         <table>
           <thead>
@@ -403,6 +2460,310 @@
           </tbody>
         </table>
       </div>
+      <h2 id="bleed">Keeping model bleed out</h2>
+      <p>
+        “Bleed” is anything the model brings from memory rather than from the
+        text: a familiar English rendering, a conventional teaching, a name the
+        reader never used. The harness does not ask the model to resist it. It
+        arranges the work so that bleed has nowhere to land: each model turn
+        returns typed records that code checks against the question or the
+        reopened Greek before the next step can use them.
+      </p>
+      <figure class="dg-fig" id="fig-bleed" aria-labelledby="fig-bleed-cap">
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 560"
+            role="img"
+            aria-labelledby="bleed-t bleed-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="bleed-t">Where model bleed is kept out</title>
+            <desc id="bleed-d">
+              Seven ways a model&#x27;s prior knowledge could leak into an
+              answer, each paired with the step that stops it.
+            </desc>
+            <defs>
+              <marker
+                id="bleed-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="bleed-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="bleed-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="bleed-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="bleed-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <text x="20" y="30" class="t" text-anchor="start">
+              What could leak in
+            </text>
+            <text x="400" y="30" class="t" text-anchor="start">
+              Where the harness stops it
+            </text>
+            <text x="880" y="30" class="t" text-anchor="start">Stage</text>
+            <rect
+              x="20"
+              y="48"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="80.0" class="s">
+              English translation memory frames the question
+            </text>
+            <path
+              d="M360 75 L398 75"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="48"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="80.0" class="s">
+              the whole question is lifted into Greek and checked as Greek
+            </text>
+            <text x="880" y="80" class="s" text-anchor="start">2 · Lift</text>
+            <rect
+              x="20"
+              y="116"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="148.0" class="s">
+              Names, places or roles the reader never said
+            </text>
+            <path
+              d="M360 143 L398 143"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="116"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="148.0" class="s">
+              mentions and role wording must occur verbatim in the question
+            </text>
+            <text x="880" y="148" class="s" text-anchor="start">2 · Lift</text>
+            <rect
+              x="20"
+              y="184"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="216.0" class="s">
+              A remembered verse or a lexical guess
+            </text>
+            <path
+              d="M360 211 L398 211"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="184"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="216.0" class="s">
+              lexical IDs are query hints; passages count only after reopening
+            </text>
+            <text x="880" y="216" class="s" text-anchor="start">
+              4 · Evidence
+            </text>
+            <rect
+              x="20"
+              y="252"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="284.0" class="s">
+              Claims beyond what the text says
+            </text>
+            <path
+              d="M360 279 L398 279"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="252"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="284.0" class="s">
+              each claim is exact Greek spans; links need a supplied relation
+            </text>
+            <text x="880" y="284" class="s" text-anchor="start">
+              5 · Claims
+            </text>
+            <rect
+              x="20"
+              y="320"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="352.0" class="s">
+              The writer adds, softens or tilts
+            </text>
+            <path
+              d="M360 347 L398 347"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="320"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="352.0" class="s">
+              writer sees checked rows only; a fresh turn checks each row
+            </text>
+            <text x="880" y="352" class="s" text-anchor="start">
+              6–7 · Wording
+            </text>
+            <rect
+              x="20"
+              y="388"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="420.0" class="s">
+              Present-day teaching dressed as the text
+            </text>
+            <path
+              d="M360 415 L398 415"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="388"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="420.0" class="s">
+              application only when asked; code re-labels it an overclaim
+            </text>
+            <text x="880" y="420" class="s" text-anchor="start">7 · Check</text>
+            <rect
+              x="20"
+              y="456"
+              width="340"
+              height="54"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="32" y="488.0" class="s">
+              Earlier chat treated as evidence
+            </text>
+            <path
+              d="M360 483 L398 483"
+              class="ln ln-r"
+              marker-end="url(#bleed-r)"
+            />
+            <rect
+              x="400"
+              y="456"
+              width="460"
+              height="54"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="412" y="488.0" class="s">
+              signed turns are navigation; every turn reopens its records
+            </text>
+            <text x="880" y="488" class="s" text-anchor="start">
+              2 · Memory
+            </text>
+            <text x="20" y="548" class="s" text-anchor="start">
+              Weaker answers are visible, not hidden: a withheld claim is
+              reported, and an empty search leaves the question open.
+            </text>
+          </svg>
+        </div>
+        <figcaption id="fig-bleed-cap">
+          Each guard runs on every question in the assigned path. The
+          experimental draft-and-prove writer adds a separate entity firewall;
+          it is not invoked by the vault assignment.
+        </figcaption>
+      </figure>
+
       <h2 id="conversation">What the conversation remembers</h2>
       <p>
         The Reader workspace signs each question, reply, research subject,
@@ -414,6 +2775,191 @@
         new conversation” clears this context in the Reader. Every factual claim
         needs fresh evidence.
       </p>
+      <figure class="dg-fig" id="fig-memory" aria-labelledby="fig-memory-cap">
+        <div class="dg-scroll">
+          <svg
+            class="dg"
+            viewBox="0 0 1100 290"
+            role="img"
+            aria-labelledby="mem-t mem-d"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="mem-t">Three kinds of memory, kept apart</title>
+            <desc id="mem-d">
+              Conversation receipts are signed by the reader workspace and carry
+              navigation between turns. The Greek witness flow has its own
+              memory check inside a run. MeMo and the Gen4 writer are separate
+              experiments, not used by the assigned playbook.
+            </desc>
+            <defs>
+              <marker
+                id="mem-a"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-a" />
+              </marker>
+              <marker
+                id="mem-l"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-l" />
+              </marker>
+              <marker
+                id="mem-d"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-d" />
+              </marker>
+              <marker
+                id="mem-g"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-g" />
+              </marker>
+              <marker
+                id="mem-r"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="mk-r" />
+              </marker>
+            </defs>
+            <rect
+              x="20"
+              y="20"
+              width="340"
+              height="160"
+              rx="8"
+              class="bx c-home"
+            />
+            <text x="32" y="41" class="t">Conversation receipts</text>
+            <text x="32" y="58" class="s">signed by the Reader workspace</text>
+            <text x="32" y="74" class="s">
+              bound to the reader’s estate + agent
+            </text>
+            <text x="32" y="90" class="s">≤4 turns · expire after 8 hours</text>
+            <text x="32" y="106" class="s">
+              carry question, reply, research subject,
+            </text>
+            <text x="32" y="122" class="s">
+              follow-ups and passage addresses
+            </text>
+            <text x="32" y="138" class="s">
+              used by the lift for navigation;
+            </text>
+            <text x="32" y="154" class="s">
+              every claim needs fresh evidence
+            </text>
+            <rect
+              x="380"
+              y="20"
+              width="340"
+              height="160"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="392" y="41" class="t">In-run witness memory</text>
+            <text x="392" y="58" class="s">inside the Greek witness flow</text>
+            <text x="392" y="74" class="s">a discrepancy prompts another</text>
+            <text x="392" y="90" class="s">
+              record search (bounded re-plan)
+            </text>
+            <text x="392" y="106" class="s">then an independent read-back</text>
+            <text x="392" y="122" class="s">lives and ends with one run</text>
+            <rect
+              x="740"
+              y="20"
+              width="340"
+              height="160"
+              rx="8"
+              class="bx c-llm"
+            />
+            <text x="752" y="41" class="t">MeMo and Gen4 (experiments)</text>
+            <text x="752" y="58" class="s">learned memory model and the</text>
+            <text x="752" y="74" class="s">draft-and-prove writer</text>
+            <text x="752" y="90" class="s">
+              separate evaluation entry points
+            </text>
+            <text x="752" y="106" class="s">
+              not invoked by the vault assignment
+            </text>
+            <text x="752" y="122" class="s">
+              measured results in the knowledge base
+            </text>
+            <path
+              d="M190 180 L190 222"
+              class="ln ln-a"
+              marker-end="url(#mem-a)"
+            />
+            <rect
+              x="20"
+              y="224"
+              width="340"
+              height="50"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="190.0" y="254.0" class="s" text-anchor="middle">
+              2 · Lift: “Continuing the question about …”
+            </text>
+            <path
+              d="M550 180 L550 222"
+              class="ln ln-a"
+              marker-end="url(#mem-a)"
+            />
+            <rect
+              x="380"
+              y="224"
+              width="340"
+              height="50"
+              rx="8"
+              class="bx c-code"
+            />
+            <text x="550.0" y="254.0" class="s" text-anchor="middle">
+              flow-witnesses: recall and read-back
+            </text>
+            <rect
+              x="740"
+              y="224"
+              width="340"
+              height="50"
+              rx="8"
+              class="bx frame"
+            />
+            <text x="910" y="254" class="s" text-anchor="middle">
+              not on the public path
+            </text>
+          </svg>
+        </div>
+        <figcaption id="fig-memory-cap">
+          Only conversation receipts persist between turns, and they steer where
+          to look, never what is true.
+        </figcaption>
+      </figure>
       <p>
         The Greek witness flow also has a memory check inside one run. A
         discrepancy can prompt another record search. That internal check is
