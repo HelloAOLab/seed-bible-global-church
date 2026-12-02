@@ -248,8 +248,8 @@
       <p>
         Every question enters one harness. Code owns the order of work, the
         admission rules and every check. Model turns are bounded jobs inside it:
-        lift the question into Greek, select Greek claims, write them for the
-        reader and check that writing. Graph queries and OntologyRAG propose
+        lift the question into Koine Greek, select Greek claims, write them for
+        the reader and check that writing. Graph queries and OntologyRAG propose
         where to look; only reopened release records can support a claim.
       </p>
       <figure class="dg-fig" id="fig-map" aria-labelledby="fig-map-cap">
@@ -265,7 +265,7 @@
             <desc id="map-d">
               Seed Reader sends a question through the reader workspace to the
               Scripture Resolver. One harness loads its assigned playbook over
-              MCP, lifts the question into Greek, plans, retrieves Greek
+              MCP, lifts the question into Koine Greek, plans, retrieves Greek
               evidence from GraphDB, the release archive and OntologyRAG,
               selects Greek claims, writes them in the reader&#x27;s language,
               checks them in a fresh model turn and streams the outcome back.
@@ -359,10 +359,10 @@
               class="bx c-llm"
             />
             <text x="357" y="151" class="t">
-              2 · Lift the question into Greek
+              2 · Lift the question into Koine Greek
             </text>
             <text x="357" y="168" class="s">
-              model turn → intent; code checks its wording
+              model turn → intent; code checks script and wording
             </text>
             <path
               d="M550 112 L550 129"
@@ -1000,20 +1000,20 @@
               marker-end="url(#seq-l)"
             />
             <text x="490.0" y="297" class="s" text-anchor="middle">
-              Greek question, aspects, mentions, role
+              Koine Greek question, aspects, mentions, role
             </text>
             <circle cx="646" cy="304" r="10" class="num" />
             <text x="646" y="308" class="numt" text-anchor="middle">6</text>
             <rect
               x="310"
               y="329"
-              width="385.8"
+              width="352.3"
               height="24"
               rx="5"
               class="bx c-code note"
             />
             <text x="322" y="346" class="s" text-anchor="start">
-              Greek script only? mentions verbatim? skills admitted?
+              Greek script? mentions verbatim? skills admitted?
             </text>
             <circle cx="296" cy="341" r="10" class="num" />
             <text x="296" y="345" class="numt" text-anchor="middle">7</text>
@@ -1257,10 +1257,11 @@
 
       <h2 id="reader-intent">What the intent chips tell you</h2>
       <p>
-        The interpreter lifts the question into Greek and selects among the
-        admitted skill cards. It can identify the semantic role the reader wants
-        filled and quote the words that prompted it. The harness checks that
-        quoted mentions and role wording occur in the actual question.
+        The interpreter lifts the question into Koine Greek, the language of the
+        New Testament, and selects among the admitted skill cards. It can
+        identify the semantic role the reader wants filled and quote the words
+        that prompted it. The harness checks that quoted mentions and role
+        wording occur in the actual question.
       </p>
       <figure class="dg-fig" id="fig-lift" aria-labelledby="fig-lift-cap">
         <div class="dg-scroll">
@@ -1272,14 +1273,15 @@
             xmlns="http://www.w3.org/2000/svg"
           >
             <title id="lift-t">
-              Lifting the reader&#x27;s question into Greek
+              Lifting the reader&#x27;s question into Koine Greek
             </title>
             <desc id="lift-d">
               The reader&#x27;s English question, the playbook&#x27;s skill
               cards, the question roles and the prior-reply menu go to one model
-              turn. It returns a Greek question, aspects, verbatim mentions, a
-              requested role and optional lexical hints. Code gates check the
-              output before it becomes the intent chips the reader sees.
+              turn. It returns a Koine Greek question, aspects, verbatim
+              mentions, a requested role and optional lexical hints. Code gates
+              check the output before it becomes the intent chips the reader
+              sees.
             </desc>
             <defs>
               <marker
@@ -1393,7 +1395,9 @@
             <text x="352" y="131" class="t">Model turn: lift</text>
             <text x="352" y="148" class="s">lift_canonical_question</text>
             <text x="352" y="164" class="s">rewrite the whole question in</text>
-            <text x="352" y="180" class="s">Greek; choose; copy; propose</text>
+            <text x="352" y="180" class="s">
+              Koine Greek; choose; copy; propose
+            </text>
             <path
               d="M280 75 L310 75 L310 150 L338 150"
               class="ln ln-a"
@@ -1432,7 +1436,7 @@
             </text>
             <text x="666" y="72" class="k" text-anchor="start">question</text>
             <text x="810" y="72" class="s" text-anchor="start">
-              Greek script only; verse references → [·]
+              Koine Greek; verse references → [·]
             </text>
             <text x="666" y="97" class="k" text-anchor="start">aspects</text>
             <text x="810" y="97" class="s" text-anchor="start">
@@ -1488,7 +1492,7 @@
               class="bx c-code"
             />
             <text x="118.0" y="410.0" class="s" text-anchor="middle">
-              ✓ Greek script only
+              ✓ Greek script (not period)
             </text>
             <rect
               x="234"
@@ -1559,9 +1563,11 @@
         </div>
         <figcaption id="fig-lift-cap">
           The lift is the only place English meets the model before evidence is
-          read, so it is the first bleed gate: the question is restated in
-          Greek, and anything the model copies from the reader must be found in
-          the reader’s own words.
+          read, so it is the first bleed gate: the question is restated in Koine
+          Greek, the language of the New Testament, and anything the model
+          copies from the reader must be found in the reader’s own words. The
+          prompt asks for Koine; code checks only that the question is in Greek
+          script, so it would not catch modern Greek.
         </figcaption>
       </figure>
       <p>
@@ -1668,7 +1674,9 @@
                 <path d="M0 0L10 5L0 10z" class="mk-r" />
               </marker>
             </defs>
-            <text x="20" y="30" class="t" text-anchor="start">In Greek</text>
+            <text x="20" y="30" class="t" text-anchor="start">
+              In Koine Greek
+            </text>
             <rect
               x="20"
               y="45"
@@ -2572,7 +2580,7 @@
               class="bx c-code"
             />
             <text x="412" y="80.0" class="s">
-              the whole question is lifted into Greek and checked as Greek
+              lifted into Koine Greek; code checks the script, not the period
             </text>
             <text x="880" y="80" class="s" text-anchor="start">2 · Lift</text>
             <rect
