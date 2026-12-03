@@ -3130,6 +3130,207 @@
           </tbody>
         </table>
       </div>
+      <h3 id="next-test">What the orchestration test examines</h3>
+      <p>
+        The same 24 New Testament questions are asked of the live harness and of
+        the orchestration build. The build runs as a second version of the
+        service that receives no reader traffic; only test requests reach it.
+        Four of the six tools are available there (<code>find_records</code>,
+        <code>open_passage</code>, <code>ontology_paths</code>,
+        <code>period_writings</code>). The graph-goal tool and the memory model
+        are not configured on the service, so this test says nothing about them.
+      </p>
+      <p>
+        All eleven baseline refusals stopped before any search: the harness
+        found no verse in the question and no flow to send it to. The test asks
+        whether typing the question and opening the flows gets those questions
+        as far as the records.
+      </p>
+      <div class="dg-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Live harness today</th>
+              <th scope="col">New feature that applies</th>
+              <th scope="col">What we expect, and why</th>
+              <th scope="col">First observation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                Who was the father of John the Baptist? / Who was the mother…
+              </th>
+              <td>
+                Refused: the people index did not resolve “John the Baptist”
+              </td>
+              <td>
+                None reaches it. This refusal is returned before the new
+                planning step runs.
+              </td>
+              <td>
+                No change expected. Needs the people-index gate to hand over to
+                the general record flow.
+              </td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">Who were Timothy’s grandmother and mother?</th>
+              <td>Refused: no passage located</td>
+              <td>Kinship type → general record flow; name expansion</td>
+              <td>
+                Possible. The records hold Lois and Eunice, but only in the
+                dative.
+              </td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">From which tribe was the apostle Paul?</th>
+              <td>Refused: no passage located</td>
+              <td>Identity type → general record flow</td>
+              <td>
+                Unlikely. Paul says it in the first person; it depends on the
+                speaker being bound to his name.
+              </td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                On which island was John when he received the Revelation?
+              </th>
+              <td>Refused: no passage located</td>
+              <td>Place type; flows open to every question kind</td>
+              <td>
+                Should help: a named person, an action and a place asked for.
+              </td>
+              <td>
+                Typed correctly as a place question and lifted to a sound Greek
+                pattern (John, ἀποκάλυψις, place asked). Still refused: no
+                assigned flow serves a place question that names no verse.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                In which city was Saul staying on the street called Straight?
+              </th>
+              <td>Refused: no passage located</td>
+              <td>
+                Place type; research tools can open the neighbouring verses
+              </td>
+              <td>
+                Unlikely. The record for the street does not name the city;
+                Damascus is in the verse before.
+              </td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">Who replaced Judas among the twelve apostles?</th>
+              <td>Refused: no passage located</td>
+              <td>Participant type; several sources at once; research tools</td>
+              <td>
+                Uncertain. The records bind Matthias to the lot, not to the
+                office.
+              </td>
+              <td>
+                Typed as participant; the research turn called the ontology
+                tool, which proposed Acts 1:25, one verse from the answer. No
+                claim could be bound, so it was refused.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Whose official was the Ethiopian eunuch baptized in Acts 8?
+              </th>
+              <td>Refused: no passage located</td>
+              <td>Identity type; flows open to every question kind</td>
+              <td>
+                Possible. The chapter is named and the record for Candace
+                exists.
+              </td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                How many loaves and fish did the disciples have…?
+              </th>
+              <td>Refused: no passage located</td>
+              <td>None. There is no question type for a quantity.</td>
+              <td>No change expected.</td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">Which city was Lydia from in Acts 16?</th>
+              <td>Answered</td>
+              <td>Place type</td>
+              <td>Should stay answered.</td>
+              <td>
+                Refused on the first try: the model service dropped a connection
+                and the new path does not retry. A regression to fix.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Four fact questions that name their verse (John 18:13, Matthew
+                9:9, Matthew 2:1, Acts 18:3)
+              </th>
+              <td>Answered</td>
+              <td>Typing only</td>
+              <td>Should stay answered. These measure regressions.</td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Five passage questions (Good Samaritan, the storm, Acts 2:38,
+                born again, Transfiguration)
+              </th>
+              <td>Answered (one partial)</td>
+              <td>Typing only; the passage is already named</td>
+              <td>No change expected. These measure regressions.</td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                How does Mark’s account of the empty tomb differ from Matthew’s?
+              </th>
+              <td>Refused: no passage located</td>
+              <td>Comparison type; several sources at once</td>
+              <td>Possible, if both passages are found.</td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Why do Matthew and Luke give different genealogies of Jesus?
+              </th>
+              <td>Refused: no passage located</td>
+              <td>Comparison type</td>
+              <td>
+                Unlikely. The texts give the lists, not the reason; an honest
+                answer is the two lists and an open question.
+              </td>
+              <td>Not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">Abba, Golgotha, and the “cruel innkeeper”</th>
+              <td>Answered</td>
+              <td>None</td>
+              <td>No change expected.</td>
+              <td>Not yet run</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>First finding, 2 December.</strong> The orchestration build had
+        only been tested with scripted model replies. On the live model its
+        combined lift step failed five times in five, and was changed to ask for
+        the Greek pattern in a separate call. After that change, three probe
+        questions ran end to end: none was answered, and one that the live
+        harness answers was lost to a dropped connection. The full comparison
+        waits on two fixes: a retry on a failed model call, and a flow that can
+        fill a requested role when the question names no verse.
+      </p>
+
       <p>
         <strong>Baseline to beat, 2 December.</strong> On 24 New Testament
         questions the live harness answered 13 and refused 11. It answered 5 of
