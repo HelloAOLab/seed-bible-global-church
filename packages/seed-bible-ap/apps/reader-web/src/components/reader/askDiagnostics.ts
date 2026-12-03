@@ -7,6 +7,7 @@ export const DIAGNOSTICS_SCHEMA = "ask-run-diagnostics/1";
 
 export type WayName =
   | "kb-relation"
+  | "relation-lemmas"
   | "co-binding"
   | "person-binding+cue"
   | "ontology-paths"
@@ -133,7 +134,13 @@ export interface RunDiagnostics {
   orchestration: string;
   totalMs: number;
   outcome: {
-    kind: "answer" | "partial" | "gap" | "clarification" | "error";
+    kind:
+      | "answer"
+      | "not-stated"
+      | "partial"
+      | "gap"
+      | "clarification"
+      | "error";
     status: string | null;
     reason: string | null;
     /** The service's plain sentence for a gap, partial answer or error. */
@@ -233,6 +240,7 @@ export function durationText(ms: number | null | undefined): string {
 export function wayLabel(t: T, way: WayName): string {
   return {
     "kb-relation": t("ask-diag-way-kb-relation"),
+    "relation-lemmas": t("ask-diag-way-relation-lemmas"),
     "co-binding": t("ask-diag-way-co-binding"),
     "person-binding+cue": t("ask-diag-way-person-cue"),
     "ontology-paths": t("ask-diag-way-ontology-paths"),
@@ -435,6 +443,13 @@ export function describeRun(trace: RunDiagnostics, t: T): RunDescription {
         t("ask-diag-answer-rests", { verses: versesText(o.delivered) })
       );
     if (o.kind === "partial") didNot.push(t("ask-diag-partial"));
+  } else if (o.kind === "not-stated") {
+    // A verified negative is an answer of its own kind: what the passages searched do not say.
+    worked.push(t("ask-diag-not-stated"));
+    if (o.delivered.length)
+      worked.push(
+        t("ask-diag-not-stated-read", { verses: versesText(o.delivered) })
+      );
   } else if (o.kind === "gap")
     didNot.push(
       o.explanation

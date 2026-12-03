@@ -16,6 +16,7 @@ import unreachable from "../../fixtures/ask-diagnostics/memory-unreachable.json"
 import namedVerse from "../../fixtures/ask-diagnostics/named-verse.json";
 import live from "../../fixtures/ask-diagnostics/live-memory-gap.json";
 import peopleIndexGap from "../../fixtures/ask-diagnostics/people-index-gap.json";
+import relationNotStated from "../../fixtures/ask-diagnostics/relation-not-stated.json";
 
 const i18n = i18next.createInstance();
 await i18n.init({
@@ -30,7 +31,7 @@ const trace = (f: { diagnostics: unknown }) => {
   return f.diagnostics as RunDiagnostics;
 };
 const internal =
-  /kb:|person-binding|co-binding|memory-keys|ontology-paths|kb-relation|John\.3\.23|G\d{2,}|\bc\d\b|ladder/;
+  /kb:|person-binding|co-binding|memory-keys|ontology-paths|kb-relation|relation-lemmas|John\.3\.23|G\d{2,}|\bc\d\b|ladder/;
 
 describe("verse wording", () => {
   it("joins consecutive verses into ranges and names a book once", () => {
@@ -188,11 +189,31 @@ describe("what worked and what did not", () => {
       namedVerse,
       live,
       peopleIndexGap,
+      relationNotStated,
     ]) {
       const d = describeRun(trace(f), t);
       for (const s of [...d.route, ...d.worked, ...d.didNot])
         expect(s).not.toMatch(internal);
     }
+  });
+
+  it("a verified negative is an answer of its own kind, not a gap", () => {
+    const d = describeRun(trace(relationNotStated), t);
+    expect(d.route).toEqual([
+      "The question named no verse, so the passage finder searched for one.",
+    ]);
+    expect(d.worked).toContain(
+      "The Greek was searched for the person with the relationship words; no passage it ties to the person states the relationship, so the answer says what the passages searched do not say."
+    );
+    expect(d.worked).toContainEqual(
+      expect.stringMatching(/people index.*Jesus/i)
+    );
+    expect(d.didNot).toContain(
+      "The person with the relationship words proposed no passage."
+    );
+    expect(d.didNot.join(" ")).not.toMatch(
+      /no answer was given|without a verified answer/
+    );
   });
 
   it("is deterministic: the same trace always gives the same words", () => {
