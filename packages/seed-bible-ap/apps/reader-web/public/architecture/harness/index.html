@@ -241,8 +241,17 @@
         ><a href="#canonical-request">Evidence and answer</a
         ><a href="#ontology-retrieval">Graph queries and inference</a
         ><a href="#bleed">Keeping model bleed out</a
-        ><a href="#conversation">Conversation memory</a>
+        ><a href="#conversation">Conversation memory</a
+        ><a href="#next">Built, not yet live</a>
       </nav>
+      <div class="note">
+        <p>
+          <strong>Status, 2 December 2026.</strong> This page describes the
+          harness that answers at <code>scripture.faithnet.io</code> today. Work
+          that is built and tested but not deployed is listed under
+          <a href="#next">Built, not yet live</a>, and nowhere else on the page.
+        </p>
+      </div>
 
       <h2 id="at-a-glance">The harness at a glance</h2>
       <p>
@@ -507,7 +516,7 @@
               class="bx c-play"
             />
             <text x="32" y="271" class="t">Playbook (vault over MCP)</text>
-            <text x="32" y="288" class="s">edge.faithnet.io/mcp/vault</text>
+            <text x="32" y="288" class="s">mcp.faithnet.io · signed token</text>
             <text x="32" y="304" class="s">skill:archetypes/scripture-ask</text>
             <rect
               x="20"
@@ -1183,6 +1192,10 @@
           The service reads the compiled copy from its own vault, verifies the
           approved digest and matches each offered skill to its published
           content commitment. If the checks fail, the harness holds the request.
+          Since 2 December the service reads that record as itself: it presents
+          a single-use token signed by its delegate key, with a proof for the
+          one call, to the vault’s own door. A copy of a signed delegation is no
+          longer accepted as a credential.
           <a href="https://skills.faithnet.io/d/scripture/agents/archetypes"
             >Scripture archetype and skills</a
           >
@@ -3030,6 +3043,102 @@
           </tbody>
         </table>
       </div>
+      <h2 id="next">Built, not yet live</h2>
+      <p>
+        The work below is committed on branches of the Ask repository and passes
+        its tests. None of it answers a reader’s question yet. Each item enters
+        the same single harness as a setting, a flow or a tool; none is a second
+        answering path.
+      </p>
+      <div class="dg-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Work</th>
+              <th scope="col">What it adds</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Question typing and a research plan</th>
+              <td>
+                Code types the lifted question against eleven closed kinds
+                (person, place, kinship or identity, co-participant, cause or
+                purpose, word in a verse and others) and builds the plan from
+                the type. Names, kin terms and places are expanded from the
+                records; two people who share a name are never merged.
+              </td>
+              <td>
+                Behind the <code>orchestration</code> setting, off by default.
+                Three types have no serving flow yet: co-participant, kinship or
+                identity, cause or purpose.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Several discovery sources at once</th>
+              <td>
+                The record index, graph goals, OntologyRAG and period writings
+                run side by side. Their candidates are merged and ranked by
+                verified evidence, not by a model’s preference.
+              </td>
+              <td>Same setting (<code>plan</code>).</td>
+            </tr>
+            <tr>
+              <th scope="row">Tools the model can call during a turn</th>
+              <td>
+                A bounded research turn with six tools:
+                <code>find_records</code>, <code>open_passage</code>,
+                <code>graph_goal</code>, <code>ontology_paths</code>,
+                <code>period_writings</code> and <code>memory_leads</code>. The
+                model picks from closed menus; it never writes a query. Every
+                result is a lead that code must reopen before it can support a
+                claim.
+              </td>
+              <td>
+                Same setting (<code>plan+tools</code>). Today every model turn
+                is one structured reply with no tools.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Greek flows on follow-up turns</th>
+              <td>
+                A follow-up carries the verified people, places and open
+                obligations of the earlier run, so “who else was there” starts
+                from records, not from the wording alone.
+              </td>
+              <td>
+                Harness side built. The Reader does not yet send the run
+                reference a follow-up needs.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Koine memory model</th>
+              <td>
+                A small model trained only on Koine questions drawn from the
+                released Greek records. It returns search keys (names, action
+                words, places) or “οὐ γέγραπται”. Its keys are leads for the
+                tools above, never evidence.
+              </td>
+              <td>
+                First fit: 71% of held-out rewordings returned a correct key;
+                41% of unanswerable questions were refused; on eight fresh
+                questions it found one. Not offered to Ask. A wider pack (5,537
+                facts across all 27 books) is being prepared for a second fit.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Baseline to beat, 2 December.</strong> On 24 New Testament
+        questions the live harness answered 13 and refused 11. It answered 5 of
+        14 simple fact questions, all correctly; each refusal was a question
+        that names no verse. It answered every passage and word question and
+        both comparison questions were refused. One reviewer found no
+        unsupported claim in its answers. This is a small sample from one run.
+      </p>
+
       <p>
         <a href="/">Open Seed Reader</a> ·
         <a
