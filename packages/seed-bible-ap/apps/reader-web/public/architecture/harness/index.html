@@ -246,7 +246,7 @@
       </nav>
       <div class="note">
         <p>
-          <strong>Status, 2 December 2026.</strong> This page describes the
+          <strong>Status, 3 December 2026.</strong> This page describes the
           harness that answers at <code>scripture.faithnet.io</code> today. Work
           that is built and tested but not deployed is listed under
           <a href="#next">Built, not yet live</a>, and nowhere else on the page.
@@ -3071,7 +3071,9 @@
               </td>
               <td>
                 Behind the <code>orchestration</code> setting, off by default.
-                Three types have no serving flow yet: co-participant, kinship or
+                Since 2 December the plan only adds to the existing path; see
+                <a href="#next-additive">The typed plan now only adds</a>. Three
+                types have no serving flow yet: co-participant, kinship or
                 identity, cause or purpose.
               </td>
             </tr>
@@ -3101,6 +3103,19 @@
               </td>
             </tr>
             <tr>
+              <th scope="row">Passage finder</th>
+              <td>
+                For a question that names no verse, code tries six ways of
+                finding the passage, in a fixed order, and hands what it finds
+                to the existing reader. See
+                <a href="#next-finder">The passage finder</a>.
+              </td>
+              <td>
+                Same setting. Checked offline only, with a stand-in reader. No
+                live run yet.
+              </td>
+            </tr>
+            <tr>
               <th scope="row">Greek flows on follow-up turns</th>
               <td>
                 A follow-up carries the verified people, places and open
@@ -3117,19 +3132,152 @@
               <td>
                 A small model trained only on Koine questions drawn from the
                 released Greek records. It returns search keys (names, action
-                words, places) or “οὐ γέγραπται”. Its keys are leads for the
-                tools above, never evidence.
+                words, places) or “οὐ γέγραπται” (“it is not written”). Its keys
+                are leads for the passage finder and the tools above, never
+                evidence.
               </td>
               <td>
-                First fit: 71% of held-out rewordings returned a correct key;
-                41% of unanswerable questions were refused; on eight fresh
-                questions it found one. Not offered to Ask. A wider pack (5,537
-                facts across all 27 books) is being prepared for a second fit.
+                Not offered to Ask. Second fit, 3 December, on a wider pack
+                (7,377 facts, 13,114 training questions, 8 passes). See
+                <a href="#next-memory">The Koine memory model</a>.
               </td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <h3 id="next-additive">The typed plan now only adds</h3>
+      <p>
+        The first full comparison ran on 2 December, on the 24 questions below.
+        The live harness answered 13. The orchestration build answered 5 with
+        the <code>plan</code> setting and 8 with <code>plan+tools</code>. It
+        lost answers because questions that name their verse were sent into the
+        new typed flows, and those flows refused them.
+      </p>
+      <p>
+        So the plan now runs only when the question names no verse, or when it
+        continues a verified earlier turn. A question that names a verse goes to
+        the existing reader unchanged. If the plan establishes nothing, the
+        question still goes on to the existing path. The plan’s receipt stays on
+        the reply either way, so a reviewer can see what it tried. The 24
+        questions have not been run again live since this change.
+      </p>
+
+      <h3 id="next-finder">The passage finder</h3>
+      <p>
+        Most refusals in the baseline came from questions that name no verse:
+        the harness could not find where to read. The passage finder is code
+        that proposes the passage. (In the code it is called the locus ladder,
+        <code>locus-ladder.ts</code>.) It tries six ways, always in this order,
+        and stops at the first one that works.
+      </p>
+      <div class="dg-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Way of finding the passage</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td>Family relations from the knowledge graph</td>
+              <td>
+                For a family question, the people index names the relative. Code
+                proposes verses where both people are named. The people index is
+                a single source, so it only proposes; it never supports a claim.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td>Two names together</td>
+              <td>
+                Verses where two people or places named in the question are both
+                bound. A pronoun counts when the records bind it to that name.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td>A person plus cue words</td>
+              <td>
+                Verses where the named person appears with the thing asked about
+                (“which island” looks for νῆσος) or with the question’s other
+                words.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">4</th>
+              <td>Ontology paths</td>
+              <td>The existing release index and OntologyRAG search.</td>
+            </tr>
+            <tr>
+              <th scope="row">5</th>
+              <td>Memory-model keys</td>
+              <td>
+                Search keys from the Koine memory model, looked up in the Greek
+                word index and fed to the name and cue searches. A key is a
+                lead, never evidence.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">6</th>
+              <td>Scene</td>
+              <td>
+                Reviewed scenes in which every person named in the question is
+                bound.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Each way records a definite verdict: not tried and why, nothing
+        proposed, or opened but not established. A found passage goes to the
+        existing reader marked as <em>proposed</em>, never as a verse the reader
+        named. It counts as found only when a claim passes the read-back check
+        and states the detail that was asked. A reply such as “the passage does
+        not name the father” does not count; the next proposal is tried. At most
+        four passages are handed to the reader in one turn. If every way fails,
+        the reply is a gap that lists each verdict. A question that asks for no
+        person, place or tribe keeps the existing reader’s verdict, and only the
+        ontology paths are tried.
+      </p>
+      <p>
+        <strong>State of evidence, 3 December.</strong> Offline only. The check
+        uses a stand-in reader that turns every bound word of the opened verses
+        into a claim, so “found” means the passage contains a Greek word bound
+        to the right answer. It does not show that the live reader would pick
+        that word and say it well. Ontology paths were not run offline. The
+        finder has not answered a live question.
+      </p>
+
+      <h3 id="next-memory">The Koine memory model</h3>
+      <p>
+        The second fit, on 3 December, used a wider pack: 7,377 facts, 13,114
+        training questions and 8 passes. On reworded questions held out from
+        training it returned a right key for 242 of 393 (61.6%). On questions
+        written by someone who never saw the training questions it was right on
+        88 of 122 (72.1%). It refused 340 of 400 questions that have no answer
+        in the text (85.0%). A smaller fit on 1,952 facts scored 65.9%, 75.4%
+        and 87.2% on the same tests, so more facts did not raise recall. The
+        cause is not known, and a control for leaked answers was not run.
+      </p>
+      <p>
+        Used offline inside the passage finder, its keys never cost a find and
+        added finds on the pack’s own test questions. On the independently
+        written questions, using names only, finds rose from 12 to 30 of 61. A
+        control with keys shuffled between questions reached 14; the right keys
+        reached 34. But the model answers only questions worded like its
+        training questions: 26 of 26 on training wordings, 5 of 12 on new
+        wordings with the same cue words, and 1 of 12 on questions worded the
+        way a reader would ask. On 14 hand-written questions its key was right
+        once (Barabbas). So it is not offered to Ask. The next pack needs varied
+        wording and a test whose questions share few words with the training
+        questions.
+      </p>
+
       <h3 id="next-test">What the orchestration test examines</h3>
       <p>
         The same 24 New Testament questions are asked of the live harness and of
@@ -3142,9 +3290,13 @@
       </p>
       <p>
         All eleven baseline refusals stopped before any search: the harness
-        found no verse in the question and no flow to send it to. The test asks
-        whether typing the question and opening the flows gets those questions
-        as far as the records.
+        found no verse in the question and no flow to send it to. The table
+        shows two different kinds of evidence. <strong>Live probe</strong> means
+        the orchestration build answered the question on the evening of 2
+        December, before the passage finder existed.
+        <strong>Offline check</strong> means the passage finder was run on 3
+        December over the released records with a stand-in reader. An offline
+        find is a passage, not an answer.
       </p>
       <div class="dg-scroll">
         <table>
@@ -3152,9 +3304,11 @@
             <tr>
               <th scope="col">Question</th>
               <th scope="col">Live harness today</th>
-              <th scope="col">New feature that applies</th>
-              <th scope="col">What we expect, and why</th>
-              <th scope="col">First observation</th>
+              <th scope="col">What now applies</th>
+              <th scope="col">Live probe, 2 December evening</th>
+              <th scope="col">
+                Offline check of the passage finder, 3 December
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -3166,76 +3320,80 @@
                 Refused: the people index did not resolve “John the Baptist”
               </td>
               <td>
-                None reaches it. This refusal is returned before the new
-                planning step runs.
+                The failed lookup now hands over to the typed plan; passage
+                finder, family relations
               </td>
               <td>
-                No change expected. Needs the people-index gate to hand over to
-                the general record flow.
+                Gap. The plan was reached, but the Greek records hold no family
+                statement and the name was still not resolved.
               </td>
-              <td>Not yet run</td>
+              <td>
+                Passage found: Luke 1, where Zechariah and Elizabeth are both
+                named.
+              </td>
             </tr>
             <tr>
               <th scope="row">Who were Timothy’s grandmother and mother?</th>
               <td>Refused: no passage located</td>
-              <td>Kinship type → general record flow; name expansion</td>
+              <td>Passage finder, family relations in two steps</td>
               <td>
-                Possible. The records hold Lois and Eunice, but only in the
-                dative.
+                Gap. The search reached 2 Timothy 1:5, but no released family
+                statement exists.
               </td>
-              <td>Not yet run</td>
+              <td>
+                Passage found: 2 Timothy 1:5, where Lois and Eunice are both
+                named.
+              </td>
             </tr>
             <tr>
               <th scope="row">From which tribe was the apostle Paul?</th>
               <td>Refused: no passage located</td>
-              <td>Identity type → general record flow</td>
+              <td>Passage finder, a person plus cue words</td>
+              <td>Gap.</td>
               <td>
-                Unlikely. Paul says it in the first person; it depends on the
-                speaker being bound to his name.
+                Gap, because of the records: the “I” of Philippians 3:5 and
+                Romans 11:1 is not bound to Paul. A memory key once led to Acts
+                13:21, which gives King Saul’s tribe, not Paul’s; that is a
+                wrong passage, not a find.
               </td>
-              <td>Not yet run</td>
             </tr>
             <tr>
               <th scope="row">
                 On which island was John when he received the Revelation?
               </th>
               <td>Refused: no passage located</td>
-              <td>Place type; flows open to every question kind</td>
+              <td>Passage finder, a person plus cue words (“island”)</td>
               <td>
-                Should help: a named person, an action and a place asked for.
+                Answered as partial: “John was on the island called Patmos
+                (Revelation 1:9).” Partial because the verse does not say he
+                received the Revelation there.
               </td>
-              <td>
-                Typed correctly as a place question and lifted to a sound Greek
-                pattern (John, ἀποκάλυψις, place asked). Still refused: no
-                assigned flow serves a place question that names no verse.
-              </td>
+              <td>Passage found: Revelation 1:9.</td>
             </tr>
             <tr>
               <th scope="row">
                 In which city was Saul staying on the street called Straight?
               </th>
               <td>Refused: no passage located</td>
+              <td>Passage finder</td>
+              <td>Gap.</td>
               <td>
-                Place type; research tools can open the neighbouring verses
+                Gap, because of the records: in Acts 9 only verse 2 binds
+                Damascus; its later mentions in the chapter carry no binding.
               </td>
-              <td>
-                Unlikely. The record for the street does not name the city;
-                Damascus is in the verse before.
-              </td>
-              <td>Not yet run</td>
             </tr>
             <tr>
               <th scope="row">Who replaced Judas among the twelve apostles?</th>
               <td>Refused: no passage located</td>
-              <td>Participant type; several sources at once; research tools</td>
+              <td>Passage finder</td>
               <td>
-                Uncertain. The records bind Matthias to the lot, not to the
-                office.
+                Gap. Acts 1:26 does not name Judas, so the answer needs a step
+                across verses.
               </td>
               <td>
-                Typed as participant; the research turn called the ontology
-                tool, which proposed Acts 1:25, one verse from the answer. No
-                claim could be bound, so it was refused.
+                Gap without memory. Passage found (Acts 1:23–26, by scene) only
+                when given a memory key naming Matthias. The memory model’s own
+                key for this wording was wrong.
               </td>
             </tr>
             <tr>
@@ -3243,31 +3401,33 @@
                 Whose official was the Ethiopian eunuch baptized in Acts 8?
               </th>
               <td>Refused: no passage located</td>
-              <td>Identity type; flows open to every question kind</td>
+              <td>Passage finder, a person plus cue words (“eunuch”)</td>
               <td>
-                Possible. The chapter is named and the record for Candace
-                exists.
+                Gap. No role in the records links the official to Candace.
               </td>
-              <td>Not yet run</td>
+              <td>Passage found: Acts 8:27, where Candace is named.</td>
             </tr>
             <tr>
               <th scope="row">
                 How many loaves and fish did the disciples have…?
               </th>
               <td>Refused: no passage located</td>
-              <td>None. There is no question type for a quantity.</td>
-              <td>No change expected.</td>
-              <td>Not yet run</td>
+              <td>
+                Not the passage finder: a quantity is not a person, place or
+                tribe.
+              </td>
+              <td>
+                Gap. The step that lifts the question into Greek ran out of room
+                twice.
+              </td>
+              <td>Not checked.</td>
             </tr>
             <tr>
               <th scope="row">Which city was Lydia from in Acts 16?</th>
               <td>Answered</td>
-              <td>Place type</td>
-              <td>Should stay answered.</td>
-              <td>
-                Refused on the first try: the model service dropped a connection
-                and the new path does not retry. A regression to fix.
-              </td>
+              <td>Passage finder, a person plus cue words (“city”)</td>
+              <td>Answered as partial: Thyatira (Acts 16:14).</td>
+              <td>Passage found: Acts 16:14.</td>
             </tr>
             <tr>
               <th scope="row">
@@ -3275,9 +3435,15 @@
                 9:9, Matthew 2:1, Acts 18:3)
               </th>
               <td>Answered</td>
-              <td>Typing only</td>
-              <td>Should stay answered. These measure regressions.</td>
-              <td>Not yet run</td>
+              <td>
+                None. Since the plan only adds, these go to the existing reader
+                unchanged.
+              </td>
+              <td>
+                Before that change: Matthew 2:1 and Acts 18:3 answered; Matthew
+                9:9 answered in Greek instead of English; John 18:13 lost.
+              </td>
+              <td>Not checked.</td>
             </tr>
             <tr>
               <th scope="row">
@@ -3286,8 +3452,8 @@
               </th>
               <td>Answered (one partial)</td>
               <td>Typing only; the passage is already named</td>
-              <td>No change expected. These measure regressions.</td>
-              <td>Not yet run</td>
+              <td>Not probed one by one.</td>
+              <td>Not checked.</td>
             </tr>
             <tr>
               <th scope="row">
@@ -3295,8 +3461,8 @@
               </th>
               <td>Refused: no passage located</td>
               <td>Comparison type; several sources at once</td>
-              <td>Possible, if both passages are found.</td>
-              <td>Not yet run</td>
+              <td>Not probed one by one.</td>
+              <td>Not checked.</td>
             </tr>
             <tr>
               <th scope="row">
@@ -3304,31 +3470,27 @@
               </th>
               <td>Refused: no passage located</td>
               <td>Comparison type</td>
-              <td>
-                Unlikely. The texts give the lists, not the reason; an honest
-                answer is the two lists and an open question.
-              </td>
-              <td>Not yet run</td>
+              <td>Not probed one by one.</td>
+              <td>Not checked.</td>
             </tr>
             <tr>
               <th scope="row">Abba, Golgotha, and the “cruel innkeeper”</th>
               <td>Answered</td>
               <td>None</td>
-              <td>No change expected.</td>
-              <td>Not yet run</td>
+              <td>Not probed one by one.</td>
+              <td>Not checked.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        <strong>First finding, 2 December.</strong> The orchestration build had
-        only been tested with scripted model replies. On the live model its
-        combined lift step failed five times in five, and was changed to ask for
-        the Greek pattern in a separate call. After that change, three probe
-        questions ran end to end: none was answered, and one that the live
-        harness answers was lost to a dropped connection. The full comparison
-        waits on two fixes: a retry on a failed model call, and a flow that can
-        fill a requested role when the question names no verse.
+        <strong>What changed on 2 and 3 December.</strong> On the live model the
+        build’s combined lift step failed five times in five, so the Greek
+        pattern is now asked for in a separate call. A model reply cut off at
+        its length limit is now retried once with more room. The first full
+        comparison then lost answers (13 for the live harness, 5 and 8 for the
+        build), which led to the additive rule and the passage finder above.
+        Neither has been measured on the live service yet.
       </p>
 
       <p>
