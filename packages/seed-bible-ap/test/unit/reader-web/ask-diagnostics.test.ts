@@ -5,6 +5,7 @@ import i18next from "i18next";
 import en from "../../../apps/reader-web/src/i18n/en.json";
 import {
   describeRun,
+  groupRows,
   isRunDiagnostics,
   versesText,
   type RunDiagnostics,
@@ -17,6 +18,7 @@ import namedVerse from "../../fixtures/ask-diagnostics/named-verse.json";
 import live from "../../fixtures/ask-diagnostics/live-memory-gap.json";
 import peopleIndexGap from "../../fixtures/ask-diagnostics/people-index-gap.json";
 import relationNotStated from "../../fixtures/ask-diagnostics/relation-not-stated.json";
+import groupPlan from "../../fixtures/ask-diagnostics/group-plan-killed.json";
 
 const i18n = i18next.createInstance();
 await i18n.init({
@@ -239,5 +241,51 @@ describe("what worked and what did not", () => {
 
   it("is deterministic: the same trace always gives the same words", () => {
     expect(describeRun(trace(gap), t)).toEqual(describeRun(trace(gap), t));
+  });
+});
+
+describe("group research table (live run: what desciples also were killed)", () => {
+  const rows = groupRows(t, trace(groupPlan).groupResearch!);
+  const row = (name: string) => rows.find((r) => r.name.startsWith(name))!;
+
+  it("has one row per member, the Twelve with Matthias and Stephen outside them", () => {
+    expect(rows).toHaveLength(14);
+  });
+
+  it("puts each verdict in plain words with its doer, event and verses", () => {
+    expect(row("James (son of Salome")).toMatchObject({
+      verdict: "killed",
+      by: "Herod (link unreviewed)",
+      events: ["Herod kills James"],
+      verbs: ["ἀνεῖλεν"],
+      verses: "Acts 12:2",
+      identity:
+        "matched by name and the apostle lists, as a pair (which is which is not recorded), 0.5",
+    });
+    expect(row("Judas (son of Simon)")).toMatchObject({
+      verdict: "died, not killed",
+      verses: "Matthew 27:5",
+      identity: null,
+    });
+    expect(row("Peter")).toMatchObject({
+      verdict: "foretold, not narrated",
+      verses: "John 21:19",
+      later: 3,
+    });
+    expect(row("Thomas").verdict).toBe(
+      "no death recorded in the New Testament"
+    );
+    expect(row("Stephen")).toMatchObject({
+      verdict: "not of the Twelve; killed",
+      verses: "Acts 7:59",
+      identity: "linked by the context of the first mention, 0.6",
+    });
+    expect(row("Simon").identity).toBe(
+      "matched by name and the apostle lists, 0.8"
+    );
+  });
+
+  it("is absent when the run took another path", () => {
+    expect(trace(memoryFind).groupResearch).toBeUndefined();
   });
 });

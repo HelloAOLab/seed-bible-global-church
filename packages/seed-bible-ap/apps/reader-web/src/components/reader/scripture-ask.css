@@ -282,6 +282,77 @@
 .sb-diag-facts dd {
   margin: 0;
 }
+/* The group research plan's member table: a table when there is room, one card per member on a narrow screen. */
+.sb-diag-group {
+  margin: 0.3rem 0 0.4rem 1.1rem;
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+.sb-diag-group-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.3rem;
+}
+.sb-diag-group-table caption {
+  text-align: start;
+  padding-bottom: 0.2rem;
+}
+.sb-diag-group-table th,
+.sb-diag-group-table td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.3rem 0.4rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.sb-diag-group-table thead th {
+  font-weight: 600;
+  border-top: 0;
+}
+.sb-diag-group-later {
+  display: block;
+}
+.sb-diag-group-verses {
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .sb-diag-group {
+    margin-inline-start: 0;
+  }
+  .sb-diag-group-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .sb-diag-group-table,
+  .sb-diag-group-table caption,
+  .sb-diag-group-table tbody,
+  .sb-diag-group-table tr,
+  .sb-diag-group-table th,
+  .sb-diag-group-table td {
+    display: block;
+  }
+  .sb-diag-group-table tr {
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    padding: 0.3rem 0;
+  }
+  .sb-diag-group-table th,
+  .sb-diag-group-table td {
+    border: 0;
+    padding: 0.1rem 0;
+  }
+  .sb-diag-group-table td.is-empty {
+    display: none;
+  }
+  .sb-diag-group-verses {
+    white-space: normal;
+  }
+  .sb-diag-group-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+}
 .sb-diag-raw pre,
 .sb-diag-json {
   max-height: 16rem;

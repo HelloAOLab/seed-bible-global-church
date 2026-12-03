@@ -175,6 +175,154 @@ export interface RunDiagnostics {
   } | null;
   modelCalls: ModelCall[];
   notes: string[];
+  /** The group research plan's per-member table ("which members of a group…"); absent on every other path. */
+  groupResearch?: GroupResearch;
+}
+
+export interface GroupEvidence {
+  verse: string;
+  verb: string;
+  lemma?: string;
+  verdict: string;
+  reason?: string;
+  doer?: { name?: string | null; form?: string; review?: string | null } | null;
+}
+export interface GroupMember {
+  member: string;
+  canonicalId?: string;
+  confidence?: number | null;
+  method?: string | null;
+  basis?: string | null;
+  reads?: {
+    events?: number;
+    greekRows?: number;
+    reopened?: number;
+    laterScenes?: number;
+  };
+  evidence?: GroupEvidence[];
+  deathLikeEvents?: { label?: string; refs?: string[] }[];
+  later?: { title?: string; work?: string }[];
+  verdict: string;
+  verses?: string[];
+  outsideGroup?: boolean;
+}
+export interface GroupResearch {
+  reading?: string;
+  groups?: string[];
+  table?: GroupMember[];
+  reads?: { name: string; rows: number; truncated?: boolean; ok?: boolean }[];
+  notRead?: string[];
+  notes?: string[];
+}
+
+export interface GroupRow {
+  name: string;
+  verdict: string;
+  /** Who did it, as the Greek's doer link names it, with the link's review status when it is not reviewed. */
+  by: string | null;
+  /** The catalogue's event labels, when it has any. */
+  events: string[];
+  /** The Greek verb forms that carried the verdict. */
+  verbs: string[];
+  verses: string;
+  /** Identity match in words, only when it is below 1. */
+  identity: string | null;
+  basis: string | null;
+  later: number;
+}
+
+const decisive = new Set(["killed", "died-by-own-hand", "died", "foretold"]);
+
+/** The service's identity-match method in plain words; an unknown method is shown as recorded. */
+export function identityMethodText(
+  t: T,
+  method: string | null | undefined
+): string {
+  switch (method) {
+    case "membership-record":
+      return t("ask-diag-group-method-membership");
+    case "name+apostle-list":
+      return t("ask-diag-group-method-name-list");
+    case "name+apostle-list (set-level)":
+      return t("ask-diag-group-method-name-list-set");
+    case "name+tipnr-first-reference":
+      return t("ask-diag-group-method-first-reference");
+    case "name-variant+apostle-list":
+      return t("ask-diag-group-method-variant-list");
+    case "first-mention-context":
+      return t("ask-diag-group-method-first-mention");
+    default:
+      return method ?? t("ask-diag-group-method-unrecorded");
+  }
+}
+
+/** One plain row per member of the group research table, built only from the recorded fields. */
+export function groupRows(t: T, g: GroupResearch): GroupRow[] {
+  const twelve = /\bTwelve\b/.test(g.reading ?? "");
+  return (g.table ?? []).map((m) => {
+    const ev = (m.evidence ?? []).filter((e) => decisive.has(e.verdict));
+    const foretold = ev.filter((e) => e.verdict === "foretold");
+    const narrated = ev.filter((e) => e.verdict !== "foretold");
+    let verdict =
+      m.verdict === "killed"
+        ? t("ask-diag-group-killed")
+        : m.verdict === "died-not-killed"
+          ? t("ask-diag-group-died-not-killed")
+          : m.verdict === "no-death-recorded"
+            ? foretold.length
+              ? t("ask-diag-group-foretold")
+              : t("ask-diag-group-no-death")
+            : m.verdict;
+    if (m.outsideGroup)
+      verdict =
+        (twelve
+          ? t("ask-diag-group-outside-twelve")
+          : t("ask-diag-group-outside")) +
+        "; " +
+        verdict;
+    const shown = narrated.length ? narrated : foretold;
+    const doers = [
+      ...new Set(
+        shown
+          .filter((e) => e.doer?.name)
+          .map(
+            (e) =>
+              e.doer!.name! +
+              (e.doer!.review && e.doer!.review !== "reviewed"
+                ? " (" +
+                  t("ask-diag-group-link-review", { status: e.doer!.review }) +
+                  ")"
+                : "")
+          )
+      ),
+    ];
+    const verses = m.verses?.length ? m.verses : foretold.map((e) => e.verse);
+    const confidence = typeof m.confidence === "number" ? m.confidence : null;
+    return {
+      name: m.member,
+      verdict,
+      by: doers.length ? doers.join(", ") : null,
+      events: [
+        ...new Set(
+          (m.deathLikeEvents ?? [])
+            .map((e) => e.label)
+            .filter((l): l is string => !!l)
+        ),
+      ],
+      verbs: [...new Set(shown.map((e) => e.verb).filter(Boolean))],
+      verses: versesText(verses),
+      identity:
+        confidence === null || confidence < 1
+          ? identityMethodText(t, m.method) +
+            ", " +
+            (confidence === null
+              ? t("ask-diag-group-no-confidence")
+              : String(confidence))
+          : null,
+      basis: m.basis ?? null,
+      later: m.later?.length ?? m.reads?.laterScenes ?? 0,
+    };
+  });
 }
 
 export function isRunDiagnostics(value: unknown): value is RunDiagnostics {

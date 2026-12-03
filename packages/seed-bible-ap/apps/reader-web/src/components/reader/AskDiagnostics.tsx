@@ -4,6 +4,7 @@ import { useI18n, type T } from "../../i18n";
 import {
   describeRun,
   durationText,
+  groupRows,
   isRunDiagnostics,
   memoryKeysText,
   versesText,
@@ -11,6 +12,7 @@ import {
   type DiagnosticStage,
   type DiagnosticStep,
   type DiagnosticWay,
+  type GroupResearch,
   type ModelCall,
   type RunDiagnostics,
   type StageId,
@@ -375,6 +377,111 @@ function StageDetail({
   );
 }
 
+/** The group research plan's members, one row each, under the stage that ran it. */
+export function GroupTable({ group }: { group: GroupResearch }) {
+  const { t } = useI18n();
+  const rows = groupRows(t, group);
+  if (!rows.length) return null;
+  const incomplete = [
+    ...(group.reads ?? [])
+      .filter((r) => r.truncated || r.ok === false)
+      .map((r) =>
+        r.ok === false
+          ? t("ask-diag-group-read-failed", { name: r.name })
+          : t("ask-diag-group-read-truncated", { name: r.name, count: r.rows })
+      ),
+    ...(group.notRead ?? []).map((n) =>
+      t("ask-diag-group-not-read", { name: n })
+    ),
+    ...(group.notes ?? []),
+  ];
+  const head = {
+    member: t("ask-diag-group-col-member"),
+    verdict: t("ask-diag-group-col-verdict"),
+    how: t("ask-diag-group-col-how"),
+    verses: t("ask-diag-group-col-verses"),
+    identity: t("ask-diag-group-col-identity"),
+  };
+  return (
+    <div className="sb-diag-group">
+      <Facts
+        rows={[
+          [t("ask-diag-group-groups"), list(group.groups)],
+          [t("ask-diag-group-reading"), group.reading ?? null],
+        ]}
+      />
+      <table className="sb-diag-group-table">
+        <caption className="sb-diag-muted">
+          {t("ask-diag-group-caption")}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{head.member}</th>
+            <th scope="col">{head.verdict}</th>
+            <th scope="col">{head.how}</th>
+            <th scope="col">{head.verses}</th>
+            <th scope="col">{head.identity}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={r.name + i}>
+              <th scope="row" data-label={head.member}>
+                {r.name}
+              </th>
+              <td data-label={head.verdict}>{r.verdict}</td>
+              <td
+                data-label={head.how}
+                className={
+                  r.by || r.events.length || r.verbs.length || r.later
+                    ? undefined
+                    : "is-empty"
+                }
+              >
+                {[
+                  r.by ? t("ask-diag-group-by", { name: r.by }) : null,
+                  r.events.length
+                    ? r.events.map((e) => "“" + e + "”").join(", ")
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join("; ")}
+                {(r.by || r.events.length > 0) && r.verbs.length > 0 && "; "}
+                {r.verbs.length > 0 && (
+                  <span lang="grc">{r.verbs.join(", ")}</span>
+                )}
+                {r.later > 0 && (
+                  <span className="sb-diag-muted sb-diag-group-later">
+                    {t("ask-diag-group-later", { count: r.later })}
+                  </span>
+                )}
+              </td>
+              <td
+                data-label={head.verses}
+                className={
+                  "sb-diag-group-verses" + (r.verses ? "" : " is-empty")
+                }
+              >
+                {r.verses}
+              </td>
+              <td data-label={head.identity} title={r.basis ?? undefined}>
+                {r.identity ?? t("ask-diag-group-identity-certain")}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!!incomplete.length && (
+        <ul className="sb-diag-muted">
+          {incomplete.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function RunFlow({ trace }: { trace: RunDiagnostics }) {
   const { t } = useI18n();
   const finder = trace.passageFinder;
@@ -407,6 +514,8 @@ export function RunFlow({ trace }: { trace: RunDiagnostics }) {
                 </Node>
               ))}
             </ol>
+          ) : s.id === "dedicated" && trace.groupResearch?.table?.length ? (
+            <GroupTable group={trace.groupResearch} />
           ) : null;
         return (
           <Node

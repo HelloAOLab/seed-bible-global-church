@@ -7,6 +7,7 @@ import memoryFind from "../../../fixtures/ask-diagnostics/memory-find.json";
 import gap from "../../../fixtures/ask-diagnostics/gap-every-way.json";
 import indexFind from "../../../fixtures/ask-diagnostics/index-find.json";
 import peopleIndexGap from "../../../fixtures/ask-diagnostics/people-index-gap.json";
+import groupPlan from "../../../fixtures/ask-diagnostics/group-plan-killed.json";
 
 afterEach(() => {
   cleanup();
@@ -128,6 +129,37 @@ describe("AskDiagnostics", () => {
     expect(JSON.parse(writeText.mock.calls[0]![0])).toEqual(
       memoryFind.diagnostics
     );
+  });
+
+  it("shows the group research plan's member table under the dedicated search", () => {
+    const r = renderInHost(<AskDiagnostics trace={groupPlan.diagnostics} />);
+    const table = r.container.querySelector(".sb-diag-group-table")!;
+    expect(
+      table.closest(".sb-diag-node")!.querySelector(".sb-diag-node-label")!
+        .textContent
+    ).toBe("Dedicated search");
+    expect(r.getByText("Apostles, Apostles (Post-Ascension)")).toBeTruthy();
+    expect(r.getByText(/“disciples” read as the Twelve/)).toBeTruthy();
+    const body = [...table.querySelectorAll("tbody tr")];
+    expect(body).toHaveLength(14);
+    const james = body.find(
+      (tr) =>
+        tr.textContent!.includes("Salome and Zebedee)") &&
+        tr.textContent!.includes("Herod")
+    )!;
+    expect(james.textContent).toContain("killed");
+    expect(james.textContent).toContain("by Herod (link unreviewed)");
+    expect(james.textContent).toContain("Acts 12:2");
+    expect(james.textContent).toContain(
+      "as a pair (which is which is not recorded), 0.5"
+    );
+    expect(table.textContent).toContain("not of the Twelve; killed");
+    expect(table.textContent).toContain("foretold, not narrated");
+  });
+
+  it("draws no member table when the run has none", () => {
+    const r = renderInHost(<AskDiagnostics trace={memoryFind.diagnostics} />);
+    expect(r.container.querySelector(".sb-diag-group-table")).toBeNull();
   });
 
   it("keeps an unknown version copyable without drawing it", () => {
