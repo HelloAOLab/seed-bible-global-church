@@ -9,6 +9,7 @@ import {
   versesText,
   wayLabel,
   type DiagnosticStage,
+  type DiagnosticStep,
   type DiagnosticWay,
   type ModelCall,
   type RunDiagnostics,
@@ -20,13 +21,16 @@ function stageLabel(t: T, id: StageId): string {
   return {
     playbook: t("ask-diag-stage-playbook"),
     lift: t("ask-diag-stage-lift"),
+    lookups: t("ask-diag-stage-lookups"),
     "plan-choice": t("ask-diag-stage-plan-choice"),
+    dedicated: t("ask-diag-stage-dedicated"),
     "typed-plan": t("ask-diag-stage-typed-plan"),
     "passage-finder": t("ask-diag-stage-passage-finder"),
     reader: t("ask-diag-stage-reader"),
     claims: t("ask-diag-stage-claims"),
     writer: t("ask-diag-stage-writer"),
     check: t("ask-diag-stage-check"),
+    unattributed: t("ask-diag-stage-unattributed"),
     outcome: t("ask-diag-stage-outcome"),
   }[id];
 }
@@ -304,6 +308,58 @@ function StageDetail({
   if (stage.id === "outcome") {
     rows.push(["", list(trace.outcome.delivered.map((v) => versesText([v])))]);
   }
+  // Every timed read of a stage, in the service's own words, with its time and what it found.
+  const steps = [
+    ...((d.steps as DiagnosticStep[] | undefined) ?? []),
+    ...((d.search as DiagnosticStep[] | undefined) ?? []),
+  ];
+  if (steps.length)
+    rows.push([
+      t("ask-diag-step-list"),
+      list(
+        steps.map(
+          (r) =>
+            r.text +
+            " — " +
+            (r.ms === null ? "…" : durationText(r.ms)) +
+            (r.ok === false ? " ✗" : "") +
+            (Object.keys(r.found).length
+              ? " (" +
+                Object.entries(r.found)
+                  .map(([k, v]) => k + ": " + String(v))
+                  .join(", ") +
+                ")"
+              : "")
+        )
+      ),
+    ]);
+  const gaps = d.gaps as
+    | {
+        fromMs: number;
+        toMs: number;
+        ms: number;
+        after: string;
+        before: string;
+      }[]
+    | undefined;
+  if (stage.id === "unattributed" && gaps?.length)
+    rows.push([
+      t("ask-diag-gaps"),
+      list(
+        gaps.map(
+          (g) =>
+            durationText(g.ms) +
+            " (" +
+            durationText(g.fromMs) +
+            "–" +
+            durationText(g.toMs) +
+            "): " +
+            g.after +
+            " → " +
+            g.before
+        )
+      ),
+    ]);
   if (stage.id === "claims")
     for (const c of trace.claims.delivered ?? [])
       rows.push([c.id, c.text + " (" + versesText(c.verses) + ")"]);
@@ -368,7 +424,10 @@ export function RunFlow({ trace }: { trace: RunDiagnostics }) {
                     used: finder.used,
                     cap: finder.cap,
                   })
-                : taken
+                : taken &&
+                    s.id !== "dedicated" &&
+                    s.id !== "unattributed" &&
+                    s.id !== "outcome"
                   ? undefined
                   : s.reason
             }

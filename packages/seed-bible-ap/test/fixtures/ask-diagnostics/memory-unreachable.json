@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-03T13:48:41.007Z",
+  "recorded": "2026-12-03T14:23:15.906Z",
   "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the memory endpoint is scripted.",
   "answer": "The passages proposed for this question did not establish the requested detail.",
   "ok": false,
@@ -8,14 +8,45 @@
     "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
     "question": "Who was baptizing where there was much water?",
     "orchestration": "plan",
-    "totalMs": 24,
+    "totalMs": 23,
     "outcome": {
       "kind": "gap",
       "status": "gap",
       "reason": "no-established-locus",
+      "explanation": "Every way of the passage finder was tried within its limits; no passage it proposed states the asked detail.",
+      "needed": "A proposed passage whose Greek states the asked detail, or a way that can propose one.",
       "delivered": [],
       "locus": null
     },
+    "route": {
+      "handledBy": "passage-finder",
+      "paths": [
+        {
+          "path": "passage-finder",
+          "atMs": 14,
+          "detail": {}
+        }
+      ],
+      "sentence": "The question named no verse, so the passage finder searched for one."
+    },
+    "steps": [
+      {
+        "step": "skills-registry",
+        "text": "Read the Scripture skill registry",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "greek-source",
+        "text": "Open the released Greek record source",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      }
+    ],
     "stages": [
       {
         "id": "playbook",
@@ -36,14 +67,45 @@
         "status": "done",
         "startMs": 5,
         "ms": 9,
-        "modelCalls": [2],
+        "modelCalls": [7],
         "detail": {
           "koine": "Τίς ἐβάπτιζεν ὅπου ὕδατα πολλὰ ἦν;",
           "aspects": ["says"],
           "mentions": [],
           "versesNamed": [],
           "lexemes": [],
-          "flow": null
+          "flow": null,
+          "steps": [
+            {
+              "step": "skills-registry",
+              "text": "Read the Scripture skill registry",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            },
+            {
+              "step": "greek-source",
+              "text": "Open the released Greek record source",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            }
+          ],
+          "modelMs": 0
+        }
+      },
+      {
+        "id": "lookups",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the question asks no family relationship and continues no earlier relationship answer",
+        "modelCalls": [],
+        "detail": {
+          "steps": []
         }
       },
       {
@@ -52,7 +114,7 @@
         "status": "done",
         "startMs": 14,
         "ms": 0,
-        "reason": "the question names no verse, so the passage finder ran; the typed plan was eligible (the question offers Greek search words and names no verse)",
+        "reason": "the passage finder was eligible: the question names no verse and no rule excludes it; the typed plan was eligible (the question offers Greek search words and names no verse)",
         "modelCalls": [],
         "detail": {
           "orchestration": "plan",
@@ -63,18 +125,31 @@
           "followUp": false,
           "spanish": false,
           "special": [],
+          "peopleIndexLookup": false,
           "finder": true,
+          "finderBlocked": [],
           "typedPlanEligible": true,
+          "typedBlocked": [],
           "typedPlanReason": "the question offers Greek search words and names no verse"
         }
+      },
+      {
+        "id": "dedicated",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no dedicated search (people index, person history, event location, shared event, later writings, group members) applied to this question",
+        "modelCalls": [],
+        "detail": {}
       },
       {
         "id": "typed-plan",
         "actor": "code+model",
         "status": "done",
         "startMs": 14,
-        "ms": 10,
-        "modelCalls": [11],
+        "ms": 9,
+        "modelCalls": [17],
         "detail": {
           "flow": "flow-witnesses",
           "verdict": "opened-but-not-established",
@@ -96,7 +171,7 @@
         "actor": "code",
         "status": "done",
         "startMs": 14,
-        "ms": 10,
+        "ms": 9,
         "reason": "the question names no verse, so code searched for its passage",
         "modelCalls": [],
         "detail": {
@@ -111,10 +186,12 @@
         "status": "skipped",
         "startMs": null,
         "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
         "modelCalls": [],
         "detail": {
           "reads": [],
-          "evidence": null
+          "evidence": null,
+          "search": []
         }
       },
       {
@@ -123,6 +200,7 @@
         "status": "skipped",
         "startMs": null,
         "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
         "modelCalls": [],
         "detail": {
           "from": null,
@@ -140,6 +218,7 @@
         "status": "skipped",
         "startMs": null,
         "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
         "modelCalls": [],
         "detail": {}
       },
@@ -149,6 +228,7 @@
         "status": "skipped",
         "startMs": null,
         "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
         "modelCalls": [],
         "detail": {}
       },
@@ -156,14 +236,16 @@
         "id": "outcome",
         "actor": "code",
         "status": "done",
-        "startMs": 24,
+        "startMs": 23,
         "ms": 0,
-        "reason": "no-established-locus",
+        "reason": "Every way of the passage finder was tried within its limits; no passage it proposed states the asked detail. Needed: A proposed passage whose Greek states the asked detail, or a way that can propose one.",
         "modelCalls": [],
         "detail": {
           "kind": "gap",
           "status": "gap",
           "reason": "no-established-locus",
+          "explanation": "Every way of the passage finder was tried within its limits; no passage it proposed states the asked detail.",
+          "needed": "A proposed passage whose Greek states the asked detail, or a way that can propose one.",
           "delivered": [],
           "locus": null
         }
@@ -202,7 +284,7 @@
           "reopened": [],
           "attempts": [],
           "reads": 0,
-          "ms": 10,
+          "ms": 9,
           "basis": {
             "entities": [],
             "combos": []
@@ -302,8 +384,8 @@
       "omitted": 0,
       "calls": [
         {
-          "seq": 16,
-          "startMs": 24,
+          "seq": 22,
+          "startMs": 23,
           "ms": 0,
           "endpoint": "https://memory.example.test/v1",
           "request": {
@@ -337,7 +419,7 @@
     "writer": null,
     "modelCalls": [
       {
-        "seq": 2,
+        "seq": 7,
         "name": "lift_canonical_question",
         "transport": "messages",
         "model": "claude-haiku-5-5",
@@ -354,11 +436,11 @@
         "codeCheck": "accepted"
       },
       {
-        "seq": 11,
+        "seq": 17,
         "name": "record_lift",
         "transport": "messages",
         "model": "claude-haiku-5-5",
-        "startMs": 23,
+        "startMs": 22,
         "ms": 0,
         "maxTokens": 1500,
         "inputTokens": 10,

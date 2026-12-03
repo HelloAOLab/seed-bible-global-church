@@ -15,6 +15,7 @@ import gap from "../../fixtures/ask-diagnostics/gap-every-way.json";
 import unreachable from "../../fixtures/ask-diagnostics/memory-unreachable.json";
 import namedVerse from "../../fixtures/ask-diagnostics/named-verse.json";
 import live from "../../fixtures/ask-diagnostics/live-memory-gap.json";
+import peopleIndexGap from "../../fixtures/ask-diagnostics/people-index-gap.json";
 
 const i18n = i18next.createInstance();
 await i18n.init({
@@ -81,7 +82,8 @@ describe("what worked and what did not", () => {
       "Ontology paths proposed no passage.",
       "Scene is not available in this service, so it was skipped.",
       "The memory model suggested the word «Παῦλος»; that led to John 3:23, which did not state the answer (1 passage read spent).",
-      "No way found a passage that states the answer, so no answer was given.",
+      "Every way of the passage finder was tried within its limits; no passage it proposed states the asked detail.",
+      "Needed for an answer: A proposed passage whose Greek states the asked detail, or a way that can propose one.",
     ]);
   });
 
@@ -92,6 +94,39 @@ describe("what worked and what did not", () => {
         /^The memory model could not be reached \(gave up after \d+ ms\), so that step was skipped\.$/
       )
     );
+  });
+
+  it("a people-index lookup that ends the run says so, and says no passage was read (live case, 3 December 2026)", () => {
+    const tr = trace(peopleIndexGap);
+    const d = describeRun(tr, t);
+    expect(d.route).toEqual([
+      "The question asks about a family relationship, so the people index (knowledge graph) was searched, and its record ended the run; no passage was searched or read.",
+    ]);
+    expect(d.route.join(" ")).not.toMatch(/dedicated search handled/);
+    expect(d.worked).toEqual([
+      "The people index identified Jesus; it lists no relative of the kind asked.",
+    ]);
+    expect(d.didNot).toEqual([
+      "The people index identified the person and records no relative of the kind asked. That search reads the people index only: no passage was searched or read, so it does not show whether a passage mentions one.",
+      "Needed for an answer: A passage search on the person and the relationship word, with the verses read in the Greek. The passage finder does not run after this lookup (see the plan choice).",
+    ]);
+    const stage = (id: string) => tr.stages.find((s) => s.id === id)!;
+    expect(stage("passage-finder").reason).toBe(
+      "eligible, but not reached: the people-index lookup ended the run first (relation-unattested)"
+    );
+    expect(stage("typed-plan").reason).toMatch(
+      /^not eligible: the people index identified Jesus/
+    );
+    for (const s of tr.stages)
+      if (s.status !== "done") expect(s.reason, s.id).toMatch(/\S/);
+  });
+
+  it("an older trace without a recorded route says so instead of guessing", () => {
+    const old = structuredClone(trace(peopleIndexGap));
+    delete old.route;
+    expect(describeRun(old, t).route).toEqual([
+      "This trace does not record which path handled the question.",
+    ]);
   });
 
   it("a named verse goes straight to the reader", () => {
@@ -152,6 +187,7 @@ describe("what worked and what did not", () => {
       unreachable,
       namedVerse,
       live,
+      peopleIndexGap,
     ]) {
       const d = describeRun(trace(f), t);
       for (const s of [...d.route, ...d.worked, ...d.didNot])

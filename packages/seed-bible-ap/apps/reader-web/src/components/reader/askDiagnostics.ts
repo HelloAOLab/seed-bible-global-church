@@ -20,13 +20,16 @@ export type WayStatus =
 export type StageId =
   | "playbook"
   | "lift"
+  | "lookups"
   | "plan-choice"
+  | "dedicated"
   | "typed-plan"
   | "passage-finder"
   | "reader"
   | "claims"
   | "writer"
   | "check"
+  | "unattributed"
   | "outcome";
 
 export interface DiagnosticWay {
@@ -113,6 +116,16 @@ export interface ModelCall {
   problem?: string;
   error?: string;
 }
+/** One timed read the run made (a knowledge-graph query, an index search, a record source opened). */
+export interface DiagnosticStep {
+  step: string;
+  /** The service's plain description of the step. */
+  text: string;
+  startMs: number;
+  ms: number | null;
+  ok: boolean | null;
+  found: Record<string, unknown>;
+}
 export interface RunDiagnostics {
   schema: string;
   standing: string;
@@ -123,9 +136,16 @@ export interface RunDiagnostics {
     kind: "answer" | "partial" | "gap" | "clarification" | "error";
     status: string | null;
     reason: string | null;
+    /** The service's plain sentence for a gap, partial answer or error. */
+    explanation?: string | null;
+    /** What would have been needed for an answer, when the service knows. */
+    needed?: string | null;
     delivered: string[];
     locus: { proposedBy?: string; verses?: string[] } | null;
   };
+  /** Which path the run took after the lift, recorded by the service's code (absent in traces before 3 December 2026). */
+  route?: { handledBy: string | null; sentence: string };
+  steps?: DiagnosticStep[];
   stages: DiagnosticStage[];
   passageFinder: {
     ran: boolean;
@@ -284,13 +304,27 @@ export function describeRun(trace: RunDiagnostics, t: T): RunDescription {
     | { namesVerse?: boolean; finder?: boolean }
     | undefined;
 
+  // The route is the path the service's code recorded; this view never guesses one.
   if (trace.orchestration === "off") route.push(t("ask-diag-route-off"));
   else if (choice?.namesVerse && lift?.versesNamed?.length)
     route.push(
       t("ask-diag-route-named", { verses: versesText(lift.versesNamed) })
     );
   else if (finder.ran) route.push(t("ask-diag-route-finder"));
-  else route.push(t("ask-diag-route-other"));
+  else if (trace.route?.sentence) route.push(trace.route.sentence);
+  else route.push(t("ask-diag-route-unrecorded"));
+
+  // A people-index lookup that identified the person is a result in itself, whatever it found.
+  const people = trace.steps?.find(
+    (s) => s.step === "people-index" && s.ok && s.found.found === true
+  );
+  if (people && typeof people.found.label === "string")
+    worked.push(
+      t("ask-diag-people-found", {
+        name: people.found.label,
+        count: Number(people.found.relatives ?? 0),
+      })
+    );
 
   const memory = trace.memory;
   for (const w of finder.ways) {
@@ -403,10 +437,20 @@ export function describeRun(trace: RunDiagnostics, t: T): RunDescription {
     if (o.kind === "partial") didNot.push(t("ask-diag-partial"));
   } else if (o.kind === "gap")
     didNot.push(
-      finder.ran && !finder.foundBy
-        ? t("ask-diag-gap-finder")
-        : t("ask-diag-gap")
+      o.explanation
+        ? o.explanation
+        : finder.ran && !finder.foundBy
+          ? t("ask-diag-gap-finder")
+          : t("ask-diag-gap")
     );
-  else if (o.kind === "error") didNot.push(t("ask-diag-error"));
+  else if (o.kind === "error")
+    didNot.push(o.explanation ?? t("ask-diag-error"));
+  if ((o.kind === "gap" || o.kind === "partial") && o.needed)
+    didNot.push(t("ask-diag-needed", { needed: o.needed }));
+  const unattributed = stage("unattributed");
+  if (unattributed?.ms)
+    didNot.push(
+      t("ask-diag-unattributed", { time: durationText(unattributed.ms) })
+    );
   return { route, worked, didNot };
 }

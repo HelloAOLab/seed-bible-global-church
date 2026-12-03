@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-03T13:48:41.028Z",
+  "recorded": "2026-12-03T14:23:15.927Z",
   "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the memory endpoint is scripted.",
   "answer": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
   "ok": true,
@@ -13,9 +13,40 @@
       "kind": "answer",
       "status": "delivered",
       "reason": null,
+      "explanation": null,
+      "needed": null,
       "delivered": ["John.3.23"],
       "locus": null
     },
+    "route": {
+      "handledBy": "reader:named-verse",
+      "paths": [
+        {
+          "path": "reader:named-verse",
+          "atMs": 12,
+          "detail": {}
+        }
+      ],
+      "sentence": "The question named its verse, so the existing reader read it."
+    },
+    "steps": [
+      {
+        "step": "skills-registry",
+        "text": "Read the Scripture skill registry",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "greek-source",
+        "text": "Open the released Greek record source",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      }
+    ],
     "stages": [
       {
         "id": "playbook",
@@ -35,15 +66,46 @@
         "actor": "model",
         "status": "done",
         "startMs": 5,
-        "ms": 7,
-        "modelCalls": [2],
+        "ms": 6,
+        "modelCalls": [7],
         "detail": {
           "koine": "Ποῦ ἐβάπτιζεν ὁ Ἰωάννης;",
           "aspects": ["disputed"],
           "mentions": [],
           "versesNamed": ["John.3.23"],
           "lexemes": [],
-          "flow": null
+          "flow": null,
+          "steps": [
+            {
+              "step": "skills-registry",
+              "text": "Read the Scripture skill registry",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            },
+            {
+              "step": "greek-source",
+              "text": "Open the released Greek record source",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            }
+          ],
+          "modelMs": 0
+        }
+      },
+      {
+        "id": "lookups",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the question asks no family relationship and continues no earlier relationship answer",
+        "modelCalls": [],
+        "detail": {
+          "steps": []
         }
       },
       {
@@ -52,7 +114,7 @@
         "status": "done",
         "startMs": 12,
         "ms": 0,
-        "reason": "the question names a verse, so it went to the existing reader unchanged (the typed plan only adds when no verse is named); the typed plan did not run: the question names a verse",
+        "reason": "the passage finder was not eligible: the question names a verse, so the existing reader reads that verse; the typed plan was not eligible: the question names a verse (the typed plan adds only when no verse is named); the lift nominated no typed flow",
         "modelCalls": [],
         "detail": {
           "orchestration": "plan",
@@ -63,10 +125,28 @@
           "followUp": false,
           "spanish": false,
           "special": [],
+          "peopleIndexLookup": false,
           "finder": false,
+          "finderBlocked": [
+            "the question names a verse, so the existing reader reads that verse"
+          ],
           "typedPlanEligible": false,
-          "typedPlanReason": "the question names a verse"
+          "typedBlocked": [
+            "the question names a verse (the typed plan adds only when no verse is named)",
+            "the lift nominated no typed flow"
+          ],
+          "typedPlanReason": "the question names a verse (the typed plan adds only when no verse is named); the lift nominated no typed flow"
         }
+      },
+      {
+        "id": "dedicated",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no dedicated search (people index, person history, event location, shared event, later writings, group members) applied to this question",
+        "modelCalls": [],
+        "detail": {}
       },
       {
         "id": "typed-plan",
@@ -74,7 +154,7 @@
         "status": "skipped",
         "startMs": null,
         "ms": null,
-        "reason": "the question names a verse",
+        "reason": "not eligible: the question names a verse (the typed plan adds only when no verse is named); the lift nominated no typed flow",
         "modelCalls": [],
         "detail": {
           "type": null,
@@ -87,7 +167,7 @@
         "status": "skipped",
         "startMs": null,
         "ms": null,
-        "reason": "the question names a verse, so it went to the existing reader unchanged (the typed plan only adds when no verse is named); the typed plan did not run: the question names a verse",
+        "reason": "not eligible: the question names a verse, so the existing reader reads that verse",
         "modelCalls": [],
         "detail": {
           "foundBy": null,
@@ -122,7 +202,8 @@
             "missingRequirements": [],
             "modernTranslations": 0,
             "laterCommentaries": 0
-          }
+          },
+          "search": []
         }
       },
       {
@@ -131,7 +212,7 @@
         "status": "done",
         "startMs": null,
         "ms": null,
-        "modelCalls": [8],
+        "modelCalls": [14],
         "detail": {
           "from": "passage-reader",
           "selected": 1,
@@ -154,7 +235,7 @@
         "status": "done",
         "startMs": null,
         "ms": null,
-        "modelCalls": [9],
+        "modelCalls": [15],
         "detail": {
           "drafted": ["c1"],
           "repaired": []
@@ -166,7 +247,7 @@
         "status": "done",
         "startMs": null,
         "ms": null,
-        "modelCalls": [10],
+        "modelCalls": [16],
         "detail": {
           "flagged": [],
           "struck": [],
@@ -184,6 +265,8 @@
           "kind": "answer",
           "status": "delivered",
           "reason": null,
+          "explanation": null,
+          "needed": null,
           "delivered": ["John.3.23"],
           "locus": null
         }
@@ -191,7 +274,7 @@
     ],
     "passageFinder": {
       "ran": false,
-      "reason": "the question names a verse, so it went to the existing reader unchanged (the typed plan only adds when no verse is named); the typed plan did not run: the question names a verse",
+      "reason": "not eligible: the question names a verse, so the existing reader reads that verse",
       "cap": 4,
       "used": 0,
       "foundBy": null,
@@ -239,11 +322,11 @@
     },
     "modelCalls": [
       {
-        "seq": 2,
+        "seq": 7,
         "name": "lift_canonical_question",
         "transport": "messages",
         "model": "claude-haiku-5-5",
-        "startMs": 12,
+        "startMs": 11,
         "ms": 0,
         "maxTokens": 6000,
         "inputTokens": 10,
@@ -256,7 +339,7 @@
         "codeCheck": "accepted"
       },
       {
-        "seq": 8,
+        "seq": 14,
         "name": "select_canonical_propositions",
         "transport": "messages",
         "model": "claude-haiku-5-5",
@@ -273,12 +356,12 @@
         "codeCheck": "accepted"
       },
       {
-        "seq": 9,
+        "seq": 15,
         "name": "render_canonical_wording",
         "transport": "messages",
         "model": "claude-haiku-5-5",
         "startMs": 16,
-        "ms": 0,
+        "ms": 1,
         "maxTokens": 6000,
         "inputTokens": 10,
         "outputTokens": 5,
@@ -290,7 +373,7 @@
         "codeCheck": "accepted"
       },
       {
-        "seq": 10,
+        "seq": 16,
         "name": "check_canonical_wording",
         "transport": "messages",
         "model": "claude-haiku-5-5",

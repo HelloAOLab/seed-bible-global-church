@@ -6,6 +6,7 @@ import { AskDiagnostics } from "../../../../apps/reader-web/src/components/reade
 import memoryFind from "../../../fixtures/ask-diagnostics/memory-find.json";
 import gap from "../../../fixtures/ask-diagnostics/gap-every-way.json";
 import indexFind from "../../../fixtures/ask-diagnostics/index-find.json";
+import peopleIndexGap from "../../../fixtures/ask-diagnostics/people-index-gap.json";
 
 afterEach(() => {
   cleanup();
@@ -36,7 +37,9 @@ describe("AskDiagnostics", () => {
     expect(steps).toEqual([
       "Load the playbook",
       "Lift the question into Koine Greek",
+      "Record lookups (knowledge graph)",
       "Choose the plan",
+      "Dedicated search",
       "Typed plan",
       "Passage finder",
       "Reopen the Greek passages",
@@ -92,6 +95,26 @@ describe("AskDiagnostics", () => {
       .closest("li")!;
     expect(reader.className).toContain("is-not-taken");
     expect(reader.textContent).toContain("Not run");
+  });
+
+  it("shows the dedicated search that ended the run, its timed reads, and why the finder and typed plan did not run", () => {
+    const r = renderInHost(
+      <AskDiagnostics trace={peopleIndexGap.diagnostics} />
+    );
+    const node = (label: RegExp) =>
+      r.getByRole("button", { name: label }).closest("li")!;
+    expect(node(/Dedicated search/).textContent).toContain(
+      "the people index (knowledge graph) was searched"
+    );
+    expect(node(/Record lookups/).textContent).toContain(
+      "Look up the person and the asked relationship in the people index"
+    );
+    expect(node(/Passage finder/).textContent).toContain(
+      "eligible, but not reached: the people-index lookup ended the run first"
+    );
+    expect(node(/Typed plan/).textContent).toContain(
+      "not eligible: the people index identified Jesus"
+    );
   });
 
   it("copies the diagnostics as JSON", async () => {
