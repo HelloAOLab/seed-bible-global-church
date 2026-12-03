@@ -1,0 +1,599 @@
+{
+  "recorded": "2026-12-03T13:48:40.908Z",
+  "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the memory endpoint is scripted.",
+  "answer": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
+  "ok": true,
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "Who was baptizing where there was much water?",
+    "orchestration": "plan",
+    "totalMs": 50,
+    "outcome": {
+      "kind": "answer",
+      "status": "delivered",
+      "reason": null,
+      "delivered": ["John.3.23"],
+      "locus": {
+        "proposedBy": "memory-keys",
+        "verses": ["John.3.23"],
+        "readerNamed": false
+      }
+    },
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1",
+          "digest": "0x6b710199db46b8f5562c2059b8005451634d94c0ee9835259e3849f30216adde"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 5,
+        "ms": 12,
+        "modelCalls": [2],
+        "detail": {
+          "koine": "Τίς ἐβάπτιζεν ὅπου ὕδατα πολλὰ ἦν;",
+          "aspects": ["says"],
+          "mentions": [],
+          "versesNamed": [],
+          "lexemes": [],
+          "flow": null
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 17,
+        "ms": 0,
+        "reason": "the question names no verse, so the passage finder ran; the typed plan was eligible (the question offers Greek search words and names no verse)",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan",
+          "greekSource": true,
+          "namesVerse": false,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "finder": true,
+          "typedPlanEligible": true,
+          "typedPlanReason": "the question offers Greek search words and names no verse"
+        }
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": 18,
+        "ms": 10,
+        "modelCalls": [11],
+        "detail": {
+          "flow": "flow-witnesses",
+          "verdict": "opened-but-not-established",
+          "reason": "typed flow: No matching place role in the reopened records",
+          "type": "place",
+          "decision": {
+            "type": "place",
+            "scores": {
+              "participant": 0.65,
+              "place": 1
+            },
+            "hold": null,
+            "requestedRole": null
+          }
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "done",
+        "startMs": 18,
+        "ms": 32,
+        "reason": "the question names no verse, so code searched for its passage",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": "memory-keys",
+          "used": 1,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "done",
+        "startMs": 37,
+        "ms": 12,
+        "modelCalls": [],
+        "detail": {
+          "reads": [
+            {
+              "n": 1,
+              "verses": ["John.3.23"],
+              "result": {
+                "ok": true,
+                "status": "delivered",
+                "reason": null
+              }
+            }
+          ],
+          "evidence": {
+            "requested": ["John.3.23"],
+            "provided": ["John.3.23"],
+            "contextLimited": false,
+            "permitted": ["source-tokens", "discourse-review"],
+            "missingRequirements": [],
+            "modernTranslations": 0,
+            "laterCommentaries": 0
+          }
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [18],
+        "detail": {
+          "from": "passage-reader",
+          "selected": 1,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [
+            {
+              "id": "c1",
+              "text": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
+              "verses": ["John.3.23"]
+            }
+          ],
+          "answerCheck": ["c1"]
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [19, 21],
+        "detail": {
+          "drafted": ["c1"],
+          "repaired": ["c1"]
+        }
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [20, 22, 24],
+        "detail": {
+          "flagged": [
+            {
+              "id": "c1",
+              "finding": "overclaim"
+            }
+          ],
+          "struck": [],
+          "answerCheck": ["c1"]
+        }
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 50,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "kind": "answer",
+          "status": "delivered",
+          "reason": null,
+          "delivered": ["John.3.23"],
+          "locus": {
+            "proposedBy": "memory-keys",
+            "verses": ["John.3.23"],
+            "readerNamed": false
+          }
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": true,
+      "reason": "the question names no verse, so code searched for its passage",
+      "cap": 4,
+      "used": 1,
+      "foundBy": "memory-keys",
+      "ways": [
+        {
+          "order": 1,
+          "way": "kb-relation",
+          "status": "not-tried",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "the question asks for no family relation",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0
+        },
+        {
+          "order": 2,
+          "way": "co-binding",
+          "status": "not-tried",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "fewer than two named entities resolved",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 10,
+          "basis": {
+            "entities": [],
+            "combos": []
+          }
+        },
+        {
+          "order": 3,
+          "way": "person-binding+cue",
+          "status": "tried-nothing",
+          "verdict": "opened-but-not-established",
+          "tried": true,
+          "reason": "typed flow: No matching place role in the reopened records",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0,
+          "basis": {
+            "typedFlow": "flow-witnesses",
+            "gap": "No matching place role in the reopened records",
+            "opened": 0,
+            "eligible": true,
+            "pattern": true
+          }
+        },
+        {
+          "order": 4,
+          "way": "ontology-paths",
+          "status": "tried-nothing",
+          "verdict": "no-proposal",
+          "tried": false,
+          "reason": "the release index and ontology paths admitted no verse for the lifted terms",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 1,
+          "basis": {
+            "searches": []
+          }
+        },
+        {
+          "order": 5,
+          "way": "memory-keys",
+          "status": "found",
+          "verdict": "established",
+          "tried": true,
+          "reason": "claim c1 passed the read-back and states the asked detail",
+          "proposed": ["John.3.23"],
+          "handedOver": ["John.3.23"],
+          "reopened": ["John.3.23"],
+          "attempts": [
+            {
+              "verses": ["John.3.23"],
+              "verdict": "established",
+              "reason": "claim c1 passed the read-back and states the asked detail"
+            }
+          ],
+          "reads": 1,
+          "ms": 21,
+          "basis": {
+            "provider": {
+              "checkpoint": "koine-fixture",
+              "standing": "search keys are leads only; they never support a claim"
+            },
+            "question": "Τίς ἐβάπτιζεν ὅπου ὕδατα πολλὰ ἦν;",
+            "reply": "Ἰωάννης, Αἰνών",
+            "resolved": [
+              {
+                "key": "Ἰωάννης",
+                "lemmas": ["G2491"],
+                "use": "name"
+              },
+              {
+                "key": "Αἰνών",
+                "lemmas": ["G137"],
+                "use": "name"
+              }
+            ],
+            "dropped": [],
+            "omitted": 0,
+            "entities": [
+              {
+                "key": "Ἰωάννης",
+                "branches": ["kb:person-John_Mat.3.1-Act"],
+                "labels": ["John"]
+              },
+              {
+                "key": "Αἰνών",
+                "branches": ["kb:place-Aenon_Jhn.3.23"],
+                "labels": ["Aenon"]
+              }
+            ]
+          }
+        },
+        {
+          "order": 6,
+          "way": "scene",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        }
+      ]
+    },
+    "memory": {
+      "status": "answered",
+      "reason": "claim c1 passed the read-back and states the asked detail",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "endpoint": "https://memory.example.test/v1",
+      "checkpoint": "koine-fixture",
+      "tokenConfigured": true,
+      "checkpointSha256": {
+        "configured": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "served": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "match": true
+      },
+      "prompt": "Τίς ἐβάπτιζεν ὅπου ὕδατα πολλὰ ἦν;",
+      "reply": "Ἰωάννης, Αἰνών",
+      "keys": [
+        {
+          "key": "Ἰωάννης",
+          "lemmas": ["G2491"],
+          "use": "name"
+        },
+        {
+          "key": "Αἰνών",
+          "lemmas": ["G137"],
+          "use": "name"
+        }
+      ],
+      "entities": [
+        {
+          "key": "Ἰωάννης",
+          "branches": ["kb:person-John_Mat.3.1-Act"],
+          "labels": ["John"]
+        },
+        {
+          "key": "Αἰνών",
+          "branches": ["kb:place-Aenon_Jhn.3.23"],
+          "labels": ["Aenon"]
+        }
+      ],
+      "dropped": [],
+      "omitted": 0,
+      "calls": [
+        {
+          "seq": 16,
+          "startMs": 30,
+          "ms": 1,
+          "endpoint": "https://memory.example.test/v1",
+          "request": {
+            "model": "koine-fixture",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Τίς ἐβάπτιζεν ὅπου ὕδατα πολλὰ ἦν;"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64
+          },
+          "status": 200,
+          "reply": "Ἰωάννης, Αἰνών",
+          "servedSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "outcome": "answered"
+        }
+      ]
+    },
+    "claims": {
+      "from": "passage-reader",
+      "selected": 1,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [
+        {
+          "id": "c1",
+          "text": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
+          "verses": ["John.3.23"]
+        }
+      ],
+      "answerCheck": ["c1"]
+    },
+    "writer": {
+      "drafted": ["c1"],
+      "flagged": [
+        {
+          "id": "c1",
+          "finding": "overclaim"
+        }
+      ],
+      "repaired": ["c1"],
+      "struck": [],
+      "final": [
+        {
+          "id": "c1",
+          "finding": "supported"
+        }
+      ],
+      "layerChecks": []
+    },
+    "modelCalls": [
+      {
+        "seq": 2,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 16,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 11,
+        "name": "record_lift",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 27,
+        "ms": 0,
+        "maxTokens": 1500,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the Greek search pattern for the typed flows",
+        "during": "typed-plan",
+        "codeCheck": null
+      },
+      {
+        "seq": 18,
+        "name": "select_canonical_propositions",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 44,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Select claims as exact Greek spans",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 19,
+        "name": "render_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 46,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Write the answer in the reader’s language",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 20,
+        "name": "check_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 47,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Independent check of each sentence against its Greek",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 21,
+        "name": "repair_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 48,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Rewrite sentences the check flagged",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 22,
+        "name": "check_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 48,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Independent check of each sentence against its Greek",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 24,
+        "name": "check_answer_detail",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 50,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Check whether a read-back claim states the asked detail",
+        "during": "way:memory-keys",
+        "codeCheck": "accepted"
+      }
+    ],
+    "notes": []
+  }
+}

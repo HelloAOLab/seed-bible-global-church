@@ -1,0 +1,455 @@
+import { useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
+import { useI18n, type T } from "../../i18n";
+import {
+  describeRun,
+  durationText,
+  isRunDiagnostics,
+  memoryKeysText,
+  versesText,
+  wayLabel,
+  type DiagnosticStage,
+  type DiagnosticWay,
+  type ModelCall,
+  type RunDiagnostics,
+  type StageId,
+  type WayStatus,
+} from "./askDiagnostics";
+
+function stageLabel(t: T, id: StageId): string {
+  return {
+    playbook: t("ask-diag-stage-playbook"),
+    lift: t("ask-diag-stage-lift"),
+    "plan-choice": t("ask-diag-stage-plan-choice"),
+    "typed-plan": t("ask-diag-stage-typed-plan"),
+    "passage-finder": t("ask-diag-stage-passage-finder"),
+    reader: t("ask-diag-stage-reader"),
+    claims: t("ask-diag-stage-claims"),
+    writer: t("ask-diag-stage-writer"),
+    check: t("ask-diag-stage-check"),
+    outcome: t("ask-diag-stage-outcome"),
+  }[id];
+}
+function stageStatus(t: T, s: DiagnosticStage["status"]): string {
+  return {
+    done: t("ask-diag-status-done"),
+    skipped: t("ask-diag-status-skipped"),
+    failed: t("ask-diag-status-failed"),
+    "not-reached": t("ask-diag-status-not-reached"),
+  }[s];
+}
+function wayStatus(t: T, s: WayStatus): string {
+  return {
+    found: t("ask-diag-way-status-found"),
+    "tried-nothing": t("ask-diag-way-status-tried-nothing"),
+    "not-tried": t("ask-diag-way-status-not-tried"),
+    "not-configured": t("ask-diag-way-status-not-configured"),
+  }[s];
+}
+// Status is carried by a glyph and its words, never by colour alone.
+const stageIcon = {
+  done: "check_circle",
+  skipped: "remove_circle_outline",
+  failed: "cancel",
+  "not-reached": "radio_button_unchecked",
+};
+const wayIcon = {
+  found: "check_circle",
+  "tried-nothing": "cancel",
+  "not-tried": "remove_circle_outline",
+  "not-configured": "block",
+};
+
+function Actor({ actor }: { actor: DiagnosticStage["actor"] }) {
+  const { t } = useI18n();
+  const model = actor !== "code";
+  return (
+    <span className={"sb-diag-actor " + (model ? "is-model" : "is-code")}>
+      <span className="material-symbols-outlined" aria-hidden="true">
+        {model ? "smart_toy" : "code"}
+      </span>
+      {actor === "code"
+        ? t("ask-diag-code")
+        : actor === "model"
+          ? t("ask-diag-model")
+          : t("ask-diag-code-model")}
+    </span>
+  );
+}
+
+function Facts({ rows }: { rows: [string, ComponentChildren][] }) {
+  const shown = rows.filter(
+    ([, v]) => v !== null && v !== undefined && v !== ""
+  );
+  return (
+    <dl className="sb-diag-facts">
+      {shown.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+const list = (xs: readonly string[] | undefined) =>
+  xs?.length ? xs.join(", ") : null;
+
+function Calls({ calls }: { calls: ModelCall[] }) {
+  const { t } = useI18n();
+  if (!calls.length) return null;
+  return (
+    <div className="sb-diag-calls">
+      <h5>{t("ask-diag-model-calls")}</h5>
+      <ol>
+        {calls.map((c) => (
+          <li key={c.seq}>
+            <strong>{c.purpose}</strong> <code>{c.name}</code> ·{" "}
+            {durationText(c.ms)}
+            {c.inputTokens !== null &&
+              " · " +
+                t("ask-diag-tokens", {
+                  input: c.inputTokens,
+                  output: c.outputTokens ?? 0,
+                })}
+            {c.truncated && " · " + t("ask-diag-flag-truncated")}
+            {c.correction && " · " + t("ask-diag-flag-retry")}
+            {c.codeCheck && " · " + c.codeCheck}
+            {c.problem && <div className="sb-diag-muted">{c.problem}</div>}
+            {c.error && <div className="sb-diag-muted">{c.error}</div>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** One node of the flow: a button that opens its detail panel. */
+function Node(props: {
+  id: string;
+  label: string;
+  actor: DiagnosticStage["actor"];
+  status: string;
+  icon: string;
+  taken: boolean;
+  time: string;
+  note?: string;
+  children: ComponentChildren;
+  sub?: ComponentChildren;
+}) {
+  const [open, setOpen] = useState(false);
+  const panel = props.id + "-panel";
+  return (
+    <li
+      className={
+        "sb-diag-node " +
+        (props.actor === "code" ? "is-code" : "is-model") +
+        (props.taken ? " is-taken" : " is-not-taken")
+      }
+    >
+      <button
+        type="button"
+        className="sb-diag-node-button"
+        aria-expanded={open}
+        aria-controls={panel}
+        onClick={() => setOpen(!open)}
+      >
+        <span className="sb-diag-node-head">
+          <span className="sb-diag-node-label">{props.label}</span>
+          <Actor actor={props.actor} />
+        </span>
+        <span className="sb-diag-node-status">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {props.icon}
+          </span>
+          {props.status}
+          {props.time && <span className="sb-diag-time"> · {props.time}</span>}
+        </span>
+        {props.note && <span className="sb-diag-note">{props.note}</span>}
+      </button>
+      <div
+        id={panel}
+        className="sb-diag-panel"
+        role="region"
+        aria-label={props.label}
+        hidden={!open}
+      >
+        {props.children}
+      </div>
+      {props.sub}
+    </li>
+  );
+}
+
+function WayDetail({
+  way,
+  trace,
+}: {
+  way: DiagnosticWay;
+  trace: RunDiagnostics;
+}) {
+  const { t } = useI18n();
+  const m = trace.memory;
+  return (
+    <>
+      <Facts
+        rows={[
+          [t("ask-diag-why"), <code key="r">{way.verdict}</code>],
+          ["", way.reason],
+          [
+            t("ask-diag-proposed"),
+            list(way.proposed.map((v) => versesText([v]))),
+          ],
+          [
+            t("ask-diag-handed-over"),
+            list(way.handedOver.map((v) => versesText([v]))),
+          ],
+          [
+            t("ask-diag-reopened"),
+            list(way.reopened.map((v) => versesText([v]))),
+          ],
+          [t("ask-diag-time"), durationText(way.ms)],
+        ]}
+      />
+      {!!way.attempts.length && (
+        <div>
+          <h5>{t("ask-diag-attempts")}</h5>
+          <ol>
+            {way.attempts.map((a, i) => (
+              <li key={i}>
+                {versesText(a.verses)}: <code>{a.verdict}</code> {a.reason}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {way.way === "memory-keys" && (
+        <Facts
+          rows={[
+            [t("ask-diag-endpoint"), m.endpoint ?? null],
+            [
+              t("ask-diag-checkpoint"),
+              m.checkpointSha256 ? (
+                <code key="s">
+                  {m.checkpointSha256.served ??
+                    m.checkpointSha256.configured ??
+                    "—"}
+                </code>
+              ) : null,
+            ],
+            [
+              t("ask-diag-prompt"),
+              m.prompt ? (
+                <span lang="grc" key="p">
+                  {m.prompt}
+                </span>
+              ) : null,
+            ],
+            [
+              t("ask-diag-reply"),
+              m.reply !== null ? (
+                <span lang="grc" key="y">
+                  {m.reply}
+                </span>
+              ) : null,
+            ],
+            [t("ask-diag-keys"), m.keys.length ? memoryKeysText(t, m) : null],
+            [
+              t("ask-diag-dropped"),
+              list(m.dropped.map((d) => d.key + " (" + d.reason + ")")),
+            ],
+            [
+              t("ask-diag-time"),
+              m.calls.length
+                ? m.calls
+                    .map((c) => durationText(c.ms) + " · " + c.outcome)
+                    .join("; ")
+                : null,
+            ],
+            ["", m.standing],
+          ]}
+        />
+      )}
+    </>
+  );
+}
+
+function StageDetail({
+  stage,
+  trace,
+}: {
+  stage: DiagnosticStage;
+  trace: RunDiagnostics;
+}) {
+  const { t } = useI18n();
+  const calls = trace.modelCalls.filter((c) =>
+    stage.modelCalls.includes(c.seq)
+  );
+  const d = stage.detail as Record<string, unknown>;
+  const rows: [string, ComponentChildren][] = [
+    [t("ask-diag-why"), stage.reason ?? null],
+  ];
+  if (stage.id === "lift")
+    rows.push(
+      [
+        "Koine",
+        d.koine ? (
+          <span lang="grc" key="k">
+            {String(d.koine)}
+          </span>
+        ) : null,
+      ],
+      ["", list(d.aspects as string[])]
+    );
+  if (stage.id === "outcome") {
+    rows.push(["", list(trace.outcome.delivered.map((v) => versesText([v])))]);
+  }
+  if (stage.id === "claims")
+    for (const c of trace.claims.delivered ?? [])
+      rows.push([c.id, c.text + " (" + versesText(c.verses) + ")"]);
+  return (
+    <>
+      <Facts rows={rows} />
+      <details className="sb-diag-raw">
+        <summary>{t("ask-diag-details")}</summary>
+        <pre>{JSON.stringify(stage.detail, null, 2)}</pre>
+      </details>
+      <Calls calls={calls} />
+    </>
+  );
+}
+
+export function RunFlow({ trace }: { trace: RunDiagnostics }) {
+  const { t } = useI18n();
+  const finder = trace.passageFinder;
+  return (
+    <ol className="sb-diag-flow" aria-label={t("ask-diag-steps")}>
+      {trace.stages.map((s) => {
+        const taken = s.status === "done";
+        const ways =
+          s.id === "passage-finder" && finder.ways.length ? (
+            <ol className="sb-diag-ways" aria-label={stageLabel(t, s.id)}>
+              {finder.ways.map((w) => (
+                <Node
+                  key={w.way}
+                  id={"sb-diag-way-" + w.order + "-" + trace.totalMs}
+                  label={w.order + ". " + wayLabel(t, w.way)}
+                  actor={w.way === "memory-keys" ? "code+model" : "code"}
+                  status={wayStatus(t, w.status)}
+                  icon={wayIcon[w.status]}
+                  taken={w.status === "found" || w.status === "tried-nothing"}
+                  time={durationText(w.ms)}
+                  note={
+                    w.status === "found" || w.status === "tried-nothing"
+                      ? versesText(
+                          w.reopened.length ? w.reopened : w.handedOver
+                        )
+                      : w.reason
+                  }
+                >
+                  <WayDetail way={w} trace={trace} />
+                </Node>
+              ))}
+            </ol>
+          ) : null;
+        return (
+          <Node
+            key={s.id}
+            id={"sb-diag-" + s.id + "-" + trace.totalMs}
+            label={stageLabel(t, s.id)}
+            actor={s.actor}
+            status={stageStatus(t, s.status)}
+            icon={stageIcon[s.status]}
+            taken={taken}
+            time={durationText(s.ms)}
+            note={
+              s.id === "passage-finder" && finder.ran
+                ? t("ask-diag-reads-used", {
+                    used: finder.used,
+                    cap: finder.cap,
+                  })
+                : taken
+                  ? undefined
+                  : s.reason
+            }
+            sub={ways}
+          >
+            <StageDetail stage={s} trace={trace} />
+          </Node>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** "How this was answered": collapsed by default, one click opens it. */
+export function AskDiagnostics({ trace }: { trace: unknown }) {
+  const { t } = useI18n();
+  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
+  const json = JSON.stringify(trace, null, 2);
+  async function copyJson() {
+    try {
+      await navigator.clipboard.writeText(json);
+      setCopy("copied");
+    } catch {
+      setCopy("failed");
+    }
+  }
+  const valid = isRunDiagnostics(trace);
+  const text = valid ? describeRun(trace, t) : null;
+  return (
+    <details className="sb-ask-diag">
+      <summary>{t("ask-diag-title")}</summary>
+      {!valid && <p>{t("ask-diag-unsupported")}</p>}
+      {valid && text && (
+        <>
+          <p className="sb-diag-muted">
+            {t("ask-diag-intro")}{" "}
+            {t("ask-diag-total", { time: durationText(trace.totalMs) })}
+          </p>
+          {text.route.map((s) => (
+            <p key={s}>{s}</p>
+          ))}
+          <div className="sb-diag-summary">
+            <section>
+              <h4>{t("ask-diag-what-worked")}</h4>
+              <ul>
+                {text.worked.length ? (
+                  text.worked.map((s) => <li key={s}>{s}</li>)
+                ) : (
+                  <li>{t("ask-diag-nothing")}</li>
+                )}
+              </ul>
+            </section>
+            <section>
+              <h4>{t("ask-diag-what-not")}</h4>
+              <ul>
+                {text.didNot.length ? (
+                  text.didNot.map((s) => <li key={s}>{s}</li>)
+                ) : (
+                  <li>{t("ask-diag-nothing")}</li>
+                )}
+              </ul>
+            </section>
+          </div>
+          <RunFlow trace={trace} />
+        </>
+      )}
+      <button
+        type="button"
+        className="sb-ask-revise"
+        onClick={() => void copyJson()}
+      >
+        {t("ask-diag-copy")}
+      </button>
+      <span role="status">
+        {copy === "copied"
+          ? t("ask-diag-copied")
+          : copy === "failed"
+            ? t("ask-diag-copy-failed")
+            : ""}
+      </span>
+      {copy === "failed" && <pre className="sb-diag-json">{json}</pre>}
+    </details>
+  );
+}

@@ -1,0 +1,405 @@
+{
+  "recorded": "2026-12-03T13:48:40.852Z",
+  "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the memory endpoint is scripted.",
+  "answer": "The baptism took place at Aenon near Salim (John 3:23).",
+  "ok": true,
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "Where did John baptize?",
+    "orchestration": "plan",
+    "totalMs": 77,
+    "outcome": {
+      "kind": "answer",
+      "status": "delivered",
+      "reason": null,
+      "delivered": ["John.3.23"],
+      "locus": {
+        "proposedBy": "person-binding+cue",
+        "verses": ["John.3.23"],
+        "readerNamed": false
+      }
+    },
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1",
+          "digest": "0x6b710199db46b8f5562c2059b8005451634d94c0ee9835259e3849f30216adde"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 14,
+        "ms": 25,
+        "modelCalls": [2],
+        "detail": {
+          "koine": "Ποῦ ἐβάπτιζεν ὁ Ἰωάννης;",
+          "aspects": ["disputed"],
+          "mentions": [],
+          "versesNamed": [],
+          "lexemes": [],
+          "flow": null
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 41,
+        "ms": 0,
+        "reason": "the question names no verse, so the passage finder ran; the typed plan was eligible (the question offers Greek search words and names no verse)",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan",
+          "greekSource": true,
+          "namesVerse": false,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "finder": true,
+          "typedPlanEligible": true,
+          "typedPlanReason": "the question offers Greek search words and names no verse"
+        }
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": 43,
+        "ms": 33,
+        "modelCalls": [11, 12, 13],
+        "detail": {
+          "flow": "flow-witnesses",
+          "verdict": "established",
+          "reason": "the typed flow bound the asked role and its claims passed the read-back",
+          "type": "place",
+          "decision": {
+            "type": "place",
+            "scores": {
+              "place": 1
+            },
+            "hold": null,
+            "requestedRole": null
+          }
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "done",
+        "startMs": 42,
+        "ms": 34,
+        "reason": "the question names no verse, so code searched for its passage",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": "person-binding+cue",
+          "used": 0,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [],
+        "detail": {
+          "reads": [],
+          "evidence": {
+            "provided": ["John.3.23"]
+          }
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [],
+        "detail": {
+          "from": "greek-flow",
+          "selected": 1,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [
+            {
+              "id": "flow-0",
+              "text": "The baptism took place at Aenon near Salim (John 3:23).",
+              "verses": ["John.3.23"]
+            }
+          ],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [12],
+        "detail": {
+          "drafted": null,
+          "repaired": []
+        }
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [13],
+        "detail": {
+          "flagged": [],
+          "struck": [],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 77,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "kind": "answer",
+          "status": "delivered",
+          "reason": null,
+          "delivered": ["John.3.23"],
+          "locus": {
+            "proposedBy": "person-binding+cue",
+            "verses": ["John.3.23"],
+            "readerNamed": false
+          }
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": true,
+      "reason": "the question names no verse, so code searched for its passage",
+      "cap": 4,
+      "used": 0,
+      "foundBy": "person-binding+cue",
+      "ways": [
+        {
+          "order": 1,
+          "way": "kb-relation",
+          "status": "not-tried",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "the question asks for no family relation",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0
+        },
+        {
+          "order": 2,
+          "way": "co-binding",
+          "status": "not-tried",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "fewer than two named entities resolved",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 33,
+          "basis": {
+            "entities": [],
+            "combos": []
+          }
+        },
+        {
+          "order": 3,
+          "way": "person-binding+cue",
+          "status": "found",
+          "verdict": "established",
+          "tried": true,
+          "reason": "the typed flow bound the asked role and its claims passed the read-back",
+          "proposed": ["John.3.23"],
+          "handedOver": [],
+          "reopened": ["John.3.23"],
+          "attempts": [],
+          "reads": 0,
+          "ms": null,
+          "basis": {
+            "typedFlow": "flow-witnesses",
+            "gap": null,
+            "opened": 1
+          }
+        },
+        {
+          "order": 4,
+          "way": "ontology-paths",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 5,
+          "way": "memory-keys",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 6,
+          "way": "scene",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        }
+      ]
+    },
+    "memory": {
+      "status": "not-configured",
+      "reason": "no memory model endpoint is configured for this deployment",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "prompt": null,
+      "reply": null,
+      "keys": [],
+      "entities": [],
+      "dropped": [],
+      "omitted": 0,
+      "calls": []
+    },
+    "claims": {
+      "from": "greek-flow",
+      "selected": 1,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [
+        {
+          "id": "flow-0",
+          "text": "The baptism took place at Aenon near Salim (John 3:23).",
+          "verses": ["John.3.23"]
+        }
+      ],
+      "answerCheck": null
+    },
+    "writer": {
+      "readback": [
+        {
+          "obligation": "i-d059c1a489fb1e299e2eec5839015cc5cff056bf84fca8d4e89c68f23cc08e8d",
+          "statesRequired": true,
+          "statesRemembered": false,
+          "outcome": "matched"
+        }
+      ],
+      "withheld": []
+    },
+    "modelCalls": [
+      {
+        "seq": 2,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 35,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 11,
+        "name": "record_lift",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 69,
+        "ms": 0,
+        "maxTokens": 1500,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the Greek search pattern for the typed flows",
+        "during": "typed-plan",
+        "codeCheck": null
+      },
+      {
+        "seq": 12,
+        "name": "record_writer",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 75,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Write the answer from the Greek records (typed flow)",
+        "during": "typed-plan",
+        "codeCheck": null
+      },
+      {
+        "seq": 13,
+        "name": "record_reader",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 75,
+        "ms": 0,
+        "maxTokens": 800,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Read the typed-flow answer back against the Greek",
+        "during": "typed-plan",
+        "codeCheck": null
+      }
+    ],
+    "notes": []
+  }
+}

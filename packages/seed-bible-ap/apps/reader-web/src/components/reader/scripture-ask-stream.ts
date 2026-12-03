@@ -47,6 +47,8 @@ type Event =
       followUps?: string[];
       continuation?: string;
       comparisons?: WritingExample[];
+      /** The run's diagnostic trace, present when the request asked for it (askDiagnostics.ts). */
+      diagnostics?: unknown;
     };
 
 /** Fetch may split a line or a Greek character at any byte. */

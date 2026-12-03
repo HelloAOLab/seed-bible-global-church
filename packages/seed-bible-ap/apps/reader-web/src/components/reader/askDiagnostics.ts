@@ -1,0 +1,412 @@
+import { CANON_66 } from "@seed/locus/canon";
+import type { T } from "../../i18n";
+
+// The Scripture service's run trace (`ask-run-diagnostics/1`, demo-bible-a2a src/harness/run-diagnostics.ts). Only the
+// fields this view reads are typed; the rest is shown through "copy diagnostics".
+export const DIAGNOSTICS_SCHEMA = "ask-run-diagnostics/1";
+
+export type WayName =
+  | "kb-relation"
+  | "co-binding"
+  | "person-binding+cue"
+  | "ontology-paths"
+  | "memory-keys"
+  | "scene";
+export type WayStatus =
+  | "found"
+  | "tried-nothing"
+  | "not-tried"
+  | "not-configured";
+export type StageId =
+  | "playbook"
+  | "lift"
+  | "plan-choice"
+  | "typed-plan"
+  | "passage-finder"
+  | "reader"
+  | "claims"
+  | "writer"
+  | "check"
+  | "outcome";
+
+export interface DiagnosticWay {
+  order: number;
+  way: WayName;
+  status: WayStatus;
+  verdict: string;
+  tried: boolean;
+  reason: string;
+  proposed: string[];
+  handedOver: string[];
+  reopened: string[];
+  attempts: { verses: string[]; verdict: string; reason: string }[];
+  reads: number;
+  ms: number | null;
+  basis?: unknown;
+}
+export interface DiagnosticStage {
+  id: StageId;
+  actor: "code" | "model" | "code+model";
+  status: "done" | "skipped" | "failed" | "not-reached";
+  startMs: number | null;
+  ms: number | null;
+  reason?: string;
+  modelCalls: number[];
+  detail: Record<string, unknown>;
+}
+export interface MemoryKey {
+  key: string;
+  lemmas: string[];
+  use: "name" | "cue";
+}
+export interface MemoryCall {
+  seq: number;
+  ms: number;
+  endpoint: string;
+  request: unknown;
+  status: number | null;
+  reply: string | null;
+  servedSha256: string | null;
+  outcome: string;
+  error?: string;
+}
+export interface DiagnosticMemory {
+  status:
+    | "not-configured"
+    | "not-asked"
+    | "answered"
+    | "refused"
+    | "unreachable"
+    | "error";
+  reason: string;
+  standing: string;
+  endpoint?: string | null;
+  checkpoint?: string;
+  tokenConfigured?: boolean;
+  checkpointSha256?: {
+    configured: string | null;
+    served: string | null;
+    match: boolean | null;
+  };
+  prompt: string | null;
+  reply: string | null;
+  keys: MemoryKey[];
+  entities: { key: string; branches: string[]; labels?: (string | null)[] }[];
+  dropped: { key: string; reason: string }[];
+  omitted: number;
+  calls: MemoryCall[];
+}
+export interface ModelCall {
+  seq: number;
+  name: string;
+  purpose: string;
+  model: string | null;
+  during: string;
+  startMs: number;
+  ms: number;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  stopReason: string | null;
+  truncated: boolean;
+  correction: boolean;
+  codeCheck: string | null;
+  problem?: string;
+  error?: string;
+}
+export interface RunDiagnostics {
+  schema: string;
+  standing: string;
+  question: string;
+  orchestration: string;
+  totalMs: number;
+  outcome: {
+    kind: "answer" | "partial" | "gap" | "clarification" | "error";
+    status: string | null;
+    reason: string | null;
+    delivered: string[];
+    locus: { proposedBy?: string; verses?: string[] } | null;
+  };
+  stages: DiagnosticStage[];
+  passageFinder: {
+    ran: boolean;
+    reason: string;
+    cap: number;
+    used: number;
+    foundBy: WayName | null;
+    ways: DiagnosticWay[];
+  };
+  memory: DiagnosticMemory;
+  claims: {
+    withheld?: { id: string }[];
+    delivered?: { id: string; text: string; verses: string[] }[];
+    answerCheck?: string[] | null;
+  };
+  writer: {
+    flagged?: { id: string; finding: string }[];
+    repaired?: string[];
+    struck?: string[];
+  } | null;
+  modelCalls: ModelCall[];
+  notes: string[];
+}
+
+export function isRunDiagnostics(value: unknown): value is RunDiagnostics {
+  const v = value as Partial<RunDiagnostics> | null;
+  return (
+    !!v &&
+    v.schema === DIAGNOSTICS_SCHEMA &&
+    Array.isArray(v.stages) &&
+    !!v.passageFinder &&
+    Array.isArray(v.passageFinder.ways) &&
+    !!v.memory &&
+    !!v.outcome
+  );
+}
+
+const bookNames = new Map(CANON_66.map(([, osis, name]) => [osis, name]));
+const parse = (ref: string) => {
+  const m = /^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)/.exec(ref);
+  return m ? { book: m[1]!, chapter: Number(m[2]), verse: Number(m[3]) } : null;
+};
+
+/** "John.3.23" → "John 3:23"; consecutive verses join into ranges ("Luke 1:13–15"); a book is named once. */
+export function versesText(refs: readonly string[], max = 6): string {
+  const rows = [...new Set(refs)]
+    .map(parse)
+    .filter((r): r is NonNullable<ReturnType<typeof parse>> => !!r);
+  const groups: { book: string; chapter: number; from: number; to: number }[] =
+    [];
+  for (const r of rows) {
+    const g = groups.at(-1);
+    if (
+      g &&
+      g.book === r.book &&
+      g.chapter === r.chapter &&
+      r.verse === g.to + 1
+    )
+      g.to = r.verse;
+    else
+      groups.push({
+        book: r.book,
+        chapter: r.chapter,
+        from: r.verse,
+        to: r.verse,
+      });
+  }
+  const parts = groups.map((g, i) => {
+    const sameBook = i > 0 && groups[i - 1]!.book === g.book;
+    const name = sameBook ? "" : (bookNames.get(g.book) ?? g.book) + " ";
+    return name + g.chapter + ":" + g.from + (g.to > g.from ? "–" + g.to : "");
+  });
+  const shown = parts.slice(0, max);
+  if (parts.length > max) shown.push("+" + (parts.length - max));
+  if (shown.length <= 1) return shown[0] ?? "";
+  return shown.slice(0, -1).join(", ") + " and " + shown.at(-1);
+}
+
+export function durationText(ms: number | null | undefined): string {
+  if (ms === null || ms === undefined) return "";
+  return ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(1) + " s";
+}
+
+/** The plain-language name of each way of finding the passage, as the architecture page names them. */
+export function wayLabel(t: T, way: WayName): string {
+  return {
+    "kb-relation": t("ask-diag-way-kb-relation"),
+    "co-binding": t("ask-diag-way-co-binding"),
+    "person-binding+cue": t("ask-diag-way-person-cue"),
+    "ontology-paths": t("ask-diag-way-ontology-paths"),
+    "memory-keys": t("ask-diag-way-memory-keys"),
+    scene: t("ask-diag-way-scene"),
+  }[way];
+}
+
+/** The memory model's keys in words: a name by its English label, any other key as the Greek word itself. */
+export function memoryKeysText(t: T, memory: DiagnosticMemory): string {
+  const labels = new Map(
+    memory.entities.map((e) => [
+      e.key,
+      [...new Set((e.labels ?? []).filter((l): l is string => !!l))],
+    ])
+  );
+  const words = memory.keys.map((k) => {
+    const named = labels.get(k.key);
+    return k.use === "name" && named?.length
+      ? named.join(" / ")
+      : t("ask-diag-greek-word", { word: k.key });
+  });
+  return words.length <= 1
+    ? (words[0] ?? "")
+    : words.slice(0, -1).join(", ") +
+        " " +
+        t("ask-diag-and") +
+        " " +
+        words.at(-1);
+}
+
+const basisOf = (w: DiagnosticWay) =>
+  (w.basis ?? {}) as Record<string, unknown>;
+
+/** Names of the proposed relatives a family search handed over (the people index's labels). */
+function relativeLabels(w: DiagnosticWay): string[] {
+  const pairs = (basisOf(w).pairs ?? []) as {
+    label?: string | null;
+    verses?: string[];
+  }[];
+  const opened = new Set(w.reopened);
+  return [
+    ...new Set(
+      pairs
+        .filter((p) => p.label && (p.verses ?? []).some((v) => opened.has(v)))
+        .map((p) => p.label!)
+    ),
+  ];
+}
+
+export interface RunDescription {
+  route: string[];
+  worked: string[];
+  didNot: string[];
+}
+
+/**
+ * What worked and what did not, in plain words, built only from the trace by fixed templates. No model is involved and
+ * no internal identifier appears in a sentence (ids stay in the detail panels).
+ */
+export function describeRun(trace: RunDiagnostics, t: T): RunDescription {
+  const route: string[] = [];
+  const worked: string[] = [];
+  const didNot: string[] = [];
+  const finder = trace.passageFinder;
+  const stage = (id: StageId) => trace.stages.find((s) => s.id === id);
+  const lift = stage("lift")?.detail as { versesNamed?: string[] } | undefined;
+  const choice = stage("plan-choice")?.detail as
+    | { namesVerse?: boolean; finder?: boolean }
+    | undefined;
+
+  if (trace.orchestration === "off") route.push(t("ask-diag-route-off"));
+  else if (choice?.namesVerse && lift?.versesNamed?.length)
+    route.push(
+      t("ask-diag-route-named", { verses: versesText(lift.versesNamed) })
+    );
+  else if (finder.ran) route.push(t("ask-diag-route-finder"));
+  else route.push(t("ask-diag-route-other"));
+
+  const memory = trace.memory;
+  for (const w of finder.ways) {
+    const label = wayLabel(t, w.way);
+    const verses = versesText(w.reopened.length ? w.reopened : w.handedOver);
+    if (w.status === "found") {
+      if (w.way === "memory-keys")
+        worked.push(
+          t("ask-diag-found-memory", {
+            keys: memoryKeysText(t, memory),
+            verses,
+          })
+        );
+      else if (w.way === "kb-relation" && relativeLabels(w).length)
+        worked.push(
+          t("ask-diag-found-relation", {
+            verses,
+            names: relativeLabels(w).join(" " + t("ask-diag-and") + " "),
+          })
+        );
+      else if (w.way === "person-binding+cue" && "typedFlow" in basisOf(w))
+        worked.push(t("ask-diag-found-typed", { verses }));
+      else worked.push(t("ask-diag-found", { way: label, verses }));
+      continue;
+    }
+    if (w.way === "memory-keys") continue; // described with the memory step below
+    if (w.status === "not-configured")
+      didNot.push(t("ask-diag-way-unavailable", { way: label }));
+    else if (w.status === "tried-nothing") {
+      const read = w.handedOver.length || w.reopened.length;
+      didNot.push(
+        read
+          ? t("ask-diag-way-read-nothing", {
+              way: label,
+              verses,
+              count: w.reads || 1,
+            })
+          : t("ask-diag-way-none", { way: label })
+      );
+    }
+  }
+
+  const memoryWay = finder.ways.find((w) => w.way === "memory-keys");
+  const foundWay = finder.ways.find((w) => w.status === "found");
+  // The memory step is only reported when the run reached it: an earlier way's find makes it moot.
+  const memoryReached =
+    !!memoryWay && (!foundWay || foundWay.order >= memoryWay.order);
+  if (finder.ran && memoryReached) {
+    const keys = memoryKeysText(t, memory);
+    if (memory.status === "not-configured")
+      didNot.push(t("ask-diag-memory-not-configured"));
+    else if (memory.status === "unreachable")
+      didNot.push(
+        t("ask-diag-memory-unreachable", {
+          time: durationText(memory.calls.at(-1)?.ms ?? 0),
+        })
+      );
+    else if (memory.status === "error") didNot.push(t("ask-diag-memory-error"));
+    else if (memory.status === "refused")
+      didNot.push(t("ask-diag-memory-refused"));
+    else if (
+      memory.status === "answered" &&
+      memoryWay &&
+      memoryWay.status !== "found"
+    ) {
+      const read = memoryWay.handedOver.length || memoryWay.reopened.length;
+      didNot.push(
+        !keys
+          ? t("ask-diag-memory-no-keys")
+          : read
+            ? t("ask-diag-memory-wrong", {
+                keys,
+                verses: versesText(
+                  memoryWay.reopened.length
+                    ? memoryWay.reopened
+                    : memoryWay.handedOver
+                ),
+                count: memoryWay.reads || 1,
+              })
+            : t("ask-diag-memory-no-passage", { keys })
+      );
+    }
+    if (memory.checkpointSha256?.match === false)
+      didNot.push(t("ask-diag-memory-digest"));
+  }
+  if (finder.ran) {
+    if (!finder.foundBy && finder.used >= finder.cap)
+      didNot.push(t("ask-diag-cap", { count: finder.cap }));
+  }
+
+  const withheld = trace.claims.withheld?.length ?? 0;
+  if (withheld) didNot.push(t("ask-diag-claims-withheld", { count: withheld }));
+  const repaired = trace.writer?.repaired?.length ?? 0;
+  const struck = trace.writer?.struck?.length ?? 0;
+  if (repaired && repaired > struck)
+    worked.push(t("ask-diag-writer-repaired", { count: repaired - struck }));
+  if (struck) didNot.push(t("ask-diag-writer-struck", { count: struck }));
+
+  const truncated = trace.modelCalls.filter((c) => c.truncated).length;
+  if (truncated) didNot.push(t("ask-diag-truncated", { count: truncated }));
+  const retried = trace.modelCalls.filter((c) => c.correction).length;
+  if (retried) didNot.push(t("ask-diag-retried", { count: retried }));
+
+  const o = trace.outcome;
+  if (o.kind === "answer" || o.kind === "partial") {
+    if (o.delivered.length)
+      worked.push(
+        t("ask-diag-answer-rests", { verses: versesText(o.delivered) })
+      );
+    if (o.kind === "partial") didNot.push(t("ask-diag-partial"));
+  } else if (o.kind === "gap")
+    didNot.push(
+      finder.ran && !finder.foundBy
+        ? t("ask-diag-gap-finder")
+        : t("ask-diag-gap")
+    );
+  else if (o.kind === "error") didNot.push(t("ask-diag-error"));
+  return { route, worked, didNot };
+}

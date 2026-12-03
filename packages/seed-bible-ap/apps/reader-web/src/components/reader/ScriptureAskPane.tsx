@@ -3,6 +3,7 @@ import { A2A_BASE } from "../../api";
 import { useI18n } from "../../i18n";
 import type { ReaderState } from "../../state";
 import "./scripture-ask.css";
+import { AskDiagnostics } from "./AskDiagnostics";
 
 import {
   readAskStream,
@@ -22,7 +23,10 @@ type Turn = {
   continuation?: string;
   followUps?: string[];
   comparisons?: WritingExample[];
+  diagnostics?: unknown;
 };
+/** The latest orchestration (additive typed plan, passage finder, memory step); other callers keep the default. */
+const ORCHESTRATION = "plan+tools";
 const conversations = new WeakMap<object, Turn[]>();
 function IntentChips({
   intent,
@@ -246,6 +250,8 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             .slice(-4)
             .map((v) => v.continuation),
           locale: language,
+          orchestration: ORCHESTRATION,
+          diagnostics: true,
         }),
         signal: controller.signal,
       });
@@ -266,8 +272,9 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             continuation: event.continuation,
             followUps: event.followUps,
             comparisons: event.comparisons,
+            diagnostics: event.diagnostics,
           });
-        else update({ error: event.answer });
+        else update({ error: event.answer, diagnostics: event.diagnostics });
       });
     } catch (err) {
       update({
@@ -348,6 +355,9 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
               </p>
             )}
             {turn.error && <p role="alert">{turn.error}</p>}
+            {turn.diagnostics !== undefined && (
+              <AskDiagnostics trace={turn.diagnostics} />
+            )}
             {!busy &&
               turn.followUps?.map((q) => (
                 <button

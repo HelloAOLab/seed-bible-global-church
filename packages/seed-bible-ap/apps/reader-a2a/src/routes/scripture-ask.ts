@@ -56,6 +56,8 @@ export async function streamScriptureAsk(
     history?: unknown;
     locale?: unknown;
     receipts?: unknown;
+    orchestration?: unknown;
+    diagnostics?: unknown;
   } | null;
   const question =
     typeof body?.question === "string" ? body.question.trim() : "";
@@ -115,6 +117,13 @@ export async function streamScriptureAsk(
     typeof body?.locale === "string" && body.locale.startsWith("es")
       ? "es"
       : "en";
+  // The reader may ask for the Scripture service's newer orchestration and for the run's diagnostic trace. Only the
+  // service's own setting names pass; anything else leaves the request exactly as before.
+  const orchestration =
+    body?.orchestration === "plan" || body?.orchestration === "plan+tools"
+      ? body.orchestration
+      : undefined;
+  const diagnostics = body?.diagnostics === true;
   const endpoint = new URL(
     "/ask",
     env.SCRIPTURE_A2A_URL ?? "https://scripture.faithnet.io"
@@ -128,7 +137,12 @@ export async function streamScriptureAsk(
     body: JSON.stringify({
       question,
       mode: "writings",
-      context: { history, answerLocale: locale },
+      context: {
+        history,
+        answerLocale: locale,
+        ...(orchestration ? { orchestration } : {}),
+      },
+      ...(diagnostics ? { diagnostics: true } : {}),
     }),
     signal,
   };

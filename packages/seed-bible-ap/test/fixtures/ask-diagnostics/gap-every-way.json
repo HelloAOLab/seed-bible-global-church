@@ -1,0 +1,559 @@
+{
+  "recorded": "2026-12-03T13:48:40.952Z",
+  "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the memory endpoint is scripted.",
+  "answer": "The passages proposed for this question did not establish the requested detail.\n\n**Source availability.** Some source material could not be checked; this answer may be incomplete.",
+  "ok": false,
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "Who is the father of John?",
+    "orchestration": "plan",
+    "totalMs": 41,
+    "outcome": {
+      "kind": "gap",
+      "status": "gap",
+      "reason": "no-established-locus",
+      "delivered": [],
+      "locus": null
+    },
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1",
+          "digest": "0x6b710199db46b8f5562c2059b8005451634d94c0ee9835259e3849f30216adde"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 6,
+        "ms": 7,
+        "modelCalls": [2],
+        "detail": {
+          "koine": "Τίς ἐστιν ὁ πατὴρ Ἰωάννου;",
+          "aspects": ["says"],
+          "mentions": [
+            {
+              "kind": "person",
+              "text": "John"
+            }
+          ],
+          "versesNamed": [],
+          "lexemes": [],
+          "flow": null
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 13,
+        "ms": 0,
+        "reason": "the question names no verse, so the passage finder ran; the typed plan was eligible (the question offers Greek search words and names no verse)",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan",
+          "greekSource": true,
+          "namesVerse": false,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "finder": true,
+          "typedPlanEligible": true,
+          "typedPlanReason": "the question offers Greek search words and names no verse"
+        }
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": 18,
+        "ms": 7,
+        "modelCalls": [11],
+        "detail": {
+          "flow": "flow-witnesses",
+          "verdict": "opened-but-not-established",
+          "reason": "typed flow: Research obligation not established by the reopened records",
+          "type": "kinship-or-identity",
+          "decision": {
+            "type": "kinship-or-identity",
+            "scores": {
+              "participant": 0.65,
+              "kinship-or-identity": 1
+            },
+            "hold": null,
+            "requestedRole": null
+          }
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "done",
+        "startMs": 17,
+        "ms": 23,
+        "reason": "the question names no verse, so code searched for its passage",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": null,
+          "used": 2,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "done",
+        "startMs": 28,
+        "ms": 12,
+        "modelCalls": [],
+        "detail": {
+          "reads": [
+            {
+              "n": 1,
+              "verses": ["John.3.23"],
+              "result": {
+                "ok": true,
+                "status": "delivered",
+                "reason": null
+              }
+            },
+            {
+              "n": 2,
+              "verses": ["John.3.23"],
+              "result": {
+                "ok": true,
+                "status": "delivered",
+                "reason": null
+              }
+            }
+          ],
+          "evidence": null
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [15, 23],
+        "detail": {
+          "from": null,
+          "selected": null,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [16, 24],
+        "detail": {}
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [17, 25],
+        "detail": {}
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 41,
+        "ms": 0,
+        "reason": "no-established-locus",
+        "modelCalls": [],
+        "detail": {
+          "kind": "gap",
+          "status": "gap",
+          "reason": "no-established-locus",
+          "delivered": [],
+          "locus": null
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": true,
+      "reason": "the question names no verse, so code searched for its passage",
+      "cap": 4,
+      "used": 2,
+      "foundBy": null,
+      "ways": [
+        {
+          "order": 1,
+          "way": "kb-relation",
+          "status": "tried-nothing",
+          "verdict": "failed",
+          "tried": false,
+          "reason": "the people index resolved no branch of John",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 1,
+          "basis": {
+            "predicate": "scr:hasParent",
+            "standing": "single-source proposal (people index); only the reopened Greek supports a claim",
+            "reads": [
+              {
+                "branch": "kb:person-John_Mat.3.1-Act",
+                "read": "unresolved",
+                "relatives": []
+              }
+            ],
+            "pairs": []
+          }
+        },
+        {
+          "order": 2,
+          "way": "co-binding",
+          "status": "not-tried",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "fewer than two named entities resolved",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 7,
+          "basis": {
+            "entities": [
+              {
+                "mention": "John",
+                "branches": ["kb:person-John_Mat.3.1-Act"]
+              }
+            ],
+            "combos": []
+          }
+        },
+        {
+          "order": 3,
+          "way": "person-binding+cue",
+          "status": "tried-nothing",
+          "verdict": "opened-but-not-established",
+          "tried": true,
+          "reason": "no read-back claim cites a person other than those the question names",
+          "proposed": ["John.3.23"],
+          "handedOver": ["John.3.23"],
+          "reopened": ["John.3.23"],
+          "attempts": [
+            {
+              "verses": ["John.3.23"],
+              "verdict": "opened-but-not-established",
+              "reason": "no read-back claim cites a person other than those the question names"
+            }
+          ],
+          "reads": 1,
+          "ms": 6,
+          "basis": {
+            "typedFlow": "flow-witnesses",
+            "gap": "Research obligation not established by the reopened records",
+            "opened": 1,
+            "eligible": true,
+            "pattern": true,
+            "searches": [
+              {
+                "search": "sparse-binding",
+                "branches": [
+                  {
+                    "canonical": "kb:person-John_Mat.3.1-Act",
+                    "verses": ["John.3.23"]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "way": "ontology-paths",
+          "status": "tried-nothing",
+          "verdict": "no-proposal",
+          "tried": false,
+          "reason": "the release index and ontology paths admitted no verse for the lifted terms",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 3,
+          "basis": {
+            "searches": []
+          }
+        },
+        {
+          "order": 5,
+          "way": "memory-keys",
+          "status": "tried-nothing",
+          "verdict": "opened-but-not-established",
+          "tried": true,
+          "reason": "no read-back claim cites a person other than those the question names",
+          "proposed": ["John.3.23"],
+          "handedOver": ["John.3.23"],
+          "reopened": ["John.3.23"],
+          "attempts": [
+            {
+              "verses": ["John.3.23"],
+              "verdict": "opened-but-not-established",
+              "reason": "no read-back claim cites a person other than those the question names"
+            }
+          ],
+          "reads": 1,
+          "ms": 6,
+          "basis": {
+            "provider": {
+              "checkpoint": "koine-fixture",
+              "standing": "search keys are leads only; they never support a claim"
+            },
+            "question": "Τίς ἐστιν ὁ πατὴρ Ἰωάννου;",
+            "reply": "Παῦλος",
+            "resolved": [
+              {
+                "key": "Παῦλος",
+                "lemmas": ["G3972"],
+                "use": "cue"
+              }
+            ],
+            "dropped": [],
+            "omitted": 0,
+            "entities": []
+          }
+        },
+        {
+          "order": 6,
+          "way": "scene",
+          "status": "not-configured",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "chapter reviews are unavailable from this source",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0
+        }
+      ]
+    },
+    "memory": {
+      "status": "answered",
+      "reason": "no read-back claim cites a person other than those the question names",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "endpoint": "https://memory.example.test/v1",
+      "checkpoint": "koine-fixture",
+      "tokenConfigured": false,
+      "checkpointSha256": {
+        "configured": null,
+        "served": null,
+        "match": null
+      },
+      "prompt": "Τίς ἐστιν ὁ πατὴρ Ἰωάννου;",
+      "reply": "Παῦλος",
+      "keys": [
+        {
+          "key": "Παῦλος",
+          "lemmas": ["G3972"],
+          "use": "cue"
+        }
+      ],
+      "entities": [],
+      "dropped": [],
+      "omitted": 0,
+      "calls": [
+        {
+          "seq": 21,
+          "startMs": 34,
+          "ms": 1,
+          "endpoint": "https://memory.example.test/v1",
+          "request": {
+            "model": "koine-fixture",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Τίς ἐστιν ὁ πατὴρ Ἰωάννου;"
+              }
+            ],
+            "temperature": 0,
+            "max_tokens": 64
+          },
+          "status": 200,
+          "reply": "Παῦλος",
+          "servedSha256": null,
+          "outcome": "answered"
+        }
+      ]
+    },
+    "claims": {
+      "from": null,
+      "selected": null,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [],
+      "answerCheck": null
+    },
+    "writer": null,
+    "modelCalls": [
+      {
+        "seq": 2,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 13,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 11,
+        "name": "record_lift",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 24,
+        "ms": 0,
+        "maxTokens": 1500,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the Greek search pattern for the typed flows",
+        "during": "typed-plan",
+        "codeCheck": null
+      },
+      {
+        "seq": 15,
+        "name": "select_canonical_propositions",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 29,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Select claims as exact Greek spans",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 16,
+        "name": "render_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 30,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Write the answer in the reader’s language",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 17,
+        "name": "check_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 30,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Independent check of each sentence against its Greek",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 23,
+        "name": "select_canonical_propositions",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 38,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Select claims as exact Greek spans",
+        "during": "reader:2",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 24,
+        "name": "render_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 39,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Write the answer in the reader’s language",
+        "during": "reader:2",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 25,
+        "name": "check_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 40,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Independent check of each sentence against its Greek",
+        "during": "reader:2",
+        "codeCheck": "accepted"
+      }
+    ],
+    "notes": []
+  }
+}

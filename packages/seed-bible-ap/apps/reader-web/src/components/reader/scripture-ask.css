@@ -114,3 +114,178 @@
   background: transparent;
   cursor: pointer;
 }
+
+/* How this was answered: the run's own trace. Model steps have a dashed outline and a robot glyph, code steps a solid
+   outline and a code glyph; every status is also written out, so nothing depends on colour. */
+.sb-ask-diag {
+  margin-block: 0.8rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding-top: 0.5rem;
+}
+.sb-ask-diag > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.3rem 0;
+}
+.sb-ask-diag :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.sb-diag-muted {
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+.sb-diag-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.6rem 1.2rem;
+}
+.sb-diag-summary h4 {
+  font-size: 0.95rem;
+  margin: 0.4rem 0 0.2rem;
+}
+.sb-diag-summary ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  line-height: 1.5;
+}
+.sb-diag-flow,
+.sb-diag-ways {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+.sb-diag-ways {
+  margin: 0.4rem 0 0.2rem 1.1rem;
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px dotted
+    color-mix(in srgb, currentColor 40%, transparent);
+}
+.sb-diag-node {
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding-inline-start: 1.1rem;
+}
+/* the connector between steps */
+.sb-diag-flow > .sb-diag-node::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.35rem;
+  top: -0.5rem;
+  bottom: 0;
+  border-inline-start: 2px solid currentColor;
+  opacity: 0.35;
+}
+.sb-diag-flow > .sb-diag-node:first-child::before {
+  top: 1rem;
+}
+.sb-diag-flow > .sb-diag-node::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.95rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.sb-diag-node.is-not-taken::after {
+  background: transparent;
+  border: 2px solid currentColor;
+  box-sizing: border-box;
+}
+.sb-diag-node-button {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  text-align: start;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.6rem;
+}
+.sb-diag-node.is-model > .sb-diag-node-button {
+  border-style: dashed;
+  border-radius: 0.9rem;
+}
+.sb-diag-node.is-taken > .sb-diag-node-button {
+  border-width: 2px;
+  border-color: currentColor;
+}
+.sb-diag-node.is-not-taken > .sb-diag-node-button {
+  opacity: 0.6;
+}
+.sb-diag-node-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+}
+.sb-diag-node-label {
+  font-weight: 600;
+}
+.sb-diag-actor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: 0 0.45rem;
+}
+.sb-diag-actor.is-model {
+  border-style: dashed;
+}
+.sb-diag-actor .material-symbols-outlined,
+.sb-diag-node-status .material-symbols-outlined {
+  font-size: 1rem;
+}
+.sb-diag-node-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+}
+.sb-diag-note {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+.sb-diag-panel {
+  margin: 0.3rem 0 0.4rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.84rem;
+  border-inline-start: 3px solid currentColor;
+  overflow-wrap: anywhere;
+}
+.sb-diag-panel h5 {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 0.85rem;
+}
+.sb-diag-panel ol {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+.sb-diag-facts {
+  margin: 0;
+}
+.sb-diag-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sb-diag-facts dt {
+  font-weight: 600;
+}
+.sb-diag-facts dd {
+  margin: 0;
+}
+.sb-diag-raw pre,
+.sb-diag-json {
+  max-height: 16rem;
+  overflow: auto;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+}

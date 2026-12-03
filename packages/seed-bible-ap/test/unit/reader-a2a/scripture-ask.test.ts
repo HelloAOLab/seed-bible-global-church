@@ -113,3 +113,44 @@ it("resumes a completed reply and its citations only for the reader who received
   await call(a, ["bad." + continuation]);
   expect(requests[3].context.history).toEqual([]);
 });
+
+it("forwards the reader's orchestration choice and diagnostics request, and only the service's own setting names", async () => {
+  const bodies: any[] = [];
+  const env = {
+    SCRIPTURE: {
+      fetch: async (_: RequestInfo | URL, init?: RequestInit) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        return new Response(
+          '{"event":"answer","ok":true,"answer":"done","diagnostics":{"schema":"ask-run-diagnostics/1"}}\n',
+          {
+            headers: { "content-type": "application/x-ndjson" },
+          }
+        );
+      },
+    },
+  };
+  const res = await streamScriptureAsk(env, {
+    question: "Who baptized?",
+    orchestration: "plan+tools",
+    diagnostics: true,
+  });
+  expect(bodies[0]).toEqual({
+    question: "Who baptized?",
+    mode: "writings",
+    context: { history: [], answerLocale: "en", orchestration: "plan+tools" },
+    diagnostics: true,
+  });
+  expect(await res.text()).toContain(
+    '"diagnostics":{"schema":"ask-run-diagnostics/1"}'
+  );
+  await streamScriptureAsk(env, {
+    question: "Who baptized?",
+    orchestration: "everything",
+    diagnostics: "yes",
+  });
+  expect(bodies[1]).toEqual({
+    question: "Who baptized?",
+    mode: "writings",
+    context: { history: [], answerLocale: "en" },
+  });
+});
