@@ -88,6 +88,27 @@ describe("what worked and what did not", () => {
     ]);
   });
 
+  it("a way that reopened records but spent no read from the cap is not shown as spending one (agrees with N of 4 used)", () => {
+    const g = structuredClone(gap) as { diagnostics: any };
+    const w = g.diagnostics.passageFinder.ways.find(
+      (x: any) => x.way === "person-binding+cue"
+    );
+    w.reads = 0;
+    g.diagnostics.passageFinder.used = g.diagnostics.passageFinder.ways.reduce(
+      (n: number, x: any) => n + x.reads,
+      0
+    );
+    const d = describeRun(trace(g), t);
+    expect(d.didNot).toContain(
+      "A person plus cue words led to John 3:23, which did not state the answer (records reopened outside the passage-read cap; no read spent)."
+    );
+    expect(
+      d.didNot.filter((x) =>
+        /^A person plus cue words.*1 passage read spent/.test(x)
+      )
+    ).toEqual([]);
+  });
+
   it("an unreachable memory model is said plainly, with the time it waited", () => {
     const d = describeRun(trace(unreachable), t);
     expect(d.didNot).toContainEqual(

@@ -363,14 +363,18 @@ export function describeRun(trace: RunDiagnostics, t: T): RunDescription {
       didNot.push(t("ask-diag-way-unavailable", { way: label }));
     else if (w.status === "tried-nothing") {
       const read = w.handedOver.length || w.reopened.length;
+      // A way's reads are the passage reads it spent from the finder's cap (the same numbers as "N of 4 used"); the
+      // typed flow reopens records outside that cap, so it spends none and must not be shown as spending one.
       didNot.push(
-        read
-          ? t("ask-diag-way-read-nothing", {
-              way: label,
-              verses,
-              count: w.reads || 1,
-            })
-          : t("ask-diag-way-none", { way: label })
+        !read
+          ? t("ask-diag-way-none", { way: label })
+          : w.reads
+            ? t("ask-diag-way-read-nothing", {
+                way: label,
+                verses,
+                count: w.reads,
+              })
+            : t("ask-diag-way-reopened-nothing", { way: label, verses })
       );
     }
   }
