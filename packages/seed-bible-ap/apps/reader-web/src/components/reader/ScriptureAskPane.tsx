@@ -6,25 +6,14 @@ import "./scripture-ask.css";
 import { AskDiagnostics } from "./AskDiagnostics";
 
 import {
+  askEventPatch,
+  askPhase,
   readAskStream,
+  type AskTurn,
   type Intent,
-  type WritingExample,
 } from "./scripture-ask-stream";
 
-type Turn = {
-  question: string;
-  intent?: Intent;
-  answer?: string;
-  reason?: string;
-  openAspects?: string[];
-  status?: string;
-  passages?: string[];
-  error?: string;
-  continuation?: string;
-  followUps?: string[];
-  comparisons?: WritingExample[];
-  diagnostics?: unknown;
-};
+type Turn = AskTurn;
 /** The latest orchestration (additive typed plan, passage finder, memory step); other callers keep the default. */
 const ORCHESTRATION = "plan+tools";
 const conversations = new WeakMap<object, Turn[]>();
@@ -214,6 +203,14 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
   const active = useRef<AbortController | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => () => active.current?.abort(), []);
+  // A once-a-second tick while a question runs, for the elapsed time on the progress line.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!busy) return;
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [busy]);
 
   async function submit(next?: string) {
     const session = state.session.value;
@@ -221,7 +218,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
     if (!session || !text || active.current) return;
     const controller = new AbortController();
     active.current = controller;
-    setTurns((list) => [...list, { question: text }]);
+    setTurns((list) => [...list, { question: text, startedAt: Date.now() }]);
     setBusy(true);
     setQuestion("");
     const update = (patch: Partial<Turn>) => {
@@ -260,22 +257,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           ((await res.json().catch(() => null)) as { error?: string } | null)
             ?.error ?? t("ask-unavailable")
         );
-      await readAskStream(res.body, (event) => {
-        if (event.event === "intent") update({ intent: event.intent });
-        else if (event.ok || event.reason)
-          update({
-            answer: event.answer,
-            reason: event.reason,
-            openAspects: event.openAspects,
-            status: event.status,
-            passages: event.passages,
-            continuation: event.continuation,
-            followUps: event.followUps,
-            comparisons: event.comparisons,
-            diagnostics: event.diagnostics,
-          });
-        else update({ error: event.answer, diagnostics: event.diagnostics });
-      });
+      await readAskStream(res.body, (event) => update(askEventPatch(event)));
     } catch (err) {
       update({
         error: err instanceof Error ? err.message : t("ask-unavailable"),
@@ -381,11 +363,26 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             )}
           </article>
         ))}
-        {busy && (
-          <p role="status">
-            {turns.at(-1)?.intent ? t("ask-reading") : t("ask-interpreting")}
-          </p>
-        )}
+        {busy &&
+          (() => {
+            const last = turns.at(-1);
+            const phase = last ? askPhase(last) : "interpreting";
+            const seconds = last?.startedAt
+              ? Math.max(0, Math.round((now - last.startedAt) / 1000))
+              : 0;
+            return (
+              <p role="status" className="sb-ask-progress">
+                {phase === "finishing"
+                  ? t("ask-finishing")
+                  : phase === "reading"
+                    ? t("ask-reading")
+                    : t("ask-interpreting")}{" "}
+                <span aria-hidden="true">
+                  · {t("ask-elapsed", { seconds })}
+                </span>
+              </p>
+            );
+          })()}
         {turns.length > 0 && !busy && (
           <button
             className="sb-ask-revise"

@@ -1,6 +1,12 @@
 import { expect, it, vi } from "vitest";
 import { streamScriptureAsk } from "../../../apps/reader-a2a/src/routes/scripture-ask";
-import { readAskStream } from "../../../apps/reader-web/src/components/reader/scripture-ask-stream";
+import {
+  askEventPatch,
+  askPhase,
+  readAskStream,
+  type AskEvent,
+  type AskTurn,
+} from "../../../apps/reader-web/src/components/reader/scripture-ask-stream";
 
 it("sends an open question unchanged and discards injected references and unrecognized history", async () => {
   const binding = vi.fn(async (_: RequestInfo | URL, init?: RequestInit) => {
@@ -153,4 +159,113 @@ it("forwards the reader's orchestration choice and diagnostics request, and only
     mode: "writings",
     context: { history: [], answerLocale: "en" },
   });
+});
+
+const fixture: [string, string, string, string] = [
+  '{"event":"intent","intent":{"aspects":[],"mentions":[],"references":[],"scope":"bible","requires":[],"ontologyClasses":[]}}',
+  '{"event":"answer-ready","ok":true,"answer":"Simon of Cyrene.","status":"answered","passages":["Mark.15.21"]}',
+  '{"event":"stage","stage":"recording"}',
+  '{"event":"answer","ok":true,"answer":"Simon of Cyrene.","status":"answered","passages":["Mark.15.21"],"diagnostics":{"schema":"ask-run-diagnostics/1"}}',
+];
+
+it("passes the early answer through reader-a2a as it arrives, before the upstream stream ends", async () => {
+  let push!: (line: string) => void;
+  let end!: () => void;
+  const upstream = new ReadableStream<Uint8Array>({
+    start(c) {
+      push = (line) => c.enqueue(new TextEncoder().encode(line + "\n"));
+      end = () => c.close();
+    },
+  });
+  const res = await streamScriptureAsk(
+    {
+      A2A_INTERNAL_MARKER: "unit-test-workspace-secret",
+      SCRIPTURE: {
+        fetch: async () =>
+          new Response(upstream, {
+            headers: { "content-type": "application/x-ndjson" },
+          }),
+      },
+    },
+    { question: "Who carried the cross?" },
+    undefined,
+    {
+      agent: "0x0000000000000000000000000000000000000001",
+      name: "A",
+      estate: "faithnet",
+      via: "home",
+    } as const
+  );
+  const reader = res.body!.getReader();
+  const decoder = new TextDecoder();
+  push(fixture[0]);
+  push(fixture[1]);
+  let text = "";
+  while (!text.includes("answer-ready"))
+    text += decoder.decode((await reader.read()).value, { stream: true });
+  // the final answer has not been sent yet: the early one arrived on its own
+  expect(text).not.toContain('"event":"answer",');
+  push(fixture[3]);
+  end();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    text += decoder.decode(value, { stream: true });
+  }
+  const last = JSON.parse(text.trim().split("\n").at(-1)!);
+  expect(last.event).toBe("answer");
+  expect(typeof last.continuation).toBe("string");
+});
+
+it("shows the early text at once, then the final event's passages and diagnostics, and the final text wins", async () => {
+  const events: AskEvent[] = [];
+  await readAskStream(new Response(fixture.join("\n") + "\n").body!, (e) =>
+    events.push(e)
+  );
+  expect(events.map((e) => e.event)).toEqual([
+    "intent",
+    "answer-ready",
+    "answer",
+  ]);
+  let turn: AskTurn = { question: "Who carried the cross?", startedAt: 0 };
+  const seen: AskTurn[] = [];
+  const at = (i: number) => seen[i]!;
+  for (const e of events) {
+    turn = { ...turn, ...askEventPatch(e, 5000) };
+    seen.push(turn);
+  }
+  expect(askPhase(at(0))).toBe("reading");
+  expect(at(1)).toMatchObject({ answer: "Simon of Cyrene.", readyAt: 5000 });
+  expect(at(1).passages).toBeUndefined();
+  expect(askPhase(at(1))).toBe("finishing");
+  expect(at(2)).toMatchObject({
+    answer: "Simon of Cyrene.",
+    passages: ["Mark.15.21"],
+    diagnostics: { schema: "ask-run-diagnostics/1" },
+  });
+  // a differing final text replaces the early one; a failed final removes it
+  const early = { question: "q", ...askEventPatch(events[1]!) };
+  expect(
+    askEventPatch({ event: "answer", ok: true, answer: "Revised." }).answer
+  ).toBe("Revised.");
+  const failed = {
+    ...early,
+    ...askEventPatch({ event: "answer", ok: false, answer: "Not recorded." }),
+  };
+  expect(failed.answer).toBeUndefined();
+  expect(failed.error).toBe("Not recorded.");
+  // an early gap is not shown as an answer
+  expect(
+    askEventPatch({ event: "answer-ready", ok: false, answer: "gap" })
+  ).toEqual({});
+});
+
+it("tolerates an older stream without the early event", async () => {
+  const events: AskEvent[] = [];
+  await readAskStream(
+    new Response([fixture[0], fixture[3]].join("\n")).body!,
+    (e) => events.push(e)
+  );
+  expect(events.map((e) => e.event)).toEqual(["intent", "answer"]);
+  expect(askPhase({ question: "q" })).toBe("interpreting");
 });

@@ -34,27 +34,93 @@ export type WritingExample = {
   url: string | null;
   matched: string[];
 };
-type Event =
+export type AnswerEvent = {
+  event: "answer";
+  ok: boolean;
+  answer: string;
+  reason?: string;
+  openAspects?: string[];
+  status?: string;
+  passages?: string[];
+  followUps?: string[];
+  continuation?: string;
+  comparisons?: WritingExample[];
+  /** The run's diagnostic trace, present when the request asked for it (askDiagnostics.ts). */
+  diagnostics?: unknown;
+};
+/** The verified answer as soon as every check has passed, before the service records and signs the run. The final
+ *  `answer` event follows with the passages, receipt and diagnostics; older services never send this one. */
+export type AnswerReadyEvent = {
+  event: "answer-ready";
+  ok: boolean;
+  answer: string;
+  status?: string;
+  passages?: string[];
+};
+export type AskEvent =
   | { event: "intent"; intent: Intent }
-  | {
-      event: "answer";
-      ok: boolean;
-      answer: string;
-      reason?: string;
-      openAspects?: string[];
-      status?: string;
-      passages?: string[];
-      followUps?: string[];
-      continuation?: string;
-      comparisons?: WritingExample[];
-      /** The run's diagnostic trace, present when the request asked for it (askDiagnostics.ts). */
-      diagnostics?: unknown;
+  | AnswerReadyEvent
+  | AnswerEvent;
+
+/** What one turn of the Ask pane shows; `readyAt`/`startedAt` drive the progress line. */
+export type AskTurn = {
+  question: string;
+  startedAt?: number;
+  readyAt?: number;
+  intent?: Intent;
+  answer?: string;
+  reason?: string;
+  openAspects?: string[];
+  status?: string;
+  passages?: string[];
+  error?: string;
+  continuation?: string;
+  followUps?: string[];
+  comparisons?: WritingExample[];
+  diagnostics?: unknown;
+};
+
+/** The change one stream event makes to its turn. The early text stays in place (same string, no re-render of new
+ *  text); the final event always wins: it replaces differing text, and a failed final removes the early text. */
+export function askEventPatch(
+  event: AskEvent,
+  now = Date.now()
+): Partial<AskTurn> {
+  if (event.event === "intent") return { intent: event.intent };
+  if (event.event === "answer-ready")
+    return event.ok && typeof event.answer === "string" && event.answer.trim()
+      ? { answer: event.answer, readyAt: now }
+      : {};
+  if (event.ok || event.reason)
+    return {
+      answer: event.answer,
+      reason: event.reason,
+      openAspects: event.openAspects,
+      status: event.status,
+      passages: event.passages,
+      continuation: event.continuation,
+      followUps: event.followUps,
+      comparisons: event.comparisons,
+      diagnostics: event.diagnostics,
     };
+  return {
+    answer: undefined,
+    error: event.answer,
+    diagnostics: event.diagnostics,
+  };
+}
+
+/** Which stage of the run the waiting reader is told about. */
+export function askPhase(
+  turn: AskTurn
+): "interpreting" | "reading" | "finishing" {
+  return turn.answer ? "finishing" : turn.intent ? "reading" : "interpreting";
+}
 
 /** Fetch may split a line or a Greek character at any byte. */
 export async function readAskStream(
   body: ReadableStream<Uint8Array>,
-  receive: (event: Event) => void
+  receive: (event: AskEvent) => void
 ) {
   const reader = body.getReader();
   const decoder = new TextDecoder();
@@ -62,11 +128,17 @@ export async function readAskStream(
   let answered = false;
   function consume(line: string) {
     if (!line.trim()) return;
-    const value = JSON.parse(line) as Event;
-    if (answered || (value.event !== "intent" && value.event !== "answer"))
-      throw Error("Unexpected Scripture response.");
+    const value = JSON.parse(line) as { event?: unknown };
+    if (answered) throw Error("Unexpected Scripture response.");
+    // Events this reader does not know (a newer service's stage events) are skipped, not fatal.
+    if (
+      value.event !== "intent" &&
+      value.event !== "answer-ready" &&
+      value.event !== "answer"
+    )
+      return;
     if (value.event === "answer") answered = true;
-    receive(value);
+    receive(value as AskEvent);
   }
   try {
     for (;;) {
