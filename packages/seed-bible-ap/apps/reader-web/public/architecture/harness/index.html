@@ -501,6 +501,7 @@
           <a href="#greek-lift">English → Greek</a>
           <a href="#skill-routing">Skill routing</a>
           <a href="#model-tools">Model turns &amp; tools</a>
+          <a href="#event-participant">Who did it?</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
           ><a href="#test-questions">Questions to try</a
@@ -1870,6 +1871,87 @@
               The live service returned both names in 8.6 seconds. The scene
               record’s attribution to Philippi still carries the status
               “unreviewed.”
+            </p>
+          </div>
+        </section>
+        <section id="event-participant" aria-labelledby="participant-heading">
+          <h2 id="participant-heading">How Ask checks who did something</h2>
+          <p>
+            Follow “Who came to answer the door in Acts 12?” through the same
+            passage finder and reader used above. The question gives a chapter.
+            The reader needs a verse, an action and the person doing it.
+          </p>
+          <figure class="map-frame">
+            <figcaption>From a chapter to a checked participant</figcaption>
+            <ol class="exchange">
+              <li>
+                <span class="actor">Passage finder → Greek index</span> In this
+                run the chapter search found one verse where the action and
+                another cue occurred together. It sent Acts 12:13 to the reader.
+                An ambiguous match leaves the search open.
+              </li>
+              <li>
+                <span class="actor">Verified verse → writer</span> For an
+                eligible single-skill “who” question, the writer receives the
+                complete numbered verse. It submits the action word, the
+                participant word and its answer through
+                <code>render_canonical_wording</code>.
+              </li>
+              <li>
+                <span class="actor">Verified verse → independent checker</span>
+                A fresh <code>check_canonical_wording</code> turn sees the
+                Greek, the question and the proposed wording. It picks its own
+                two positions and judges whether the Greek supports the wording.
+              </li>
+              <li>
+                <span class="actor">Code → answer or further reading</span> Both
+                word positions and the wording must pass. The first reads agreed
+                on the girl but picked different verbs for “came to answer.” On
+                retry, both picked verb 8 and participant 9. Ask delivered “The
+                servant girl Rhoda (Ῥόδη) came to answer the door.” If the two
+                reads agree on a uniquely identified name but reject extra
+                wording, that name alone can go back for another check.
+                Unresolved cases return to ordinary claim selection.
+              </li>
+            </ol>
+          </figure>
+          <p>
+            In <strong>Copy diagnostics (JSON)</strong>, look for
+            <code>passageFinder.ways[].basis.chapterEvent</code> to see the
+            Greek lookup when it supplied a verse. Under
+            <code>claims.evidenceDecisions</code>,
+            <code>participant-words</code> records the writer’s positions, the
+            checker’s positions and the verdict. A separate
+            <code>source-spans-retained</code> decision means code kept verified
+            words after withholding a proposed graph relationship.
+          </p>
+          <div class="trial">
+            <p class="try-question">Who came to answer the door in Acts 12?</p>
+            <p class="trial-result">
+              The live check found Rhoda in Acts 12:13. In private copies of the
+              same Greek verse, changing the name gave Lydia and removing it
+              gave only “a servant girl.”
+            </p>
+          </div>
+          <div class="trial">
+            <p class="try-question">Who carried Jesus’s cross in Mark 4?</p>
+            <p class="trial-result">
+              The chapter is deliberately wrong. The tested run withheld an
+              answer. Asking for Mark 15 gave “Simon” with Mark 15:21 and
+              omitted his origin and the detail that he was compelled.
+            </p>
+          </div>
+          <div class="trial">
+            <p class="try-question">
+              In John 18:10, who cut off the right ear of the high priest’s
+              servant?
+            </p>
+            <p class="trial-result">
+              A remaining failure. The lift chose two skills. Their answers
+              described Peter drawing a sword and named Malchus as the servant.
+              The combined answer missed Peter as the attacker and wrongly
+              implied the verse left the action unstated. A correct verse
+              citation alone would miss this error.
             </p>
           </div>
         </section>
