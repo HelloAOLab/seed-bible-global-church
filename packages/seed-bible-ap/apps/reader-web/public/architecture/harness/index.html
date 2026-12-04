@@ -6,60 +6,150 @@
     <title>How Scripture Ask works | Seed Reader</title>
     <meta
       name="description"
-      content="Follow one Scripture Ask question through its assigned skills, graph searches, Greek evidence checks and cited answer."
+      content="See how the Scripture Ask harness selects skills, searches in parallel, checks evidence and delivers a cited answer."
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/architecture/arch.css" />
     <style>
-      .guide {
-        max-width: 51rem;
-      }
       .jumps {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem 1.2rem;
-        margin: 1.3rem 0;
+        gap: 0.3rem 1.2rem;
+        margin: 1rem 0;
       }
-      .turn {
-        list-style: none;
-        counter-reset: stage;
-        padding: 0;
-        margin: 1.5rem 0;
+      .guide h2 {
+        margin-top: 2.2rem;
       }
-      .turn > li {
-        position: relative;
-        padding: 0 0 1.6rem 3.15rem;
-        counter-increment: stage;
+      #ask-flow h2 {
+        margin-top: 1rem;
       }
-      .turn > li::before {
-        content: counter(stage);
-        position: absolute;
-        left: 0;
-        top: 0;
-        border: 1px solid var(--accent);
-        color: var(--accent);
-        background: var(--surface);
-        border-radius: 50%;
-        width: 2rem;
-        height: 2rem;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-      }
-      .turn > li:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        left: 1rem;
-        top: 2.25rem;
-        bottom: 0.22rem;
-        border-left: 1px solid var(--line);
-      }
-      .turn h3 {
+      .flowchart {
         margin: 0;
-        padding: 0.13rem 0 0.3rem;
+        padding: 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
       }
-      .turn p {
-        margin: 0.45rem 0;
+      .chart {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: inherit;
+      }
+      .compact-chart {
+        display: none;
+      }
+      .chart .wire {
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.6;
+      }
+      .chart .retry {
+        stroke: var(--accent);
+        stroke-dasharray: 4 3;
+      }
+      .chart .arrow {
+        fill: var(--muted);
+      }
+      .chart .retry-arrow {
+        fill: var(--accent);
+      }
+      .chart rect {
+        fill: var(--surface-2);
+        stroke: var(--muted);
+        stroke-width: 1.25;
+      }
+      .chart .source rect {
+        fill: var(--c-home);
+        stroke: var(--c-home-ink);
+      }
+      .chart .decision rect {
+        fill: var(--accent-soft);
+        stroke: var(--accent);
+      }
+      .chart .outcome rect {
+        fill: var(--surface);
+      }
+      .chart a:hover rect,
+      .chart a:focus-visible rect {
+        stroke: var(--link);
+        stroke-width: 3;
+      }
+      .chart text {
+        text-anchor: middle;
+        fill: var(--text);
+      }
+      .chart .label {
+        font-size: 17px;
+        font-weight: 650;
+      }
+      .chart .sub,
+      .chart .edge {
+        font-size: 14px;
+        fill: var(--muted);
+      }
+      .chart .edge {
+        paint-order: stroke;
+        stroke: var(--surface);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .chart .retry-label {
+        fill: var(--accent);
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 0.94rem;
+        margin: 0.4rem 0.4rem 0;
+      }
+      .logic {
+        max-width: 48rem;
+      }
+      .logic dt {
+        font-weight: 700;
+        margin: 1.1rem 0 0.2rem;
+      }
+      .logic dd {
+        margin: 0;
+      }
+      .test-case {
+        padding: 0.3rem 0 1rem;
+        border-top: 1px solid var(--line);
+        margin-top: 1.4rem;
+        max-width: 50rem;
+      }
+      .test-case h3 {
+        margin-top: 1rem;
+      }
+      .trial {
+        padding: 0.65rem 0.9rem;
+        border-left: 3px solid var(--line);
+        margin: 0.8rem 0;
+        background: var(--surface);
+      }
+      .trial p {
+        margin: 0.2rem 0;
+      }
+      .trial-label {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .try-question {
+        font-weight: 650;
+      }
+      .copy-question {
+        color: var(--link);
+        border: 1px solid var(--line);
+        border-radius: 0.35rem;
+        background: var(--surface);
+        padding: 0.3rem 0.65rem;
+        margin: 0.4rem 0 0;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .example h3 {
+        margin: 0;
       }
       .example {
         border-left: 3px solid var(--accent);
@@ -82,11 +172,28 @@
         scroll-margin-top: 1rem;
       }
       @media (max-width: 480px) {
-        .turn > li {
-          padding-left: 2.6rem;
-        }
         .example {
           padding: 0.5rem 0.7rem;
+        }
+      }
+      @media (max-width: 780px) {
+        .wide-chart {
+          display: none;
+        }
+        .compact-chart {
+          display: block;
+          max-width: 29rem;
+          margin: auto;
+        }
+        .flowchart {
+          padding: 0.45rem 0.2rem;
+        }
+        .chart .label {
+          font-size: 15px;
+        }
+        .chart .sub,
+        .chart .edge {
+          font-size: 13px;
         }
       }
     </style>
@@ -112,209 +219,556 @@
       </div>
 
       <div class="guide">
-        <h1>How Scripture Ask works</h1>
+        <h1>How the Scripture Ask harness works</h1>
         <p class="lede">
-          When you ask a question, one Scripture service decides what evidence
-          it needs, finds passages, and checks what those passages support.
-          Follow one question through that process below.
+          Every Scripture question enters one operation,
+          <code>writings.run</code>. The harness chooses how to find evidence.
+          The assigned skill defines what that evidence must establish before a
+          claim can reach the reader.
         </p>
-        <nav aria-label="On this page" class="jumps">
-          <a href="#ask-flow">The Ask flow</a>
-          <a href="#forward-chaining">Forward chaining</a>
-          <a href="#backward-chaining">Backward chaining</a>
-          <a href="#answer-checks">Live answer examples</a>
-          <a href="#artifacts">Skills and run records</a>
-        </nav>
-
-        <section id="ask-flow" aria-labelledby="turn-by-turn">
-          <h2 id="turn-by-turn">
-            “Who was put in the inner prison at Philippi?”
-          </h2>
-          <p>
-            A reader needs the names of the prisoners. Finding a verse about a
-            prison answers only the first part of the problem. The live run
-            below shows how Ask found the passage, identified the prisoners and
-            checked the answer.
-          </p>
-
-          <ol class="turn" role="list">
-            <li id="playbook-and-archetype">
-              <h3>Receive the question and open the assigned playbook</h3>
-              <p>
-                Seed Reader sends the question, the answer language, and any
-                selected passage or verified follow-up context to
-                <code>writings.run</code>. The Scripture service reads its
-                assigned playbook from its vault and verifies that the playbook
-                and skills match their approved versions.
-              </p>
-              <p>
-                A <strong>skill</strong> is a published set of instructions for
-                a particular evidence task. For example, the scene-event skill
-                specifies how to check who acted, who underwent the action, and
-                where it happened.
-              </p>
-            </li>
-            <li id="reader-intent">
-              <h3>Turn the question into an evidence task</h3>
-              <p>
-                Haiku 5.5 translates the question into Koine Greek. The planner
-                uses the question and the assigned skills to decide which
-                records to open. Here it needs a place (Philippi), a destination
-                (the inner prison), and the people who were put there. A name
-                for the jailer would fill the wrong role.
-              </p>
-            </li>
-            <li id="ontology-retrieval">
-              <h3>Find passages that might contain the evidence</h3>
-              <p>
-                A cited passage gives the reader a starting address. For an
-                unlocated question the planner can search the Greek word index,
-                GraphDB’s relationships, and the ontology library. MeMo’s two
-                Koine checkpoints can suggest a name or action word to search.
-                Several lookups can run at once; their results feed the same
-                pool of candidate passages.
-              </p>
-              <div class="example" id="forward-chaining">
-                <p>
-                  <strong>Forward chaining starts with stored facts.</strong>
-                  When Scripture data is loaded, GraphDB already knows that an
-                  event belongs to a scene. A rule says that this Scripture
-                  relationship also counts as the more general scene
-                  relationship. GraphDB stores the consequence ahead of the
-                  question.
-                </p>
-                <p>
-                  In the Philippi test, a search using that general relationship
-                  and the Greek word for prison found
-                  <strong
-                    >0 word occurrences with inference off and 5 with it
-                    on</strong
-                  >. A search using the original Scripture relationship found
-                  the same five directly. These are five places to look. The
-                  scene’s location still carries its original “unreviewed”
-                  status.
-                </p>
-                <details>
-                  <summary>
-                    See the two premises and the stored conclusion
-                  </summary>
-                  <ol>
-                    <li>
-                      The Acts 16:24 state belongs to the Philippi scene
-                      (<code>scr:inScene</code>).
-                    </li>
-                    <li>
-                      The ontology declares <code>scr:inScene</code> a more
-                      specific form of <code>dul:satisfies</code>.
-                    </li>
-                    <li>
-                      GraphDB can therefore return that same state and scene
-                      when a query asks for <code>dul:satisfies</code>.
-                    </li>
-                  </ol>
-                </details>
-              </div>
-            </li>
-            <li id="canonical-request">
-              <h3>Reopen the Greek and check the requested role</h3>
-              <p>
-                The reader opens the released passages at their word addresses.
-                A memory suggestion or a second graph lookup can lead to the
-                same passage. The claim still depends on what the words and
-                their reviewed relationships support.
-              </p>
-              <div class="example" id="backward-chaining">
-                <p>
-                  <strong
-                    >Backward chaining starts with what the answer must
-                    prove.</strong
-                  >
-                  To name the prisoners, first find an action whose destination
-                  is the <em>inner</em> prison. Then find who underwent that
-                  action. Finally, find a name in the text for each of those
-                  people.
-                </p>
-                <p>
-                  Of the five candidates, only <strong>Acts 16:24</strong> met
-                  the action and destination checks. Word 5 says the jailer put
-                  someone there. Word 6 says “them.” Words 9–10 say “inner
-                  prison.” The chapter’s participant records connect “them” to
-                  the people named in <strong>Acts 16:25</strong>, Paul at word
-                  5 and Silas at word 7. Removing the participant links broke
-                  the proof.
-                </p>
-              </div>
-            </li>
-            <li id="answer-decision">
-              <h3>Decide what can reach the reader</h3>
-              <p>
-                Each proposed claim keeps its own evidence. The writer expresses
-                it in the reader’s language. A fresh model turn checks that
-                wording against the Greek. Code attaches the citations.
-                Compatible checked claims can appear together. If a name fails
-                its check, a supported description can still be returned. If a
-                required part remains unproved, Ask can return a partial answer
-                or report the gap.
-              </p>
-              <div class="example">
-                <p>
-                  <strong>What happened at Philippi?</strong> The first live run
-                  found no passage. The assigned scene skill now searches for
-                  the city and destination in GraphDB while the Greek index
-                  searches for the action, “inner” and “prison.” Six graph word
-                  occurrences across the offered prison lemmas narrowed to Acts
-                  16:24. Following “them” to the names in verse 25 and passing
-                  the independent check delivered
-                  <strong>Paul and Silas (Acts 16:24–25)</strong>
-                  in 8.6 seconds. The city attribution is still marked
-                  “unreviewed.”
-                </p>
-              </div>
-            </li>
-          </ol>
+        <section id="ask-flow" aria-labelledby="diagram-heading">
+          <h2 id="diagram-heading">From question to cited answer</h2>
+          <figure class="flowchart">
+            <svg
+              class="chart wide-chart"
+              viewBox="0 0 960 409"
+              role="group"
+              aria-label="Scripture Ask flowchart"
+            >
+              <defs>
+                <marker
+                  id="wide-tip"
+                  viewBox="0 0 8 8"
+                  refX="7"
+                  refY="4"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path class="arrow" d="M0 0 8 4 0 8z" />
+                </marker>
+              </defs>
+              <defs>
+                <marker
+                  id="wide-again"
+                  viewBox="0 0 8 8"
+                  refX="7"
+                  refY="4"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path class="retry-arrow" d="M0 0 8 4 0 8z" />
+                </marker>
+              </defs>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M260 33H350"
+                marker-end="url(#wide-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M591 33H681"
+                marker-end="url(#wide-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M802 62V85M141 85H828" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M141 85V110"
+                marker-end="url(#wide-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M141 169V193" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M370 85V110"
+                marker-end="url(#wide-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M370 169V193" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M599 85V110"
+                marker-end="url(#wide-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M599 169V193" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M828 85V110"
+                marker-end="url(#wide-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M828 169V193" />
+              <path aria-hidden="true" class="wire" d="M141 193H828" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M470 193V232"
+                marker-end="url(#wide-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire retry"
+                d="M347.5 264H14V85H140"
+                marker-end="url(#wide-again)"
+              />
+              <text class="edge retry-label" x="174" y="250">
+                Another permitted lookup
+              </text>
+              <text class="edge retry-label" x="174" y="283">
+                if evidence is still missing
+              </text>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M592.5 264H681"
+                marker-end="url(#wide-tip)"
+              />
+              <text class="edge" x="636" y="245">Supported</text>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M470 295V344"
+                marker-end="url(#wide-tip)"
+              />
+              <text class="edge" x="560" y="324">No claim supported</text>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M802 295V344"
+                marker-end="url(#wide-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M802 312H680V374H594"
+                marker-end="url(#wide-tip)"
+              />
+              <text class="edge" x="636" y="361">None pass</text>
+              <a
+                href="#reader-intent"
+                class="step"
+                aria-label="Reader’s question. Passage or earlier turn"
+              >
+                <rect x="20" y="4" width="240" height="58" rx="8" />
+                <text x="140" y="30" class="label">Reader’s question</text>
+                <text x="140" y="49" class="sub">Passage or earlier turn</text>
+              </a>
+              <a
+                href="#playbook-and-archetype"
+                class="step"
+                aria-label="Verify the playbook. Load the assigned skills"
+              >
+                <rect x="351" y="4" width="240" height="58" rx="8" />
+                <text x="471" y="30" class="label">Verify the playbook</text>
+                <text x="471" y="49" class="sub">Load the assigned skills</text>
+              </a>
+              <a
+                href="#reader-intent"
+                class="decision"
+                aria-label="Plan the evidence. Select a skill and its tools"
+              >
+                <rect x="682" y="4" width="240" height="58" rx="8" />
+                <text x="802" y="30" class="label">Plan the evidence</text>
+                <text x="802" y="49" class="sub">
+                  Select a skill and its tools
+                </text>
+              </a>
+              <a
+                href="#ontology-retrieval"
+                class="source"
+                aria-label="Cited passage. Start at its verse address"
+              >
+                <rect x="41" y="111" width="200" height="58" rx="8" />
+                <text x="141" y="137" class="label">Cited passage</text>
+                <text x="141" y="156" class="sub">
+                  Start at its verse address
+                </text>
+              </a>
+              <a
+                href="#ontology-retrieval"
+                class="source"
+                aria-label="Greek index. Find words and actions"
+              >
+                <rect x="270" y="111" width="200" height="58" rx="8" />
+                <text x="370" y="137" class="label">Greek index</text>
+                <text x="370" y="156" class="sub">Find words and actions</text>
+              </a>
+              <a
+                href="#forward-chaining"
+                class="source"
+                aria-label="GraphDB. Forward chaining"
+              >
+                <rect x="499" y="111" width="200" height="58" rx="8" />
+                <text x="599" y="137" class="label">GraphDB</text>
+                <text x="599" y="156" class="sub">Forward chaining</text>
+              </a>
+              <a
+                href="#ontology-retrieval"
+                class="source"
+                aria-label="MeMo. Suggest search terms"
+              >
+                <rect x="728" y="111" width="200" height="58" rx="8" />
+                <text x="828" y="137" class="label">MeMo</text>
+                <text x="828" y="156" class="sub">Suggest search terms</text>
+              </a>
+              <a
+                href="#backward-chaining"
+                class="decision"
+                aria-label="Check the claim. Backward chaining"
+              >
+                <rect x="347.5" y="233" width="245" height="62" rx="8" />
+                <text x="470" y="261" class="label">Check the claim</text>
+                <text x="470" y="280" class="sub">Backward chaining</text>
+              </a>
+              <a
+                href="#answer-decision"
+                class="step"
+                aria-label="Check the wording. Independent read-back"
+              >
+                <rect x="682" y="233" width="240" height="62" rx="8" />
+                <text x="802" y="261" class="label">Check the wording</text>
+                <text x="802" y="280" class="sub">Independent read-back</text>
+              </a>
+              <a
+                href="#answer-decision"
+                class="outcome"
+                aria-label="Evidence gap. Say what is missing"
+              >
+                <rect x="347.5" y="345" width="245" height="58" rx="8" />
+                <text x="470" y="371" class="label">Evidence gap</text>
+                <text x="470" y="390" class="sub">Say what is missing</text>
+              </a>
+              <a
+                href="#answer-decision"
+                class="outcome"
+                aria-label="Cited answer. Full or partial"
+              >
+                <rect x="682" y="345" width="240" height="58" rx="8" />
+                <text x="802" y="371" class="label">Cited answer</text>
+                <text x="802" y="390" class="sub">Full or partial</text>
+              </a></svg
+            ><svg
+              class="chart compact-chart"
+              viewBox="0 0 360 765"
+              role="group"
+              aria-label="Scripture Ask flowchart"
+            >
+              <defs>
+                <marker
+                  id="narrow-tip"
+                  viewBox="0 0 8 8"
+                  refX="7"
+                  refY="4"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path class="arrow" d="M0 0 8 4 0 8z" />
+                </marker>
+              </defs>
+              <defs>
+                <marker
+                  id="narrow-again"
+                  viewBox="0 0 8 8"
+                  refX="7"
+                  refY="4"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path class="retry-arrow" d="M0 0 8 4 0 8z" />
+                </marker>
+              </defs>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M181 51V70"
+                marker-end="url(#narrow-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M181 119V138"
+                marker-end="url(#narrow-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M181 187V204H41V435" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M41 243H75"
+                marker-end="url(#narrow-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M292 243H326" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M41 307H75"
+                marker-end="url(#narrow-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M292 307H326" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M41 371H75"
+                marker-end="url(#narrow-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M292 371H326" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M41 435H75"
+                marker-end="url(#narrow-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M292 435H326" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M326 243V478H181V502"
+                marker-end="url(#narrow-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire retry"
+                d="M68 530H12V204H40"
+                marker-end="url(#narrow-again)"
+              />
+              <text class="edge retry-label" x="67" y="493">
+                Retry if allowed
+              </text>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M181 557V577H102V621"
+                marker-end="url(#narrow-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M181 577H281V621"
+                marker-end="url(#narrow-tip)"
+              />
+              <text class="edge" x="102" y="603">Claims supported</text>
+              <text class="edge" x="281" y="603">No claim supported</text>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M102 676V708"
+                marker-end="url(#narrow-tip)"
+              />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M102 690H281V677"
+                marker-end="url(#narrow-tip)"
+              />
+              <text class="edge" x="234" y="709">None pass</text>
+              <a
+                href="#reader-intent"
+                class="step"
+                aria-label="Reader’s question. Passage or earlier turn"
+              >
+                <rect x="66" y="3" width="230" height="48" rx="8" />
+                <text x="181" y="24" class="label">Reader’s question</text>
+                <text x="181" y="43" class="sub">Passage or earlier turn</text>
+              </a>
+              <a
+                href="#playbook-and-archetype"
+                class="step"
+                aria-label="Verify the playbook. Load the assigned skills"
+              >
+                <rect x="66" y="71" width="230" height="48" rx="8" />
+                <text x="181" y="92" class="label">Verify the playbook</text>
+                <text x="181" y="111" class="sub">
+                  Load the assigned skills
+                </text>
+              </a>
+              <a
+                href="#reader-intent"
+                class="decision"
+                aria-label="Plan the evidence. Select a skill and its tools"
+              >
+                <rect x="66" y="139" width="230" height="48" rx="8" />
+                <text x="181" y="160" class="label">Plan the evidence</text>
+                <text x="181" y="179" class="sub">
+                  Select a skill and its tools
+                </text>
+              </a>
+              <a
+                href="#ontology-retrieval"
+                class="source"
+                aria-label="Cited passage. Start at its verse address"
+              >
+                <rect x="76" y="219" width="216" height="48" rx="8" />
+                <text x="184" y="240" class="label">Cited passage</text>
+                <text x="184" y="259" class="sub">
+                  Start at its verse address
+                </text>
+              </a>
+              <a
+                href="#ontology-retrieval"
+                class="source"
+                aria-label="Greek index. Find words and actions"
+              >
+                <rect x="76" y="283" width="216" height="48" rx="8" />
+                <text x="184" y="304" class="label">Greek index</text>
+                <text x="184" y="323" class="sub">Find words and actions</text>
+              </a>
+              <a
+                href="#forward-chaining"
+                class="source"
+                aria-label="GraphDB. Forward chaining"
+              >
+                <rect x="76" y="347" width="216" height="48" rx="8" />
+                <text x="184" y="368" class="label">GraphDB</text>
+                <text x="184" y="387" class="sub">Forward chaining</text>
+              </a>
+              <a
+                href="#ontology-retrieval"
+                class="source"
+                aria-label="MeMo. Suggest search terms"
+              >
+                <rect x="76" y="411" width="216" height="48" rx="8" />
+                <text x="184" y="432" class="label">MeMo</text>
+                <text x="184" y="451" class="sub">Suggest search terms</text>
+              </a>
+              <a
+                href="#backward-chaining"
+                class="decision"
+                aria-label="Check the claim. Backward chaining"
+              >
+                <rect x="68" y="503" width="226" height="54" rx="8" />
+                <text x="181" y="527" class="label">Check the claim</text>
+                <text x="181" y="546" class="sub">Backward chaining</text>
+              </a>
+              <a
+                href="#answer-decision"
+                class="step"
+                aria-label="Check the wording. Independent read-back"
+              >
+                <rect x="10" y="622" width="184" height="54" rx="8" />
+                <text x="102" y="646" class="label">Check the wording</text>
+                <text x="102" y="665" class="sub">Independent read-back</text>
+              </a>
+              <a
+                href="#answer-decision"
+                class="outcome"
+                aria-label="Evidence gap. Say what is missing"
+              >
+                <rect x="211" y="622" width="140" height="54" rx="8" />
+                <text x="281" y="646" class="label">Evidence gap</text>
+                <text x="281" y="665" class="sub">Say what is missing</text>
+              </a>
+              <a
+                href="#answer-decision"
+                class="outcome"
+                aria-label="Cited answer. Full or partial"
+              >
+                <rect x="10" y="709" width="184" height="50" rx="8" />
+                <text x="102" y="731" class="label">Cited answer</text>
+                <text x="102" y="750" class="sub">Full or partial</text>
+              </a>
+            </svg>
+            <figcaption>
+              Follow the arrows through one run. The blue boxes are possible
+              sources of leads. A cited verse can go straight to the reader.
+              Backward chaining applies when the answer depends on linked facts.
+              The dashed arrow returns to search when the evidence is incomplete
+              and another lookup is allowed. Select a box for its explanation.
+            </figcaption>
+          </figure>
         </section>
-
-        <section id="answer-checks">
-          <h2>What the answer check changes</h2>
-          <dl class="cases">
-            <dt>“Whose ear did Peter cut off?”</dt>
-            <dd>
-              GraphDB and the local participant index both led to John 18:10.
-              When a draft sentence was rejected, Haiku read the numbered Greek
-              words without seeing the draft. It picked the cutting action (15),
-              the possessive “his” (16), and the name (26). All three matched
-              the checked record. Public Ask returned
-              <strong>“Malchus (John 18:10).”</strong> With the naming clause
-              removed in a private test, the same harness returned
-              <strong>“the chief priest’s servant.”</strong>
-            </dd>
-            <dt>“In Matthew 8:14–15, whose hand did Jesus touch?”</dt>
-            <dd>
-              Verse 15 says “her hand.” Verse 14 describes the woman. Ask kept
-              the verses together and returned
-              <strong>“Peter’s mother-in-law”</strong> with both citations. The
-              Mark 5:40–41 question likewise returned the little girl whose hand
-              Jesus took.
-            </dd>
-            <dt>“According to Acts 16:14–15, whose household was baptized?”</dt>
-            <dd>
-              The reviewed “her” in verse 15 leads to Lydia in verse 14 with
-              inference either on or off. The public wording check held the
-              answer. This case measures whether a correct lookup survives
-              through delivery.
-            </dd>
-            <dt>
-              “In 1 John 3:12, whose deeds are evil and whose are righteous?”
+        <nav class="jumps" aria-label="On this page">
+          <a href="#orchestration">How decisions are made</a
+          ><a href="#artifacts">Skill artifacts</a
+          ><a href="#test-questions">Questions to try</a
+          ><a href="#philippi">Philippi example</a
+          ><a href="#answer-checks">Other live results</a>
+        </nav>
+        <section id="orchestration">
+          <h2>How the harness makes decisions</h2>
+          <dl class="logic">
+            <dt id="playbook-and-archetype">
+              What work is this agent allowed to do?
             </dt>
             <dd>
-              Both occurrences of “his” refer to Cain. In “his brother,” the
-              brother is the one whose deeds are righteous. Public Ask correctly
-              attributed the evil deeds to Cain and the righteous deeds to his
-              brother, and withheld another claim.
+              The Scripture service opens its vault assignment and verifies the
+              playbook and skill versions. Each skill declares the records it
+              can use, the tools it can call and what counts as a supported
+              finding. The service holds the run if it cannot verify the
+              assignment.
+            </dd>
+            <dt id="reader-intent">
+              What would answer this particular question?
+            </dt>
+            <dd>
+              The reader supplies the question, answer language and any passage
+              or follow-up context. Haiku translates the question into Koine
+              Greek. The planner selects an assigned skill and identifies the
+              missing detail, such as who acted, who was affected or where an
+              event took place. That distinction controls both the search and
+              the final check.
+            </dd>
+            <dt id="ontology-retrieval">Where should the skill look?</dt>
+            <dd>
+              A citation gives it a passage to open. For an unlocated question,
+              it can search the Greek index for words or actions, query GraphDB
+              and the ontology library for linked records, or use a name or word
+              proposed by either of the two MeMo checkpoints. Eligible lookups
+              can run concurrently. They contribute addresses to check. Two
+              searches finding the same verse still leave the same claim to
+              prove.
+            </dd>
+            <dt id="forward-chaining">
+              What does forward chaining contribute before the question arrives?
+            </dt>
+            <dd>
+              When Scripture data is loaded, GraphDB applies ontology rules to
+              the stored facts. For example, an event’s membership in a
+              Scripture scene implies a more general scene relationship. A later
+              search can use that relationship immediately. The derived link
+              retains the source’s review status.
+            </dd>
+            <dt id="backward-chaining">
+              <span id="canonical-request"
+                >How does the skill check a proposed answer?</span
+              >
+            </dt>
+            <dd>
+              Backward chaining starts with the detail the reader asked for and
+              works back to its prerequisites. To name someone affected by an
+              event, the scene skill must find the right action, its affected
+              participant and the words that identify that participant. It
+              reopens the Greek words, clause roles and reviewed links. If a
+              link is missing, the planner may try another allowed lookup within
+              its read budget.
+            </dd>
+            <dt id="answer-decision">
+              How do several findings become one answer?
+            </dt>
+            <dd>
+              Each supported claim carries its own passage and word addresses.
+              Ask composes compatible claims and independently checks the
+              wording against the findings. Code attaches citations. When only
+              some claims pass, those claims can reach the reader as a partial
+              answer. When no claim answers the question, the reader sees the
+              evidence gap. The run record shows which searches and checks
+              produced that outcome.
             </dd>
           </dl>
         </section>
-
+        <p>
+          <strong>Where inference adds value.</strong> The Greek index can
+          already locate many passages. GraphDB can narrow those candidates by
+          scene, and the reading skill can follow a participant across clauses.
+          Either step can add value on its own. A failed scene proof leaves the
+          ordinary research tools and the remaining reads available. MeMo can
+          suggest another search term. Each resulting claim still needs source
+          evidence and the same wording check.
+        </p>
         <section id="artifacts">
           <h2>The artifacts behind a turn</h2>
           <dl class="cases">
@@ -366,6 +820,250 @@
             </dd>
           </dl>
         </section>
+        <section id="test-questions">
+          <h2>Try the harness on New Testament questions</h2>
+          <p>
+            Copy one question into a fresh English Ask Scripture conversation.
+            The first prompt in each case is the GotQuestions article title. The
+            focused prompts are our own tests. Open
+            <strong>How this was answered</strong> and check which passages were
+            reopened, which claim reached you and whether the wording agrees
+            with the cited verses. These observations come from individual runs
+            on December 4, 2026.
+          </p>
+          <article class="test-case" id="joppa-test">
+            <h3>Joppa · Follow “her” to a name</h3>
+            <p>
+              <strong>What to check.</strong> Acts 9:36 names one disciple,
+              Tabitha, also called Dorcas. Verse 37 says they laid “her” in an
+              upper room. <strong>What each method adds.</strong> A separate
+              GraphDB check for Joppa and the Greek room word returned zero
+              addresses through the general scene relationship with inference
+              off and two with it on (Acts 9:37 and 9:39). The
+              Scripture-specific relationship already found both. In live Ask
+              the Greek index supplies action-and-room candidates. The scene
+              skill checks which action has a patient and traces that patient to
+              a name. Removing the participant link in a private replay withheld
+              the name. The city attribution remains unreviewed.
+            </p>
+            <div class="trial">
+              <p class="trial-label">Article question</p>
+              <p class="try-question">Who was Dorcas / Tabitha in the Bible?</p>
+              <p class="trial-result">
+                The broad question ended with an evidence gap.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Focused test</p>
+              <p class="try-question">
+                Who was laid in the upper room at Joppa?
+              </p>
+              <p class="trial-result">
+                The original run ended in a gap. On the updated service, one run
+                withheld the wording and continued searching. A second run named
+                Tabitha and cited Acts 9:36 and 9:37 in 5.9 seconds. One of two
+                delivered.
+              </p>
+            </div>
+            <p>
+              <a href="https://www.gotquestions.org/Dorcas-in-the-Bible.html"
+                >Dorcas and Tabitha on GotQuestions</a
+              >
+            </p>
+          </article>
+          <article class="test-case" id="troas-test">
+            <h3>Troas · Separate the person who fell from the speaker</h3>
+            <p>
+              <strong>What to check.</strong> In Acts 20:9 Eutychus is named at
+              word 6. Paul is speaking at words 13–15. The fall is at word 22
+              and “third story” at word 25.
+              <strong>What each method adds.</strong> In a separate test the
+              general scene query for Troas and “window” returned zero
+              occurrences with inference off and one with it on. The
+              Scripture-specific query found the same window directly. That
+              address locates the scene. To answer, the reader must still
+              connect the fall to Eutychus and preserve the floor in the final
+              wording.
+            </p>
+            <div class="trial">
+              <p class="trial-label">Article question</p>
+              <p class="try-question">Who was Eutychus in the Bible?</p>
+              <p class="trial-result">
+                The Greek and memory searches reopened Acts 20:9. The answer
+                ended with a gap.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Focused test</p>
+              <p class="try-question">
+                At Troas, who fell from the third story while Paul was speaking?
+              </p>
+              <p class="trial-result">Ask did not deliver the name.</p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Same event with a citation</p>
+              <p class="try-question">
+                According to Acts 20:9, who fell from the third story while Paul
+                was speaking?
+              </p>
+              <p class="trial-result">
+                Ask named Eutychus, then contradicted “third story” with “second
+                story.” This run fails the wording check a reader should apply.
+              </p>
+            </div>
+            <p>
+              <a href="https://www.gotquestions.org/Eutychus-in-the-Bible.html"
+                >Eutychus on GotQuestions</a
+              >
+            </p>
+          </article>
+          <article class="test-case" id="rhoda-test">
+            <h3>Rhoda · Check what the text says she did</h3>
+            <p>
+              <strong>What to check.</strong> Acts 12:13 names the servant girl.
+              Verse 14 says she recognized Peter’s voice and did not open the
+              gate. Verse 16 uses a plural form for those who later opened it.
+              <strong>Which method matters here?</strong> The cited question
+              already supplies the passage. Work backward from the proposed
+              action to its subject and the Greek negative at 12:14, word 10. A
+              positive answer about Rhoda opening the gate contradicts the
+              passage. An additional scene lookup would still leave that wording
+              check to do.
+            </p>
+            <div class="trial">
+              <p class="trial-label">Article question</p>
+              <p class="try-question">Who was Rhoda in the Bible?</p>
+              <p class="trial-result">
+                Ask reopened the relevant scene but withheld the answer.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Focused test</p>
+              <p class="try-question">
+                In Acts 12:13–16, did Rhoda open the gate when she recognized
+                Peter’s voice?
+              </p>
+              <p class="trial-result">
+                The wording stage failed and delivered no answer.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Single-verse control</p>
+              <p class="try-question">
+                According to Acts 12:14, did she open the gate when she
+                recognized Peter’s voice?
+              </p>
+              <p class="trial-result">
+                Narrowing the citation to one verse also ended in a wording
+                error.
+              </p>
+            </div>
+            <p>
+              <a href="https://www.gotquestions.org/Rhoda-in-the-Bible.html"
+                >Rhoda on GotQuestions</a
+              >
+            </p>
+          </article>
+          <article class="test-case">
+            <h3>Philippi · Previously working control</h3>
+            <div class="trial">
+              <p class="try-question">
+                Who was put in the inner prison at Philippi?
+              </p>
+              <p>
+                On the same service version, the scene skill and wording check
+                again delivered Paul and Silas with Acts 16:24–25 (8.7 seconds).
+                The worked example below traces both links.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section id="philippi">
+          <h2 id="turn-by-turn">
+            Worked example · Who was put in the inner prison at Philippi?
+          </h2>
+          <p>
+            <strong>Plan.</strong> Identify the people put in a particular
+            prison. The jailer performed the action. The question asks about the
+            people who underwent it.
+          </p>
+          <p>
+            <strong>Search.</strong> GraphDB found six word occurrences in the
+            city’s scenes across three Greek terms for prison. The Greek index
+            searched for the action, “inner” and “prison.” The searches
+            converged on Acts 16:24.
+          </p>
+          <details>
+            <summary>
+              See the forward-chaining rule and its measured effect
+            </summary>
+            <p>
+              The Acts 16:24 event belongs to the Philippi scene through
+              <code>scr:inScene</code>. The ontology declares that property a
+              more specific form of <code>dul:satisfies</code>. A query for the
+              general relationship can therefore find the event. In a controlled
+              search using just one prison term, the general query returned zero
+              word occurrences with inference off and five with it on. The
+              Scripture-specific query found the same five directly.
+            </p>
+          </details>
+          <p>
+            <strong>Check.</strong> Acts 16:24 gives the action at word 5,
+            “them” at word 6 and “inner prison” at words 9–10. The chapter’s
+            participant records connect “them” to Paul and Silas at words 5 and
+            7 of Acts 16:25. Removing the participant links in a private replay
+            withheld both names.
+          </p>
+          <div class="example">
+            <p>
+              <strong>Delivered answer.</strong> Paul and Silas (Acts 16:24–25).
+              The live service returned both names in 8.6 seconds. The scene
+              record’s attribution to Philippi still carries the status
+              “unreviewed.”
+            </p>
+          </div>
+        </section>
+        <section id="answer-checks">
+          <h2>What the answer check changes</h2>
+          <dl class="cases">
+            <dt>“Whose ear did Peter cut off?”</dt>
+            <dd>
+              GraphDB and the local participant index both led to John 18:10.
+              When a draft sentence was rejected, Haiku read the numbered Greek
+              words without seeing the draft. It picked the cutting action (15),
+              the possessive “his” (16), and the name (26). All three matched
+              the checked record. Public Ask returned
+              <strong>“Malchus (John 18:10).”</strong> With the naming clause
+              removed in a private test, the same harness returned
+              <strong>“the chief priest’s servant.”</strong>
+            </dd>
+            <dt>“In Matthew 8:14–15, whose hand did Jesus touch?”</dt>
+            <dd>
+              Verse 15 says “her hand.” Verse 14 describes the woman. Ask kept
+              the verses together and returned
+              <strong>“Peter’s mother-in-law”</strong> with both citations. The
+              Mark 5:40–41 question likewise returned the little girl whose hand
+              Jesus took.
+            </dd>
+            <dt>“According to Acts 16:14–15, whose household was baptized?”</dt>
+            <dd>
+              The reviewed “her” in verse 15 leads to Lydia in verse 14 with
+              inference either on or off. The public wording check held the
+              answer. This case measures whether a correct lookup survives
+              through delivery.
+            </dd>
+            <dt>
+              “In 1 John 3:12, whose deeds are evil and whose are righteous?”
+            </dt>
+            <dd>
+              Both occurrences of “his” refer to Cain. In “his brother,” the
+              brother is the one whose deeds are righteous. Public Ask correctly
+              attributed the evil deeds to Cain and the righteous deeds to his
+              brother, and withheld another claim.
+            </dd>
+          </dl>
+        </section>
+
         <p>
           Examples checked on 4 December 2026. The public examples used the
           <code>plan+tools</code> orchestration setting. The Philippi comparison
@@ -379,5 +1077,29 @@
       <a href="/architecture/">Architecture overview</a> ·
       <a href="/">Seed Reader</a>
     </footer>
+    <script>
+      for (const text of document.querySelectorAll(".try-question")) {
+        const question = text.textContent.trim().replace(/\s+/g, " ");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy-question";
+        button.textContent = "Copy question";
+        button.setAttribute("aria-label", "Copy question. " + question);
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(question);
+            button.textContent = "Copied";
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Selected for copying";
+          }
+        });
+        text.parentElement.append(button);
+      }
+    </script>
   </body>
 </html>
