@@ -196,6 +196,275 @@
           font-size: 13px;
         }
       }
+      .chart .model rect,
+      .map-node.model,
+      .exchange .model {
+        background: var(--c-agent);
+        fill: var(--c-agent);
+        border-color: var(--c-agent-ink);
+        stroke: var(--c-agent-ink);
+      }
+      .map-frame {
+        margin: 1.2rem 0;
+        padding: clamp(0.8rem, 2vw, 1.4rem);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .map-frame code,
+      .contract-list code {
+        overflow-wrap: anywhere;
+        font-size: 0.92em;
+      }
+      .map-frame code {
+        background: transparent;
+        padding: 0;
+      }
+      .map-node,
+      .exchange li {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-2);
+        padding: 0.65rem 0.8rem;
+        line-height: 1.45;
+      }
+      .map-node p,
+      .exchange p {
+        margin: 0.24em 0 0;
+      }
+      .map-node p,
+      .exchange p,
+      .contract-list {
+        font-size: 0.94rem;
+      }
+      .map-node.evidence,
+      .exchange .evidence {
+        background: var(--c-home);
+        border-color: var(--c-home-ink);
+      }
+      .map-node.gate {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+      .map-frame .actor {
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 0.24rem;
+      }
+      .model .actor {
+        color: var(--c-agent-ink);
+      }
+      .evidence .actor {
+        color: var(--c-home-ink);
+      }
+      .translation {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 0.7rem;
+        align-items: center;
+      }
+      .translation [lang="grc"] {
+        font-family: Georgia, serif;
+        font-size: 1.18rem;
+      }
+      .map-arrow {
+        color: var(--muted);
+        text-align: center;
+        font-size: 1.25rem;
+      }
+      .fork-hub {
+        max-width: 34rem;
+        margin: auto;
+        text-align: center;
+      }
+      .route-fork {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: relative;
+        padding-top: 1.5rem;
+        gap: 0.75rem;
+      }
+      .route-fork::before {
+        content: "";
+        position: absolute;
+        left: 16.4%;
+        right: 16.4%;
+        top: 0.7rem;
+        border-top: 2px solid var(--muted);
+      }
+      .fork-hub + .route-fork::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        height: 0.72rem;
+        border-left: 2px solid var(--muted);
+      }
+      .route-lane {
+        min-width: 0;
+        position: relative;
+      }
+      .route-lane::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -0.78rem;
+        height: 0.78rem;
+        border-left: 2px solid var(--muted);
+      }
+      .route-lane h3 {
+        font-size: 1.02rem;
+        color: var(--text);
+        margin: 0;
+      }
+      .route-lane .map-node + .map-node,
+      .stack .map-node + .map-node {
+        position: relative;
+        margin-top: 1.18rem;
+      }
+      .route-lane .map-node + .map-node::before,
+      .stack .map-node + .map-node::before {
+        content: "↓";
+        position: absolute;
+        left: 50%;
+        top: -1.26rem;
+        line-height: 1.15rem;
+        color: var(--muted);
+      }
+      .map-frame figcaption {
+        margin: 0.9rem 0 0;
+      }
+      .contract-list {
+        margin: 1rem 0;
+      }
+      .contract-list summary {
+        cursor: pointer;
+        font-weight: 650;
+        color: var(--link);
+      }
+      .contract-list dt {
+        font-weight: 650;
+        margin-top: 0.55rem;
+      }
+      .contract-list dd {
+        margin: 0.12rem 0 0.5rem;
+      }
+      .exchange {
+        list-style: none;
+        padding: 0 0 0 0.9rem;
+        margin: 0;
+        border-left: 2px solid var(--muted);
+      }
+      .exchange li {
+        position: relative;
+        margin: 0 0 0.6rem;
+        max-width: 49rem;
+      }
+      .exchange li::before {
+        content: "";
+        position: absolute;
+        width: 0.9rem;
+        left: -1rem;
+        top: 1rem;
+        border-top: 2px solid var(--muted);
+      }
+      .exchange .tool-results {
+        margin: 0.35rem 0 0;
+        padding-left: 1.3rem;
+      }
+      .exchange .tool-results li {
+        border: 0;
+        padding: 0.1rem;
+        margin: 0;
+        background: transparent;
+      }
+      .exchange .tool-results li::before {
+        display: none;
+      }
+      @media (max-width: 740px) {
+        .route-fork {
+          display: block;
+          padding: 0 0 0 0.8rem;
+          margin: 0 0 0 0.5rem;
+          border-left: 2px solid var(--muted);
+        }
+        .route-fork::before,
+        .fork-hub + .route-fork::after {
+          display: none;
+        }
+        .route-lane {
+          padding-top: 0.9rem;
+        }
+        .route-lane::before {
+          top: 2rem;
+          left: -0.8rem;
+          height: 0;
+          width: 0.8rem;
+          border-left: 0;
+          border-top: 2px solid var(--muted);
+        }
+        .translation {
+          grid-template-columns: 1fr;
+          gap: 0.14rem;
+        }
+        .translation .map-arrow {
+          transform: rotate(90deg);
+        }
+      }
+
+      .sequence {
+        display: none;
+      }
+      @media (min-width: 800px) {
+        .sequence {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        .sequence text {
+          fill: var(--text);
+          text-anchor: middle;
+          font:
+            16px system-ui,
+            sans-serif;
+        }
+        .sequence .signature {
+          font:
+            15px ui-monospace,
+            monospace;
+        }
+        .sequence .party {
+          font-weight: 700;
+        }
+        .sequence .lifeline {
+          stroke: var(--line);
+          stroke-width: 2;
+          stroke-dasharray: 5 4;
+        }
+        .sequence .message {
+          stroke: var(--muted);
+          stroke-width: 1.8;
+          fill: none;
+          marker-end: url(#message-arrow);
+        }
+        .sequence .reply {
+          stroke-dasharray: 5 3;
+        }
+        .sequence .note {
+          text-anchor: start;
+          font-size: 14px;
+          fill: var(--muted);
+        }
+        .sequence + .exchange {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+      }
     </style>
   </head>
   <body>
@@ -222,10 +491,22 @@
         <h1>How the Scripture Ask harness works</h1>
         <p class="lede">
           Every Scripture question enters one operation,
-          <code>writings.run</code>. The harness chooses how to find evidence.
-          The assigned skill defines what that evidence must establish before a
-          claim can reach the reader.
+          <code>writings.run</code>. Haiku lifts the question into Koine Greek.
+          Code uses that interpretation and the assigned skills to choose where
+          to look. The assigned skill defines what that evidence must establish
+          before a claim can reach the reader.
         </p>
+        <nav class="jumps" aria-label="On this page">
+          <a href="#ask-flow">Overview diagram</a>
+          <a href="#greek-lift">English → Greek</a>
+          <a href="#skill-routing">Skill routing</a>
+          <a href="#model-tools">Model turns &amp; tools</a>
+          <a href="#orchestration">How decisions are made</a
+          ><a href="#artifacts">Skill artifacts</a
+          ><a href="#test-questions">Questions to try</a
+          ><a href="#philippi">Philippi example</a
+          ><a href="#answer-checks">Other live results</a>
+        </nav>
         <section id="ask-flow" aria-labelledby="diagram-heading">
           <h2 id="diagram-heading">From question to cited answer</h2>
           <figure class="flowchart">
@@ -264,16 +545,22 @@
               <path
                 aria-hidden="true"
                 class="wire"
-                d="M260 33H350"
+                d="M225 33H253"
                 marker-end="url(#wide-tip)"
               />
               <path
                 aria-hidden="true"
                 class="wire"
-                d="M591 33H681"
+                d="M464 33H492"
                 marker-end="url(#wide-tip)"
               />
-              <path aria-hidden="true" class="wire" d="M802 62V85M141 85H828" />
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M703 33H731"
+                marker-end="url(#wide-tip)"
+              />
+              <path aria-hidden="true" class="wire" d="M837 62V85M141 85H837" />
               <path
                 aria-hidden="true"
                 class="wire"
@@ -353,27 +640,36 @@
                 class="step"
                 aria-label="Reader’s question. Passage or earlier turn"
               >
-                <rect x="20" y="4" width="240" height="58" rx="8" />
-                <text x="140" y="30" class="label">Reader’s question</text>
-                <text x="140" y="49" class="sub">Passage or earlier turn</text>
+                <rect x="15" y="4" width="210" height="58" rx="8" />
+                <text x="120" y="30" class="label">Reader’s question</text>
+                <text x="120" y="49" class="sub">Passage or earlier turn</text>
               </a>
               <a
                 href="#playbook-and-archetype"
                 class="step"
                 aria-label="Verify the playbook. Load the assigned skills"
               >
-                <rect x="351" y="4" width="240" height="58" rx="8" />
-                <text x="471" y="30" class="label">Verify the playbook</text>
-                <text x="471" y="49" class="sub">Load the assigned skills</text>
+                <rect x="254" y="4" width="210" height="58" rx="8" />
+                <text x="359" y="30" class="label">Verify the playbook</text>
+                <text x="359" y="49" class="sub">Load the assigned skills</text>
               </a>
               <a
-                href="#reader-intent"
+                href="#greek-lift"
+                class="model"
+                aria-label="Translate the question into Koine Greek. Haiku model turn."
+              >
+                <rect x="493" y="4" width="210" height="58" rx="8" />
+                <text x="598" y="30" class="label">English → Greek</text>
+                <text x="598" y="49" class="sub">Haiku · Koine question</text>
+              </a>
+              <a
+                href="#skill-routing"
                 class="decision"
                 aria-label="Plan the evidence. Select a skill and its tools"
               >
-                <rect x="682" y="4" width="240" height="58" rx="8" />
-                <text x="802" y="30" class="label">Plan the evidence</text>
-                <text x="802" y="49" class="sub">
+                <rect x="732" y="4" width="210" height="58" rx="8" />
+                <text x="837" y="30" class="label">Plan the evidence</text>
+                <text x="837" y="49" class="sub">
                   Select a skill and its tools
                 </text>
               </a>
@@ -453,7 +749,7 @@
               </a></svg
             ><svg
               class="chart compact-chart"
-              viewBox="0 0 360 765"
+              viewBox="0 -68 360 833"
               role="group"
               aria-label="Scripture Ask flowchart"
             >
@@ -483,6 +779,12 @@
                   <path class="retry-arrow" d="M0 0 8 4 0 8z" />
                 </marker>
               </defs>
+              <path
+                aria-hidden="true"
+                class="wire"
+                d="M181 -17V2"
+                marker-end="url(#narrow-tip)"
+              />
               <path
                 aria-hidden="true"
                 class="wire"
@@ -569,6 +871,7 @@
               <a
                 href="#reader-intent"
                 class="step"
+                transform="translate(0 -68)"
                 aria-label="Reader’s question. Passage or earlier turn"
               >
                 <rect x="66" y="3" width="230" height="48" rx="8" />
@@ -578,6 +881,7 @@
               <a
                 href="#playbook-and-archetype"
                 class="step"
+                transform="translate(0 -68)"
                 aria-label="Verify the playbook. Load the assigned skills"
               >
                 <rect x="66" y="71" width="230" height="48" rx="8" />
@@ -587,7 +891,16 @@
                 </text>
               </a>
               <a
-                href="#reader-intent"
+                href="#greek-lift"
+                class="model"
+                aria-label="Translate the question into Koine Greek. Haiku model turn."
+              >
+                <rect x="66" y="71" width="230" height="48" rx="8" />
+                <text x="181" y="92" class="label">English → Greek</text>
+                <text x="181" y="111" class="sub">Haiku · Koine question</text>
+              </a>
+              <a
+                href="#skill-routing"
                 class="decision"
                 aria-label="Plan the evidence. Select a skill and its tools"
               >
@@ -673,21 +986,547 @@
               </a>
             </svg>
             <figcaption>
-              Follow the arrows through one run. The blue boxes are possible
-              sources of leads. A cited verse can go straight to the reader.
-              Backward chaining applies when the answer depends on linked facts.
-              The dashed arrow returns to search when the evidence is incomplete
-              and another lookup is allowed. Select a box for its explanation.
+              Follow the arrows through one run. The green box marks the
+              question’s switch to Greek. The skill-routing diagram below
+              expands the later model turns. The blue boxes are possible sources
+              of leads. A cited verse can go straight to the reader. Backward
+              chaining applies when the answer depends on linked facts. The
+              dashed arrow returns to search when the evidence is incomplete and
+              another lookup is allowed. Select a box for its explanation.
             </figcaption>
           </figure>
         </section>
-        <nav class="jumps" aria-label="On this page">
-          <a href="#orchestration">How decisions are made</a
-          ><a href="#artifacts">Skill artifacts</a
-          ><a href="#test-questions">Questions to try</a
-          ><a href="#philippi">Philippi example</a
-          ><a href="#answer-checks">Other live results</a>
-        </nav>
+
+        <section id="greek-lift" aria-labelledby="lift-heading">
+          <h2 id="lift-heading">Where the question switches to Greek</h2>
+          <p>
+            Immediately after Ask verifies the playbook, Haiku receives the
+            reader’s question and the available skill descriptions. The host
+            requires a structured reply called
+            <code>lift_canonical_question</code>. Here is the language handoff
+            from a live run.
+          </p>
+          <figure class="map-frame">
+            <div class="translation">
+              <div class="map-node">
+                <span class="actor">Reader → Ask</span
+                ><strong>Who was laid in the upper room at Joppa?</strong>
+              </div>
+              <span aria-hidden="true" class="map-arrow">→</span>
+              <div class="map-node model">
+                <span class="actor">Haiku → planner · Koine question</span
+                ><strong lang="grc">Τίς ἐτέθη ἐν τῷ ὑπερῴῳ ἐν Ἰόππῃ;</strong>
+              </div>
+            </div>
+            <figcaption>
+              The passive verb matters. The missing person is the one who was
+              laid there. The Greek lift tells the planner what to seek. Acts
+              9:36–37 supplies the name later.
+            </figcaption>
+          </figure>
+          <p>
+            The same reply nominates one to four analysis aspects and can
+            nominate a reading flow, search terms and a requested role. Code
+            checks the Greek script and the nominations against the offered
+            skills. It keeps reader-supplied verse addresses separately. The
+            harness then works with Greek words, clauses and source addresses.
+            It returns to the requested reader language when it words the
+            findings.
+          </p>
+        </section>
+
+        <section id="skill-routing" aria-labelledby="route-heading">
+          <h2 id="route-heading">Which skill drives the next step?</h2>
+          <p>
+            Read down the column that fits the question. All three belong to
+            <code>writings.run</code>. Gray boxes show host decisions, green
+            shows model work, blue shows record reads, and orange marks a
+            condition the run must establish.
+          </p>
+          <figure class="map-frame">
+            <div class="map-node gate fork-hub">
+              <span class="actor">Host · after the Greek lift</span
+              ><strong
+                >What scope, requested detail and assigned skills does this turn
+                have?</strong
+              >
+            </div>
+            <div class="route-fork">
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>A passage to read</h3>
+                  <p>
+                    A supplied citation, verified earlier passage or successful
+                    finder gives Ask an address.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">Host · open &amp; project</span
+                  ><strong>Reopen the Greek packet</strong>
+                  <p>
+                    Each selected aspect gets the evidence its contract admits.
+                    For <code>aspect-speaker</code>, this includes the
+                    quotation, syntax and reviewed discourse when available.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor">Model · one analysis per aspect</span
+                  ><strong><code>select_canonical_propositions</code></strong>
+                  <p>
+                    Select claims and exact Greek spans. Code verifies the
+                    addresses and can request
+                    <code>repair_canonical_proposition</code>. Up to two aspect
+                    analyses run together.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor">Model + host · compose &amp; check</span
+                  ><strong>Write from checked claims</strong>
+                  <p>
+                    <code>render_canonical_wording</code> then
+                    <code>check_canonical_wording</code>.
+                    <code>repair_canonical_wording</code> can trigger another
+                    check. Overlapping aspect claims may also need
+                    <code>compare_checked_skill_claims</code>.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>A question matching a reading flow</h3>
+                  <p>
+                    A scene, voice, written quotation or another supported
+                    pattern matches an assigned flow. A cited or follow-up
+                    question can qualify too.
+                  </p>
+                </div>
+                <div class="map-node">
+                  <span class="actor">Host · model when needed</span
+                  ><strong>Choose the contract</strong>
+                  <p>
+                    Use the prepared question shape, or ask for
+                    <code>record_lift</code> to type its roles. The admitted
+                    flow sets the reads, obligations and budget.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">Host · find &amp; verify</span
+                  ><strong>Bind each required fact</strong>
+                  <p>
+                    A scene flow finds a setting and action, opens the Greek and
+                    binds the requested participant. An unresolved search can
+                    use the <a href="#model-tools">research loop</a>.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor"
+                    >Model + host · select &amp; read back</span
+                  ><strong>Check the actual sentence</strong>
+                  <p>
+                    Some flows call <code>record_selector</code> to choose among
+                    records. Code can assemble wording, or
+                    <code>record_writer</code> can draft it.
+                    <code>record_reader</code> reads the sentence independently.
+                    Code checks its judgments against the bound claims.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>An indexed fact or unknown passage</h3>
+                  <p>
+                    A family relationship, people list or event can have a
+                    dedicated lookup. A question without an address may need the
+                    passage finder.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">Host · choose eligible searches</span
+                  ><strong>Read the index or propose passages</strong>
+                  <p>
+                    People and event records, names with cue words, ontology
+                    paths, scene records and MeMo proposals can contribute.
+                    Eligible searches can overlap.
+                  </p>
+                </div>
+                <div class="map-node gate">
+                  <span class="actor">Host · judge the handoff</span
+                  ><strong>Record fact or passage lead?</strong>
+                  <p>
+                    A dedicated lookup can return a scoped, source-attributed
+                    finding. For a passage lead, reopen the Greek and check the
+                    requested detail, using
+                    <code>check_answer_detail</code> when applicable.
+                  </p>
+                </div>
+                <div class="map-node">
+                  <span class="actor">Host · return or continue</span
+                  ><strong>Deliver the established detail</strong>
+                  <p>
+                    A verified passage can feed the passage reader. If a read
+                    misses, another eligible finder or typed flow can still run
+                    within the remaining budget.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              These are possible handoffs. The host can read a passage agreed on
+              by search sources while the typed flow is working. An established
+              answer can finish the turn early. If only some claims pass, Ask
+              can return a partial answer. If none establish the detail, it
+              reports the gap.
+            </figcaption>
+          </figure>
+
+          <h3>How far does one skill reach?</h3>
+          <p>
+            <code>aspect-speaker</code> controls which evidence the passage
+            reader can use to establish who spoke. The host can apply
+            <code>aspect-word</code> to the same reopened verse in a separate
+            analysis, then compare the findings. A reading flow can govern an
+            entire sequence. For <code>flow-scene-event</code>, the artifact
+            allows <code>lemma-index</code>, <code>chapter-review</code> and
+            <code>verse</code>. It requires a bound setting and a narrated
+            action, with distinct roles for each event and separate evidence for
+            each witness. Follow that contract through the Joppa run below.
+          </p>
+          <figure class="map-frame stack">
+            <div class="map-node model">
+              <span class="actor">Haiku · model turn 1</span
+              ><strong
+                >Translate the question and identify the requested role</strong
+              >
+              <p>
+                <code>lift_canonical_question</code> returns the Greek question
+                shown above. The host recognizes the placement pattern and
+                admits <code>flow-scene-event</code>.
+              </p>
+            </div>
+            <div class="map-node evidence">
+              <span class="actor">Host · find the scene</span
+              ><strong
+                >Use the forward-chained graph and the Greek index</strong
+              >
+              <p>
+                GraphDB returns two word occurrences. The pinned Greek index
+                contributes one candidate. The host retains one verse to
+                investigate.
+              </p>
+            </div>
+            <div class="map-node gate">
+              <span class="actor"
+                >Host · work backward from the missing name</span
+              ><strong>Placement → person placed → identity</strong>
+              <p>
+                Acts 9:37 supplies the placement (word 12), “her” (13) and the
+                room (15). The reviewed participant link leads back to Acts
+                9:36, which names Tabitha (8), also called Dorcas (12). The
+                scene record’s Joppa attribution carries its own unreviewed
+                status.
+              </p>
+            </div>
+            <div class="map-node model">
+              <span class="actor">Host wording → Haiku · model turn 2</span
+              ><strong
+                ><code>record_reader</code> reads the English sentence</strong
+              >
+              <p>
+                The host assembles the wording from the records. The model sees
+                the sentence and the read-back questions. Code compares those
+                judgments with the claims and releases “Tabitha was laid in the
+                upper room” with Acts 9:36–37 and the scene qualification.
+              </p>
+            </div>
+            <figcaption>
+              Live Joppa run · December 4, 2026 · 5.9 s. Two Haiku turns. The
+              middle two steps were code and record reads. A separate attempt
+              withheld the wording and continued discovery.
+              <a href="#joppa-test">Try the same question</a>.
+            </figcaption>
+          </figure>
+          <details class="contract-list">
+            <summary>
+              Inspect the seven analysis aspects and seven reading flows
+            </summary>
+            <p>
+              The vault assignment pins the entry operation and these fourteen
+              skill artifacts to versions. The planner offers only the verified
+              assignment.
+            </p>
+            <dl>
+              <dt>Passage analysis</dt>
+              <dd>
+                <code>aspect-says</code> passage meaning ·
+                <code>aspect-speaker</code> speaker ·
+                <code>aspect-word</code> word use ·
+                <code>aspect-uses-scripture</code> use of Scripture ·
+                <code>aspect-parallel</code> parallel accounts ·
+                <code>aspect-disputed</code> disputed readings ·
+                <code>aspect-apply</code> application.
+              </dd>
+              <dt>Greek reading flows</dt>
+              <dd>
+                The numbers below are ceilings for distinct verse attempts under
+                the flow. A run can finish much earlier.
+              </dd>
+              <dt><code>flow-verse</code> · 12</dt>
+              <dd>
+                Read the stated verse or verses for clause force and role.
+              </dd>
+              <dt><code>flow-voice</code> · 30</dt>
+              <dd>Identify the speaker and recover the complete quotation.</dd>
+              <dt><code>flow-written</code> · 30</dt>
+              <dd>Bind the words presented as written and their setting.</dd>
+              <dt><code>flow-person-event</code> · 40</dt>
+              <dd>Bind a named person to a role in an event.</dd>
+              <dt><code>flow-event-hour</code> · 60</dt>
+              <dd>Connect a named person, a marked hour and event order.</dd>
+              <dt><code>flow-scene-event</code> · 60</dt>
+              <dd>
+                Establish the setting and narrated predicate, keeping event
+                roles and witnesses separate.
+              </dd>
+              <dt><code>flow-witnesses</code> · 60</dt>
+              <dd>Bind the requested role separately in each account.</dd>
+            </dl>
+          </details>
+        </section>
+        <section id="model-tools" aria-labelledby="tools-heading">
+          <h2 id="tools-heading">When does the model choose a tool?</h2>
+          <p>
+            At the Greek lift or a wording check, the
+            <strong>host names the required operation</strong>. Haiku fills its
+            fields and code validates the reply. During optional research,
+            <strong>Haiku chooses the next lookup</strong> from the tools the
+            host offers. The host executes the request and sends the result back
+            before Haiku decides again.
+          </p>
+          <h3>One exchange from the live Troas question</h3>
+          <p>
+            “At Troas, who fell from the third story while Paul was speaking?”
+            The initial Greek lift needed a retry. After
+            <code>record_lift</code>, the run reached research with the identity
+            still open.
+          </p>
+          <figure class="map-frame">
+            <svg
+              class="sequence"
+              viewBox="0 0 932 448"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <marker
+                  id="message-arrow"
+                  viewBox="0 0 9 8"
+                  refX="8"
+                  refY="4"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path d="M0 0L9 4L0 8Z" fill="var(--muted)" />
+                </marker>
+              </defs>
+              <rect
+                x="51"
+                y="8"
+                width="188"
+                height="40"
+                rx="8"
+                fill="var(--c-agent)"
+                stroke="var(--c-agent-ink)"
+              />
+              <text class="party" x="145" y="34">Haiku</text>
+              <path class="lifeline" d="M145 48V419" />
+              <rect
+                x="373"
+                y="8"
+                width="188"
+                height="40"
+                rx="8"
+                fill="var(--surface-2)"
+                stroke="var(--muted)"
+              />
+              <text class="party" x="467" y="34">Ask host</text>
+              <path class="lifeline" d="M467 48V419" />
+              <rect
+                x="692"
+                y="8"
+                width="188"
+                height="40"
+                rx="8"
+                fill="var(--c-home)"
+                stroke="var(--c-home-ink)"
+              />
+              <text class="party" x="786" y="34">Evidence tools</text>
+              <path class="lifeline" d="M786 48V419" />
+              <text class="msg" x="306" y="76">
+                Offer question, obligations &amp; tools
+              </text>
+              <path class="message" d="M467 82H145" />
+              <text class="signature" x="306" y="126">
+                find_records + ontology_paths
+              </text>
+              <path class="message" d="M145 132H467" />
+              <text class="msg" x="626.5" y="170">
+                Look up fall predicate + roles
+              </text>
+              <path class="message" d="M467 176H786" />
+              <text class="msg" x="626.5" y="211">0 matching records</text>
+              <path class="message reply" d="M786 217H467" />
+              <text class="msg" x="626.5" y="253">Look up paths for G4098</text>
+              <path class="message" d="M467 259H786" />
+              <text class="msg" x="626.5" y="294">
+                8 leads from 86 eligible paths
+              </text>
+              <path class="message reply" d="M786 300H467" />
+              <text class="msg" x="306" y="335">Return both tool results</text>
+              <path class="message reply" d="M467 341H145" />
+              <text class="signature" x="306" y="384">
+                submit_research({open: []})
+              </text>
+              <path class="message" d="M145 390H467" />
+              <text class="note" x="9" y="130">Research turn 1</text>
+              <text class="note" x="9" y="388">Research turn 2</text>
+              <text x="467" y="439" class="party">
+                No passage selected · run ended with an evidence gap
+              </text>
+            </svg>
+            <ol class="exchange">
+              <li>
+                <span class="actor">Host → Haiku</span
+                ><strong
+                  >Offer the Greek question, the open obligations, known leads
+                  and available tools</strong
+                >
+                <p>The model can choose several tools in one reply.</p>
+              </li>
+              <li class="model">
+                <span class="actor">Haiku → host · research turn 1</span
+                ><strong>Request two lookups for the falling event</strong>
+                <ul class="tool-results">
+                  <li>
+                    <code>find_records</code> with the fall predicate
+                    <code>G4098</code>, a location and two source constraints.
+                  </li>
+                  <li>
+                    <code>ontology_paths</code> with the same fall predicate as
+                    its anchor.
+                  </li>
+                </ul>
+              </li>
+              <li class="evidence">
+                <span class="actor">Host → evidence tools → Haiku</span
+                ><strong>Return both tool results</strong>
+                <p>
+                  The constrained record search found zero matches. The ontology
+                  search returned eight leads from 86 eligible paths. The host
+                  gave the model handles for the leads it could nominate.
+                </p>
+              </li>
+              <li class="model">
+                <span class="actor">Haiku → host · research turn 2</span
+                ><strong><code>submit_research({open: []})</code></strong>
+                <p>The model selected no passage to open from those leads.</p>
+              </li>
+              <li>
+                <span class="actor">Host → reader</span
+                ><strong>The run ended with an evidence gap</strong>
+                <p>
+                  No checked claim identified the person who fell. When a model
+                  does nominate a lead, the host must reopen it against the
+                  pinned source before it can support an answer.
+                </p>
+              </li>
+            </ol>
+            <figcaption>
+              Live Troas run · December 4, 2026 · 39.5 s end to end. “Research
+              turn 1” and “research turn 2” count only the exchanges inside this
+              loop.
+              <a href="#troas-test"
+                >Try the question with and without a citation</a
+              >.
+            </figcaption>
+          </figure>
+          <details class="contract-list">
+            <summary>Other model turns you may see in a run record</summary>
+            <dl>
+              <dt><code>select_canonical_usage</code></dt>
+              <dd>
+                When a concordance is available and code has no exact target,
+                select up to three Greek word spans from the supplied passage
+                for comparison.
+              </dd>
+              <dt>
+                <code>read_identity_tokens</code> and
+                <code>read_description_tokens</code>
+              </dt>
+              <dd>
+                After a wording check fails on an eligible identity question,
+                locate the exact Greek words for a narrower name or description.
+                Code compares their addresses with the record before releasing
+                that wording.
+              </dd>
+            </dl>
+          </details>
+          <h3>What can Haiku call during research?</h3>
+          <dl class="logic">
+            <dt><code>find_records</code> · search by predicate and role</dt>
+            <dd>
+              Looks up a Greek action with constraints such as a participant or
+              location lemma. Returns matching passage and predicate addresses.
+            </dd>
+            <dt><code>open_passage</code> · inspect an available address</dt>
+            <dd>
+              Reads a short span from the pinned release, including words,
+              clause heads, roles and their evidence status. A search limited to
+              named passages offers this read and the submission tool.
+            </dd>
+            <dt><code>ontology_paths</code> · follow linked records</dt>
+            <dd>
+              When the ontology library is available, expand an offered lemma or
+              predicate anchor into candidate paths and passage leads.
+            </dd>
+            <dt><code>graph_goal</code> · ask a bounded graph question</dt>
+            <dd>
+              When the graph connection and its allowed goals are available,
+              request a supported relation and its provenance. A scene lookup
+              initiated directly by code, as in Joppa, is recorded separately.
+            </dd>
+            <dt><code>memory_leads</code> · request a MeMo proposal</dt>
+            <dd>
+              When configured and eligible, request a name or action key against
+              an offered term. Code resolves the proposal and checks any
+              resulting passage.
+            </dd>
+            <dt>
+              <code>period_writings</code> · consult an eligible historical
+              witness
+            </dt>
+            <dd>
+              When the question is unresolved and the plan permits period
+              sources, return a witness locator with its date and edition
+              information.
+            </dd>
+            <dt><code>submit_research</code> · return the selection</dt>
+            <dd>
+              Submit a lead handle and the expected detail for each proposed
+              opening. An empty list is valid. Code owns the opening budget and
+              the decision to release any claim.
+            </dd>
+          </dl>
+          <p>
+            The <code>plan+tools</code> setting permits this loop when a flow
+            reaches discovery. <code>plan</code> uses the planned searches
+            without this model exchange. By default, research has six read
+            units, at most two calls per lookup tool (three for MeMo), and up to
+            eight seconds within the overall Ask deadline. Two consecutive calls
+            without progress also stop the loop. These limits apply to research
+            inside the turn.
+          </p>
+        </section>
         <section id="orchestration">
           <h2>How the harness makes decisions</h2>
           <dl class="logic">
