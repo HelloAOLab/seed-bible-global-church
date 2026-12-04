@@ -172,3 +172,40 @@ describe("AskDiagnostics", () => {
     ).toBeTruthy();
   });
 });
+
+it("shows the actual research turn and its arguments on opening a gap's execution record", async () => {
+  const trace = {
+    ...gap.diagnostics,
+    runRef: "run-troas",
+    receipt: {
+      research: {
+        stop: "submitted",
+        calls: [
+          {
+            turn: 2,
+            id: "use-2",
+            name: "submit_research",
+            input: { open: [] },
+            status: "returned",
+            note: "",
+          },
+        ],
+      },
+    },
+  };
+  const r = renderInHost(<AskDiagnostics trace={trace} />);
+  const panel = r.container.querySelector(
+    "details.sb-ask-diag"
+  ) as HTMLDetailsElement;
+  panel.open = true;
+  fireEvent(panel, new Event("toggle"));
+  expect(r.getByText("run-troas")).toBeTruthy();
+  expect(r.getByText(/Research turn 2/)).toBeTruthy();
+  const details = r.getByText("Tool arguments, result and passage leads")
+    .parentElement as HTMLDetailsElement;
+  details.open = true;
+  fireEvent(details, new Event("toggle"));
+  expect(JSON.parse(details.querySelector("pre")!.textContent!).input).toEqual({
+    open: [],
+  });
+});

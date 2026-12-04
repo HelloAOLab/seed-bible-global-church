@@ -269,3 +269,28 @@ it("tolerates an older stream without the early event", async () => {
   expect(events.map((e) => e.event)).toEqual(["intent", "answer"]);
   expect(askPhase({ question: "q" })).toBe("interpreting");
 });
+
+it("retains the current run's orchestration receipt and ID for a gap without copying the continuation into diagnostics", () => {
+  const receipt = {
+    research: {
+      stop: "submitted",
+      calls: [{ name: "submit_research", input: { open: [] } }],
+    },
+  };
+  const turn = askEventPatch({
+    event: "answer",
+    ok: false,
+    status: "gap",
+    reason: "no-established-locus",
+    answer: "Gap",
+    diagnostics: { schema: "ask-run-diagnostics/1" },
+    orchestration: receipt,
+    runRef: "run-troas",
+    continuation: "private-token",
+  });
+  expect(turn.diagnostics).toEqual({
+    schema: "ask-run-diagnostics/1",
+    receipt,
+    runRef: "run-troas",
+  });
+});

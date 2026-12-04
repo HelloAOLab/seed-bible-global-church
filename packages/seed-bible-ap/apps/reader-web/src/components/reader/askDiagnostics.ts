@@ -65,6 +65,7 @@ export interface MemoryKey {
   use: "name" | "cue";
 }
 export interface MemoryCall {
+  startMs?: number;
   seq: number;
   ms: number;
   endpoint: string;
@@ -102,6 +103,10 @@ export interface DiagnosticMemory {
   calls: MemoryCall[];
 }
 export interface ModelCall {
+  offeredTools?: string[];
+  toolChoice?: string;
+  toolUses?: { id: string | null; name: string; input: unknown }[];
+  resultIds?: string[];
   seq: number;
   name: string;
   purpose: string;
@@ -128,7 +133,40 @@ export interface DiagnosticStep {
   ok: boolean | null;
   found: Record<string, unknown>;
 }
+export interface ExecutionMark {
+  seq: number;
+  at: number;
+  stage: string;
+  phase: "start" | "end" | "point";
+  detail?: Record<string, unknown>;
+}
 export interface RunDiagnostics {
+  runRef?: string;
+  execution?: {
+    marks: ExecutionMark[];
+    attempts: unknown[];
+    skills: unknown;
+    evidence: unknown;
+  };
+  receipt?: {
+    contract?: { name?: string };
+    plan?: { decision?: unknown };
+    research?: {
+      calls?: {
+        turn: number;
+        id: string;
+        name: string;
+        status: string;
+        input: unknown;
+        note: string;
+      }[];
+      stop?: string;
+    };
+    spentBySource?: Record<string, string[]>;
+    openObligations?: { state: string; requirement: string }[];
+    searches?: { source: string; eligible?: number; retained?: number }[];
+    errors?: string[];
+  };
   schema: string;
   standing: string;
   question: string;

@@ -36,6 +36,8 @@ export type WritingExample = {
 };
 export type AnswerEvent = {
   event: "answer";
+  orchestration?: unknown;
+  runRef?: string;
   ok: boolean;
   answer: string;
   reason?: string;
@@ -91,6 +93,18 @@ export function askEventPatch(
     return event.ok && typeof event.answer === "string" && event.answer.trim()
       ? { answer: event.answer, readyAt: now }
       : {};
+  // The service sends the signed run reference and the planning/research receipt beside the diagnostic trace.
+  // Only these provenance fields belong in the inspectable record. The continuation is a credential.
+  const diagnostics =
+    event.diagnostics &&
+    typeof event.diagnostics === "object" &&
+    (event.runRef || event.orchestration)
+      ? {
+          ...event.diagnostics,
+          ...(event.runRef ? { runRef: event.runRef } : {}),
+          ...(event.orchestration ? { receipt: event.orchestration } : {}),
+        }
+      : event.diagnostics;
   if (event.ok || event.reason)
     return {
       answer: event.answer,
@@ -101,12 +115,12 @@ export function askEventPatch(
       continuation: event.continuation,
       followUps: event.followUps,
       comparisons: event.comparisons,
-      diagnostics: event.diagnostics,
+      diagnostics,
     };
   return {
     answer: undefined,
     error: event.answer,
-    diagnostics: event.diagnostics,
+    diagnostics,
   };
 }
 

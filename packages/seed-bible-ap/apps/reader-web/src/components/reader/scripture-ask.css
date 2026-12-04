@@ -360,3 +360,26 @@
   font-size: 0.75rem;
   white-space: pre-wrap;
 }
+
+.sb-run-provenance {
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+}
+.sb-prov-list {
+  list-style: none;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid var(--sb-outline, currentColor);
+}
+.sb-prov-list > li {
+  margin-block: 0.6rem;
+}
+.sb-prov-time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.sb-run-provenance summary {
+  cursor: pointer;
+}
+.sb-run-provenance h5 {
+  margin-block: 0.9rem 0.25rem;
+}

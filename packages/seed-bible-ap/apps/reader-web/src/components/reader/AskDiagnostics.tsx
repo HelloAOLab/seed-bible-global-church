@@ -1,3 +1,4 @@
+import { AskRunProvenance } from "./AskRunProvenance";
 import { useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { useI18n, type T } from "../../i18n";
@@ -554,10 +555,10 @@ export function RunFlow({ trace }: { trace: RunDiagnostics }) {
 export function AskDiagnostics({ trace }: { trace: unknown }) {
   const { t } = useI18n();
   const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
-  const json = JSON.stringify(trace, null, 2);
+  const [expanded, setExpanded] = useState(false);
   async function copyJson() {
     try {
-      await navigator.clipboard.writeText(json);
+      await navigator.clipboard.writeText(JSON.stringify(trace, null, 2));
       setCopy("copied");
     } catch {
       setCopy("failed");
@@ -566,7 +567,12 @@ export function AskDiagnostics({ trace }: { trace: unknown }) {
   const valid = isRunDiagnostics(trace);
   const text = valid ? describeRun(trace, t) : null;
   return (
-    <details className="sb-ask-diag">
+    <details
+      className="sb-ask-diag"
+      onToggle={(e) => {
+        if (e.target === e.currentTarget) setExpanded(e.currentTarget.open);
+      }}
+    >
       <summary>{t("ask-diag-title")}</summary>
       {!valid && <p>{t("ask-diag-unsupported")}</p>}
       {valid && text && (
@@ -600,6 +606,7 @@ export function AskDiagnostics({ trace }: { trace: unknown }) {
               </ul>
             </section>
           </div>
+          {expanded && <AskRunProvenance trace={trace} />}
           <RunFlow trace={trace} />
         </>
       )}
@@ -617,7 +624,9 @@ export function AskDiagnostics({ trace }: { trace: unknown }) {
             ? t("ask-diag-copy-failed")
             : ""}
       </span>
-      {copy === "failed" && <pre className="sb-diag-json">{json}</pre>}
+      {copy === "failed" && (
+        <pre className="sb-diag-json">{JSON.stringify(trace, null, 2)}</pre>
+      )}
     </details>
   );
 }
