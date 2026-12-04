@@ -132,9 +132,9 @@
           </h2>
           <p>
             A reader needs the names of the prisoners. Finding a verse about a
-            prison answers only the first part of the problem. The December 4
-            experiment lets us trace what worked and where the public answer
-            stopped.
+            prison answers only the first part of the problem. The live run
+            below shows how Ask found the passage, identified the prisoners and
+            checked the answer.
           </p>
 
           <ol class="turn" role="list">
@@ -258,12 +258,16 @@
               </p>
               <div class="example">
                 <p>
-                  <strong>What happened at Philippi?</strong> The controlled
-                  replay established Paul and Silas. Public Ask still returned a
-                  gap. Supplying Acts 16:24–25 alone also failed to deliver both
-                  names. The next integration test is to give the existing
-                  reader the verified action, “them,” both name addresses, and
-                  the scene’s review status together.
+                  <strong>What happened at Philippi?</strong> The first live run
+                  found no passage. The assigned scene skill now searches for
+                  the city and destination in GraphDB while the Greek index
+                  searches for the action, “inner” and “prison.” Six graph word
+                  occurrences across the offered prison lemmas narrowed to Acts
+                  16:24. Following “them” to the names in verse 25 and passing
+                  the independent check delivered
+                  <strong>Paul and Silas (Acts 16:24–25)</strong>
+                  in 8.6 seconds. The city attribution is still marked
+                  “unreviewed.”
                 </p>
               </div>
             </li>

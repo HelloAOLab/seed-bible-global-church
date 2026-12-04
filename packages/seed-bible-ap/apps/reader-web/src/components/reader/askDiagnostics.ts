@@ -6,6 +6,7 @@ import type { T } from "../../i18n";
 export const DIAGNOSTICS_SCHEMA = "ask-run-diagnostics/1";
 
 export type WayName =
+  | "memory-agreement"
   | "kb-relation"
   | "relation-lemmas"
   | "co-binding"
@@ -387,6 +388,7 @@ export function durationText(ms: number | null | undefined): string {
 /** The plain-language name of each way of finding the passage, as the architecture page names them. */
 export function wayLabel(t: T, way: WayName): string {
   return {
+    "memory-agreement": t("ask-diag-way-memory-agreement"),
     "kb-relation": t("ask-diag-way-kb-relation"),
     "relation-lemmas": t("ask-diag-way-relation-lemmas"),
     "co-binding": t("ask-diag-way-co-binding"),
