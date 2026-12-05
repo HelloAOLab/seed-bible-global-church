@@ -358,7 +358,39 @@ def subject_page(chain, seq, all_events, names):
     return content
 
 
-def coverage_page(dest, label, who, seq, audit, attribution, rev):
+def origin_section(report):
+    groups = [
+        ("previous timeline", "Already on the earlier timeline"),
+        (
+            "existing reading promoted",
+            "Existing reading added to the timeline after review",
+        ),
+        ("submitted review candidate", "Episode proposed in the submitted review"),
+        (
+            "additional editorial selection",
+            "Selected after inspecting gaps in the Greek index",
+        ),
+    ]
+    c, pub = report["control"], report["published"]
+    html = f'<h2 id="provenance">Where the episodes came from</h2><p>Editors selected the {pub["timelineEpisodes"]} episodes. We reran the ingest across {c["allChapters"]} chapters with the episode lists, timing rules and submitted review withheld. It reproduced {c["nativeClauseRoles"]:,} roles linked to Jesus, including {c["roleTypes"]["speaker"]:,} speaker roles. That run produced {c["namedEpisodes"]} named timeline episodes and {c["personalOrderLinks"]} personal timeline links.</p>'
+    for key, label in groups:
+        items = [e for e in report["episodes"] if e["origin"] == key]
+        links = "".join(
+            f'<li><a href="../#event-{escape(e["episode"])}">{escape(e["title"])}</a></li>'
+            for e in items
+        )
+        html += details(f"{len(items)} · {label}", "<ul>" + links + "</ul>")
+    overlaps = report["editorialStateRoleOverlap"]
+    html += f"<h3>How closely the Greek evidence matches</h3><p>Several witnesses can support one episode. Of {pub['episodeStateRecords']} timeline state records, {overlaps['selected predicate']} have an independently extracted Jesus role on a Greek predicate selected for the claim. For {overlaps['focal verse only']} others the match is elsewhere in the focal verse, and for {overlaps['surrounding passage only']} it is elsewhere in the passage. For {overlaps['no automatic role in this passage']} the extractor found no Jesus role within that witness passage. Each reading still requires a judgment about who did what.</p>"
+    syntax = report["syntaxControl"]
+    html += f'<p>The Greek syntax gives another check. In {len(syntax["predicates"])} verbs with Jesus explicitly named as subject, the role extractor attached that name to the same verb in {syntax["counts"]["named argument"]} cases. For example, the syntax identifies Jesus in <span lang="grc">Ἀπεκρίθη Ἰησοῦς</span> (“Jesus answered”), but the clause review omits the verb. {ref_link("John.1.48")}</p>'
+    return (
+        html
+        + '<p><a href="origin.json">Open the full evidence report for all episodes and tested verbs (JSON)</a></p>'
+    )
+
+
+def coverage_page(dest, label, who, seq, audit, attribution, rev, origin):
     if audit["revision"] != rev:
         raise ValueError("Coverage audit and source revision differ")
     entries = {e["id"]: e for e in seq["entries"]}
@@ -372,6 +404,7 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev):
         )
     body = f"""<a href="../">← {escape(label)}’s history</a><h1>What the history covers</h1>
 <p>The ingest reopened {audit["gospelChapters"]} Gospel chapters. Jesus’ history has {audit["jesusTimelineEpisodes"]} timeline episodes, {audit["jesusNamedReadings"]} named readings and {audit["jesusTemporalAnchors"]} time markers with Greek evidence. Related events can appear in the readings even when the actor is someone else.</p>
+{origin_section(origin) if origin else ""}
 <h2>What needs another reading</h2><p>In {len(leads)} Gospel discourse units, the Greek role index identifies Jesus as a participant or speaker in verses outside every named passage reading. A reviewer can open these verses to decide whether they supply a new event, an additional witness, or context for an existing episode. One episode can span several units.</p>"""
     for book in ("Matt", "Mark", "Luke", "John"):
         chosen = [
@@ -398,15 +431,36 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev):
     )
     output = dest / "coverage"
     output.mkdir(exist_ok=True)
+    if origin:
+        (output / "origin.json").write_text(
+            json.dumps(origin, ensure_ascii=False, indent=2) + "\n"
+        )
     (output / "index.html").write_text(
         page("Coverage of Jesus’ history", body, attribution, rev)
     )
 
 
-def generate(snapshot, output, reading_text=None):
+def generate(snapshot, output, reading_text=None, origin_report=None):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
+    origin = read(origin_report) if origin_report else None
+    if origin:
+        source = next(
+            d
+            for d in read(snapshot / "people-index.json")["people"]
+            if d["subject"] == origin["person"]
+        )
+        folder = snapshot / source["path"]
+        if origin["revision"] != rev or any(
+            hashlib.sha256((folder / filename).read_bytes()).hexdigest()
+            != origin[field]
+            for filename, field in [
+                ("time-chain.json", "timelineSHA256"),
+                ("sequence.json", "sequenceSHA256"),
+            ]
+        ):
+            raise ValueError("Episode origin report and the supplied timeline differ")
     directory = {r["canonical_id"]: r for r in cohort["people"]}
     english = reader_text(reading_text)
     greek_file = snapshot / "greek-passages.json.gz"
@@ -542,7 +596,9 @@ def generate(snapshot, output, reading_text=None):
             )
         if slug == "jesus" and (snapshot / "coverage-audit.json").exists():
             audit = read(snapshot / "coverage-audit.json")
-            coverage_page(dest, label, chain["subject"], seq, audit, attribution, rev)
+            coverage_page(
+                dest, label, chain["subject"], seq, audit, attribution, rev, origin
+            )
             intro += '<p><a href="coverage/">See coverage, review decisions and passages still to investigate</a></p>'
         body = subject_page(chain, seq, all_events, names)
         dest = output / slug
@@ -590,5 +646,10 @@ if __name__ == "__main__":
         type=Path,
         help="Optional public-domain BSB text for reading alongside Greek evidence",
     )
+    parser.add_argument(
+        "--origin-report",
+        type=Path,
+        help="Verified source-only comparison for this snapshot",
+    )
     args = parser.parse_args()
-    generate(args.snapshot, args.out, args.reader_text)
+    generate(args.snapshot, args.out, args.reader_text, args.origin_report)

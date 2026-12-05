@@ -11,7 +11,9 @@ Discover opens `/people/`. Each profile links to the Greek witness passages by b
 Extract `evaluations/bible-translation/nt-person-histories/d30ac587-all.tar.gz` from the Skills repository. From the Seed package run the following command before the normal web build.
 
 ```sh
-python3 scripts/render-person-histories.py /path/to/d30ac587-all --reader-text /path/to/bsb.txt
+python3 scripts/render-person-histories.py /path/to/d30ac587-all --reader-text /path/to/bsb.txt --origin-report /path/to/nt-person-histories/jesus-origin-d30ac587.json
 ```
 
 The optional public-domain Berean Standard Bible text supplies English for reading. The exporter checks its edition hash. Greek evidence, personal roles, related context, and temporal links all come from the snapshot. The earlier top-30 snapshot remains readable with the same renderer.
+
+The optional origin report is produced by the source-only ingest comparison and stored beside the archive in Skills. The renderer checks the timeline and sequence digests before publishing its findings.
