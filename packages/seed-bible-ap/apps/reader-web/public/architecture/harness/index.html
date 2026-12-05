@@ -521,6 +521,9 @@
           <a href="#model-tools">Model turns &amp; tools</a>
           <a href="#event-participant">Who did it?</a>
           <a href="#application-dialogue">Practical follow-ups</a>
+          <a href="#clause-coverage"
+            >How Ask handles missing or disputed details</a
+          >
           <a href="#option-checks">Comparing possible answers</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
@@ -1793,6 +1796,344 @@
             without progress also stop the loop. These limits apply to research
             inside the turn.
           </p>
+        </section>
+        <section id="clause-coverage" aria-labelledby="clause-coverage-heading">
+          <h2 id="clause-coverage-heading">
+            How does Ask handle a missing or disputed detail?
+          </h2>
+          <p>
+            A passage can be relevant and its answer still incomplete. In the
+            50-question run, Ask cited Matthew 28:20 and reported the command to
+            teach. It missed making disciples and baptizing them in the same
+            requested passage. Where that happens in the flow determines which
+            tool can help.
+            <a href="/architecture/harness-questions/#q-p121"
+              >Read the Matthew 28 run</a
+            >.
+          </p>
+          <figure class="map-frame">
+            <div class="map-node fork-hub">
+              <span class="actor">Haiku → host</span>
+              <strong
+                >Lift the question into Greek and select the assigned
+                skill</strong
+              >
+            </div>
+            <div class="route-fork">
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>Where in this chapter?</h3>
+                  <p>
+                    The reader names a chapter and gives clues about an event,
+                    but no exact verse.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">GraphDB and Greek word index</span>
+                  <strong>Match two of the clues</strong>
+                  <p>
+                    Look for two distinct Greek headwords together in a verse of
+                    the named chapter. The graph searches the explicit word
+                    records. The released word index can also propose a match.
+                  </p>
+                </div>
+                <div class="map-node gate">
+                  <span class="actor">Host → passage reader</span>
+                  <strong>Reopen the matched words</strong>
+                  <p>
+                    Each word needs a verified address in the Greek verse. The
+                    skill must still establish the participant, action or other
+                    detail the reader asked for.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>What does this passage say?</h3>
+                  <p>
+                    The reader cites a verse or range. Haiku selects evidence
+                    for the passage-reading skill.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">Host · clause records</span>
+                  <strong>Read the related clauses together</strong>
+                  <p>
+                    Follow a selected clause back to its governing verb and
+                    forward to other clauses with the same purpose, result or
+                    manner relation. The reader sees the words together when the
+                    links fall inside the requested passage.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor">Writer → independent checker</span>
+                  <strong>Check each requested action</strong>
+                  <p>
+                    The writer and checker both receive the governing word and
+                    its linked actions. An omitted action can trigger a rewrite.
+                    For example, the Greek records in 1 John 1:9 link both
+                    forgiving and cleansing to the same governing verb.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>How does this apply to me?</h3>
+                  <p>
+                    The reader asks for guidance. A draft may combine a useful
+                    instruction with a conclusion the text cannot support.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor">Independent checker</span>
+                  <strong>Identify a sentence that can stand alone</strong>
+                  <p>
+                    If the paragraph overstates the source, the checker may
+                    select a whole sentence that addresses the reader and
+                    preserves the passage’s conditions.
+                  </p>
+                </div>
+                <div class="map-node gate">
+                  <span class="actor">Host → independent checker</span>
+                  <strong>Read that sentence against the Greek again</strong>
+                  <p>
+                    Ask keeps it only if it passes on its own. Otherwise the
+                    ordinary wording repair can run. The coverage check then
+                    decides whether the reader still needs a follow-up.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              Read down each column. Other eligible searches, including MeMo
+              suggestions, OntologyRAG and the forward-chained scene lookup, can
+              contribute passages to the same reader. The chapter word lookup
+              uses explicit records with inference off.
+            </figcaption>
+          </figure>
+          <h3>What if two skills disagree after reading the same verse?</h3>
+          <p>
+            <code>compare_checked_skill_claims</code> compares their already
+            checked statements. Compatible details can both appear. To settle a
+            contradiction, the comparison model must quote the decisive Greek
+            words from one claim and identify its source span. Code checks that
+            the words occur together in that span and that both claims draw on
+            the same verse. An unresolved contradiction withholds both claims.
+            Other supported claims can still reach the answer.
+          </p>
+          <p>
+            In the copied diagnostics, look for
+            <code>chapter-graphdb-cues</code> or
+            <code>chapter-lemma-index-cues</code> for matched words,
+            <code>linked-clauses</code> for the governing word and its related
+            clauses, and <code>application-check</code>
+            for the result of checking a standalone sentence.
+          </p>
+          <h3>Six signed-in questions after this change</h3>
+          <p>
+            Five previously difficult questions and one previously successful
+            question were submitted with empty conversation history. Three were
+            repeated after fixes to Greek numeral handling and how linked
+            clauses reach the writer. Each entry shows the latest result for
+            that question. The review compares the visible answer with the
+            requested details in the released Greek. Expand a question to read
+            the actual answer. The earlier 50-question results remain available
+            in the
+            <a href="/architecture/harness-questions/">question library</a>.
+          </p>
+          <details>
+            <summary>
+              <strong>Successful</strong> · What does 2 Timothy 3:16–17 say
+              Scripture is and what it is profitable for?
+            </summary>
+            <p>
+              Previous 50-question run · Successful. Gives God-breathed
+              Scripture, all four named uses and the purpose of equipping the
+              person of God for every good work. This was the previously
+              successful control.
+            </p>
+            <p>
+              Read together, the two clauses connect the usefulness of Scripture
+              to the goal of the person of God being equipped for every good
+              work. The link is one of purpose, as the wording itself indicates.
+              (2 Timothy 3:16, 17)
+            </p>
+            <p>
+              Paul says that every Scripture is God-breathed and useful. The
+              words name four purposes: teaching, reproof, correction, and
+              training in righteousness. Scripture is useful for these ends,
+              which are set out in the passage itself. (2 Timothy 3:15, 16, 17)
+            </p>
+            <p>A claim was withheld after checking against the source.</p>
+            <p>
+              Service status <code>partial</code> · 19.7 seconds · 12 model
+              calls · Run <code>run-8cc8c0ff-03d8-4742-99aa-a17534e7847a</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · What does Jesus command in Matthew
+              28:18–20?
+            </summary>
+            <p>
+              Previous 50-question run · Partial. Gives making disciples of all
+              nations, baptizing and teaching obedience. The manner links from
+              Matthew 28:19 to the clauses in verses 19–20 appear in the
+              receipt. The answer repeats several points.
+            </p>
+            <p>
+              In [·], Jesus commands his followers to make disciples of all the
+              nations, baptizing them in the name of the Father, the Son, and
+              the Holy Spirit. They are also to teach the nations to keep
+              everything he has commanded them. The command to make disciples is
+              given as the main charge, with baptizing and teaching describing
+              how it is carried out. Jesus then assures them that he is with
+              them always, to the end of the age. (Matthew 28:19, 20)
+            </p>
+            <p>
+              Jesus commands his followers to teach the people they reach to
+              keep everything he has commanded them. The teaching is aimed at
+              obedience to all of his instructions. (Matthew 28:20)
+            </p>
+            <p>
+              The passage tells the disciples, as they go, to make all the
+              nations into disciples. They are to do this by baptizing people
+              into the name of the Father, the Son, and the Holy Spirit.
+              (Matthew 28:19)
+            </p>
+            <p>
+              Jesus comes forward and speaks to them. He says that all authority
+              in heaven and on earth has been given to him. (Matthew 28:18)
+            </p>
+            <p>
+              Jesus commands his followers to teach people to keep all that he
+              commanded them. The command is that the teaching itself should
+              lead people to obey his instructions. (Matthew 28:20)
+            </p>
+            <p>
+              Service status <code>delivered</code> · 12.2 seconds · 11 model
+              calls · Run <code>run-6135405b-869f-40b8-b170-fd13c3c51c57</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · In 1 John 1:9, what does confessing
+              our sins accomplish?
+            </summary>
+            <p>
+              Previous 50-question run · Partial. Includes forgiveness and
+              cleansing from all unrighteousness in the same sentence. The
+              receipt traces both purpose clauses to the same governor. The
+              service withheld a different claim.
+            </p>
+            <p>
+              In [·], confessing our sins is said to have two results: God, who
+              is faithful and just, forgives us our sins, and he cleanses us
+              from all unrighteousness. The verse presents these as the purpose
+              of the confession, so the forgiveness and cleansing follow from
+              it. The wording does not say how the confession is made, only that
+              it is what leads to these outcomes. (1 John 1:9)
+            </p>
+            <p>A claim was withheld after checking against the source.</p>
+            <p>
+              Service status <code>partial</code> · 12.2 seconds · 10 model
+              calls · Run <code>run-1bc70560-f104-411d-8394-adcfdc5a82f1</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · In Acts 2:38, what does Peter call
+              the crowd to do?
+            </summary>
+            <p>
+              Previous 50-question run · Partial. Gives repentance and baptism,
+              identifies the name of Jesus Christ, forgiveness and the gift of
+              the Holy Spirit. The answer repeats the instruction. The
+              comparison treated the surviving rows as compatible or equivalent
+              and used no one-sided ruling.
+            </p>
+            <p>
+              Peter speaks to them and says, &quot;Repent,&quot; in a direct
+              command. (Acts 2:38)
+            </p>
+            <p>The command is that each one of you be baptized. (Acts 2:38)</p>
+            <p>
+              The baptism is in the name of Jesus Christ, and the stated purpose
+              is forgiveness of your sins; the words also promise that you will
+              receive. (Acts 2:38)
+            </p>
+            <p>
+              Having heard this, they were pierced in the heart, and they said
+              to Peter and the other apostles, &quot;What shall we do,
+              brothers?&quot; (Acts 2:37)
+            </p>
+            <p>
+              Peter calls the crowd to repent and to be baptized, each one of
+              them, in the name of Jesus Christ for the forgiveness of sins; the
+              words also promise that they will receive the gift of the Holy
+              Spirit. (Acts 2:38)
+            </p>
+            <p>
+              Service status <code>partial</code> · 14.1 seconds · 17 model
+              calls · Run <code>run-27a4e228-a983-4cbb-9f68-2c1abd0a80e1</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · How many loaves and fish did the
+              disciples have before the feeding of the five thousand in Mark 6?
+            </summary>
+            <p>
+              Previous 50-question run · Unsuccessful. Gives five loaves and two
+              fish with Mark 6:38 and 6:41. Both chapter searches verified the
+              words for bread and fish at those addresses. Other searches also
+              offered candidates in this run.
+            </p>
+            <p>
+              The disciples answer that they have five loaves and two fish.
+              Jesus first asks how many loaves they have and tells them to go
+              and see. Their reply, &quot;Five and two fish,&quot; gives the
+              number they had before the feeding. (Mark 6:38)
+            </p>
+            <p>
+              Jesus takes the five loaves and the two fish, looks up to heaven,
+              and blesses them. The passage names the loaves and fish as what he
+              took before the blessing. (Mark 6:41)
+            </p>
+            <p>
+              Service status <code>delivered</code> · 34.2 seconds · 8 model
+              calls · Run <code>run-16f48ccd-ed99-4cee-9ffd-2be93bdeca72</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Unsuccessful · clarification only</strong> · Does
+              forgiving someone mean I must immediately trust them and remove
+              every boundary?
+            </summary>
+            <p>
+              Previous 50-question run · Unsuccessful. The checked wording based
+              on Matthew 6:14 overextended what the passage says about
+              forgiveness. No checked answer resolved the question about
+              immediate trust and boundaries.
+            </p>
+            <p>Which concern would you like help with?</p>
+            <ul>
+              <li>
+                I want to know what forgiveness requires of me toward someone
+                who has hurt me.
+              </li>
+              <li>
+                I want to know how trust and safety are handled after someone
+                has wronged me.
+              </li>
+            </ul>
+            <p>
+              Service status <code>clarification</code> · 15.5 seconds · 12
+              model calls · Run
+              <code>run-56a911af-ef79-4db8-8718-86d034b0284e</code>
+            </p>
+          </details>
         </section>
         <section id="orchestration">
           <h2>How the harness makes decisions</h2>
