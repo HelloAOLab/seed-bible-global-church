@@ -465,6 +465,24 @@
           clip-path: inset(50%);
         }
       }
+      .clause-proof {
+        margin: 1rem 0;
+      }
+      .clause-proof svg {
+        display: block;
+        width: 100%;
+        max-width: 40rem;
+        height: auto;
+      }
+      .clause-proof ol {
+        display: grid;
+        gap: 0.6rem;
+        padding-left: 1.6rem;
+      }
+      .clause-proof li {
+        padding: 0.3rem 0.6rem;
+        border-left: 2px solid currentColor;
+      }
     </style>
   </head>
   <body>
@@ -1782,6 +1800,83 @@
               connect the fall to Eutychus and preserve the floor in the final
               wording.
             </p>
+            <figure class="clause-proof">
+              <figcaption>
+                <strong>What the scene skill has to prove in Acts 20:9</strong>
+              </figcaption>
+              <svg
+                viewBox="0 0 570 180"
+                role="img"
+                aria-labelledby="clause-graph-title clause-graph-desc"
+              >
+                <title id="clause-graph-title">
+                  The two actions and their participants
+                </title>
+                <desc id="clause-graph-desc">
+                  The fall points to Eutychus as its subject and to the third
+                  story as its source. A directed temporal link joins the fall
+                  to speaking. The speaking verb has Paul as its agent.
+                </desc>
+                <defs>
+                  <marker
+                    id="clause-arrow"
+                    viewBox="0 0 10 10"
+                    refX="9"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto"
+                  >
+                    <path d="M0 0L10 5L0 10Z" fill="currentColor" />
+                  </marker>
+                </defs>
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  marker-end="url(#clause-arrow)"
+                >
+                  <path d="M138 51H344" />
+                  <path d="M138 57L344 112" />
+                  <path d="M89 67V148" />
+                  <path d="M138 156H344" />
+                </g>
+                <g font-size="16" fill="currentColor">
+                  <text x="40" y="54">Fall · 22</text>
+                  <text x="358" y="55">Eutychus · 6</text>
+                  <text x="358" y="116">Third story · 25</text>
+                  <text x="14" y="162">Speaking · 13</text>
+                  <text x="358" y="162">Paul · 15</text>
+                </g>
+                <g font-size="13" fill="currentColor">
+                  <text x="207" y="43">subject</text>
+                  <text x="212" y="98">source</text>
+                  <text x="99" y="124">while</text>
+                  <text x="207" y="148">speaker</text>
+                </g>
+              </svg>
+              <ol>
+                <li>
+                  <strong>Find the event.</strong> GraphDB, the Greek index,
+                  OntologyRAG and memory can propose a passage. Reopen its
+                  Greek. The fall is word 22, ἔπεσεν.
+                </li>
+                <li>
+                  <strong>Follow two roles.</strong> The fall points to word 6,
+                  Εὔτυχος, and its source points to word 25, τριστέγου. The
+                  chapter’s reviewed setting connects the event to Troas.
+                </li>
+                <li>
+                  <strong>Follow the temporal link.</strong> From the fall,
+                  follow the directed link to word 13, διαλεγομένου, the
+                  participle for speaking. Its own agent is word 15, Παύλου.
+                </li>
+                <li>
+                  <strong>Check the answer.</strong> The scene reader submits
+                  the supported claim to the wording check. If the link is
+                  missing, the two recorded actions alone leave the timing open.
+                </li>
+              </ol>
+            </figure>
             <div class="trial">
               <p class="trial-label">Article question</p>
               <p class="try-question">Who was Eutychus in the Bible?</p>
@@ -1795,7 +1890,26 @@
               <p class="try-question">
                 At Troas, who fell from the third story while Paul was speaking?
               </p>
-              <p class="trial-result">Ask did not deliver the name.</p>
+              <p class="trial-result">
+                The first live run found Acts 20:9 and gave an evidence gap.
+                After the scene skill checked the temporal link, Ask answered
+                “Eutychus fell from the third story while Paul was speaking” in
+                19.9 seconds.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Same temporal check in another passage</p>
+              <p class="try-question">
+                In Acts 10:44, what happened while Peter was still speaking?
+              </p>
+              <p class="trial-result">
+                The citation takes Ask directly to the passage reader. It checks
+                the link from the Spirit falling (word 8) to speaking (word 2),
+                the speaker Peter (word 4), and “still” (word 1). The live
+                answer said the Holy Spirit fell on all who were hearing the
+                message. Removing the time word in a controlled test withdrew
+                “still” and preserved the simpler “while” reading.
+              </p>
             </div>
             <div class="trial">
               <p class="trial-label">Same event with a citation</p>
@@ -1993,11 +2107,13 @@
               servant?
             </p>
             <p class="trial-result">
-              A remaining failure. The lift chose two skills. Their answers
-              described Peter drawing a sword and named Malchus as the servant.
-              The combined answer missed Peter as the attacker and wrongly
-              implied the verse left the action unstated. A correct verse
-              citation alone would miss this error.
+              An earlier two-skill answer confused the attacker and the victim.
+              The new live answer identified Simon Peter. The writer and checker
+              both pointed to the cutting verb (word 15) and Peter (word 3). The
+              reviewed agent of cutting points back through striking (word 9) to
+              the named actor of drawing the sword (word 6). The trace records
+              this link as inferred. In a controlled two-skill run, choosing
+              Malchus at word 26 for that action withheld both answers.
             </p>
           </div>
         </section>
@@ -2014,6 +2130,16 @@
               <strong>“Malchus (John 18:10).”</strong> With the naming clause
               removed in a private test, the same harness returned
               <strong>“the chief priest’s servant.”</strong>
+            </dd>
+            <dt>“In John 18:10, whose ear did Peter cut off?”</dt>
+            <dd>
+              With the explicit citation, the first run stopped at the cutting
+              clause and missed the name. The corrected route reopens the cited
+              verse under the identity reader. In the live retest it answered
+              <strong>Malchus</strong> in 8.9 seconds. In Copy diagnostics, the
+              clause-identity decision shows separate addresses for the cut
+              (word 15), “his” (word 16) and the name (word 26). The independent
+              read-back agreed on all three.
             </dd>
             <dt>“In Matthew 8:14–15, whose hand did Jesus touch?”</dt>
             <dd>
