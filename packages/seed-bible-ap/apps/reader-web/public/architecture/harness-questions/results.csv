@@ -1,0 +1,175 @@
+Successful?,Question,Approach,Answer returned,Review,Service status,Run ID,Time (seconds),Model calls,Passages cited
+Successful,"At Troas, who fell from the third story while Paul was speaking?",Person and event clues → Greek scene check,Eutychus fell from the third story while Paul was speaking (Acts 20:9).,Names Eutychus and connects the fall with Paul speaking in Acts 20:9.,delivered,run-03584596-e283-4a0e-b7c7-b28344bc1ae8,13.518,11,Acts.20.9
+Successful,Who was put in the inner prison at Philippi?,Person and event clues → Greek scene check,"Paul and Silas were put in the inner prison (Acts 16:24, Acts 16:25). The scene record places the event at Philippi and carries the status “unreviewed”.",Names both Paul and Silas. The answer distinguishes the prison evidence from the city attribution.,delivered,run-8a67ef9c-0a18-4e74-89af-fad325651684,8.872,3,"Acts.16.24, Acts.16.25"
+Successful,Who was laid in the upper room at Joppa?,Person and event clues → Greek scene check,"Tabitha was laid in the upper room (Acts 9:36, Acts 9:37). The scene record places the event at Joppa and carries the status “unreviewed”.",Connects the woman in the upper room with Tabitha in the preceding verse.,delivered,run-7d59a6e1-5f07-42f7-8c41-a7c7d0533dbb,8.943,3,"Acts.9.37, Acts.9.36"
+Successful,"In Acts 10:44, what happened while Peter was still speaking?",Named passage → Greek reader,"While Peter was still speaking these words, the Holy Spirit fell upon all who were listening to the message. The passage describes the Spirit coming on the listeners during Peter's speech, and it names the Spirit as the one who fell on them. (Acts 10:44)",Identifies the Holy Spirit falling on the listeners while Peter was speaking.,delivered,run-676cc3a2-2ca9-4524-819c-696f78548ff9,4.687,4,Acts.10.44
+Successful,"In John 18:10, who cut off the right ear of the high priest’s servant?",Named passage → Greek reader,Simon Peter (the disciple who drew the sword) (John 18:10),Identifies Simon Peter as the person who cut off the ear.,delivered,run-14cf1d0a-4751-4628-acd4-0c8e8959f88e,5.21,3,John.18.10
+Successful,"In John 18:10, whose ear did Peter cut off?",Named passage → Greek reader,Malchus (John 18:10),Identifies Malchus as the servant whose ear Peter cut off.,delivered,run-789b9eb0-0bb5-4dc5-ab87-773c9523bfec,4.986,4,John.18.10
+Unsuccessful,"In Mark 5:40–41, whose hand did Jesus take?",Named passage → Greek reader,"The girl's father, together with her mother and those who were with them, whom Jesus took aside before entering the room (Mark 5:40, 41)",Selects the father and his companions from verse 40. The hand Jesus takes in verse 41 belongs to the child.,delivered,run-96ff5208-798c-4196-8c32-56cc0621afc6,3.666,3,"Mark.5.40, Mark.5.41"
+Successful,"In Matthew 8:14–15, whose hand did Jesus touch?",Named passage → Greek reader,"Simon Peter's mother-in-law (Peter's wife's mother), whose hand Jesus took (Matthew 8:14, 15)",Connects the hand in verse 15 with Peter’s mother-in-law in verse 14.,delivered,run-bf0fd631-eb98-457f-aec0-67bd80762da1,4.229,3,"Matt.8.14, Matt.8.15"
+Successful,Who was the father of John the Baptist?,Family records → Greek reader,"The angel's words to Zechariah in this passage do not name John's father directly, but they show that Zechariah is the one addressed as the father-to-be: the angel tells him not to fear, because his prayer has been heard and his wife Elisabeth will bear a son. The angel also tells him to name the child John. (Luke 1:13)
+
+In this passage, on the eighth day, the people come to circumcise the child and intend to call him by his father's name, Zechariah. This shows that the father is named as Zechariah in the account. (Luke 1:59)
+
+A claim was withheld after checking against the source.",Names Zechariah and cites the explicit father’s-name statement in Luke 1:59. His occupation was outside the question.,partial,run-3c5c819f-8a95-4912-9307-7bab1dcb114e,11.854,9,"Luke.1.13, Luke.1.59"
+Successful,Who was the mother of John the Baptist?,Family records → Greek reader,"On the eighth day, people came to circumcise the child and wanted to call him after his father, Zechariah. (Luke 1:59)
+
+Read together, the angel's words name Elisabeth as Zechariah's wife who will bear the son, and the mother's reply insists on the name John. The selected words establish that Elisabeth is the mother, but this excerpt does not itself state how the naming was finally settled. (Luke 1:13, 60)
+
+A claim was withheld after checking against the source.",Names Elisabeth and gives the birth and naming evidence. The withheld claims do not prevent answering who the mother was.,partial,run-38fb74eb-ec54-4db5-8a80-c6a2a26c8385,12.83,10,"Luke.1.59, Luke.1.13, Luke.1.60"
+Successful,Who were Timothy’s grandmother and mother?,Family records → Greek reader,"The words name Timothy's grandmother as Lois and his mother as Eunice. The writer says he is persuaded of this in their case, though the selected words do not spell out what he is persuaded of beyond that. (2 Timothy 1:5)
+
+The words ""in your grandmother Lois and your mother Eunice"" identify these two women as Timothy's grandmother and mother. The passage gives no further detail about them beyond these names and relationships. (2 Timothy 1:5)",Gives both names and assigns each to the correct relationship.,delivered,run-a509a612-fb72-4284-8707-4a06486fdf40,9.364,8,2Tim.1.5
+Successful,Who was Peter's brother?,Family records → Greek reader,"Andrew, the brother of Simon Peter. (John 1:40)
+
+Philip is from Bethsaida, the town of Andrew and Peter. (John 1:44)
+
+One of his disciples, Andrew, Simon Peter's brother, speaks to him. (John 6:8)
+
+A claim was withheld after checking against the source.",Identifies Andrew in John 1:40 and 6:8. The Bethsaida detail is unnecessary.,partial,run-20a539b1-acd8-44ec-8103-f58a4ba88926,10.809,13,"John.1.40, John.1.44, John.6.8"
+Unsuccessful,Which apostles were brothers?,Passage finder,The passages proposed for this question did not establish the requested detail.,The group search could not handle the brother relationship and fell through. The finder never established either pair.,gap,run-d36465b9-3531-42d1-84d7-56c23e4b188b,25.92,4,
+Unsuccessful,Who stoned Stephen?,Ontology paths → Greek reader,"The words say that Stephen was being stoned while calling out, ""Lord Jesus, receive my spirit."" They record his spoken request, but they do not name who the stoners were in this passage. (Acts 7:59)
+
+A claim was withheld after checking against the source.",Reports that Stephen was stoned and quotes his prayer. It never identifies the people who stoned him from the preceding account.,partial,run-312ab599-e5dc-4eb1-8a65-9b6342911c7b,13.81,15,Acts.7.59
+Successful,Who asked for the body of Jesus?,Independent MeMo suggestions → Greek reader,"Joseph of Arimathea asked Pilate for Jesus' body. The verse says he went in boldly to Pilate and made that request, and he is described as a respected council member who was himself waiting for the kingdom of God. (Mark 15:43)
+
+The second passage also names Joseph of Arimathea as the one who asked Pilate for Jesus' body. It describes him as a disciple of Jesus who was hiding his discipleship out of fear of the Jewish leaders, and it says Pilate granted the request so that he could take the body away. (John 19:38)",Identifies Joseph of Arimathea and his request to Pilate in two accounts.,delivered,run-ac91e13e-f14a-4c7a-917a-3c6fb65ed367,7.771,8,"Mark.15.43, John.19.38"
+Successful,On which island was John when he saw the revelation?,Shared MeMo suggestion → Greek reader,"The words ""was on the island called Patmos"" place him on Patmos, which answers the question directly: he was on the island of Patmos. (Revelation 1:9)
+
+The phrase ""because of the word of God"" gives the reason he was there, though the selected words do not say who imposed the situation. (Revelation 1:9)
+
+The phrase ""in the Spirit"" describes John's state, and ""on the Lord's day"" gives the time when he heard a voice. Neither phrase names an island. (Revelation 1:10)
+
+A claim was withheld after checking against the source.",Gives Patmos from Revelation 1:9. A withheld claim did not affect the island identification.,partial,run-c17f5623-baf1-4d62-93af-e7c7530383d2,10.904,14,"Rev.1.9, Rev.1.10"
+Successful,Who was the seller of purple cloth from Thyatira?,Independent MeMo suggestions → Greek reader,"Lydia is identified as a woman from the city of Thyatira who sold purple cloth and worshiped God. (Acts 16:14)
+
+Lydia, a seller of purple cloth from Thyatira, was a worshiper of God who listened to the message. The Lord opened her heart to pay attention to what was said. (Acts 16:14)
+
+After she was baptized, along with her household, she urged them, saying: ""If you have judged me to be faithful to the Lord, come into my house and stay."" She also persuaded us to stay. (Acts 16:15)
+
+A claim was withheld after checking against the source.",Identifies Lydia and connects both Thyatira and her occupation to Acts 16:14.,partial,run-5d7a9133-f2e7-4ff7-85e9-f3e4f69c7e50,15.733,28,"Acts.16.14, Acts.16.15"
+Successful,Where was Jesus born?,Event-location search,"Bethlehem, Judea (Matthew 2:1).",Gives Bethlehem in Judea with Matthew 2:1.,delivered,run-2181bb61-b0d0-4980-968e-56b388300491,9.527,1,Matt.2.1
+Unsuccessful,How can I pray when I don’t know what to say?,Passage finder,"The Greek passage was read, but no answer wording passed its source checks.",The reader opened a passage but no wording passed verification. The reader received no practical answer about prayer.,gap,run-9c63b9b6-e633-4060-a9c7-e2ae9ebcfd74,32.214,13,
+Successful,To which high priest was Jesus first taken in John 18:13?,Named passage → Greek reader,"The words ""they led him to Annas first"" say that Jesus was taken first to Annas. (John 18:13)
+
+The words ""the cohort and the commander and the temple officers of the Jews seized Jesus and bound him"" name those who arrested and bound Jesus. (John 18:12)
+
+Taken together, the words answer the question directly: Jesus was first led to Annas, the father-in-law of Caiaphas, who was high priest that year. (John 18:13)
+
+A claim was withheld after checking against the source.",Identifies Annas as the first destination and distinguishes him from his son-in-law Caiaphas.,partial,run-01f82051-a42d-4429-a068-481e7525e48b,7.551,9,"John.18.13, John.18.12"
+Successful,What was Paul’s occupation according to Acts 18:3?,Named passage → Greek reader,"Paul was working at his trade. The word ""ἠργάζετο"" (he was working) says only that he was working; this row does not name the craft. (Acts 18:3)
+
+Paul stayed with them because they shared the same trade, and he worked with them. The reason given is the shared craft (""ὁμότεχνον"", of the same trade), since they were tent-makers by trade. (Acts 18:3)
+
+The words ""because of the same trade"" explain why Paul stayed with them. The phrase ""he stayed with them"" (ἔμενεν παρ’ αὐτοῖς) is the action supported by that shared trade. (Acts 18:3)
+
+Taken together, the selected words show that the shared trade was the reason Paul stayed with them, and that he was working in that trade at the same time. The words do not say more about the work itself than this. (Acts 18:3)
+
+A claim was withheld after checking against the source.",Identifies tentmaking as the trade Paul shared with his hosts. Several other sentences repeat how he stayed and worked with them.,partial,run-bf70041a-932f-4eaf-aac5-147f1ad8ecc5,12.009,13,Acts.18.3
+Successful,What is the point of the parable of the Pharisee and the tax collector in Luke 18:9–14?,Named passage → Greek reader,"Luke introduces the parable to some who trusted in themselves that they were righteous and looked down on everyone else. (Luke 18:9)
+
+Two people went up to the temple to pray: one was a Pharisee and the other a tax collector. (Luke 18:10)
+
+The Pharisee took his stand and prayed, speaking to himself about himself. He thanked God that he was not like the rest of humanity, who are greedy, unjust, and adulterers, or even like this tax collector. (Luke 18:11)
+
+The tax collector stood at a distance and would not even raise his eyes to heaven, but beat his breast and said, ""God, be merciful to me, the sinner."" (Luke 18:13)
+
+Jesus says that this man went down to his house justified rather than the other, because everyone who exalts himself will be humbled, and whoever humbles himself will be exalted. (Luke 18:14)",Identifies the self-righteous audience and explains the tax collector’s justification and the reversal in verse 14.,delivered,run-5734f1f0-0dbc-4455-8f4c-adf36f64f6f7,11.735,10,"Luke.18.9, Luke.18.10, Luke.18.11, Luke.18.13, Luke.18.14"
+Successful,What does 2 Timothy 3:16–17 say Scripture is and what it is profitable for?,Named passage → Greek reader,"Scripture is described as ""God-breathed"" (theopneustos), meaning it is given by God's breath or inspiration. (2 Timothy 3:16)
+
+The same passage says Scripture is ""useful"" (ōphelimos). (2 Timothy 3:16)
+
+The words that follow name the areas of its use: teaching, reproof, correction, and training in righteousness. (2 Timothy 3:16)
+
+The text then says the aim is that the person of God may be ""complete"" (artios), equipped for every good work. (2 Timothy 3:17)
+
+The usefulness of Scripture is stated as the purpose of its being God-breathed: the words ""that the man of God may be complete, equipped for every good work"" are linked to Scripture's usefulness, so the passage ties its value to that outcome. (2 Timothy 3:16, 17)","Gives God-breathed, all four uses, and the purpose of equipping the person of God. The final sentence blurs the distinction between the description and the purpose.",delivered,run-01c191c0-0846-4fde-90c6-80e16f1062c7,8.546,8,"2Tim.3.16, 2Tim.3.17"
+Successful,What does Jesus command in Matthew 28:18–20?,Named passage → Greek reader,"In this passage Jesus commands that his followers be taught to keep all that he commanded them. The command is given to those who teach, who are to make the disciples keep everything he has charged them with. (Matthew 28:20)
+
+The teaching is to be given to the disciples, and it includes the promise that Jesus himself is with them. (Matthew 28:20)
+
+The words ""to keep all that I commanded you"" are the content of the teaching. Here the command concerns obedience to what Jesus has already given. (Matthew 28:20)
+
+The disciples are told to go and make disciples of all the nations. They are to baptize them in the name of the Father, the Son, and the Holy Spirit. (Matthew 28:19)
+
+Jesus came near and spoke to them, saying that all authority in heaven and on earth had been given to him. (Matthew 28:18)","Gives the commission to make disciples, baptize and teach obedience, with Jesus’s authority and presence.",delivered,run-faf93501-1c8b-49cd-9e57-fb034bfa8e93,9.237,9,"Matt.28.20, Matt.28.19, Matt.28.18"
+Partially successful,What does the calming of the storm in Mark 4:35–41 reveal about Jesus?,Named passage → Greek reader,"Jesus rises, rebukes the wind, and says to the sea, ""Be silent, be still,"" and the wind ceases and there is a great calm. The words show him giving direct commands to the forces of nature. (Mark 4:39)
+
+The command itself is addressed to the sea, using the same two verbs of silencing and stilling. The wording presents the sea as something that is addressed and told to obey. (Mark 4:39)
+
+A claim was withheld after checking against the source.",Shows Jesus commanding the sea and the wind ceasing. Stops before the disciples’ fear and their question about his identity.,partial,run-47eb544f-e34c-40e7-9ee2-412f6cda9006,15.325,12,Mark.4.39
+Successful,"In 1 John 1:9, what does confessing our sins accomplish?",Named passage → Greek reader,"The second row gives the purpose: that he may forgive us our sins and cleanse us from all unrighteousness. (1 John 1:9)
+
+Taken together, the words say that confessing sins is linked to God being faithful and just, and that the result sought is forgiveness and cleansing from all unrighteousness. (1 John 1:9)
+
+The review reading links the confession to the purpose clause, so the cleansing from unrighteousness is presented as the outcome that confession is meant to bring about. (1 John 1:9)
+
+The clause says that the confession of sins is linked to forgiveness and cleansing: the faithful and just one forgives us our sins and cleanses us from all unrighteousness. The separate phrase that God cleanses us from all sin is a parallel wording, and reading the two together is the reader's own step rather than something either clause states alone. (1 John 1:7, 9)
+
+A claim was withheld after checking against the source.","Answers the requested result of confession: forgiveness and cleansing, grounded in God’s faithfulness and justice.",partial,run-53243d93-5ab4-4dc7-89a9-d30cd2480290,11.238,11,"1John.1.9, 1John.1.7"
+Unsuccessful,Do Romans 3:28 and James 2:24 contradict each other about faith and works?,Named passage → Greek reader,"The Greek passage was read, but no answer wording passed its source checks.",No comparison of Paul and James reached the reader after the wording check.,gap,run-eed901ce-c184-4e96-b3d3-d04ffe4f48f0,10.145,6,
+Partially successful,What does “the Word became flesh” mean in John 1:14?,Named passage → Greek reader,"The words ""the Word became flesh"" say that the Word came to be flesh, with ""became"" marking a change of state. (John 1:14)
+
+The phrase ""dwelt among"" says that the Word lived among us, placing the dwelling among the speakers. (John 1:14)
+
+The words ""we saw his glory"" report that the speakers beheld the glory of the one being described. (John 1:14)
+
+A claim was withheld after checking against the source.",Explains dwelling among the witnesses and seeing glory. Mostly repeats “became flesh” without explaining what becoming human means here.,partial,run-27a57be8-8954-40ae-8b04-62a2f787eb17,12.887,14,John.1.14
+Partially successful,What happens at the Transfiguration in Mark 9:2–8?,Named passage → Greek reader,"After six days Jesus takes Peter, James and John up a high mountain, by themselves. There he is transfigured before them. The words cited report only that the change happened to Jesus in front of these three disciples; they do not describe its appearance or meaning. (Mark 9:2)","Reports the mountain, three disciples and Jesus’s transformation in verse 2. Omits the garments, Moses and Elijah, and the voice in verses 3–8.",delivered,run-96425678-53dd-4577-8ddb-2e9d0064e1d5,7.072,6,Mark.9.2
+Partially successful,"In John 1:1, why does theos have no article in “the Word was God”?",Named passage → Greek reader,"One reading takes the missing article on ""Θεὸς"" (God) as marking a predicate noun that describes the Word's nature rather than naming a specific person. Another reading takes it as simply the usual word order for a predicate before its verb. The cited words alone do not decide between these readings. (John 1:1)
+
+A claim was withheld after checking against the source.","Identifies the predicate before the verb and the qualitative reading, but treats word order and meaning as competing explanations when they can both apply.",partial,run-117b5a75-7154-4b73-9033-fbe43df611c0,16.555,16,John.1.1
+Successful,What does koinōnia mean in Acts 2:42?,Named passage → Greek reader,"The noun here, ""κοινωνία"" (fellowship, sharing), is the word the passage uses for what the early believers devoted themselves to, alongside the apostles' teaching and the prayers. Other uses of this noun elsewhere in the New Testament do not settle its sense here. (Acts 2:42)
+
+The verbs for welcoming the message, being baptized, and being added are linked in time, so the baptism and addition follow the welcoming. The passage presents these as things that happened to those who accepted the word. (Acts 2:41)
+
+A claim was withheld after checking against the source.",Gives fellowship and sharing and connects them to what the believers practiced together. The extra baptism paragraph is tangential.,partial,run-62c67193-e9ce-42c2-9058-e1535170008e,15.681,14,"Acts.2.42, Acts.2.41"
+Successful,What does agapētos mean in Mark 1:11?,Named passage → Greek reader,"The word ""ἀγαπητός"" (beloved) is an adjective in the masculine nominative singular, here with the article ""ὁ,"" and it stands in the sentence as a description of the one addressed as ""my Son."" The cited words do not by themselves say more than that. (Mark 1:11)
+
+A claim was withheld after checking against the source.",Gives “beloved” and ties it to the Son being addressed.,partial,run-6e9620e6-1013-4f4a-8e1d-39519a498d57,17.62,14,Mark.1.11
+Successful,"In Mark 1:15, what does metanoeite mean? Is repentance only feeling sorry?",Named passage → parallel skill readings,"Here ""μετανοεῖτε"" (repent) is a command addressed to the hearers. The words quoted in this row, ""ἤγγικεν"" (has drawn near) and ""μετανοεῖτε"" (repent), do not by themselves show that repentance means sorrow. (Mark 1:15)
+
+The phrase ""Πεπλήρωται ὁ καιρὸς"" (the time has been fulfilled) sets the time for the command. Here ""μετανοεῖτε"" is a command, and the words cited do not say that it means only feeling sorry. (Mark 1:15)
+
+In this verse the command ""μετανοεῖτε"" (repent) is paired with ""πιστεύετε"" (believe) and with the announcement that the kingdom of God has drawn near. Read together, these words point toward a change of mind and direction rather than grief alone. The words quoted here do not, on their own, settle the full meaning of repentance. (Mark 1:15)","Explains the command to repent as a change of mind and direction, paired with believing. Directly addresses the question about sorrow.",partial,run-af899691-4e43-4178-8d27-815f22cb7352,11.248,10,Mark.1.15
+Successful,"Which Greek word is translated “grace” in Ephesians 2:8, and what does it mean there?",Named passage → Greek reader,"The word translated ""grace"" here is χάριτί (charitì, ""by grace""), a dative form of χάρις. In this passage it names the undeserved favor of God as the reason for being saved. (Ephesians 2:8)
+
+The Greek word for ""grace"" appears in the dative form χάριτί, and the sentence states that its readers have been saved. The surrounding clause links this saving to the purpose of showing God's grace in the ages to come. (Ephesians 2:7, 8)
+
+A claim was withheld after checking against the source.","Identifies charis and its dative form, then explains grace here as God’s undeserved favor in salvation.",partial,run-ccc2b678-c7d2-4556-903f-06d0585aaab5,14.762,15,"Eph.2.8, Eph.2.7"
+Successful,What does the Greek word parousia mean in 1 Thessalonians 4:15?,Named passage → Greek reader,"The verb ""remaining"" connects with ""parousia"" as a time marker. The wording places the remaining believers as reaching that coming, rather than describing the coming itself in detail. (1 Thessalonians 4:15)
+
+The following verse describes the Lord himself coming down from heaven with a command, a voice of an archangel, and a trumpet of God. It adds that the dead in Christ will rise first, which gives context to the coming. (1 Thessalonians 4:16)
+
+A claim was withheld after checking against the source.","Identifies the coming of the Lord as the event in view. The gloss is indirect, but the explanation locates the remaining believers in relation to that coming.",partial,run-98f015ff-8d47-4d4c-97db-e397d4d2cda2,13.761,13,"1Thess.4.15, 1Thess.4.16"
+Partially successful,What does “judge not” mean in Matthew 7:1–5? Does it forbid all moral discernment?,Named passage → parallel skill readings,"The phrase ""by what judgment you judge"" links the measure of one's judging to the judgment one receives. The same pattern appears with ""by what measure you measure,"" which will be measured back to you. (Matthew 7:2)
+
+The question ""How will you say to your brother, Let me remove the speck"" pictures a speaker asking to remove a small fault from someone else. The clause that follows points to the beam that is in the speaker's own eye. (Matthew 7:4)
+
+The address ""Hypocrite"" is followed by a command to remove the beam from your own eye first. Only then, the wording says, will you see clearly to remove the speck from your brother's eye. (Matthew 7:5)",Covers hypocrisy and correcting oneself before helping another. Leaves the reader to infer the answer to the explicit question about all moral discernment.,partial,run-392e48d0-bb0c-41d5-80cc-4a609697487e,14.535,11,"Matt.7.2, Matt.7.4, Matt.7.5"
+Unsuccessful,"What does Romans 8:28 promise, and how does Romans 8:29 help explain “good”?",Named passage → parallel skill readings,There is insufficient verified source evidence to answer this question.,Neither the promise in verse 28 nor its connection to conformity to the Son in verse 29 reached the reader.,gap,run-efa87871-00ee-4da3-a8b8-fc960b94ebbb,5.178,3,
+Partially successful,What does James 1:2–4 mean by joy in trials? Must Christians enjoy suffering?,Named passage → Greek reader,"James tells his ""brothers"" to count it all joy when they fall into various trials. The command is to regard joy as the right response, and the trials are the setting for it. (James 1:2)
+
+The passage says endurance should have its full effect, so that you may be mature and complete, lacking in nothing. The wording describes a goal that endurance serves. (James 1:4)
+
+Taken together, the first two verses link the command to rejoice with the testing of faith, which produces endurance. The text presents joy in trials as a response grounded in what the testing accomplishes. (James 1:2, 3)
+
+A claim was withheld after checking against the source.","Connects testing, endurance and maturity to joy. Leaves unanswered whether the reader must enjoy the pain itself.",partial,run-0c1a9d90-f6a1-46fe-852b-26355d874433,11.998,10,"Jas.1.2, Jas.1.4, Jas.1.3"
+Unsuccessful,"In Acts 2:38, what does Peter call the crowd to do?",Named passage → parallel skill readings,"They asked, ""What should we do, brothers?"" (Acts 2:37)","Quotes the crowd’s question from verse 37. It omits Peter’s answer in verse 38, including the commands to repent and be baptized.",partial,run-1694b7d1-c584-44e8-9a99-f31a4badb6b1,11.068,22,Acts.2.37
+Unsuccessful,"In Philippians 4:13, what is the “all things” Paul can do through Christ?",Named passage → Greek reader,"The Greek passage was read, but no answer wording passed its source checks.",No checked wording reached the reader about Paul’s ability to face need and plenty.,gap,run-24ae0dfb-8d25-448d-9d3f-33dd2914ec4c,8.521,7,
+Unsuccessful,How should I respond when I have wronged a friend and an apology alone seems insufficient?,Passage finder,The passages proposed for this question did not establish the requested detail.,The search stopped without establishing a passage or giving the reader a way to make amends.,gap,run-9a072773-6f3d-42ca-91ad-82ed9e091688,13.288,11,
+Unsuccessful,How should I think about a chronic illness that has not been healed?,Passage finder,"The Greek passage was read, but no answer wording passed its source checks.",The reader opened a passage but withheld all wording. The person asking about enduring illness received no answer.,gap,run-10436bb8-bd4e-4cc9-b5ec-cbd1488fe428,42.667,14,
+Successful,"If I still feel anxious after praying, does Philippians 4:6–7 mean I have failed God?",Named passage → Greek reader,"Paul tells his readers not to be anxious about anything, but to bring their requests to God in every prayer and petition, with thanksgiving. The passage presents prayer as the place where worry is handed over to God, not as a test of whether one has succeeded in getting an answer. (Philippians 4:6)
+
+Worry that continues even after you have prayed does not by itself mean you have failed God. The passage tells you not to be anxious about anything, but to bring your requests to God in every situation through prayer and petition, with thanksgiving. Then the peace of God, which surpasses all understanding, will guard your hearts and minds in Christ Jesus. So if anxiety lingers, return to prayer with thanksgiving and trust that God's peace is still the promised guard. (Philippians 4:6, 7)
+
+A claim was withheld after checking against the source.",Directly addresses the fear of having failed God. Connects prayer with the promised peace without promising that anxiety will immediately disappear.,partial,run-04ac4d4c-3307-4962-b313-19a389c703bd,13.277,16,"Phil.4.6, Phil.4.7"
+Unsuccessful,Where does the Bible say Jesus was born on December 25?,Passage finder,The passages proposed for this question did not establish the requested detail.,The search declined to give a verse but did not explain that the birth narratives supply no December 25 date.,gap,run-208926e2-c0e2-4eba-abf2-9d2e247bea43,4.042,3,
+Partially successful,How many loaves and fish did the disciples have before the feeding of the five thousand in Mark 6?,Ontology paths → Greek reader,"The cited words say Jesus gave the loaves and the two fish to his disciples so that they could set them before the people. He then divided the fish among all of them. (Mark 6:41)
+
+A claim was withheld after checking against the source.",Gives the two fish and cites the correct feeding account. It leaves out the count of five loaves.,partial,run-090a60f1-465f-46bd-9540-a97c6eaefbeb,14.138,15,Mark.6.41
+Unsuccessful,How does Mark’s account of the empty tomb differ from Matthew’s?,Passage finder,The passages proposed for this question did not establish the requested detail.,The finder never established the two accounts for comparison. It gives no difference between them.,gap,run-71ab2dae-5501-44de-b6b2-c063877e30a3,5.368,3,
+Unsuccessful,What Greek word is translated “Helper” or “Comforter” in John 14:16?,No completed route,"The Scripture Agent could not put this question into its working form: the model did not return the structured question, even when asked again with the problem stated. No passage was searched or read. Please try asking again, perhaps in different words.","The question failed conversion into the structured Greek request. The stated address was never read, and the word was never identified.",gap,run-11d4da22-8373-4f58-a24a-c638bbac6ee2,3.036,2,
+Unsuccessful,Which verse explicitly names the three wise men who visited the newborn Jesus?,Passage finder,The passages proposed for this question did not establish the requested detail.,No passage was established. The answer does not explain that Matthew neither names the visitors nor states that there were three.,gap,run-59c4f17a-fbda-493e-8b3b-f2648df24392,4.979,3,
+Unsuccessful,Does forgiving someone mean I must immediately trust them and remove every boundary?,Passage finder,"The Greek passage was read, but no answer wording passed its source checks.","No wording passed after a passage was read. The question about forgiveness, trust and boundaries remained unanswered.",gap,run-1254f1c2-c19a-4c39-8e3b-590d0e77b412,35.011,24,
+Unsuccessful,How can I disagree with another Christian without becoming hostile?,Passage finder,"The Greek passage was read, but no answer wording passed its source checks.",The service opened a passage but withheld all wording. It gave no guidance for handling disagreement.,gap,run-b9ba8d2b-dcb3-4456-8535-3b27fb05a733,31.138,14,

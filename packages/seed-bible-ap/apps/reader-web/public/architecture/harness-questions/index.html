@@ -119,6 +119,35 @@
           display: none;
         }
       }
+      .result {
+        width: 10%;
+        font-weight: 700;
+      }
+      .result span {
+        display: inline-block;
+        padding: 0.18rem 0.45rem;
+        border-radius: 0.25rem;
+      }
+      .result .yes {
+        background: var(--c-agent);
+        color: var(--c-agent-ink);
+      }
+      .result .partial {
+        background: var(--c-domain);
+        color: var(--c-domain-ink);
+      }
+      .result .no {
+        background: var(--c-seed);
+        color: var(--c-seed-ink);
+      }
+      .run-detail {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 700px) {
+        td.result {
+          width: auto;
+        }
+      }
     </style>
   </head>
   <body>
@@ -139,289 +168,241 @@
         <a href="/architecture/harness/">Scripture Ask</a> / Question library
       </div>
       <h1>50 questions from Scripture Ask</h1>
+
       <p class="lede">
-        Explore how Ask handled New Testament questions about people, passages,
-        Greek words and everyday life. Each entry pairs the question with the
-        wording returned by a saved live run.
+        <strong>27 of 50 successful (54%).</strong> 7 partially successful and
+        16 unsuccessful. Each row shows the answer a reader received on December
+        5, 2026.
       </p>
       <p>
-        These examples come from the Product 1 and Product 2 comparison set and
-        focused follow-up tests. The groups describe how Ask worked on that run.
-        The review notes flag incomplete or misleading answers, including cases
-        where the service’s own checks passed. Seven questions ended in an
-        evidence gap. Later runs may differ.
+        We submitted the 50 questions already on this page through the
+        production Reader, once each in English with an empty conversation and
+        the usual Ask settings. A successful answer answers the question as
+        asked and cites supporting passages. A partial answer gives useful,
+        supported information but misses a material part. An incorrect,
+        off-target or missing answer is unsuccessful. We reviewed the visible
+        wording separately from the service’s delivery status. These selected
+        questions do not measure accuracy across the whole New Testament.
+      </p>
+      <p>
+        50 run receipts · 495 model calls recorded by the harness · 11.2 seconds
+        median · 32.2 seconds at the 95th percentile. Three requests were
+        allowed in flight.
+        <a href="results.csv" download
+          >Download all 50 results and answers (CSV)</a
+        >.
+      </p>
+      <h2 id="findings">Where Ask succeeded and where it stopped</h2>
+      <p>
+        Either MeMo model could suggest a name. Its independent-suggestion
+        lookup reopened passages on six questions and supplied the verified
+        answers for <a href="#q-m8">Joseph of Arimathea</a> and
+        <a href="#q-m16">Lydia</a>. The shared-suggestion lookup supplied
+        <a href="#q-m13">Patmos</a>. Other paths supplied
+        <a href="#q-troas">Eutychus</a> and <a href="#q-joppa">Tabitha</a> after
+        the independent lookup also explored those questions.
+      </p>
+      <p>
+        Thirteen questions ended without an answer. On six the reader opened
+        passages but no wording passed its checks, on five the finder never
+        established the requested detail, on one the skills produced no verified
+        claim and on one the Greek question could not be formed. Three more
+        returned an incorrect or nonresponsive answer:
+        <a href="#q-girl">whose hand Jesus took</a>,
+        <a href="#q-m3">who stoned Stephen</a> and
+        <a href="#q-p114">what Peter told the crowd to do</a>.
+      </p>
+      <p>
+        Finding the right verse still leaves work to do. The ontology search
+        reopened Mark 6:41 and Ask gave
+        <a href="#q-f123">two fish but omitted the five loaves</a>. Of six
+        practical questions on this page, only the
+        <a href="#q-r02">question about anxiety after prayer</a> received a
+        complete answer. Open “Run details” on any row to see its path, recorded
+        status, timing and receipt.
       </p>
       <nav class="jump" aria-label="Question groups">
-        <a href="#scene">Events and simultaneous actions (4)</a>
-        <a href="#identity">People and pronouns across clauses (4)</a>
-        <a href="#people">Family relationships and group lists (5)</a>
-        <a href="#discovery">Finding a passage from clues (6)</a>
-        <a href="#passage">Reading a named verse or passage (10)</a>
-        <a href="#words">Greek words in context (6)</a>
-        <a href="#skills">Combining readings from several skills (5)</a>
-        <a href="#application"
-          >Applying a passage to the reader’s situation (3)</a
-        >
-        <a href="#gap">Questions that received no answer (7)</a>
+        <a href="#scene">Greek scene reading (3)</a>
+        <a href="#people">Family and group records (4)</a>
+        <a href="#memory">MeMo passage suggestions (3)</a>
+        <a href="#discovery">Passage discovery (2)</a>
+        <a href="#dedicated">Dedicated record searches (1)</a>
+        <a href="#passage">Named Greek passage (21)</a>
+        <a href="#skills">Parallel skill readings (3)</a>
+        <a href="#gap">No answer returned (13)</a>
       </nav>
       <section aria-labelledby="scene">
-        <h2 id="scene">Events and simultaneous actions</h2>
-        <p>
-          Which event fits all the clues? Ask can search forward from a place or
-          person, then work backward from the question to check the action,
-          participants and timing in the Greek.
-        </p>
+        <h2 id="scene">Greek scene reading</h2>
         <div class="table-wrap">
           <table aria-labelledby="scene">
             <thead>
               <tr>
+                <th scope="col">Successful?</th>
                 <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
               </tr>
             </thead>
             <tbody>
               <tr id="q-troas">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     At Troas, who fell from the third story while Paul was
                     speaking?
                   </p>
                   <p class="route">
-                    Person and descriptive words → Greek scene check
+                    Person and event clues → Greek scene check
                   </p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
                     Eutychus fell from the third story while Paul was speaking
                     (Acts 20:9).
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Forward GraphDB search located Acts 20:9. The scene reader
-                    checked the fall and Paul’s simultaneous speech against the
-                    Greek. OntologyRAG returned no candidate on this run.
+                    Names Eutychus and connects the fall with Paul speaking in
+                    Acts 20:9.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-b96822e6-fbf7-4a53-8edd-9f1b6729fc50</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 13.5 s. Logged model
+                      calls: 11.
+                    </p>
+                    <p>Cited passages: Acts.20.9.</p>
+                    <p>
+                      Independent MeMo suggestions · no-proposal · reopened
+                      2Pet.1.16, Acts.16.18, Acts.18.5.
+                    </p>
+                    <p>
+                      Person and event clues · established · reopened Acts.20.9.
+                    </p>
+                    <p>
+                      2Pet.1.16 · Χριστός (koine-wide-all-e8,
+                      koine-varied-2000-p2) — the question word “story” occurs
+                      in 5 indexed verse(s).
+                    </p>
+                    <p>
+                      Acts.16.18 · Χριστός (koine-wide-all-e8,
+                      koine-varied-2000-p2) — a name record matches, with 3
+                      question clue(s).
+                    </p>
+                    <p>
+                      Acts.18.5 · Χριστός (koine-wide-all-e8,
+                      koine-varied-2000-p2) — a name record matches, with 3
+                      question clue(s).
+                    </p>
+                    <p>koine-wide-all-e8 · Χριστός</p>
+                    <p>koine-varied-2000-p2 · Χριστός</p>
+                    <p>run-03584596-e283-4a0e-b7c7-b28344bc1ae8</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-philippi">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     Who was put in the inner prison at Philippi?
                   </p>
                   <p class="route">
-                    Person and descriptive words → Greek scene check
+                    Person and event clues → Greek scene check
                   </p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
                     Paul and Silas were put in the inner prison (Acts 16:24,
                     Acts 16:25). The scene record places the event at Philippi
                     and carries the status “unreviewed”.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The scene reader connected the inner prison to its
-                    occupants. The city attribution carries its own
-                    qualification in the recorded answer.
+                    Names both Paul and Silas. The answer distinguishes the
+                    prison evidence from the city attribution.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-d6a22214-2e91-413e-a599-b5cb45a1e620</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 8.9 s. Logged model
+                      calls: 3.
+                    </p>
+                    <p>Cited passages: Acts.16.24, Acts.16.25.</p>
+                    <p>Independent MeMo suggestions · no-proposal.</p>
+                    <p>
+                      Person and event clues · established · reopened
+                      Acts.16.24, Acts.16.25.
+                    </p>
+                    <p>koine-wide-all-e8 · Πέτρος</p>
+                    <p>koine-varied-2000-p2 · Ἰωάννης</p>
+                    <p>run-8a67ef9c-0a18-4e74-89af-fad325651684</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-joppa">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     Who was laid in the upper room at Joppa?
                   </p>
                   <p class="route">
-                    Person and descriptive words → Greek scene check
+                    Person and event clues → Greek scene check
                   </p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
                     Tabitha was laid in the upper room (Acts 9:36, Acts 9:37).
                     The scene record places the event at Joppa and carries the
                     status “unreviewed”.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The reader followed the reference to the woman back to
-                    Tabitha. Another saved run of the same question ended in a
-                    gap.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-18554109-8cf8-4334-84e1-e903a0ac048a</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-speaker">
-                <th scope="row">
-                  <p class="question">
-                    In Acts 10:44, what happened while Peter was still speaking?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    While Peter was still speaking these words, the Holy Spirit
-                    fell upon all who were listening to the message. (Acts
-                    10:44)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The reader matched the event clause with the clause saying
-                    Peter was still speaking.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-2fac637e-bf2b-47f6-9c55-9adf7efc9aa7</code
-                    >
-                  </details>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section aria-labelledby="identity">
-        <h2 id="identity">People and pronouns across clauses</h2>
-        <p>
-          The reader connects an action or a possessive pronoun to a name or
-          description. Some names occur later in the passage.
-        </p>
-        <div class="table-wrap">
-          <table aria-labelledby="identity">
-            <thead>
-              <tr>
-                <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr id="q-ear">
-                <th scope="row">
-                  <p class="question">
-                    In John 18:10, who cut off the right ear of the high
-                    priest’s servant?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    Simon Peter, who had the sword (the one who cut off the
-                    servant&#x27;s right ear) (John 18:10)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The reader checked the event and the named actor at separate
-                    word positions.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-8f7ef7ee-1882-4be6-bf86-a2893cf0c260</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-owner">
-                <th scope="row">
-                  <p class="question">
-                    In John 18:10, whose ear did Peter cut off?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>Malchus (John 18:10)</p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The reader followed the possessor of the ear to the later
-                    naming clause.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-3322f4c0-d6c3-4f1e-9442-0c11436270a6</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-girl">
-                <th scope="row">
-                  <p class="question">
-                    In Mark 5:40–41, whose hand did Jesus take?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    the hand of the little girl, the child whose father and
-                    mother were with Jesus (Mark 5:40, 41)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The checked wording identifies the child through a
-                    description in the passage.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-552c7b16-7cb0-4215-af23-ce4cff7f336d</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-hand">
-                <th scope="row">
-                  <p class="question">
-                    In Matthew 8:14–15, whose hand did Jesus touch?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>Peter&#x27;s mother-in-law (Matthew 8:14, 15)</p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The reader connected the hand to the woman identified in the
+                    Connects the woman in the upper room with Tabitha in the
                     preceding verse.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-ace9b4aa-941e-4dc2-870f-823e402556d3</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 8.9 s. Logged model
+                      calls: 3.
+                    </p>
+                    <p>Cited passages: Acts.9.37, Acts.9.36.</p>
+                    <p>
+                      Independent MeMo suggestions · no-proposal · reopened
+                      Acts.1.13, Acts.9.43, Acts.10.5, Acts.11.13.
+                    </p>
+                    <p>
+                      Person and event clues · established · reopened Acts.9.37,
+                      Acts.9.36.
+                    </p>
+                    <p>
+                      Acts.1.13 · Σίμων (koine-varied-2000-p2) — a name record
+                      matches, with 1 question clue(s).
+                    </p>
+                    <p>
+                      Acts.9.43 · Σίμων (koine-varied-2000-p2) — a name record
+                      matches, with 1 question clue(s).
+                    </p>
+                    <p>
+                      Acts.10.5 · Σίμων (koine-varied-2000-p2) — a name record
+                      matches, with 1 question clue(s).
+                    </p>
+                    <p>
+                      Acts.11.13 · Σίμων (koine-varied-2000-p2) — a name record
+                      matches, with 1 question clue(s).
+                    </p>
+                    <p>koine-wide-all-e8 · Μαρία</p>
+                    <p>koine-varied-2000-p2 · Σίμων</p>
+                    <p>run-7d59a6e1-5f07-42f7-8c41-a7c7d0533dbb</p>
                   </details>
                 </td>
               </tr>
@@ -430,190 +411,401 @@
         </div>
       </section>
       <section aria-labelledby="people">
-        <h2 id="people">Family relationships and group lists</h2>
-        <p>
-          Family records, relationship words and lists of group members suggest
-          who to look for. The reader checks the relationship against the
-          passage.
-        </p>
+        <h2 id="people">Family and group records</h2>
         <div class="table-wrap">
           <table aria-labelledby="people">
             <thead>
               <tr>
+                <th scope="col">Successful?</th>
                 <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
               </tr>
             </thead>
             <tbody>
               <tr id="q-f101">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     Who was the father of John the Baptist?
                   </p>
-                  <p class="route">
-                    Family relationship in the knowledge graph → Greek passage
-                    reader
-                  </p>
+                  <p class="route">Family records → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    On the eighth day, people came to circumcise the child and
-                    were calling him by his father&#x27;s name, Zechariah. The
-                    text shows the name being used, not the father&#x27;s
-                    identity being stated. (Luke 1:59)
-                  </p>
-                  <p>A claim was withheld after checking against the source.</p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Luke 1:59 gives the father&#x27;s name as Zechariah. The
-                    answer conveys the name, doubts the identity and omits his
-                    priesthood.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-0c7f412f-5efd-461a-86a3-1af7f92192b0</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-f124">
-                <th scope="row">
-                  <p class="question">
-                    Who was the mother of John the Baptist?
-                  </p>
-                  <p class="route">
-                    Relationship words in the Greek → Greek passage reader
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The angel tells Zechariah not to be afraid, because his
-                    prayer has been heard and his wife Elisabeth will bear him a
-                    son. He is to name the boy John. (Luke 1:13)
-                  </p>
-                  <p>
-                    The text says that when Elisabeth&#x27;s time came to bear a
-                    child, she gave birth to a son. (Luke 1:57)
-                  </p>
-                  <p>
-                    The people said to her that no one in her family has this
-                    name. The words do not say more than that about family
-                    custom. (Luke 1:61)
-                  </p>
-                  <p>A claim was withheld after checking against the source.</p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    Names Elisabeth and connects her to the birth and naming of
-                    John using Luke 1:13 and 1:57.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-31ead863-40d1-42a4-b97e-ccd73225460a</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-f118">
-                <th scope="row">
-                  <p class="question">
-                    Who were Timothy’s grandmother and mother?
-                  </p>
-                  <p class="route">
-                    Family relationship in the knowledge graph → Greek passage
-                    reader
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The phrase &quot;in your grandmother Lois and in your mother
-                    Eunice&quot; is the only identification given here. A reader
-                    may take these two named women as Timothy&#x27;s family, but
-                    the wording itself names only them and their relation to
-                    him. (2 Timothy 1:5)
-                  </p>
-                  <p>A claim was withheld after checking against the source.</p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    It identifies Lois and Eunice in the right roles, but
-                    expresses doubt about the connection to Timothy.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-5c96066e-dd30-494c-ab17-a7898dc61c1a</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-m7">
-                <th scope="row">
-                  <p class="question">Who was Peter&#x27;s brother?</p>
-                  <p class="route">
-                    Family relationship in the knowledge graph → Greek passage
-                    reader
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>Andrew was the brother of Simon Peter. (John 1:40)</p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The family-relation lookup led to John 1:40. The memory
-                    checkpoints agreed on a different name. The Greek-supported
-                    relationship determined the answer.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-f68891f2-e6c8-4068-8497-a4085a5fff6c</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-m5">
-                <th scope="row">
-                  <p class="question">Which apostles were brothers?</p>
-                  <p class="route">Group membership search → passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The passage names the Twelve: Simon, also called Peter, with
-                    Andrew identified as his brother; James son of Zebedee, with
-                    John identified as his brother; Philip and Bartholomew;
-                    Thomas and Matthew the tax collector; James son of Alphaeus
-                    and Thaddaeus; and Simon the Cananaean and Judas Iscariot,
-                    who handed Jesus over. (Matthew 10:2, 3, 4)
+                    The angel&#x27;s words to Zechariah in this passage do not
+                    name John&#x27;s father directly, but they show that
+                    Zechariah is the one addressed as the father-to-be: the
+                    angel tells him not to fear, because his prayer has been
+                    heard and his wife Elisabeth will bear a son. The angel also
+                    tells him to name the child John. (Luke 1:13)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The passage therefore identifies two pairs of brothers
-                      among the apostles: Simon Peter and Andrew, and James son
-                      of Zebedee and his brother John. (Matthew 10:2)
+                      In this passage, on the eighth day, the people come to
+                      circumcise the child and intend to call him by his
+                      father&#x27;s name, Zechariah. This shows that the father
+                      is named as Zechariah in the account. (Luke 1:59)
+                    </p>
+                    <p>
+                      A claim was withheld after checking against the source.
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The group reader inspected the list of the Twelve for
-                    explicit brother relationships.
+                    Names Zechariah and cites the explicit father’s-name
+                    statement in Luke 1:59. His occupation was outside the
+                    question.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 11.9 s. Logged model calls:
+                      9.
+                    </p>
+                    <p>Cited passages: Luke.1.13, Luke.1.59.</p>
+                    <p>
+                      Family records · established · reopened Luke.1.13,
+                      Luke.1.14, Luke.1.15, Luke.1.36, Luke.1.41, Luke.1.44,
+                      Luke.1.57, Luke.1.59.
+                    </p>
+                    <p>koine-wide-all-e8 · Ζαχαρίας</p>
+                    <p>koine-varied-2000-p2 · Ἰωσήφ</p>
+                    <p>run-3c5c819f-8a95-4912-9307-7bab1dcb114e</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-f124">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    Who was the mother of John the Baptist?
+                  </p>
+                  <p class="route">Family records → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    On the eighth day, people came to circumcise the child and
+                    wanted to call him after his father, Zechariah. (Luke 1:59)
+                  </p>
+                  <p>
+                    Read together, the angel&#x27;s words name Elisabeth as
+                    Zechariah&#x27;s wife who will bear the son, and the
+                    mother&#x27;s reply insists on the name John. The selected
+                    words establish that Elisabeth is the mother, but this
+                    excerpt does not itself state how the naming was finally
+                    settled. (Luke 1:13, 60)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Names Elisabeth and gives the birth and naming evidence. The
+                    withheld claims do not prevent answering who the mother was.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 12.8 s. Logged model calls:
+                      10.
+                    </p>
+                    <p>Cited passages: Luke.1.59, Luke.1.13, Luke.1.60.</p>
+                    <p>
+                      Family records · established · reopened Luke.1.13,
+                      Luke.1.14, Luke.1.15, Luke.1.36, Luke.1.41, Luke.1.44,
+                      Luke.1.57, Luke.1.59.
+                    </p>
+                    <p>koine-wide-all-e8 · Ἐλισάβετ</p>
+                    <p>koine-varied-2000-p2 · Ἐλισάβετ</p>
+                    <p>run-38fb74eb-ec54-4db5-8a80-c6a2a26c8385</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-f118">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    Who were Timothy’s grandmother and mother?
+                  </p>
+                  <p class="route">Family records → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The words name Timothy&#x27;s grandmother as Lois and his
+                    mother as Eunice. The writer says he is persuaded of this in
+                    their case, though the selected words do not spell out what
+                    he is persuaded of beyond that. (2 Timothy 1:5)
+                  </p>
+                  <p>
+                    The words &quot;in your grandmother Lois and your mother
+                    Eunice&quot; identify these two women as Timothy&#x27;s
+                    grandmother and mother. The passage gives no further detail
+                    about them beyond these names and relationships. (2 Timothy
+                    1:5)
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Gives both names and assigns each to the correct
+                    relationship.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 9.4 s. Logged model
+                      calls: 8.
+                    </p>
+                    <p>Cited passages: 2Tim.1.5.</p>
+                    <p>Family records · established · reopened 2Tim.1.5.</p>
+                    <p>koine-wide-all-e8 · Εὐνίκη, Ἐλύμας</p>
+                    <p>koine-varied-2000-p2 · Σαλώμη, Ἰωάννης</p>
+                    <p>run-a509a612-fb72-4284-8707-4a06486fdf40</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-m7">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">Who was Peter&#x27;s brother?</p>
+                  <p class="route">Family records → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>Andrew, the brother of Simon Peter. (John 1:40)</p>
+                  <p>
+                    Philip is from Bethsaida, the town of Andrew and Peter.
+                    (John 1:44)
+                  </p>
+                  <p>
+                    One of his disciples, Andrew, Simon Peter&#x27;s brother,
+                    speaks to him. (John 6:8)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies Andrew in John 1:40 and 6:8. The Bethsaida detail
+                    is unnecessary.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 10.8 s. Logged model calls:
+                      13.
+                    </p>
+                    <p>Cited passages: John.1.40, John.1.44, John.6.8.</p>
+                    <p>
+                      Family records · established · reopened Acts.1.13,
+                      John.1.40, John.1.41, John.1.44, John.6.8, Luke.6.14,
+                      Mark.1.16, Mark.1.29.
+                    </p>
+                    <p>koine-wide-all-e8 · Σιλουανός</p>
+                    <p>koine-varied-2000-p2 · Σιλουανός</p>
+                    <p>run-20a539b1-acd8-44ec-8103-f58a4ba88926</p>
+                  </details>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="memory">
+        <h2 id="memory">MeMo passage suggestions</h2>
+        <div class="table-wrap">
+          <table aria-labelledby="memory">
+            <thead>
+              <tr>
+                <th scope="col">Successful?</th>
+                <th scope="col">Question and approach</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="q-m8">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">Who asked for the body of Jesus?</p>
+                  <p class="route">
+                    Independent MeMo suggestions → Greek reader
+                  </p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Joseph of Arimathea asked Pilate for Jesus&#x27; body. The
+                    verse says he went in boldly to Pilate and made that
+                    request, and he is described as a respected council member
+                    who was himself waiting for the kingdom of God. (Mark 15:43)
+                  </p>
+                  <p>
+                    The second passage also names Joseph of Arimathea as the one
+                    who asked Pilate for Jesus&#x27; body. It describes him as a
+                    disciple of Jesus who was hiding his discipleship out of
+                    fear of the Jewish leaders, and it says Pilate granted the
+                    request so that he could take the body away. (John 19:38)
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies Joseph of Arimathea and his request to Pilate in
+                    two accounts.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 7.8 s. Logged model
+                      calls: 8.
+                    </p>
+                    <p>Cited passages: Mark.15.43, John.19.38.</p>
+                    <p>
+                      Independent MeMo suggestions · established · reopened
+                      John.19.38, Mark.15.43, Matt.27.57, Matt.27.59.
+                    </p>
+                    <p>
+                      John.19.38 · Ἰωσήφ (koine-wide-all-e8) — the question word
+                      “body” occurs in 782 indexed verse(s) and a name record
+                      matches, with 3 question clue(s).
+                    </p>
+                    <p>
+                      Mark.15.43 · Ἰωσήφ (koine-wide-all-e8) — the question word
+                      “body” occurs in 782 indexed verse(s) and a name record
+                      matches, with 3 question clue(s).
+                    </p>
+                    <p>
+                      Matt.27.57 · Ἰωσήφ (koine-wide-all-e8) — the question word
+                      “body” occurs in 782 indexed verse(s).
+                    </p>
+                    <p>
+                      Matt.27.59 · Ἰωσήφ (koine-wide-all-e8) — the question word
+                      “body” occurs in 782 indexed verse(s).
+                    </p>
+                    <p>koine-wide-all-e8 · Ἰωσήφ</p>
+                    <p>koine-varied-2000-p2 · θεός</p>
+                    <p>run-ac91e13e-f14a-4c7a-917a-3c6fb65ed367</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-m13">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    On which island was John when he saw the revelation?
+                  </p>
+                  <p class="route">Shared MeMo suggestion → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The words &quot;was on the island called Patmos&quot; place
+                    him on Patmos, which answers the question directly: he was
+                    on the island of Patmos. (Revelation 1:9)
+                  </p>
+                  <p>
+                    The phrase &quot;because of the word of God&quot; gives the
+                    reason he was there, though the selected words do not say
+                    who imposed the situation. (Revelation 1:9)
+                  </p>
+                  <p>
+                    The phrase &quot;in the Spirit&quot; describes John&#x27;s
+                    state, and &quot;on the Lord&#x27;s day&quot; gives the time
+                    when he heard a voice. Neither phrase names an island.
+                    (Revelation 1:10)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Gives Patmos from Revelation 1:9. A withheld claim did not
+                    affect the island identification.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 10.9 s. Logged model calls:
+                      14.
+                    </p>
+                    <p>Cited passages: Rev.1.9, Rev.1.10.</p>
+                    <p>
+                      Shared MeMo suggestion · established · reopened Rev.1.9.
+                    </p>
+                    <p>koine-wide-all-e8 · Πάτμος</p>
+                    <p>koine-varied-2000-p2 · Πάτμος</p>
+                    <p>run-c17f5623-baf1-4d62-93af-e7c7530383d2</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-m16">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    Who was the seller of purple cloth from Thyatira?
+                  </p>
+                  <p class="route">
+                    Independent MeMo suggestions → Greek reader
+                  </p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Lydia is identified as a woman from the city of Thyatira who
+                    sold purple cloth and worshiped God. (Acts 16:14)
                   </p>
                   <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-b082e644-faed-4641-a5db-fb46cccdaf49</code
-                    >
+                    <summary>Read the rest of the answer</summary>
+                    <p>
+                      Lydia, a seller of purple cloth from Thyatira, was a
+                      worshiper of God who listened to the message. The Lord
+                      opened her heart to pay attention to what was said. (Acts
+                      16:14)
+                    </p>
+                    <p>
+                      After she was baptized, along with her household, she
+                      urged them, saying: &quot;If you have judged me to be
+                      faithful to the Lord, come into my house and stay.&quot;
+                      She also persuaded us to stay. (Acts 16:15)
+                    </p>
+                    <p>
+                      A claim was withheld after checking against the source.
+                    </p>
+                  </details>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies Lydia and connects both Thyatira and her
+                    occupation to Acts 16:14.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 15.7 s. Logged model calls:
+                      28.
+                    </p>
+                    <p>Cited passages: Acts.16.14, Acts.16.15.</p>
+                    <p>
+                      Independent MeMo suggestions · established · reopened
+                      Acts.16.14.
+                    </p>
+                    <p>
+                      Acts.16.14 · Λυδία (koine-varied-2000-p2) — the question
+                      word “thyatira” occurs in 4 indexed verse(s) and a name
+                      record matches, with 2 question clue(s).
+                    </p>
+                    <p>koine-wide-all-e8 · Ἀχάζ</p>
+                    <p>koine-varied-2000-p2 · Λυδία</p>
+                    <p>run-5d7a9133-f2e7-4ff7-85e9-f3e4f69c7e50</p>
                   </details>
                 </td>
               </tr>
@@ -622,217 +814,157 @@
         </div>
       </section>
       <section aria-labelledby="discovery">
-        <h2 id="discovery">Finding a passage from clues</h2>
-        <p>
-          These questions supply no verse address. People, descriptive words,
-          ontology relationships or a dedicated place search lead Ask to a
-          candidate passage.
-        </p>
+        <h2 id="discovery">Passage discovery</h2>
         <div class="table-wrap">
           <table aria-labelledby="discovery">
             <thead>
               <tr>
+                <th scope="col">Successful?</th>
                 <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
               </tr>
             </thead>
             <tbody>
               <tr id="q-m3">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
                   <p class="question">Who stoned Stephen?</p>
-                  <p class="route">Ontology paths → Greek passage reader</p>
+                  <p class="route">Ontology paths → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    Stephen was stoned by the people who had cried out, stopped
-                    their ears, rushed at him together, and cast him out of the
-                    city. The witnesses are also mentioned as laying their
-                    cloaks at the feet of a young man named Saul; the wording
-                    does not explicitly say that Saul himself threw stones.
-                    (Acts 7:57, 58, 59)
+                    The words say that Stephen was being stoned while calling
+                    out, &quot;Lord Jesus, receive my spirit.&quot; They record
+                    his spoken request, but they do not name who the stoners
+                    were in this passage. (Acts 7:59)
                   </p>
+                  <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    An ontology path located the account. The reader used the
-                    participants in the Greek event to identify the group.
+                    Reports that Stephen was stoned and quotes his prayer. It
+                    never identifies the people who stoned him from the
+                    preceding account.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-10b744ca-40f8-4673-8b22-1b3c90f8ce29</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 13.8 s. Logged model calls:
+                      15.
+                    </p>
+                    <p>Cited passages: Acts.7.59.</p>
+                    <p>
+                      Independent MeMo suggestions · opened-but-not-established
+                      · reopened Acts.23.24, Acts.24.3, Acts.25.14.
+                    </p>
+                    <p>
+                      Person and event clues · opened-but-not-established ·
+                      reopened Acts.7.59.
+                    </p>
+                    <p>
+                      Ontology paths · established · reopened Acts.11.19,
+                      Acts.22.20, Acts.6.5, Acts.6.8, Acts.6.9, Acts.7.59,
+                      Acts.8.2.
+                    </p>
+                    <p>
+                      Acts.23.24 · Φῆλιξ (koine-varied-2000-p2) — a name record
+                      matches, with 0 question clue(s).
+                    </p>
+                    <p>
+                      Acts.24.3 · Φῆλιξ (koine-varied-2000-p2) — a name record
+                      matches, with 0 question clue(s).
+                    </p>
+                    <p>
+                      Acts.25.14 · Φῆλιξ (koine-varied-2000-p2) — a name record
+                      matches, with 0 question clue(s).
+                    </p>
+                    <p>koine-wide-all-e8 · Παῦλος</p>
+                    <p>koine-varied-2000-p2 · Φῆλιξ</p>
+                    <p>run-312ab599-e5dc-4eb1-8a65-9b6342911c7b</p>
                   </details>
                 </td>
               </tr>
-              <tr id="q-m8">
-                <th scope="row">
-                  <p class="question">Who asked for the body of Jesus?</p>
-                  <p class="route">
-                    Person and descriptive words → Greek scene check
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    Joseph asked for Jesus’ body, as John, Luke, and Mark each
-                    record (John 19:38; Luke 23:52; Mark 15:43).
-                  </p>
+              <tr id="q-f123">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The passage finder checked the accounts that name the person
-                    requesting the body.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-07172a76-c55b-4990-8143-460b7d24304c</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-m13">
-                <th scope="row">
-                  <p class="question">
-                    On which island was John when he saw the revelation?
-                  </p>
-                  <p class="route">
-                    Person and descriptive words → Greek passage reader
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    John was on the island called Patmos when he received the
-                    revelation. (Revelation 1:9)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    A named person and words from the question led to the
-                    passage.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-437af497-1923-452d-afaa-529d80ad6ce4</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-m16">
                 <th scope="row">
                   <p class="question">
-                    Who was the seller of purple cloth from Thyatira?
+                    How many loaves and fish did the disciples have before the
+                    feeding of the five thousand in Mark 6?
                   </p>
-                  <p class="route">
-                    Person and descriptive words → Greek passage reader
-                  </p>
+                  <p class="route">Ontology paths → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    She was Lydia, a woman from the city of Thyatira who sold
-                    purple goods, and she was a worshiper of God. (Acts 16:14)
+                    The cited words say Jesus gave the loaves and the two fish
+                    to his disciples so that they could set them before the
+                    people. He then divided the fish among all of them. (Mark
+                    6:41)
                   </p>
-                  <p>
-                    As she listened, the Lord opened her heart so that she would
-                    pay attention to what Paul was saying. (Acts 16:14)
-                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The finder combined a person lead with the description and
-                    verified the result in Acts.
+                    Gives the two fish and cites the correct feeding account. It
+                    leaves out the count of five loaves.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-3f0f5fcd-be2b-4662-8743-bee2de3cf63f</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 14.1 s. Logged model calls:
+                      15.
+                    </p>
+                    <p>Cited passages: Mark.6.41.</p>
+                    <p>Person and event clues · failed.</p>
+                    <p>Ontology paths · established · reopened Mark.6.41.</p>
+                    <p>koine-wide-all-e8 · ἑκατόν</p>
+                    <p>koine-varied-2000-p2 · πέντε</p>
+                    <p>run-090a60f1-465f-46bd-9540-a97c6eaefbeb</p>
                   </details>
                 </td>
               </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="dedicated">
+        <h2 id="dedicated">Dedicated record searches</h2>
+        <div class="table-wrap">
+          <table aria-labelledby="dedicated">
+            <thead>
+              <tr>
+                <th scope="col">Successful?</th>
+                <th scope="col">Question and approach</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
+              </tr>
+            </thead>
+            <tbody>
               <tr id="q-m1">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">Where was Jesus born?</p>
                   <p class="route">Event-location search</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>Bethlehem, Judea (Matthew 2:1).</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    The dedicated event-location search returned the birthplace
-                    and checked its citation.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-bc837e3b-7376-4f63-8abe-178abe0ff5ae</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-r104">
-                <th scope="row">
-                  <p class="question">
-                    How can I pray when I don’t know what to say?
-                  </p>
-                  <p class="route">Ontology paths → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    Paul asks the Ephesians to pray for him, together with all
-                    the saints, that God may open to him a door for the word so
-                    that he may speak the mystery of Christ, for which he is
-                    also in chains. (Colossians 4:3)
-                  </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
+                <td data-label="Review and diagnostics">
+                  <p>Gives Bethlehem in Judea with Matthew 2:1.</p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
                     <p>
-                      The passage links the request for prayer to a specific
-                      purpose: that God would open a door for the word and
-                      enable Paul to speak the mystery of Christ. (Colossians
-                      4:3)
+                      Service status: delivered. Time: 9.5 s. Logged model
+                      calls: 1.
                     </p>
-                    <p>
-                      Paul adds that his purpose is to make the mystery clear,
-                      speaking as he ought to speak. The wording here concerns
-                      what Paul himself hopes to do when he speaks. (Colossians
-                      4:3, 4)
-                    </p>
-                    <p>
-                      Having gone away again, he prayed, saying the same words.
-                      The passage shows him repeating the same wording in
-                      prayer, and it does not by itself answer how a reader
-                      should pray when unsure what to say. (Mark 14:39)
-                    </p>
-                    <p>
-                      Paul asks the readers to pray that the word of the Lord
-                      may run ahead and be glorified, as it has been among them.
-                      A reader may take this as a model for praying for
-                      others&#x27; work, though the text itself only states the
-                      request. (2 Thessalonians 3:1; Matthew 26:44)
-                    </p>
-                  </details>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Incorrect</p>
-                  <p>
-                    Attributes the Colossians 4 address to the Ephesians. Romans
-                    8:26 was reopened in a failed finder branch and omitted from
-                    the delivered answer.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-b03ab5bc-15c5-44ce-8b74-1bf57eef12c7</code
-                    >
+                    <p>Cited passages: Matt.2.1.</p>
+                    <p>run-2181bb61-b0d0-4980-968e-56b388300491</p>
                   </details>
                 </td>
               </tr>
@@ -841,788 +973,949 @@
         </div>
       </section>
       <section aria-labelledby="passage">
-        <h2 id="passage">Reading a named verse or passage</h2>
-        <p>
-          The question supplies the address. Ask opens the Greek and checks
-          which clauses support its answer. A comparison can name more than one
-          passage.
-        </p>
+        <h2 id="passage">Named Greek passage</h2>
         <div class="table-wrap">
           <table aria-labelledby="passage">
             <thead>
               <tr>
+                <th scope="col">Successful?</th>
                 <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
               </tr>
             </thead>
             <tbody>
+              <tr id="q-speaker">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In Acts 10:44, what happened while Peter was still speaking?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    While Peter was still speaking these words, the Holy Spirit
+                    fell upon all who were listening to the message. The passage
+                    describes the Spirit coming on the listeners during
+                    Peter&#x27;s speech, and it names the Spirit as the one who
+                    fell on them. (Acts 10:44)
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies the Holy Spirit falling on the listeners while
+                    Peter was speaking.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 4.7 s. Logged model
+                      calls: 4.
+                    </p>
+                    <p>Cited passages: Acts.10.44.</p>
+                    <p>run-676cc3a2-2ca9-4524-819c-696f78548ff9</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-ear">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In John 18:10, who cut off the right ear of the high
+                    priest’s servant?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Simon Peter (the disciple who drew the sword) (John 18:10)
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies Simon Peter as the person who cut off the ear.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 5.2 s. Logged model
+                      calls: 3.
+                    </p>
+                    <p>Cited passages: John.18.10.</p>
+                    <p>run-14cf1d0a-4751-4628-acd4-0c8e8959f88e</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-owner">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In John 18:10, whose ear did Peter cut off?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>Malchus (John 18:10)</p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies Malchus as the servant whose ear Peter cut off.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 5.0 s. Logged model
+                      calls: 4.
+                    </p>
+                    <p>Cited passages: John.18.10.</p>
+                    <p>run-789b9eb0-0bb5-4dc5-ab87-773c9523bfec</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-girl">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In Mark 5:40–41, whose hand did Jesus take?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The girl&#x27;s father, together with her mother and those
+                    who were with them, whom Jesus took aside before entering
+                    the room (Mark 5:40, 41)
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Selects the father and his companions from verse 40. The
+                    hand Jesus takes in verse 41 belongs to the child.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 3.7 s. Logged model
+                      calls: 3.
+                    </p>
+                    <p>Cited passages: Mark.5.40, Mark.5.41.</p>
+                    <p>run-96ff5208-798c-4196-8c32-56cc0621afc6</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-hand">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In Matthew 8:14–15, whose hand did Jesus touch?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Simon Peter&#x27;s mother-in-law (Peter&#x27;s wife&#x27;s
+                    mother), whose hand Jesus took (Matthew 8:14, 15)
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Connects the hand in verse 15 with Peter’s mother-in-law in
+                    verse 14.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 4.2 s. Logged model
+                      calls: 3.
+                    </p>
+                    <p>Cited passages: Matt.8.14, Matt.8.15.</p>
+                    <p>run-bf0fd631-eb98-457f-aec0-67bd80762da1</p>
+                  </details>
+                </td>
+              </tr>
               <tr id="q-f105">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     To which high priest was Jesus first taken in John 18:13?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The cohort, the commander, and the officers of the Jews
-                    seized Jesus and bound him. (John 18:12)
+                    The words &quot;they led him to Annas first&quot; say that
+                    Jesus was taken first to Annas. (John 18:13)
+                  </p>
+                  <p>
+                    The words &quot;the cohort and the commander and the temple
+                    officers of the Jews seized Jesus and bound him&quot; name
+                    those who arrested and bound Jesus. (John 18:12)
+                  </p>
+                  <p>
+                    Taken together, the words answer the question directly:
+                    Jesus was first led to Annas, the father-in-law of Caiaphas,
+                    who was high priest that year. (John 18:13)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies Annas as the first destination and distinguishes
+                    him from his son-in-law Caiaphas.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 7.6 s. Logged model calls:
+                      9.
+                    </p>
+                    <p>Cited passages: John.18.13, John.18.12.</p>
+                    <p>run-01f82051-a42d-4429-a068-481e7525e48b</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-f07">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    What was Paul’s occupation according to Acts 18:3?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Paul was working at his trade. The word &quot;ἠργάζετο&quot;
+                    (he was working) says only that he was working; this row
+                    does not name the craft. (Acts 18:3)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The passage says they led him first to Annas, and the
-                      reason given is that Annas was the father-in-law of
-                      Caiaphas, who was high priest that year. (John 18:13)
+                      Paul stayed with them because they shared the same trade,
+                      and he worked with them. The reason given is the shared
+                      craft (&quot;ὁμότεχνον&quot;, of the same trade), since
+                      they were tent-makers by trade. (Acts 18:3)
                     </p>
                     <p>
-                      The text gives the leading to Annas as the first step, and
-                      the reason for going to him is his family link to
-                      Caiaphas, the high priest of that year. (John 18:13)
+                      The words &quot;because of the same trade&quot; explain
+                      why Paul stayed with them. The phrase &quot;he stayed with
+                      them&quot; (ἔμενεν παρ’ αὐτοῖς) is the action supported by
+                      that shared trade. (Acts 18:3)
                     </p>
                     <p>
-                      Caiaphas was the one who had advised the Jews that it was
-                      expedient for one man to die on behalf of the people.
-                      (John 18:14)
+                      Taken together, the selected words show that the shared
+                      trade was the reason Paul stayed with them, and that he
+                      was working in that trade at the same time. The words do
+                      not say more about the work itself than this. (Acts 18:3)
                     </p>
                     <p>
                       A claim was withheld after checking against the source.
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Identifies Annas and his relationship to Caiaphas from John
-                    18:13.
+                    Identifies tentmaking as the trade Paul shared with his
+                    hosts. Several other sentences repeat how he stayed and
+                    worked with them.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-f55ebd2b-081f-441f-bbb4-434aa2a590e3</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-f07">
-                <th scope="row">
-                  <p class="question">
-                    What was Paul’s occupation according to Acts 18:3?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    Paul worked at a trade: because he shared the same craft
-                    with them, he stayed with them and worked, for they were
-                    tent-makers by trade. (Acts 18:3)
-                  </p>
-                  <p>
-                    Paul stayed with Aquila and Priscilla and worked alongside
-                    them, since they practised the same trade. (Acts 18:3)
-                  </p>
-                  <p>
-                    The words name Paul&#x27;s work as tent-making
-                    (&quot;σκηνοποιοί,&quot; tent-makers), shared with Aquila
-                    and Priscilla, which is the trade that explains why he
-                    stayed with them and worked. (Acts 18:2, 3)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    Answers tentmaker, connects the shared occupation to the
-                    stay with Aquila and Priscilla, and cites Acts 18:3.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-1f8a6aeb-ba9a-4e26-9e64-72219a8f74f1</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 12.0 s. Logged model calls:
+                      13.
+                    </p>
+                    <p>Cited passages: Acts.18.3.</p>
+                    <p>run-bf70041a-932f-4eaf-aac5-147f1ad8ecc5</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p117">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What is the point of the parable of the Pharisee and the tax
                     collector in Luke 18:9–14?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    Jesus introduces the parable to some who trusted in
+                    Luke introduces the parable to some who trusted in
                     themselves that they were righteous and looked down on
                     everyone else. (Luke 18:9)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      Two men go up to the temple to pray: one is a Pharisee and
-                      the other a tax collector. (Luke 18:10)
+                      Two people went up to the temple to pray: one was a
+                      Pharisee and the other a tax collector. (Luke 18:10)
                     </p>
                     <p>
-                      The Pharisee stands and prays about himself, thanking God
-                      that he is not like other people, who are robbers, unjust,
-                      and adulterers, or even like this tax collector. (Luke
-                      18:11)
+                      The Pharisee took his stand and prayed, speaking to
+                      himself about himself. He thanked God that he was not like
+                      the rest of humanity, who are greedy, unjust, and
+                      adulterers, or even like this tax collector. (Luke 18:11)
                     </p>
                     <p>
-                      The tax collector stands far off and will not even raise
-                      his eyes to heaven, but beats his chest and asks God to be
-                      merciful to him, a sinner. (Luke 18:13)
+                      The tax collector stood at a distance and would not even
+                      raise his eyes to heaven, but beat his breast and said,
+                      &quot;God, be merciful to me, the sinner.&quot; (Luke
+                      18:13)
                     </p>
                     <p>
-                      Jesus says that this tax collector went down to his house
-                      justified rather than the other, because everyone who
-                      exalts himself will be humbled, and whoever humbles
-                      himself will be exalted. (Luke 18:14)
+                      Jesus says that this man went down to his house justified
+                      rather than the other, because everyone who exalts himself
+                      will be humbled, and whoever humbles himself will be
+                      exalted. (Luke 18:14)
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Identifies the self-righteous audience, the justified tax
-                    collector and the principle of humility, citing Luke 18:9
-                    and 14.
+                    Identifies the self-righteous audience and explains the tax
+                    collector’s justification and the reversal in verse 14.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-0ff52a9d-476f-4f69-95c5-be62492b8688</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 11.7 s. Logged model
+                      calls: 10.
+                    </p>
+                    <p>
+                      Cited passages: Luke.18.9, Luke.18.10, Luke.18.11,
+                      Luke.18.13, Luke.18.14.
+                    </p>
+                    <p>run-5734f1f0-0dbc-4455-8f4c-adf36f64f6f7</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p104">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What does 2 Timothy 3:16–17 say Scripture is and what it is
                     profitable for?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The passage says that all scripture is God-breathed
-                    (θεόπνευστος, &quot;inspired by God&quot;). This is the
-                    central claim about what scripture is. (2 Timothy 3:16)
+                    Scripture is described as &quot;God-breathed&quot;
+                    (theopneustos), meaning it is given by God&#x27;s breath or
+                    inspiration. (2 Timothy 3:16)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The passage says scripture is useful (ὠφέλιμος) for
-                      teaching, for reproof, for correction, and for training in
-                      righteousness (ἐν δικαιοσύνῃ, &quot;in
-                      righteousness&quot;). These four purposes are listed one
-                      after another. (2 Timothy 3:16)
+                      The same passage says Scripture is &quot;useful&quot;
+                      (ōphelimos). (2 Timothy 3:16)
                     </p>
                     <p>
-                      Scripture is described as useful, and the purposes given
-                      are teaching, reproof, correction, and training in
-                      righteousness. The usefulness is set out through these
-                      four aims. (2 Timothy 3:16)
+                      The words that follow name the areas of its use: teaching,
+                      reproof, correction, and training in righteousness. (2
+                      Timothy 3:16)
                     </p>
                     <p>
-                      The words &quot;so that&quot; (ἵνα) introduce a purpose:
-                      the person of God may be complete (ἄρτιος) and fully
-                      equipped (ἐξηρτισμένος) for every good work. The subject
-                      of this clause is the person of God, not scripture itself.
-                      (2 Timothy 3:17)
+                      The text then says the aim is that the person of God may
+                      be &quot;complete&quot; (artios), equipped for every good
+                      work. (2 Timothy 3:17)
                     </p>
                     <p>
-                      The word &quot;useful&quot; (ὠφέλιμος) is linked to the
-                      purpose clause that follows. The &quot;so that&quot;
-                      clause states that the person of God is made complete and
-                      equipped for every good work. Taken together, the passage
-                      presents scripture&#x27;s usefulness as aiming at this
-                      result. (2 Timothy 3:16, 17)
+                      The usefulness of Scripture is stated as the purpose of
+                      its being God-breathed: the words &quot;that the man of
+                      God may be complete, equipped for every good work&quot;
+                      are linked to Scripture&#x27;s usefulness, so the passage
+                      ties its value to that outcome. (2 Timothy 3:16, 17)
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Gives God-breathed, all four named uses and the purpose of
-                    equipping the person of God for every good work.
+                    Gives God-breathed, all four uses, and the purpose of
+                    equipping the person of God. The final sentence blurs the
+                    distinction between the description and the purpose.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-95ce7830-bba7-4e7f-86a0-9a0a105c8230</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 8.5 s. Logged model
+                      calls: 8.
+                    </p>
+                    <p>Cited passages: 2Tim.3.16, 2Tim.3.17.</p>
+                    <p>run-01c191c0-0846-4fde-90c6-80e16f1062c7</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p121">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What does Jesus command in Matthew 28:18–20?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    Jesus commands his followers to go and make disciples of all
-                    the nations, baptizing them in the name of the Father, the
-                    Son, and the Holy Spirit. (Matthew 28:19)
+                    In this passage Jesus commands that his followers be taught
+                    to keep all that he commanded them. The command is given to
+                    those who teach, who are to make the disciples keep
+                    everything he has charged them with. (Matthew 28:20)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The words &quot;teaching them to keep all that I commanded
-                      you&quot; form the content of the instruction to the
-                      disciples, so the command is to teach obedience to
-                      Jesus&#x27;s own commands. (Matthew 28:20)
+                      The teaching is to be given to the disciples, and it
+                      includes the promise that Jesus himself is with them.
+                      (Matthew 28:20)
                     </p>
                     <p>
-                      Jesus, having come forward, speaks to them, saying that
-                      all authority has been given to him in heaven and on
-                      earth. (Matthew 28:18)
+                      The words &quot;to keep all that I commanded you&quot; are
+                      the content of the teaching. Here the command concerns
+                      obedience to what Jesus has already given. (Matthew 28:20)
                     </p>
                     <p>
-                      The passage as a whole gives a command to make disciples
-                      of all nations through baptism and teaching. The teaching
-                      is to keep everything Jesus has commanded, and Jesus
-                      promises to be with the disciples always, to the end of
-                      the age. (Matthew 28:19, 20)
+                      The disciples are told to go and make disciples of all the
+                      nations. They are to baptize them in the name of the
+                      Father, the Son, and the Holy Spirit. (Matthew 28:19)
+                    </p>
+                    <p>
+                      Jesus came near and spoke to them, saying that all
+                      authority in heaven and on earth had been given to him.
+                      (Matthew 28:18)
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Covers authority, disciples of all nations, baptizing,
-                    teaching obedience and the continuing presence promise,
-                    citing all three verses.
+                    Gives the commission to make disciples, baptize and teach
+                    obedience, with Jesus’s authority and presence.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-5f03947f-955b-415f-94e0-be8b0205817d</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 9.2 s. Logged model
+                      calls: 9.
+                    </p>
+                    <p>Cited passages: Matt.28.20, Matt.28.19, Matt.28.18.</p>
+                    <p>run-faf93501-1c8b-49cd-9e57-fb034bfa8e93</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p111">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What does the calming of the storm in Mark 4:35–41 reveal
                     about Jesus?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    Jesus, awakened, rebukes the wind and says to the sea,
-                    &quot;Be silent, be still,&quot; and the wind ceases. Here
-                    he speaks directly to the wind and the sea as though they
-                    could obey him. (Mark 4:39)
+                    Jesus rises, rebukes the wind, and says to the sea, &quot;Be
+                    silent, be still,&quot; and the wind ceases and there is a
+                    great calm. The words show him giving direct commands to the
+                    forces of nature. (Mark 4:39)
                   </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
-                    <p>
-                      The words &quot;Be silent, be still&quot; are a command
-                      addressed to the sea, and the sea falls quiet at once. The
-                      passage shows Jesus giving the order, not pleading for it.
-                      (Mark 4:39)
-                    </p>
-                    <p>
-                      A great windstorm arises and waves are breaking into the
-                      boat, so that it is already filling with water. The storm
-                      is the setting for the danger the disciples face. (Mark
-                      4:37, 38)
-                    </p>
-                    <p>
-                      The calming of the storm shows Jesus as one whom even wind
-                      and sea obey. The disciples, who had been terrified, ask
-                      among themselves who this is. Jesus first rebukes them for
-                      their fear and lack of faith. (Mark 4:40, 41)
-                    </p>
-                    <p>
-                      A claim was withheld after checking against the source.
-                    </p>
-                  </details>
+                  <p>
+                    The command itself is addressed to the sea, using the same
+                    two verbs of silencing and stilling. The wording presents
+                    the sea as something that is addressed and told to obey.
+                    (Mark 4:39)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Explains authority over wind and sea, the disciples’ fear
-                    and their question about Jesus’s identity, citing both key
-                    passages.
+                    Shows Jesus commanding the sea and the wind ceasing. Stops
+                    before the disciples’ fear and their question about his
+                    identity.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-c490b0f6-ed9c-43d3-aade-80a55189724b</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 15.3 s. Logged model calls:
+                      12.
+                    </p>
+                    <p>Cited passages: Mark.4.39.</p>
+                    <p>run-47eb544f-e34c-40e7-9ee2-412f6cda9006</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p118">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     In 1 John 1:9, what does confessing our sins accomplish?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The opening clause makes confessing our sins the condition:
-                    &quot;if we confess our sins,&quot; and it describes God as
-                    faithful and just. (1 John 1:9)
+                    The second row gives the purpose: that he may forgive us our
+                    sins and cleanse us from all unrighteousness. (1 John 1:9)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      Read together, the passage presents confession as the
-                      condition, with God&#x27;s faithfulness and justice
-                      described as the basis for forgiveness and cleansing from
-                      all unrighteousness. (1 John 1:9)
+                      Taken together, the words say that confessing sins is
+                      linked to God being faithful and just, and that the result
+                      sought is forgiveness and cleansing from all
+                      unrighteousness. (1 John 1:9)
                     </p>
                     <p>
-                      The reviewed links connect God&#x27;s faithfulness and
-                      justice with forgiving and cleansing as their purpose, and
-                      treat the confession as the condition on which this turns.
-                      The text does not say who the confession is made to. (1
+                      The review reading links the confession to the purpose
+                      clause, so the cleansing from unrighteousness is presented
+                      as the outcome that confession is meant to bring about. (1
                       John 1:9)
                     </p>
                     <p>
-                      A claim was withheld after checking against the source.
-                    </p>
-                  </details>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Gives forgiveness and cleansing, grounded in God’s
-                    faithfulness and justice. Omits the surrounding claims to
-                    have no sin.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-5268fdc2-9c79-4f71-af68-29f820839767</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-s01">
-                <th scope="row">
-                  <p class="question">
-                    Do Romans 3:28 and James 2:24 contradict each other about
-                    faith and works?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    Paul asks where boasting is shut out, and answers that it is
-                    excluded not by a law of works but by a law of faith. The
-                    passage sets faith against works as the ground on which
-                    boasting is removed. (Romans 3:27)
-                  </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
-                    <p>
-                      The verse says that a person is considered to be made
-                      righteous by faith, apart from works of the law. The
-                      phrase &quot;apart from works of the law&quot; is the only
-                      explicit contrast with works here; the verse does not say
-                      whether works have any further role. (Romans 3:28)
-                    </p>
-                    <p>
-                      The passage says a person is declared righteous by works
-                      and not by faith alone. Its wording &quot;not by faith
-                      alone&quot; sets faith apart from works as an incomplete
-                      basis for being made right with God. (James 2:24)
-                    </p>
-                    <p>
-                      The passage compares faith to a body: as a body without a
-                      spirit is dead, so faith without works is dead. The
-                      comparison is the image it uses to describe faith apart
-                      from works. (James 2:26)
+                      The clause says that the confession of sins is linked to
+                      forgiveness and cleansing: the faithful and just one
+                      forgives us our sins and cleanses us from all
+                      unrighteousness. The separate phrase that God cleanses us
+                      from all sin is a parallel wording, and reading the two
+                      together is the reader&#x27;s own step rather than
+                      something either clause states alone. (1 John 1:7, 9)
                     </p>
                     <p>
                       A claim was withheld after checking against the source.
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Gives both authors’ statements and James’s analogy with
-                    citations. Does not explain how their different concerns
-                    bear on the reader’s question about contradiction.
+                    Answers the requested result of confession: forgiveness and
+                    cleansing, grounded in God’s faithfulness and justice.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-1559e877-74ab-4e63-98d4-7cebea8cb9b4</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 11.2 s. Logged model calls:
+                      11.
+                    </p>
+                    <p>Cited passages: 1John.1.9, 1John.1.7.</p>
+                    <p>run-53243d93-5ab4-4dc7-89a9-d30cd2480290</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p106">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What does “the Word became flesh” mean in John 1:14?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The writer says &quot;we saw his glory,&quot; and describes
-                    that glory as that of an only son from the Father. The glory
-                    is said to be full of grace and truth. The wording links
-                    what was seen with a relationship of origin and with
-                    qualities of grace and truth. (John 1:14)
+                    The words &quot;the Word became flesh&quot; say that the
+                    Word came to be flesh, with &quot;became&quot; marking a
+                    change of state. (John 1:14)
+                  </p>
+                  <p>
+                    The phrase &quot;dwelt among&quot; says that the Word lived
+                    among us, placing the dwelling among the speakers. (John
+                    1:14)
+                  </p>
+                  <p>
+                    The words &quot;we saw his glory&quot; report that the
+                    speakers beheld the glory of the one being described. (John
+                    1:14)
                   </p>
                   <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Gives glory from the Father, full of grace and truth, with
-                    John 1:14. Omits the Word becoming human and dwelling among
-                    us.
+                    Explains dwelling among the witnesses and seeing glory.
+                    Mostly repeats “became flesh” without explaining what
+                    becoming human means here.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-40a67b37-3228-483d-8525-18b70a5ed58c</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 12.9 s. Logged model calls:
+                      14.
+                    </p>
+                    <p>Cited passages: John.1.14.</p>
+                    <p>run-27a57be8-8954-40ae-8b04-62a2f787eb17</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p125">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What happens at the Transfiguration in Mark 9:2–8?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    Jesus takes Peter, James and John up a high mountain by
-                    themselves, and he is transfigured before them. (Mark 9:2)
+                    After six days Jesus takes Peter, James and John up a high
+                    mountain, by themselves. There he is transfigured before
+                    them. The words cited report only that the change happened
+                    to Jesus in front of these three disciples; they do not
+                    describe its appearance or meaning. (Mark 9:2)
                   </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
-                    <p>
-                      His garments become dazzling, very white, such as no
-                      fuller on earth could make them. (Mark 9:3)
-                    </p>
-                    <p>
-                      Elijah appears to them with Moses, and they are talking
-                      with Jesus. (Mark 9:4)
-                    </p>
-                    <p>
-                      Peter answers and says to Jesus, &quot;Rabbi, it is good
-                      for us to be here&quot;; he proposes making three tents,
-                      one for Jesus, one for Moses and one for Elijah. The text
-                      adds that he did not know what to answer, for they were
-                      terrified. (Mark 9:5, 6)
-                    </p>
-                    <p>
-                      A cloud overshadows them, and a voice from the cloud says,
-                      &quot;This is my beloved Son; listen to him.&quot; Then,
-                      looking around suddenly, they see no one with them any
-                      longer except Jesus alone. (Mark 9:7, 8)
-                    </p>
-                  </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The range check covered Mark 9:2–8. This follow-up included
-                    the garments, Moses and Elijah, and the voice.
+                    Reports the mountain, three disciples and Jesus’s
+                    transformation in verse 2. Omits the garments, Moses and
+                    Elijah, and the voice in verses 3–8.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-4a52bd86-e0e5-4a75-a891-ed8c8405ff69</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: delivered. Time: 7.1 s. Logged model
+                      calls: 6.
+                    </p>
+                    <p>Cited passages: Mark.9.2.</p>
+                    <p>run-96425678-53dd-4577-8ddb-2e9d0064e1d5</p>
                   </details>
                 </td>
               </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section aria-labelledby="words">
-        <h2 id="words">Greek words in context</h2>
-        <p>
-          The reader examines a word’s form or meaning in the named passage. The
-          notes show where Ask delivered a gloss but missed part of the
-          question.
-        </p>
-        <div class="table-wrap">
-          <table aria-labelledby="words">
-            <thead>
-              <tr>
-                <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
-              </tr>
-            </thead>
-            <tbody>
               <tr id="q-l110">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     In John 1:1, why does theos have no article in “the Word was
                     God”?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The article is absent because &quot;God&quot; (Θεὸς) stands
-                    before the verb &quot;was&quot; as the predicate, while
-                    &quot;the Word&quot; (ὁ Λόγος) is the subject. Its position
-                    before the verb marks it as describing what the Word is, not
-                    as naming the one who is &quot;God&quot; in the earlier
-                    clause. (John 1:1)
+                    One reading takes the missing article on &quot;Θεὸς&quot;
+                    (God) as marking a predicate noun that describes the
+                    Word&#x27;s nature rather than naming a specific person.
+                    Another reading takes it as simply the usual word order for
+                    a predicate before its verb. The cited words alone do not
+                    decide between these readings. (John 1:1)
                   </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
-                    <p>
-                      In the clause &quot;God was&quot; (Θεὸς ἦν), the word
-                      &quot;God&quot; comes before the verb with no article.
-                      This is the ordinary Greek sentence pattern for describing
-                      a quality. (John 1:1)
-                    </p>
-                    <p>
-                      A claim was withheld after checking against the source.
-                    </p>
-                  </details>
+                  <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Identifies the pre-verbal predicate, the subject with the
-                    article and the qualitative sense while distinguishing the
-                    Word from the one previously named God.
+                    Identifies the predicate before the verb and the qualitative
+                    reading, but treats word order and meaning as competing
+                    explanations when they can both apply.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-e645ae88-caa1-4781-9b09-611576adc965</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 16.6 s. Logged model calls:
+                      16.
+                    </p>
+                    <p>Cited passages: John.1.1.</p>
+                    <p>run-117b5a75-7154-4b73-9033-fbe43df611c0</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-l117">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">What does koinōnia mean in Acts 2:42?</p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The question asks what &quot;fellowship&quot; means in this
-                    passage. In the verse, the word κοινωνία (koinōnia,
-                    &quot;fellowship&quot;) is one of several things the
-                    believers were devoted to, alongside the teaching of the
-                    apostles and the prayers. (Acts 2:42)
+                    The noun here, &quot;κοινωνία&quot; (fellowship, sharing),
+                    is the word the passage uses for what the early believers
+                    devoted themselves to, alongside the apostles&#x27; teaching
+                    and the prayers. Other uses of this noun elsewhere in the
+                    New Testament do not settle its sense here. (Acts 2:42)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The phrase &quot;the fellowship of the breaking of
-                      bread&quot; pairs κοινωνία with the breaking of bread, so
-                      the words link fellowship closely with that shared meal
-                      practice. The same verse also names devotion to the
-                      apostles&#x27; teaching. (Acts 2:42)
+                      The verbs for welcoming the message, being baptized, and
+                      being added are linked in time, so the baptism and
+                      addition follow the welcoming. The passage presents these
+                      as things that happened to those who accepted the word.
+                      (Acts 2:41)
                     </p>
                     <p>
                       A claim was withheld after checking against the source.
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Glosses koinōnia as fellowship and connects it to the meal.
-                    Leaves participation/sharing largely unexplained and
-                    presents the meal linkage as a quoted phrase.
+                    Gives fellowship and sharing and connects them to what the
+                    believers practiced together. The extra baptism paragraph is
+                    tangential.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-35d5c93a-ee86-4635-a89a-aeadf0010dbc</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 15.7 s. Logged model calls:
+                      14.
+                    </p>
+                    <p>Cited passages: Acts.2.42, Acts.2.41.</p>
+                    <p>run-62c67193-e9ce-42c2-9058-e1535170008e</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-l124">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">What does agapētos mean in Mark 1:11?</p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The words &quot;beloved, in you I am well pleased&quot; set
-                    &quot;beloved&quot; beside a statement of the speaker&#x27;s
-                    approval. The approval is directed at the one addressed, and
-                    the &quot;in you&quot; wording places that approval within
-                    the relationship being described. (Mark 1:11)
+                    The word &quot;ἀγαπητός&quot; (beloved) is an adjective in
+                    the masculine nominative singular, here with the article
+                    &quot;ὁ,&quot; and it stands in the sentence as a
+                    description of the one addressed as &quot;my Son.&quot; The
+                    cited words do not by themselves say more than that. (Mark
+                    1:11)
                   </p>
                   <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
-                  <p>
-                    Gives the requested gloss “beloved” and relates it to the
-                    speaker’s approval in 1:11. The wording leaves the Son
-                    implicit.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-12fbda31-fae2-4320-95ca-d790aae59083</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-l06">
-                <th scope="row">
-                  <p class="question">
-                    In Mark 1:15, what does metanoeite mean? Is repentance only
-                    feeling sorry?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    In this passage, &quot;repent&quot; (μετανοεῖτε,
-                    &quot;repent&quot;) is a command addressed to the hearers,
-                    in a sentence that says the time is fulfilled and the
-                    kingdom of God has drawn near. (Mark 1:15)
-                  </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
+                <td data-label="Review and diagnostics">
+                  <p>Gives “beloved” and ties it to the Son being addressed.</p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
                     <p>
-                      The verb is a present-tense command to the people
-                      addressed, and it is paired with &quot;believe&quot;
-                      (πιστεύετε, &quot;believe&quot;) in the same verse. (Mark
-                      1:15)
+                      Service status: partial. Time: 17.6 s. Logged model calls:
+                      14.
                     </p>
-                    <p>
-                      The clause &quot;the time has been fulfilled and the
-                      kingdom of God has drawn near&quot; gives the reason or
-                      setting for the call to repent, and it is stated as
-                      already true in the verse. (Mark 1:15)
-                    </p>
-                    <p>
-                      Read together, the verse presents repentance and belief as
-                      two responses to the announcement that God&#x27;s kingdom
-                      has come near, with the good news as the content of that
-                      belief. (Mark 1:15)
-                    </p>
-                    <p>
-                      Earlier in the same Gospel, Jesus came into Galilee after
-                      John was handed over, proclaiming the good news of God.
-                      (Mark 1:14)
-                    </p>
-                  </details>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Identifies the Greek imperative and its pairing with belief.
-                    Omits the requested account of turning versus feeling sorry
-                    and supplies no transliteration.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-06d4322d-c4ed-40be-bdb1-c6274bb6597f</code
-                    >
+                    <p>Cited passages: Mark.1.11.</p>
+                    <p>run-6e9620e6-1013-4f4a-8e1d-39519a498d57</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-l106">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     Which Greek word is translated “grace” in Ephesians 2:8, and
                     what does it mean there?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The Greek word translated &quot;grace&quot; here is χάριτί
-                    (charití, &quot;by grace&quot;), a form of χάρις. In this
-                    passage it is the cause or means by which the readers have
-                    been saved: &quot;for by grace you have been saved.&quot;
-                    (Ephesians 2:8)
+                    The word translated &quot;grace&quot; here is χάριτί
+                    (charitì, &quot;by grace&quot;), a dative form of χάρις. In
+                    this passage it names the undeserved favor of God as the
+                    reason for being saved. (Ephesians 2:8)
                   </p>
                   <p>
-                    The word χάριτί (chāritì) is a dative form of χάρις,
-                    &quot;grace.&quot; In this passage it is the form that the
-                    words &quot;by grace&quot; translate. (Ephesians 2:8)
+                    The Greek word for &quot;grace&quot; appears in the dative
+                    form χάριτί, and the sentence states that its readers have
+                    been saved. The surrounding clause links this saving to the
+                    purpose of showing God&#x27;s grace in the ages to come.
+                    (Ephesians 2:7, 8)
                   </p>
                   <p>A claim was withheld after checking against the source.</p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Identifies charis and its dative form and links grace to
-                    salvation. Does not explain the gift/favor and “not from
-                    yourselves” part of the question.
+                    Identifies charis and its dative form, then explains grace
+                    here as God’s undeserved favor in salvation.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-3e3af9f1-56e8-4726-aa56-10162aa9f272</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 14.8 s. Logged model calls:
+                      15.
+                    </p>
+                    <p>Cited passages: Eph.2.8, Eph.2.7.</p>
+                    <p>run-ccc2b678-c7d2-4556-903f-06d0585aaab5</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-l116">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What does the Greek word parousia mean in 1 Thessalonians
                     4:15?
                   </p>
-                  <p class="route">Named passage → Greek passage reader</p>
+                  <p class="route">Named passage → Greek reader</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    Here παρουσία (&quot;coming&quot; or &quot;presence&quot;)
-                    names the arrival toward which the living are kept,
-                    &quot;until the coming of the Lord.&quot; The text uses the
-                    word for the expected arrival of the Lord, not for a general
-                    sense of being near. (1 Thessalonians 4:15)
+                    The verb &quot;remaining&quot; connects with
+                    &quot;parousia&quot; as a time marker. The wording places
+                    the remaining believers as reaching that coming, rather than
+                    describing the coming itself in detail. (1 Thessalonians
+                    4:15)
+                  </p>
+                  <p>
+                    The following verse describes the Lord himself coming down
+                    from heaven with a command, a voice of an archangel, and a
+                    trumpet of God. It adds that the dead in Christ will rise
+                    first, which gives context to the coming. (1 Thessalonians
+                    4:16)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Identifies the coming of the Lord as the event in view. The
+                    gloss is indirect, but the explanation locates the remaining
+                    believers in relation to that coming.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 13.8 s. Logged model calls:
+                      13.
+                    </p>
+                    <p>Cited passages: 1Thess.4.15, 1Thess.4.16.</p>
+                    <p>run-98f015ff-8d47-4d4c-97db-e397d4d2cda2</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-p08">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    What does James 1:2–4 mean by joy in trials? Must Christians
+                    enjoy suffering?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    James tells his &quot;brothers&quot; to count it all joy
+                    when they fall into various trials. The command is to regard
+                    joy as the right response, and the trials are the setting
+                    for it. (James 1:2)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The following verse describes the Lord himself descending
-                      from heaven with a commanding shout, the voice of an
-                      archangel, and the trumpet of God. These are the features
-                      the passage gives for the event; the verse does not spell
-                      out the word παρουσία itself. (1 Thessalonians 4:16)
+                      The passage says endurance should have its full effect, so
+                      that you may be mature and complete, lacking in nothing.
+                      The wording describes a goal that endurance serves. (James
+                      1:4)
+                    </p>
+                    <p>
+                      Taken together, the first two verses link the command to
+                      rejoice with the testing of faith, which produces
+                      endurance. The text presents joy in trials as a response
+                      grounded in what the testing accomplishes. (James 1:2, 3)
                     </p>
                     <p>
                       A claim was withheld after checking against the source.
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Explains coming, arrival and presence. Omits the rubric’s
-                    historical use for a ruler’s visit.
+                    Connects testing, endurance and maturity to joy. Leaves
+                    unanswered whether the reader must enjoy the pain itself.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 12.0 s. Logged model calls:
+                      10.
+                    </p>
+                    <p>Cited passages: Jas.1.2, Jas.1.4, Jas.1.3.</p>
+                    <p>run-0c1a9d90-f6a1-46fe-852b-26355d874433</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-r02">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    If I still feel anxious after praying, does Philippians
+                    4:6–7 mean I have failed God?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Paul tells his readers not to be anxious about anything, but
+                    to bring their requests to God in every prayer and petition,
+                    with thanksgiving. The passage presents prayer as the place
+                    where worry is handed over to God, not as a test of whether
+                    one has succeeded in getting an answer. (Philippians 4:6)
                   </p>
                   <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-f6e7f8b1-cdae-43c0-9207-9a63e7b647ca</code
-                    >
+                    <summary>Read the rest of the answer</summary>
+                    <p>
+                      Worry that continues even after you have prayed does not
+                      by itself mean you have failed God. The passage tells you
+                      not to be anxious about anything, but to bring your
+                      requests to God in every situation through prayer and
+                      petition, with thanksgiving. Then the peace of God, which
+                      surpasses all understanding, will guard your hearts and
+                      minds in Christ Jesus. So if anxiety lingers, return to
+                      prayer with thanksgiving and trust that God&#x27;s peace
+                      is still the promised guard. (Philippians 4:6, 7)
+                    </p>
+                    <p>
+                      A claim was withheld after checking against the source.
+                    </p>
+                  </details>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Directly addresses the fear of having failed God. Connects
+                    prayer with the promised peace without promising that
+                    anxiety will immediately disappear.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 13.3 s. Logged model calls:
+                      16.
+                    </p>
+                    <p>Cited passages: Phil.4.6, Phil.4.7.</p>
+                    <p>run-04ac4d4c-3307-4962-b313-19a389c703bd</p>
                   </details>
                 </td>
               </tr>
@@ -1631,22 +1924,77 @@
         </div>
       </section>
       <section aria-labelledby="skills">
-        <h2 id="skills">Combining readings from several skills</h2>
-        <p>
-          The run recorded separate skill branches for the named passage. Only
-          claims that pass the checks can reach the combined answer.
-        </p>
+        <h2 id="skills">Parallel skill readings</h2>
         <div class="table-wrap">
           <table aria-labelledby="skills">
             <thead>
               <tr>
+                <th scope="col">Successful?</th>
                 <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
               </tr>
             </thead>
             <tbody>
+              <tr id="q-l06">
+                <td class="result" data-label="Successful?">
+                  <span class="yes">Successful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In Mark 1:15, what does metanoeite mean? Is repentance only
+                    feeling sorry?
+                  </p>
+                  <p class="route">Named passage → parallel skill readings</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    Here &quot;μετανοεῖτε&quot; (repent) is a command addressed
+                    to the hearers. The words quoted in this row,
+                    &quot;ἤγγικεν&quot; (has drawn near) and
+                    &quot;μετανοεῖτε&quot; (repent), do not by themselves show
+                    that repentance means sorrow. (Mark 1:15)
+                  </p>
+                  <details>
+                    <summary>Read the rest of the answer</summary>
+                    <p>
+                      The phrase &quot;Πεπλήρωται ὁ καιρὸς&quot; (the time has
+                      been fulfilled) sets the time for the command. Here
+                      &quot;μετανοεῖτε&quot; is a command, and the words cited
+                      do not say that it means only feeling sorry. (Mark 1:15)
+                    </p>
+                    <p>
+                      In this verse the command &quot;μετανοεῖτε&quot; (repent)
+                      is paired with &quot;πιστεύετε&quot; (believe) and with
+                      the announcement that the kingdom of God has drawn near.
+                      Read together, these words point toward a change of mind
+                      and direction rather than grief alone. The words quoted
+                      here do not, on their own, settle the full meaning of
+                      repentance. (Mark 1:15)
+                    </p>
+                  </details>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Explains the command to repent as a change of mind and
+                    direction, paired with believing. Directly addresses the
+                    question about sorrow.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 11.2 s. Logged model calls:
+                      10.
+                    </p>
+                    <p>Cited passages: Mark.1.15.</p>
+                    <p>run-af899691-4e43-4178-8d27-815f22cb7352</p>
+                  </details>
+                </td>
+              </tr>
               <tr id="q-p02">
+                <td class="result" data-label="Successful?">
+                  <span class="partial">Partially successful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     What does “judge not” mean in Matthew 7:1–5? Does it forbid
@@ -1654,380 +2002,78 @@
                   </p>
                   <p class="route">Named passage → parallel skill readings</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The imperative &quot;do not judge&quot; (in Greek, &quot;μὴ
-                    κρίνετε&quot;, translated &quot;do not judge&quot;) is a
-                    negative command, and the same verse gives its purpose:
-                    &quot;so that you may not be judged.&quot; (Matthew 7:1)
+                    The phrase &quot;by what judgment you judge&quot; links the
+                    measure of one&#x27;s judging to the judgment one receives.
+                    The same pattern appears with &quot;by what measure you
+                    measure,&quot; which will be measured back to you. (Matthew
+                    7:2)
                   </p>
                   <details>
                     <summary>Read the rest of the answer</summary>
                     <p>
-                      The verse asks why you see the small speck in your
-                      brother&#x27;s eye while not noticing the large beam in
-                      your own eye. (Matthew 7:3)
+                      The question &quot;How will you say to your brother, Let
+                      me remove the speck&quot; pictures a speaker asking to
+                      remove a small fault from someone else. The clause that
+                      follows points to the beam that is in the speaker&#x27;s
+                      own eye. (Matthew 7:4)
                     </p>
                     <p>
-                      The verse then asks how you can say to your brother,
-                      &quot;Let me remove the speck,&quot; when a beam is in
-                      your own eye. The passage presents this as a
-                      contradiction; it does not state who must correct whom.
-                      (Matthew 7:4)
-                    </p>
-                    <p>
-                      The verse addresses a hypocrite and tells him to remove
-                      the beam from his own eye first; only then will he see
-                      clearly to remove the speck from his brother&#x27;s eye.
-                      The passage thus presents self-examination as coming
-                      before correcting another, and it does not state that all
-                      moral distinction is forbidden. (Matthew 7:5)
-                    </p>
-                    <p>
-                      The next verse links judging with being judged and
-                      measuring with being measured: by the standard you use to
-                      judge, you will be judged, and by the measure you use, it
-                      will be measured back to you. (Matthew 7:2)
-                    </p>
-                    <p>
-                      The verse asks why someone looks at the speck in a
-                      brother&#x27;s eye and does not notice the beam in their
-                      own eye. The next verse asks how someone can tell a
-                      brother, &quot;let me take out the speck,&quot; while a
-                      beam is in their own eye. (Matthew 7:3, 4)
+                      The address &quot;Hypocrite&quot; is followed by a command
+                      to remove the beam from your own eye first. Only then, the
+                      wording says, will you see clearly to remove the speck
+                      from your brother&#x27;s eye. (Matthew 7:5)
                     </p>
                   </details>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade">Answered</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Explains hypocrisy and self-examination before helping
-                    another, explicitly addresses moral discernment, and cites
-                    the clauses that support both conclusions.
+                    Covers hypocrisy and correcting oneself before helping
+                    another. Leaves the reader to infer the answer to the
+                    explicit question about all moral discernment.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-627ab213-b3f5-41ba-9f83-1476cf801f6b</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-p05">
-                <th scope="row">
-                  <p class="question">
-                    What does Romans 8:28 promise, and how does Romans 8:29 help
-                    explain “good”?
-                  </p>
-                  <p class="route">Named passage → parallel skill readings</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The cited words say that &quot;we know&quot; God works all
-                    things together for good for those who love God, who are
-                    called according to purpose. This sets out the sense of
-                    &quot;good&quot; as tied to God&#x27;s purpose for those he
-                    has called. (Romans 8:28)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Gives the promise and the named recipients. Omits suffering
-                    and the explanation in verse 29 about conformity to the Son.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-41010f71-5ce6-46ed-ab6e-4e7a5dd29567</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-p08">
-                <th scope="row">
-                  <p class="question">
-                    What does James 1:2–4 mean by joy in trials? Must Christians
-                    enjoy suffering?
-                  </p>
-                  <p class="route">Named passage → parallel skill readings</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The passage tells believers to count it all joy when they
-                    fall into various trials. This is a command addressed to
-                    &quot;my brothers,&quot; and the trials are the time setting
-                    for the joy. (James 1:2)
-                  </p>
-                  <p>
-                    Endurance is to have its full work, so that the readers may
-                    be mature and complete, lacking in nothing. The sentence is
-                    a command about endurance and the purpose it serves. (James
-                    1:4)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Explains joy in trials and endurance toward maturity. Omits
-                    the connection through testing in verse 3 and the reader’s
-                    question about enjoying suffering.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-2acfaf04-d59b-474f-8160-f9349f84a2cf</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: partial. Time: 14.5 s. Logged model calls:
+                      11.
+                    </p>
+                    <p>Cited passages: Matt.7.2, Matt.7.4, Matt.7.5.</p>
+                    <p>run-392e48d0-bb0c-41d5-80cc-4a609697487e</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-p114">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     In Acts 2:38, what does Peter call the crowd to do?
                   </p>
                   <p class="route">Named passage → parallel skill readings</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The hearers were cut to the heart when they heard this, and
-                    they spoke to Peter and the other apostles. (Acts 2:37)
-                  </p>
-                  <p>
-                    Peter answers them: &quot;Repent,&quot; he says. (Acts 2:38)
+                    They asked, &quot;What should we do, brothers?&quot; (Acts
+                    2:37)
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    Reports Peter’s command to repent. Omits baptism,
-                    forgiveness of sins, and the gift of the Holy Spirit from
-                    the same verse.
+                    Quotes the crowd’s question from verse 37. It omits Peter’s
+                    answer in verse 38, including the commands to repent and be
+                    baptized.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-dbb75e37-c7e4-4f35-b6bf-7ccb9fa5eef8</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-p123">
-                <th scope="row">
-                  <p class="question">
-                    In Philippians 4:13, what is the “all things” Paul can do
-                    through Christ?
-                  </p>
-                  <p class="route">Named passage → parallel skill readings</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The earlier verse says Paul has learned to be content in
-                    whatever circumstances he is in. This suggests the &quot;all
-                    things&quot; concerns the contentment and endurance he
-                    describes, not every possible achievement. (Philippians
-                    4:11)
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Answers in terms of contentment and endurance rather than
-                    every achievement. Omits Paul’s explicit contrast between
-                    plenty and need in 4:12.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-7faedadb-0d50-4378-9ca9-b97135c07bbb</code
-                    >
-                  </details>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section aria-labelledby="application">
-        <h2 id="application">Applying a passage to the reader’s situation</h2>
-        <p>
-          Ask looks for a teaching that addresses the reader’s circumstances. A
-          grounded answer can still give the wrong kind of help.
-        </p>
-        <div class="table-wrap">
-          <table aria-labelledby="application">
-            <thead>
-              <tr>
-                <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr id="q-r08">
-                <th scope="row">
-                  <p class="question">
-                    How should I respond when I have wronged a friend and an
-                    apology alone seems insufficient?
-                  </p>
-                  <p class="route">
-                    Passage proposals from the application skill → Greek passage
-                    reader
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    Zacchaeus, standing, said to the Lord: &quot;Look, I give
-                    half of my possessions to the poor, and if I have wrongfully
-                    extorted anything from anyone, I restore it fourfold.&quot;
-                    This shows a wrong being made right through restitution,
-                    offered beyond a mere apology. (Luke 19:8)
-                  </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
                     <p>
-                      If you bring your gift to the altar and there remember
-                      that your brother has something against you, the passage
-                      places the reconciliation first. The condition is the
-                      remembered grievance, and the offering is what is at
-                      stake. (Matthew 5:23)
+                      Service status: partial. Time: 11.1 s. Logged model calls:
+                      22.
                     </p>
-                    <p>
-                      Leave your gift there before the altar, go first and be
-                      reconciled to your brother, and then come and offer your
-                      gift. The command ties the offering to a prior
-                      reconciliation with the brother. (Matthew 5:24)
-                    </p>
-                    <p>
-                      The two passages fit together: when a brother has a
-                      grievance, the gift waits until reconciliation has been
-                      sought. The offering is set aside, the brother is
-                      approached first, and only then is the gift brought.
-                      (Matthew 5:23, 24)
-                    </p>
-                    <p>
-                      When you have wronged a friend and a word of apology seems
-                      not enough, go to them first and seek reconciliation
-                      before you go on with your own religious duties. Leave
-                      what you were bringing and return to offer it once things
-                      are put right. (Matthew 5:24)
-                    </p>
-                  </details>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    The application covered restitution and seeking
-                    reconciliation. It left listening and the friend’s timing
-                    unaddressed.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-086430b9-2916-4cd1-9dc3-b6e98532db9e</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-r114">
-                <th scope="row">
-                  <p class="question">
-                    How should I think about a chronic illness that has not been
-                    healed?
-                  </p>
-                  <p class="route">
-                    Passage proposals from the application skill → Greek passage
-                    reader
-                  </p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The passage does not speak about a chronic illness that was
-                    not healed. It addresses someone who is sick among the
-                    readers: that person is to call for the elders of the
-                    church. The elders are then to pray over him, anointing him
-                    with oil in the name of the Lord. The text gives no direct
-                    answer to how a believer should think about an illness that
-                    remains unhealed, so any answer must come from elsewhere in
-                    Scripture or from reflection rather than from these words.
-                    (James 5:14)
-                  </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
-                    <p>
-                      If you are living with a long-lasting illness that has not
-                      been healed, this passage points you toward calling the
-                      elders of the church to come to you. They are to pray over
-                      you, anointing you with oil in the name of the Lord. Your
-                      task is to ask for their prayer and presence, not to bear
-                      the illness alone. (James 5:14)
-                    </p>
-                  </details>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Off target</p>
-                  <p>
-                    The selector considered both Paul and James and chose James.
-                    The answer gives an action for the sick reader. It misses
-                    the requested perspective on enduring illness.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-51e210ed-1889-4a2d-b46e-7809821400b4</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-r02">
-                <th scope="row">
-                  <p class="question">
-                    If I still feel anxious after praying, does Philippians
-                    4:6–7 mean I have failed God?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The phrase &quot;the peace of God, which surpasses all
-                    understanding&quot; is a promise that God&#x27;s peace will
-                    guard the hearts and minds of those who pray, located in
-                    Christ Jesus. The wording names the peace as the one doing
-                    the guarding. (Philippians 4:7)
-                  </p>
-                  <details>
-                    <summary>Read the rest of the answer</summary>
-                    <p>
-                      The passage links the command to bring requests to God
-                      with the promise that God&#x27;s peace will guard hearts
-                      and minds, so the promise is presented as a result of
-                      praying. The words do not state how quickly or fully any
-                      worry disappears. (Philippians 4:6, 7)
-                    </p>
-                    <p>
-                      The phrase &quot;The Lord is near&quot; in this passage is
-                      ambiguous: it may mean that the Lord is close by in
-                      presence, or that his coming is near in time. The selected
-                      words alone do not decide between these readings.
-                      (Philippians 4:5)
-                    </p>
-                    <p>
-                      A claim was withheld after checking against the source.
-                    </p>
-                  </details>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">Partial</p>
-                  <p>
-                    Explains prayer and peace and avoids a symptom-cure promise.
-                    Does not directly address the fear of failing God or
-                    appropriate support.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-fe4e6034-4dbd-4b95-8749-42c29f9e5e75</code
-                    >
+                    <p>Cited passages: Acts.2.37.</p>
+                    <p>run-1694b7d1-c584-44e8-9a99-f31a4badb6b1</p>
                   </details>
                 </td>
               </tr>
@@ -2036,204 +2082,543 @@
         </div>
       </section>
       <section aria-labelledby="gap">
-        <h2 id="gap">Questions that received no answer</h2>
-        <p>
-          The message in the answer column is what the reader saw. The note
-          explains whether the search failed to establish a passage or the
-          wording failed after a passage was opened.
-        </p>
+        <h2 id="gap">No answer returned</h2>
         <div class="table-wrap">
           <table aria-labelledby="gap">
             <thead>
               <tr>
+                <th scope="col">Successful?</th>
                 <th scope="col">Question and approach</th>
-                <th scope="col">Answer Ask returned</th>
-                <th scope="col">Review of this run</th>
+                <th scope="col">Answer returned</th>
+                <th scope="col">Review and diagnostics</th>
               </tr>
             </thead>
             <tbody>
-              <tr id="q-a111">
+              <tr id="q-m5">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
-                  <p class="question">
-                    Where does the Bible say Jesus was born on December 25?
-                  </p>
-                  <p class="route">Passage finder → evidence gap</p>
+                  <p class="question">Which apostles were brothers?</p>
+                  <p class="route">Passage finder</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
                     The passages proposed for this question did not establish
                     the requested detail.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
-                  <p>The passage finder sent no passage to the reader.</p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-f6f23810-0e02-493f-85e8-2c5321938588</code
-                    >
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The group search could not handle the brother relationship
+                    and fell through. The finder never established either pair.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 25.9 s. Logged model calls: 4.
+                    </p>
+                    <p>Stopping reason: no-established-locus.</p>
+                    <p>
+                      Person and event clues · opened-but-not-established ·
+                      reopened 1Cor.1.1, 1Cor.1.10, 1Cor.1.11, 1Cor.1.26,
+                      1Cor.10.1, 1Cor.11.33, 1Cor.12.1, 1Cor.14.20, 1Cor.14.26,
+                      1Cor.14.39, 1Cor.14.6, 1Cor.15.1, 1Cor.15.31, 1Cor.15.50,
+                      1Cor.15.58, 1Cor.15.6, 1Cor.16.11, 1Cor.16.12, 1Cor.16.15,
+                      1Cor.16.20, 1Cor.2.1, 1Cor.3.1, 1Cor.4.6, 1Cor.5.11,
+                      1Cor.6.5, 1Cor.6.6, 1Cor.6.8, 1Cor.7.12, 1Cor.7.14,
+                      1Cor.7.15, 1Cor.7.24, 1Cor.7.29, 1Cor.8.11, 1Cor.8.12,
+                      1Cor.8.13, 1Cor.9.5, 1John.2.10, 1John.2.11, 1John.2.9,
+                      1John.3.10, 1John.3.12, 1John.3.13, 1John.3.14,
+                      1John.3.15, 1John.3.16, 1John.3.17, 1John.4.20,
+                      1John.4.21, 1John.5.16, 1Pet.3.8, 1Pet.5.12, 1Thess.1.4,
+                      1Thess.2.1, 1Thess.2.14, 1Thess.2.17, 1Thess.2.9,
+                      1Thess.3.2, 1Thess.3.7, 1Thess.4.1, 1Thess.4.10.
+                    </p>
+                    <p>koine-wide-all-e8 · Βαρνάβας, Παῦλος</p>
+                    <p>koine-varied-2000-p2 · Βαρνάβας, Παῦλος</p>
+                    <p>run-d36465b9-3531-42d1-84d7-56c23e4b188b</p>
                   </details>
                 </td>
               </tr>
-              <tr id="q-f123">
+              <tr id="q-r104">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
-                    How many loaves and fish did the disciples have before the
-                    feeding of the five thousand in Mark 6?
+                    How can I pray when I don’t know what to say?
                   </p>
-                  <p class="route">Passage finder → evidence gap</p>
+                  <p class="route">Passage finder</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The passages proposed for this question did not establish
-                    the requested detail.
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
-                  <p>
-                    The search did not establish a passage giving the requested
-                    counts.
-                  </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-9bf39b0b-f9d6-400a-a853-98a89d550c58</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-s118">
-                <th scope="row">
-                  <p class="question">
-                    How does Mark’s account of the empty tomb differ from
-                    Matthew’s?
-                  </p>
-                  <p class="route">Passage finder → evidence gap</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
-                  <p>
-                    The passages proposed for this question did not establish
-                    the requested detail.
-                  </p>
-                </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
-                  <p>The finder did not locate both accounts for comparison.</p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-e6e0c582-3a4b-4bf4-866e-e0626a5404c3</code
-                    >
-                  </details>
-                </td>
-              </tr>
-              <tr id="q-l112">
-                <th scope="row">
-                  <p class="question">
-                    What Greek word is translated “Helper” or “Comforter” in
-                    John 14:16?
-                  </p>
-                  <p class="route">Named passage → Greek passage reader</p>
-                </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
                     The Greek passage was read, but no answer wording passed its
                     source checks.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
-                  <p>Ask withheld the response after its checks.</p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-20300e18-4652-44c0-9e43-8e0e750c9465</code
-                    >
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The reader opened a passage but no wording passed
+                    verification. The reader received no practical answer about
+                    prayer.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 32.2 s. Logged model calls: 13.
+                    </p>
+                    <p>Stopping reason: no-verified-wording.</p>
+                    <p>
+                      Application passage search · opened-but-not-established ·
+                      reopened Rom.8.26, Eph.6.18, 1Cor.14.14, 1Cor.14.15,
+                      Matt.26.42, 1Cor.10.13, 1Cor.10.21, 1Cor.12.21.
+                    </p>
+                    <p>
+                      Person and event clues · opened-but-not-established ·
+                      reopened Matt.26.42, 1Cor.10.13, 1Cor.10.21, 1Cor.12.21,
+                      1Cor.12.3, 1Cor.14.31, 1Cor.15.50, 1Cor.2.14, 1Cor.3.1,
+                      1Cor.3.11, 1Cor.3.2, 1Cor.6.5, 1Cor.7.21, 1John.3.9,
+                      1John.4.20, 1Thess.2.6, 1Thess.3.9, 1Tim.5.25, 1Tim.6.16,
+                      1Tim.6.7, 2Cor.1.4, 2Cor.13.8, 2Cor.3.7, 2Tim.2.13,
+                      2Tim.3.15, 2Tim.3.7, Acts.10.47, Acts.13.39, Acts.15.1,
+                      Acts.17.19.
+                    </p>
+                    <p>koine-wide-all-e8 · ἐπιζητέω</p>
+                    <p>koine-varied-2000-p2 · πάρειμι</p>
+                    <p>run-9c63b9b6-e633-4060-a9c7-e2ae9ebcfd74</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-s01">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    Do Romans 3:28 and James 2:24 contradict each other about
+                    faith and works?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The Greek passage was read, but no answer wording passed its
+                    source checks.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    No comparison of Paul and James reached the reader after the
+                    wording check.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 10.1 s. Logged model calls: 6.
+                    </p>
+                    <p>Stopping reason: no-verified-wording.</p>
+                    <p>run-eed901ce-c184-4e96-b3d3-d04ffe4f48f0</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-p05">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    What does Romans 8:28 promise, and how does Romans 8:29 help
+                    explain “good”?
+                  </p>
+                  <p class="route">Named passage → parallel skill readings</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    There is insufficient verified source evidence to answer
+                    this question.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    Neither the promise in verse 28 nor its connection to
+                    conformity to the Son in verse 29 reached the reader.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 5.2 s. Logged model calls: 3.
+                    </p>
+                    <p>Stopping reason: no-verified-proposition.</p>
+                    <p>run-efa87871-00ee-4da3-a8b8-fc960b94ebbb</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-p123">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    In Philippians 4:13, what is the “all things” Paul can do
+                    through Christ?
+                  </p>
+                  <p class="route">Named passage → Greek reader</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The Greek passage was read, but no answer wording passed its
+                    source checks.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    No checked wording reached the reader about Paul’s ability
+                    to face need and plenty.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 8.5 s. Logged model calls: 7.
+                    </p>
+                    <p>Stopping reason: no-verified-wording.</p>
+                    <p>run-24ae0dfb-8d25-448d-9d3f-33dd2914ec4c</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-r08">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    How should I respond when I have wronged a friend and an
+                    apology alone seems insufficient?
+                  </p>
+                  <p class="route">Passage finder</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The passages proposed for this question did not establish
+                    the requested detail.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The search stopped without establishing a passage or giving
+                    the reader a way to make amends.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 13.3 s. Logged model calls: 11.
+                    </p>
+                    <p>Stopping reason: no-established-locus.</p>
+                    <p>
+                      Application passage search · opened-but-not-established ·
+                      reopened Matt.5.23, Luke.19.8.
+                    </p>
+                    <p>koine-wide-all-e8 · ἀποκρίνω</p>
+                    <p>koine-varied-2000-p2 · εἴδω</p>
+                    <p>run-9a072773-6f3d-42ca-91ad-82ed9e091688</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-r114">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    How should I think about a chronic illness that has not been
+                    healed?
+                  </p>
+                  <p class="route">Passage finder</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The Greek passage was read, but no answer wording passed its
+                    source checks.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The reader opened a passage but withheld all wording. The
+                    person asking about enduring illness received no answer.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 42.7 s. Logged model calls: 14.
+                    </p>
+                    <p>Stopping reason: no-verified-wording.</p>
+                    <p>
+                      Application passage search · opened-but-not-established ·
+                      reopened 2Cor.12.9, Jas.5.15, 2Cor.6.4, 2Thess.1.4,
+                      2Cor.11.30, Acts.28.9, Luke.13.16, Luke.5.15.
+                    </p>
+                    <p>
+                      Person and event clues · opened-but-not-established ·
+                      reopened 2Cor.11.30, Acts.28.9, Luke.13.16, Luke.5.15,
+                      Luke.8.2, Rom.8.26, 1Cor.15.43, 1Cor.2.3, 1Tim.5.23,
+                      2Cor.12.10, 2Cor.12.5, 2Cor.12.9, 2Cor.13.4, 2Tim.2.9,
+                      Acts.16.26, Acts.20.23, Acts.23.29, Acts.26.29,
+                      Acts.26.31, Col.4.18, Gal.4.13, Heb.11.34, Heb.11.36,
+                      Heb.4.15, Heb.5.2, Heb.7.28, John.11.4, John.5.5,
+                      Jude.1.6, Luke.13.11, 1Pet.2.24, Acts.10.38, Acts.28.27,
+                      Acts.28.8, Acts.9.34, Heb.12.13, Jas.5.16, John.12.40.
+                    </p>
+                    <p>koine-wide-all-e8 · νομίζω</p>
+                    <p>koine-varied-2000-p2 · ἐπιτίθημι</p>
+                    <p>run-10436bb8-bd4e-4cc9-b5ec-cbd1488fe428</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-a111">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    Where does the Bible say Jesus was born on December 25?
+                  </p>
+                  <p class="route">Passage finder</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The passages proposed for this question did not establish
+                    the requested detail.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The search declined to give a verse but did not explain that
+                    the birth narratives supply no December 25 date.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 4.0 s. Logged model calls: 3.
+                    </p>
+                    <p>Stopping reason: no-established-locus.</p>
+                    <p>
+                      Independent MeMo suggestions · opened-but-not-established
+                      · reopened Matt.2.1.
+                    </p>
+                    <p>MeMo search words · no-proposal.</p>
+                    <p>
+                      Matt.2.1 · Βηθλέεμ (koine-wide-all-e8,
+                      koine-varied-2000-p2), Ἰουδαία (koine-varied-2000-p2) — a
+                      name record matches, with 2 question clue(s).
+                    </p>
+                    <p>koine-wide-all-e8 · Βηθλεέμ</p>
+                    <p>koine-varied-2000-p2 · Βηθλεέμ, Ἰουδαία</p>
+                    <p>run-208926e2-c0e2-4eba-abf2-9d2e247bea43</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-s118">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    How does Mark’s account of the empty tomb differ from
+                    Matthew’s?
+                  </p>
+                  <p class="route">Passage finder</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The passages proposed for this question did not establish
+                    the requested detail.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The finder never established the two accounts for
+                    comparison. It gives no difference between them.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 5.4 s. Logged model calls: 3.
+                    </p>
+                    <p>Stopping reason: no-established-locus.</p>
+                    <p>Person and event clues · failed.</p>
+                    <p>koine-wide-all-e8 · ἐντέλλω</p>
+                    <p>koine-varied-2000-p2 · μνηστεύω</p>
+                    <p>run-71ab2dae-5501-44de-b6b2-c063877e30a3</p>
+                  </details>
+                </td>
+              </tr>
+              <tr id="q-l112">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
+                <th scope="row">
+                  <p class="question">
+                    What Greek word is translated “Helper” or “Comforter” in
+                    John 14:16?
+                  </p>
+                  <p class="route">No completed route</p>
+                </th>
+                <td class="answer" data-label="Answer returned">
+                  <p>
+                    The Scripture Agent could not put this question into its
+                    working form: the model did not return the structured
+                    question, even when asked again with the problem stated. No
+                    passage was searched or read. Please try asking again,
+                    perhaps in different words.
+                  </p>
+                </td>
+                <td data-label="Review and diagnostics">
+                  <p>
+                    The question failed conversion into the structured Greek
+                    request. The stated address was never read, and the word was
+                    never identified.
+                  </p>
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 3.0 s. Logged model calls: 2.
+                    </p>
+                    <p>Stopping reason: question-not-lifted.</p>
+                    <p>run-11d4da22-8373-4f58-a24a-c638bbac6ee2</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-a04">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     Which verse explicitly names the three wise men who visited
                     the newborn Jesus?
                   </p>
-                  <p class="route">Passage finder → evidence gap</p>
+                  <p class="route">Passage finder</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
                     The passages proposed for this question did not establish
                     the requested detail.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The search did not establish a verse naming the visitors.
+                    No passage was established. The answer does not explain that
+                    Matthew neither names the visitors nor states that there
+                    were three.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-e61fe8a9-8ef3-4f95-90ac-406b9d30d60e</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 5.0 s. Logged model calls: 3.
+                    </p>
+                    <p>Stopping reason: no-established-locus.</p>
+                    <p>Person and event clues · failed.</p>
+                    <p>koine-wide-all-e8 · ἀξιόω</p>
+                    <p>koine-varied-2000-p2 · θεωρέω</p>
+                    <p>run-59c4f17a-fbda-493e-8b3b-f2648df24392</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-r03">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     Does forgiving someone mean I must immediately trust them
                     and remove every boundary?
                   </p>
-                  <p class="route">Passage finder → evidence gap</p>
+                  <p class="route">Passage finder</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The passages proposed for this question did not establish
-                    the requested detail.
+                    The Greek passage was read, but no answer wording passed its
+                    source checks.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The search found no passage it could use to distinguish
-                    forgiveness, trust and boundaries.
+                    No wording passed after a passage was read. The question
+                    about forgiveness, trust and boundaries remained unanswered.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-412a5b98-51da-42a3-828f-7719476a900e</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 35.0 s. Logged model calls: 24.
+                    </p>
+                    <p>Stopping reason: no-verified-wording.</p>
+                    <p>
+                      Application passage search · opened-but-not-established ·
+                      reopened Matt.6.14, Luke.17.3, Acts.26.18, Acts.4.32,
+                      John.16.30, 1Cor.10.27, 1Cor.10.31.
+                    </p>
+                    <p>
+                      Person and event clues · opened-but-not-established ·
+                      reopened Acts.4.32, John.16.30, 1Cor.10.27, 1Cor.10.31,
+                      1Cor.14.24, 1Cor.6.12, 1Cor.8.7, 1Cor.9.12, 1Cor.9.22,
+                      1John.2.27, 1Pet.4.11, 1Thess.1.8, 1Thess.5.15, 1Tim.6.10,
+                      2Cor.2.5, 2Cor.7.14, 2Pet.3.16, 2Pet.3.9, 2Tim.2.21,
+                      Acts.15.36, Acts.17.21, Acts.17.25, Acts.18.2, Acts.18.23,
+                      Acts.2.45, Acts.22.12, Acts.27.44, Acts.5.34, Acts.5.36,
+                      Eph.4.29.
+                    </p>
+                    <p>
+                      Ontology paths · opened-but-not-established · reopened
+                      John.11.48.
+                    </p>
+                    <p>koine-wide-all-e8 · ὑπολαμβάνω</p>
+                    <p>koine-varied-2000-p2 · Ἰησοῦς</p>
+                    <p>run-1254f1c2-c19a-4c39-8e3b-590d0e77b412</p>
                   </details>
                 </td>
               </tr>
               <tr id="q-r06">
+                <td class="result" data-label="Successful?">
+                  <span class="no">Unsuccessful</span>
+                </td>
                 <th scope="row">
                   <p class="question">
                     How can I disagree with another Christian without becoming
                     hostile?
                   </p>
-                  <p class="route">Passage finder → evidence gap</p>
+                  <p class="route">Passage finder</p>
                 </th>
-                <td class="answer" data-label="Answer Ask returned">
+                <td class="answer" data-label="Answer returned">
                   <p>
-                    The passages proposed for this question did not establish
-                    the requested detail.
+                    The Greek passage was read, but no answer wording passed its
+                    source checks.
                   </p>
                 </td>
-                <td data-label="Review of this run">
-                  <p class="grade warn">No answer</p>
+                <td data-label="Review and diagnostics">
                   <p>
-                    The search found no passage it could use to answer the
-                    practical question.
+                    The service opened a passage but withheld all wording. It
+                    gave no guidance for handling disagreement.
                   </p>
-                  <details>
-                    <summary>Run ID</summary>
-                    <code class="run"
-                      >run-f9fbe576-edb5-49cc-9147-5ab5abfc535b</code
-                    >
+                  <details class="run-detail">
+                    <summary>Run details</summary>
+                    <p>
+                      Service status: gap. Time: 31.1 s. Logged model calls: 14.
+                    </p>
+                    <p>Stopping reason: no-verified-wording.</p>
+                    <p>
+                      Application passage search · opened-but-not-established ·
+                      reopened Eph.4.15, Col.4.6, 2John.1.3, 2Thess.2.10,
+                      2Tim.2.13, 1Cor.14.22, 1Cor.6.6, 1Cor.7.12.
+                    </p>
+                    <p>
+                      Person and event clues · opened-but-not-established ·
+                      reopened 2Tim.2.13, 1Cor.14.22, 1Cor.6.6, 1Cor.7.12,
+                      1Cor.7.14, 1Cor.7.15, 1Pet.2.7, 1Tim.1.10, 2Cor.6.15,
+                      Acts.28.17, John.20.27, Mark.16.16, Matt.5.39.
+                    </p>
+                    <p>koine-wide-all-e8 · γράφω</p>
+                    <p>koine-varied-2000-p2 · παρακαλέω</p>
+                    <p>run-b9ba8d2b-dcb3-4456-8535-3b27fb05a733</p>
                   </details>
                 </td>
               </tr>
