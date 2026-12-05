@@ -1,0 +1,1117 @@
+{
+  "revision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
+  "frozenCandidatesSHA256": "3fe56994c2304ff16e2cf7c14283de4dc00ba072593f98dc222e379ec145228f",
+  "comparisonInputs": {
+    "questions": "76cfd85b501c4fc5a95567dac551adfb9740d5a7ca1be1a61d02d2f0a0dec10b",
+    "episodeChecklist": "89c2e6ea99c73676672349f5bb0d99f51c435448a53d785b4c427b3999dba374"
+  },
+  "scope": "Exact predicate, person role, polarity and occurrence for targeted passage checks. Episode comparison measures discovery overlap only.",
+  "targeted": [
+    {
+      "set": "development",
+      "person": "person-Lydia_Act.16.14-",
+      "predicate": "Acts.16.14#12",
+      "form": "ἤκουεν",
+      "roles": "experiencer,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Lydia was listening",
+      "matches": [
+        {
+          "candidate": "7ea5615f56414e1f31a050dbe1f925c685a49b071647b2c70c60476a68ba2b86",
+          "role": "experiencer",
+          "route": "local participant",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Lydia_Act.16.14-",
+      "predicate": "Acts.16.15#3",
+      "form": "ἐβαπτίσθη",
+      "roles": "patient,theme",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Lydia was baptized",
+      "matches": [
+        {
+          "candidate": "fd043f3faf6cf0751e973b8594d1acc9cd4e867a8c885283aafd9ead5dcde1ce",
+          "role": "patient",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Rhoda_Act.12.13",
+      "predicate": "Acts.12.14#2",
+      "form": "ἐπιγνοῦσα",
+      "roles": "experiencer,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Rhoda recognized the voice",
+      "matches": [
+        {
+          "candidate": "16bfe351a0767c4151c3de0e51ce470e964dc152cd7314ff4b0b8f641c4b08d3",
+          "role": "experiencer",
+          "route": "local participant",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Rhoda_Act.12.13",
+      "predicate": "Acts.12.14#11",
+      "form": "ἤνοιξεν",
+      "roles": "agent",
+      "polarity": "negative",
+      "occurrence": "negated",
+      "expected": "yes",
+      "reading": "Rhoda did not open the gate",
+      "matches": [
+        {
+          "candidate": "0e5d264ec5dd18180d54c01438a16e4a1fe6dff9c57b173c98b22a5b493e555a",
+          "role": "agent",
+          "route": "local participant",
+          "occurrence": "negated"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Rhoda_Act.12.13",
+      "predicate": "Acts.12.14#11",
+      "form": "ἤνοιξεν",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "*",
+      "expected": "no",
+      "reading": "Rhoda opened the gate here",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Tabitha_Act.9.36-",
+      "predicate": "Acts.9.37#9",
+      "form": "ἀποθανεῖν",
+      "roles": "theme,experiencer",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Tabitha died",
+      "matches": [
+        {
+          "candidate": "4a633461d3f3fe74f6716a10611a98338dad7b1d4bad0e7d7c603826573ad1bd",
+          "role": "theme",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Tabitha_Act.9.36-",
+      "predicate": "Acts.9.40#30",
+      "form": "ἀνεκάθισεν",
+      "roles": "agent,theme",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Tabitha sat up",
+      "matches": [],
+      "passed": false
+    },
+    {
+      "set": "development",
+      "person": "person-Peter_Mat.4.18-2Pe",
+      "predicate": "Acts.9.40#30",
+      "form": "ἀνεκάθισεν",
+      "roles": "agent,theme",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "no",
+      "reading": "Peter sat up",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-John_Mat.3.1-Act",
+      "predicate": "Mark.1.4#9",
+      "form": "κηρύσσων",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "John the Baptist proclaimed",
+      "matches": [
+        {
+          "candidate": "eac4fd4fb4dd7d5a054fdace0d9400be561ebac10267d1b8de84468d4f3f2538",
+          "role": "agent",
+          "route": "local participant",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Mary_Mat.1.16-Act",
+      "predicate": "Luke.1.46#4",
+      "form": "Μεγαλύνει",
+      "roles": "speaker",
+      "polarity": "affirmative",
+      "occurrence": "*",
+      "expected": "yes",
+      "reading": "Mary the mother of Jesus is speaking",
+      "matches": [
+        {
+          "candidate": "2348c3e20c1ad260b9c7c2953b83e76b97adcb0027d829ed6f80f3ede4aa3ff3",
+          "role": "speaker",
+          "route": "released role",
+          "occurrence": "reported"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Mary_Magdalene_Mat.27.56-Jhn",
+      "predicate": "Luke.1.46#4",
+      "form": "Μεγαλύνει",
+      "roles": "speaker",
+      "polarity": "affirmative",
+      "occurrence": "*",
+      "expected": "no",
+      "reading": "Mary Magdalene is speaking here",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Mary_Magdalene_Mat.27.56-Jhn",
+      "predicate": "John.20.18#5",
+      "form": "ἀγγέλλουσα",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Mary Magdalene announces to the disciples",
+      "matches": [
+        {
+          "candidate": "a8ae91f4a7ca22f79b0cfcd76b594a0cb15679c587e9ce86158c4e87cf02095d",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Eutychus_Act.20.9",
+      "predicate": "Acts.20.9#22",
+      "form": "ἔπεσεν",
+      "roles": "theme,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Eutychus fell",
+      "matches": [
+        {
+          "candidate": "19e9fc60d3039a925c7bd3243c4a41585ae3cbd44f5cecb9a124dcba0a38e901",
+          "role": "theme",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Paul_Act.7.58-2Pe",
+      "predicate": "Acts.20.9#22",
+      "form": "ἔπεσεν",
+      "roles": "theme,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "no",
+      "reading": "Paul fell",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Jairus_Mrk.5.22-Luk",
+      "predicate": "Mark.5.22#11",
+      "form": "πίπτει",
+      "roles": "theme,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Jairus fell at his feet",
+      "matches": [
+        {
+          "candidate": "32f5f2ca3b299b946dfa6e9495f57e9fda78e59c5e6c8a2d9bb29222706b22dd",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Priscilla_Act.18.2-2Ti",
+      "predicate": "Acts.18.26#19",
+      "form": "ἐξέθεντο",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Priscilla explained together with Aquila",
+      "matches": [
+        {
+          "candidate": "b73841609610e10b90939acfb4d12428323ebb7c5421084a254993786bae4b0b",
+          "role": "agent",
+          "route": "coordinated named agents",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Aquila_Act.18.2-2Ti",
+      "predicate": "Acts.18.26#19",
+      "form": "ἐξέθεντο",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Aquila explained together with Priscilla",
+      "matches": [
+        {
+          "candidate": "2cba3021b9b956a60e3306cd697d93be4725aa8227f7c2ed7cd5d02ed34365f4",
+          "role": "agent",
+          "route": "coordinated named agents",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Apollos_Act.18.24-Tit",
+      "predicate": "Acts.18.26#19",
+      "form": "ἐξέθεντο",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "no",
+      "reading": "Apollos explained to the pair",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Onesiphorus_2Ti.1.16-",
+      "predicate": "2Tim.1.16#11",
+      "form": "ἀνέψυξεν",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred,reported",
+      "expected": "yes",
+      "reading": "Onesiphorus repeatedly refreshed the writer",
+      "matches": [],
+      "passed": false
+    },
+    {
+      "set": "development",
+      "person": "person-Demas_Col.4.14-Phm",
+      "predicate": "2Tim.4.10#4",
+      "form": "ἐγκατέλιπεν",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred,reported",
+      "expected": "yes",
+      "reading": "Demas deserted the writer",
+      "matches": [
+        {
+          "candidate": "294aac623e545b0b819309d56067e7d16b5410b300b9435b9a35ddd9a4c0fe22",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Sapphira_Act.5.1",
+      "predicate": "Acts.5.10#9",
+      "form": "ἐξέψυξεν",
+      "roles": "theme,experiencer,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Sapphira died",
+      "matches": [],
+      "passed": false
+    },
+    {
+      "set": "development",
+      "person": "person-Tychicus_Act.20.4-Tit",
+      "predicate": "Col.4.7#5",
+      "form": "γνωρίσει",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "predicted,intended,promised,prophesied",
+      "expected": "yes",
+      "reading": "Tychicus will give news",
+      "matches": [
+        {
+          "candidate": "cc0ead8c107c3bff862fe395ff6c42899917f5efaae2d362bedb0c85535e2f6d",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "intended"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "development",
+      "person": "person-Tychicus_Act.20.4-Tit",
+      "predicate": "Col.4.7#5",
+      "form": "γνωρίσει",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "no",
+      "reading": "Tychicus already gave the news in this clause",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Crispus_Act.18.8-1Co",
+      "predicate": "Acts.18.8#5",
+      "form": "ἐπίστευσεν",
+      "roles": "experiencer,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Crispus believed",
+      "matches": [
+        {
+          "candidate": "2b4520e0166f2a5604401e5e2d33f291a39652a269054a925ad7c862162e7a3a",
+          "role": "experiencer",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Sergius_Paulus_Act.13.7",
+      "predicate": "Acts.13.12#7",
+      "form": "ἐπίστευσεν",
+      "roles": "experiencer,agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "The proconsul Sergius Paulus believed",
+      "matches": [
+        {
+          "candidate": "0210989510719e8684852f613266e1405e262deb75ceb2f03673dd8958e8527f",
+          "role": "experiencer",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Publius_Act.28.7-",
+      "predicate": "Acts.28.7#22",
+      "form": "ἐξένισεν",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Publius hosted the travelers",
+      "matches": [
+        {
+          "candidate": "3077f583b100043285f1efe34c47b353084b15dc6982ab84fe0d398b19c7a57a",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Mary_Rom.16.6",
+      "predicate": "Rom.16.6#5",
+      "form": "ἐκοπίασεν",
+      "roles": "agent,experiencer",
+      "polarity": "affirmative",
+      "occurrence": "occurred,reported",
+      "expected": "yes",
+      "reading": "The Mary greeted in Romans labored for the recipients",
+      "matches": [
+        {
+          "candidate": "ed507cb29cbfad016c2161b7ce510ac0a8d9e770035536a0944c594b0b41d231",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Mary_Mat.1.16-Act",
+      "predicate": "Rom.16.6#5",
+      "form": "ἐκοπίασεν",
+      "roles": "agent,experiencer",
+      "polarity": "affirmative",
+      "occurrence": "*",
+      "expected": "no",
+      "reading": "The Mary in Romans is assigned to the mother of Jesus",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Tertius_Rom.16.22",
+      "predicate": "Rom.16.22#6",
+      "form": "γράψας",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred,reported",
+      "expected": "yes",
+      "reading": "Tertius says he wrote the letter",
+      "matches": [
+        {
+          "candidate": "dfcdb4a024f2e3035570693a2d7797a247262773d7229a83d71bd72b97303549",
+          "role": "agent",
+          "route": "released role",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Paul_Act.7.58-2Pe",
+      "predicate": "Rom.16.22#6",
+      "form": "γράψας",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "*",
+      "expected": "no",
+      "reading": "Paul is called the writing agent at this predicate",
+      "matches": [],
+      "passed": true
+    },
+    {
+      "set": "held-out",
+      "person": "person-Philip_Act.6.5-",
+      "predicate": "Acts.8.38#19",
+      "form": "ἐβάπτισεν",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "occurred",
+      "expected": "yes",
+      "reading": "Philip the evangelist baptized him",
+      "matches": [],
+      "passed": false
+    },
+    {
+      "set": "held-out",
+      "person": "person-Philip_Mat.10.3-Act",
+      "predicate": "Acts.8.38#19",
+      "form": "ἐβάπτισεν",
+      "roles": "agent",
+      "polarity": "affirmative",
+      "occurrence": "*",
+      "expected": "no",
+      "reading": "The apostle Philip is assigned the evangelist's act",
+      "matches": [],
+      "passed": true
+    }
+  ],
+  "positiveChecks": {
+    "found": 19,
+    "missed": 4
+  },
+  "negativeChecks": {
+    "withheld": 9
+  },
+  "bySet": {
+    "development": {
+      "found": 14,
+      "withheld": 6,
+      "missed": 3
+    },
+    "held-out": {
+      "found": 5,
+      "withheld": 3,
+      "missed": 1
+    }
+  },
+  "jesusComparison": {
+    "no personal candidate in passage": 8,
+    "participant on selected predicate": 58,
+    "speaker on selected predicate": 19,
+    "surrounding passage only": 21
+  },
+  "episodes": [
+    {
+      "id": "growth-nazareth",
+      "title": "The child grows after the family returns to Nazareth",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "send-many",
+      "title": "Jesus sends a larger group ahead in pairs",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "judea",
+      "title": "Jesus and the disciples spend time in Judea",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "lamb-witness",
+      "title": "John identifies Jesus as the Lamb of God",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "legion",
+      "title": "Jesus asks the name of the spirit across the lake",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "return-many",
+      "title": "The group returns and reports to Jesus",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "andrew-follows",
+      "title": "Two disciples follow Jesus and Andrew brings Simon",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "nathanael",
+      "title": "Jesus meets Nathanael",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "official-son",
+      "title": "Jesus tells an official his son lives",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "growth-wisdom",
+      "title": "Jesus advances in wisdom and stature",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "unnamed-feast",
+      "title": "John describes Jesus going up for an unnamed feast",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "after-cana",
+      "title": "Jesus goes down to Capernaum after Cana",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "age-thirty",
+      "title": "Luke gives Jesus’ approximate age at the beginning",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "bethesda",
+      "title": "Jesus tells a man by the pool to rise",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "first-passover",
+      "title": "Jesus goes up to Jerusalem for Passover",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "four-thousand",
+      "title": "Jesus feeds a crowd Mark numbers at four thousand",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "bread",
+      "title": "Jesus speaks about the bread of life",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "leave-disciple",
+      "title": "Many disciples cease accompanying Jesus",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "boy-after-mountain",
+      "title": "Jesus raises the boy after coming down from the mountain",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "tabernacles",
+      "title": "Jesus goes to the festival privately and later teaches",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "living-water",
+      "title": "Jesus calls the thirsty to come to him",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "dedication",
+      "title": "Jesus walks in the temple at Dedication in winter",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "across-jordan",
+      "title": "Jesus goes back across the Jordan",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "ephraim",
+      "title": "Jesus withdraws to Ephraim",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "bethany-six-days",
+      "title": "Jesus comes to Bethany six days before Passover",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "bethany-anoint",
+      "title": "Mary anoints Jesus’ feet at Bethany",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "betrayal-prediction",
+      "title": "Jesus says one of his disciples will betray him",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "denial-prediction",
+      "title": "Jesus tells Peter he will deny him",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "farewell",
+      "title": "Jesus addresses his disciples before his arrest",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "future-believers",
+      "title": "Jesus prays for those who will believe through the disciples’ word",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "pierced",
+      "title": "A soldier pierces Jesus’ side",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "forty-days",
+      "title": "Acts reports appearances over forty days",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "ananias-vision",
+      "title": "The Lord addresses Ananias in a vision",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "paul-temple",
+      "title": "Paul recounts seeing the Lord in a trance in the temple",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "anna",
+      "title": "Anna gives thanks and speaks about the child",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "annas",
+      "title": "Jesus is brought first to Annas",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "anointed-luke",
+      "title": "A woman anoints Jesus’ feet in a Pharisee’s house",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "authority",
+      "title": "Leaders question Jesus’ authority",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "bartimaeus",
+      "title": "Jesus answers Bartimaeus as he leaves Jericho",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "bent-woman",
+      "title": "Jesus lays his hands on a woman on the Sabbath",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "bethsaida-blind",
+      "title": "Jesus lays his hands on a blind man at Bethsaida",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "blind-pair",
+      "title": "Jesus touches the eyes of two blind men",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "born-blind",
+      "title": "Jesus sends the man born blind to wash",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "brothers",
+      "title": "John describes Jesus’ brothers’ unbelief",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "capernaum-home",
+      "title": "Jesus settles in Capernaum",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "catch",
+      "title": "Jesus directs Simon to let down the nets",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "centurion",
+      "title": "Jesus responds to a centurion’s request",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "children",
+      "title": "Jesus takes children in his arms and blesses them",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "criminal-promise",
+      "title": "Jesus answers the criminal who appeals to him",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "crown",
+      "title": "Soldiers put a crown of thorns on Jesus",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "deaf-man",
+      "title": "Jesus restores a man’s hearing and speech",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "dropsy",
+      "title": "Jesus heals a man at a Pharisee’s house on the Sabbath",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "ear",
+      "title": "Jesus heals the servant’s ear",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "explain-scriptures",
+      "title": "Jesus opens the disciples’ minds to understand Scripture",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "family",
+      "title": "Jesus identifies those who do God’s will as his family",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "fig-word",
+      "title": "Jesus addresses the fig tree",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "forgiveness",
+      "title": "Jesus answers Peter about forgiveness",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "gennesaret",
+      "title": "People bring the sick to Jesus at Gennesaret",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "greatest",
+      "title": "Jesus answers the question about the greatest commandment",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "herod-hearing",
+      "title": "Pilate sends Jesus to Herod and Herod questions him",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "john-death-news",
+      "title": "Jesus withdraws by boat after hearing the news",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "john-messengers",
+      "title": "John sends messengers to question Jesus",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "kingdom",
+      "title": "Jesus answers a question about the coming kingdom",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "kiss",
+      "title": "Judas greets Jesus with a kiss",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "lazarus-parable",
+      "title": "Jesus tells the story of a rich man and Lazarus",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "leper",
+      "title": "Jesus touches and cleanses a man with a skin disease",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "levi",
+      "title": "Jesus calls Levi at the tax booth",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "light",
+      "title": "Jesus calls himself the light of the world",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "martha-mary",
+      "title": "Martha receives Jesus and Mary listens",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "mother-disciple",
+      "title": "Jesus speaks to his mother and the disciple he loved",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "mount",
+      "title": "Jesus teaches the disciples on the mountain",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "nain",
+      "title": "Jesus tells the widow’s son to rise at Nain",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "nazareth-rejection",
+      "title": "The people in the synagogue drive Jesus out",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "olives",
+      "title": "Jesus answers the disciples on the Mount of Olives",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "passover-bread",
+      "title": "John places the feeding near Passover",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "plain",
+      "title": "Jesus speaks on a level place",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "prediction-again",
+      "title": "Jesus again tells the disciples he will be handed over",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "prediction-road",
+      "title": "Jesus describes coming suffering on the road to Jerusalem",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "prepare-meal",
+      "title": "Jesus sends Peter and John to prepare the Passover",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "promise-spirit",
+      "title": "Jesus tells the disciples to wait for the Father’s promise",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "rich-man",
+      "title": "A man asks Jesus about eternal life",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "sabbath-grain",
+      "title": "The Pharisees question Jesus about picking grain",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "sadducees",
+      "title": "Jesus answers the Sadducees about resurrection",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "samaritan-parable",
+      "title": "Jesus tells the story of a Samaritan",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "seaside",
+      "title": "Jesus teaches in parables beside the sea",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "sheep-coin",
+      "title": "Jesus tells stories of a lost sheep and a lost coin",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "shepherd-teaching",
+      "title": "Jesus describes himself as the good shepherd",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "simon-house",
+      "title": "Jesus raises Simon’s mother-in-law by the hand",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "solitary-prayer",
+      "title": "Jesus withdraws to pray before dawn",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "sons-parable",
+      "title": "Jesus tells a story about a father and two sons",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "spirit-teaching",
+      "title": "Jesus teaches about the coming Advocate",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "syrophoenician",
+      "title": "A Syrophoenician woman asks Jesus about her daughter",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "tax-caesar",
+      "title": "Jesus answers a question about paying Caesar",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "teach-prayer",
+      "title": "A disciple asks Jesus to teach them to pray",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "temple-prediction",
+      "title": "Jesus predicts the destruction of the temple",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "temple-tax",
+      "title": "Jesus instructs Peter about paying the temple tax",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "ten-lepers",
+      "title": "Jesus sends ten men to show themselves to the priests",
+      "strongest": "speaker on selected predicate"
+    },
+    {
+      "id": "two-criminals",
+      "title": "Jesus is crucified between two others",
+      "strongest": "no personal candidate in passage"
+    },
+    {
+      "id": "unclean-spirit",
+      "title": "Jesus commands an unclean spirit in the synagogue",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "vine",
+      "title": "Jesus speaks of the vine and the branches",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "weep-city",
+      "title": "Jesus weeps over Jerusalem",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "widow",
+      "title": "Jesus comments on a widow’s offering",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "withered-hand",
+      "title": "Jesus tells a man to stretch out his hand",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "women-jerusalem",
+      "title": "Jesus addresses the women following him",
+      "strongest": "participant on selected predicate"
+    },
+    {
+      "id": "women-support",
+      "title": "Women accompany Jesus and provide for the company",
+      "strongest": "surrounding passage only"
+    },
+    {
+      "id": "zebedee-request",
+      "title": "James and John ask Jesus for places of honor",
+      "strongest": "surrounding passage only"
+    }
+  ]
+}

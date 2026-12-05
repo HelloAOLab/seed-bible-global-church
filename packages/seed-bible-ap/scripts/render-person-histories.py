@@ -509,7 +509,146 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev, origin, has_su
     )
 
 
-def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None):
+def discovery_pages(folder, output, people, attribution, revision, cohort_path):
+    summary = read(folder / "source-episode-coverage.json")
+    records = folder / "source-episode-candidates.jsonl.gz"
+    sha = hashlib.sha256(records.read_bytes()).hexdigest()
+    if (
+        summary["revision"] != revision
+        or sha != summary["recordsSHA256"]
+        or hashlib.sha256(cohort_path.read_bytes()).hexdigest()
+        != summary["inputSHA256"]["cohort"]
+    ):
+        raise ValueError("Source discovery and person history releases differ")
+    by_person = defaultdict(list)
+    with gzip.open(records, "rt") as stream:
+        for line in stream:
+            row = json.loads(line)
+            by_person[row["person"]].append(row)
+    dest = output / "source-discovery"
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / records.name).write_bytes(records.read_bytes())
+    (dest / "coverage.json").write_bytes(
+        (folder / "source-episode-coverage.json").read_bytes()
+    )
+    body = "<h1>What the Greek ingest found for each person</h1>"
+    total, covered = summary["people"], summary["peopleWithCandidates"]
+    body += f"<p>Across {summary['bookCount']} books, the ingest proposed {summary['candidates']:,} passage readings for {covered} of {total} indexed identities. For {total - covered} identities it has no candidate. A candidate collects consecutive verses in one source unit that link a person to a predicate. Separate rows preserve the voice, role and polarity recorded in the Greek review.</p>"
+    body += "<p>The producer uses Greek words, local participants and previously recorded clause roles. It can run with every editorial episode list withheld. These candidates still need verification before they can establish an event or its place in a person’s timeline.</p>"
+    body += '<p><a href="coverage.json">Coverage by identity (JSON)</a> · <a href="source-episode-candidates.jsonl.gz" download>Download all candidates with Greek word addresses and evidence (gzip)</a></p>'
+    manifest_file = folder / "producer-manifest.json"
+    if manifest_file.exists():
+        manifest = read(manifest_file)
+        if manifest["scriptureRevision"] != revision or manifest["products"].get(records.name) != sha:
+            raise ValueError("Discovery manifest describes different candidates")
+        (dest / "producer-manifest.json").write_bytes(manifest_file.read_bytes())
+        body += '<p><a href="producer-manifest.json">Open the process register, source hashes and replay manifest (JSON)</a></p>'
+    else:
+        (dest / "producer-manifest.json").unlink(missing_ok=True)
+    comparison = folder / "comparison.json"
+    if comparison.exists():
+        d = read(comparison)
+        if d["frozenCandidatesSHA256"] != sha or d["revision"] != revision:
+            raise ValueError("Comparison describes different candidates")
+        (dest / "comparison.json").write_bytes(comparison.read_bytes())
+        body += "<h2>How the passage checks did</h2><p>The additional passages were scored after the candidate file was frozen. Each check looks for a specific person, predicate, role, polarity and, where specified, the status of the action. All tested misses are shown.</p>"
+        for group, label in [
+            ("held-out", "Additional passages"),
+            ("development", "Development passages"),
+        ]:
+            outcomes = d["bySet"][group]
+            body += f"<p><strong>{label}.</strong> Found {outcomes.get('found', 0)} of {outcomes.get('missed', 0) + outcomes.get('found', 0)} expected links. Withheld {outcomes.get('withheld', 0)} of {outcomes.get('withheld', 0) + outcomes.get('false link', 0)} tested wrong links.</p>"
+            items = []
+            for r in d["targeted"]:
+                if r["set"] != group:
+                    continue
+                verdict = (
+                    ("Found" if r["passed"] else "Missed")
+                    if r["expected"] == "yes"
+                    else ("Correctly withheld" if r["passed"] else "Incorrectly linked")
+                )
+                items.append(
+                    f"<li>{escape(verdict)} · {ref_link(r['predicate'])} · {escape(r['reading'])}</li>"
+                )
+            body += details(
+                label + " and their results", "<ul>" + "".join(items) + "</ul>"
+            )
+        body += '<p><a href="comparison.json">Open all checks, including the comparison with the 106 Jesus audit candidates (JSON)</a></p>'
+    else:
+        (dest / "comparison.json").unlink(missing_ok=True)
+    person_rows = []
+    labels = Counter(people[who][0] for who in summary["byPerson"])
+    for who in sorted(summary["byPerson"], key=lambda k: (people[k][0].casefold(), k)):
+        name, slug = people[who]
+        if labels[name] > 1:
+            name += " · " + who.rsplit("_", 1)[-1]
+        rows = by_person.get(who, [])
+        if Counter(r["track"] for r in rows) != Counter(summary["byPerson"][who]):
+            raise ValueError("Person candidate counts differ for " + who)
+        if not rows:
+            person_rows.append(
+                f'<li id="{slug}" data-name="{escape(name.casefold())}"><a href="/people/{slug}/"><strong>{escape(name)}</strong><small>No candidate · open indexed passages</small></a></li>'
+            )
+            continue
+        person_rows.append(
+            f'<li id="{slug}" data-name="{escape(name.casefold())}"><a href="{slug}/"><strong>{escape(name)}</strong><small>{len(rows):,} passage candidates</small></a></li>'
+        )
+        intro = f'<a href="../">← Source discovery for all people</a><h1>Greek passage candidates for {escape(name)}</h1><p>{len(rows):,} candidates in witness reading order. Open a passage to read the text. The complete record includes the underlying word addresses and identity evidence for each role.</p><p><a href="/people/{slug}/">Open the full person history</a></p>'
+        by_book = defaultdict(list)
+        for r in rows:
+            by_book[r["first"].split(".")[0]].append(r)
+        for b in BOOKS:
+            if b not in by_book:
+                continue
+            items = []
+            for r in sorted(
+                by_book[b],
+                key=lambda x: tuple(
+                    map(int, re.split(r"[.#]", x["anchors"][0]["predicate"])[1:])
+                ),
+            ):
+                evidence = []
+                for a in r["anchors"]:
+                    roles = ", ".join(dict.fromkeys(s["role"] for s in a["roles"]))
+                    evidence.append(
+                        f'<span lang="grc">{escape(a["form"])}</span> ({escape(roles)})'
+                    )
+                text_range = refs([r["first"], r["last"]])
+                description = (
+                    "grammatical subject only"
+                    if r["track"] == "grammar"
+                    else " · ".join([r["track"], r["occurrence"], r["polarity"]])
+                )
+                items.append(
+                    f'<li id="c-{r["id"]}">{text_range} · {escape(description)}<br>{" · ".join(evidence)}</li>'
+                )
+            intro += details(
+                f"{BOOKS[b]} · {len(items)} candidates",
+                "<ul>" + "".join(items) + "</ul>",
+            )
+        path = dest / slug
+        path.mkdir(exist_ok=True)
+        (path / "index.html").write_text(
+            page("Greek discovery for " + name, intro, attribution, revision)
+        )
+    body += (
+        '<h2>Results by person</h2><label class="search" hidden>Find a person<input type="search" id="search"></label><p id="no-results" hidden>No matches.</p><section class="directory"><ul>'
+        + "".join(person_rows)
+        + "</ul></section>"
+    )
+    (dest / "index.html").write_text(
+        page("Greek source discovery", body, attribution, revision)
+    )
+    active = {people[who][1] for who, rows in by_person.items() if rows}
+    for old in dest.glob("*/index.html"):
+        if old.parent.name not in active and "<title>Greek discovery for " in old.read_text():
+            old.unlink()
+            if not any(old.parent.iterdir()):
+                old.parent.rmdir()
+    return summary["byPerson"]
+
+
+def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
@@ -599,6 +738,11 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         rows.append((label, slug, chain, seq, names, history))
     if len(rows) != len({r[1] for r in rows}):
         raise ValueError("Duplicate public person path")
+    if discovery is None and (snapshot / "source-episode-coverage.json").exists():
+        discovery = snapshot
+    candidate_counts = {}
+    if discovery:
+        candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json")
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
@@ -664,6 +808,12 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
                 )
                 + '<a href="#passages">Passage index</a></nav>'
             )
+        if chain["subject"] in candidate_counts:
+            count = sum(candidate_counts[chain["subject"]].values())
+            if count:
+                intro += f'<p><a href="/people/source-discovery/{slug}/">Inspect {count:,} passage candidates from the Greek ingest</a></p>'
+            else:
+                intro += f'<p><a href="/people/source-discovery/#{slug}">Source discovery found no personal passage candidate for this identity</a></p>'
         if chain["subject"] in subjects:
             intro += f'<p><a href="/people/greek-relationships/#{slug}">Greek subject and verb evidence ({len(subjects[chain["subject"]])} links)</a></p>'
         if slug == "jesus" and (snapshot / "coverage-audit.json").exists():
@@ -684,6 +834,8 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
             )
         )
     start = f'<h1>People histories</h1><p class="lead">Browse {counts["People"]} indexed identities and {counts["Groups"]} groups in the New Testament. Read the passages for each name and follow the timeline where the text establishes an order.</p>'
+    if discovery:
+        start += '<p><a href="/people/source-discovery/">See what the Greek ingest found for each person without an episode checklist</a></p>'
     if subjects:
         start += '<p><a href="/people/greek-relationships/">Explore Greek subject and verb evidence by person</a></p>'
     by_slug = {slug: label for label, slug, *_ in rows}
@@ -726,5 +878,6 @@ if __name__ == "__main__":
         help="Verified source-only comparison for this snapshot",
     )
     parser.add_argument("--repair-plan", type=Path, help="Skills NT repair list in Markdown. Rendering it requires Python-Markdown.")
+    parser.add_argument("--source-discovery", type=Path, help="Frozen source candidates and optional independent comparison")
     args = parser.parse_args()
-    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan)
+    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery)
