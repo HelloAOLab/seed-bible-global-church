@@ -197,6 +197,13 @@ function WayDetail({
 }) {
   const { t } = useI18n();
   const m = trace.memory;
+  const basis = way.basis as
+    | { choices?: { verse?: string; reason?: string }[] }
+    | undefined;
+  const choices =
+    way.way === "checkpoint-leads" && Array.isArray(basis?.choices)
+      ? basis.choices
+      : [];
   return (
     <>
       <Facts
@@ -218,6 +225,19 @@ function WayDetail({
           [t("ask-diag-time"), durationText(way.ms)],
         ]}
       />
+      {!!choices.length && (
+        <div>
+          <h5>{t("ask-diag-passage-choices")}</h5>
+          <ul>
+            {choices.map((choice) => (
+              <li key={choice.verse}>
+                {versesText(choice.verse ? [choice.verse] : [])} ·{" "}
+                {choice.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {!!way.attempts.length && (
         <div>
           <h5>{t("ask-diag-attempts")}</h5>

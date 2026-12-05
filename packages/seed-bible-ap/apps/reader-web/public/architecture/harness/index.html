@@ -1821,14 +1821,25 @@
               Can either MeMo model suggest a name on its own?
             </dt>
             <dd>
-              Yes, in an opt-in trial. Set <code>context.orchestration</code> to
-              <code>plan+tools</code> and <code>context.memorySearch</code> to
-              <code>either-checkpoint</code> on an Ask request. The passage
-              finder looks up each suggested name and uses other words in the
-              question to rank verses. The reader then checks who did what, or
-              where it happened, against the Greek. In diagnostics, open “Check
-              a name suggested by either memory model” to see which verses it
-              tried.
+              Yes. Ask sends the Greek question to both models. Either can
+              suggest a name. If both point to the same small set of verses, the
+              reader can open it immediately. Otherwise the passage finder uses
+              two lookups. One looks for a person or place record and counts how
+              many clues from the question occur there. The other looks for the
+              Greek name alongside a word from the question and gives priority
+              to the word occurring in the fewest verses. This can find a
+              passage whose person or place record is missing. The finder
+              alternates the best matches from each lookup, reading up to four
+              distinct verses together. The assigned skill can also find the
+              passage through a clause, scene or ontology lookup. A checked
+              claim about the requested role can supply the answer. In “How this
+              was answered”, expand “Check a name suggested by either memory
+              model” to see the passages, why they were chosen and whether their
+              Greek supported the answer.
+              <p>
+                Four questions from the earlier live runs illustrate the
+                decisions.
+              </p>
               <ul>
                 <li>
                   <strong
