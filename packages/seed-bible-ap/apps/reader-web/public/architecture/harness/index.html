@@ -1597,15 +1597,20 @@
                 to the same reader, which must reopen each passage it uses.
               </li>
               <li>
-                <strong>Read.</strong> The application skill selects Greek spans
-                and distinguishes the teaching in its original setting from a
-                practical response today using
-                <code>select_canonical_propositions</code>.
-                <code>render_canonical_wording</code> phrases the response. An
-                independent <code>check_canonical_wording</code> turn can reject
-                it. A rejected row can be shortened by
-                <code>repair_canonical_wording</code> and must pass a fresh
-                check.
+                <strong>Read.</strong> When Ask reopens two to four distinct
+                groups of verses,
+                <code>select_canonical_propositions</code> gets one application
+                slot per passage in the same turn. It selects exact Greek spans
+                for each teaching that bears on the question and leaves the
+                other slots empty. Adjacent clauses in the same chapter can
+                support one teaching. Each
+                <code>render_canonical_wording</code> turn for an application
+                sees that application’s selected Greek and the reader’s
+                question. A separate <code>check_canonical_wording</code> turn
+                judges both the source support and whether the wording addresses
+                the reader’s role and need. A rejected draft gets one
+                <code>repair_canonical_wording</code> opportunity followed by a
+                fresh check.
               </li>
               <li>
                 <strong>Decide.</strong> A checked, cited application can
@@ -1616,6 +1621,49 @@
                 reader’s situation.”
               </li>
             </ol>
+            <svg
+              viewBox="0 0 680 150"
+              role="img"
+              aria-labelledby="application-check-title application-check-desc"
+            >
+              <title id="application-check-title">
+                How one teaching can survive when another fails
+              </title>
+              <desc id="application-check-desc">
+                One selector proposes spans from two passages. Each application
+                gets a separate writer and checker. Supported wording reaches
+                the answer. Rejected wording can be repaired and checked again.
+              </desc>
+              <g
+                fill="none"
+                stroke="currentColor"
+                marker-end="url(#clause-arrow)"
+              >
+                <path d="M103 70L145 39" />
+                <path d="M103 70L145 104" />
+                <path d="M267 37H307" />
+                <path d="M267 105H307" />
+                <path d="M430 37H475" />
+                <path d="M430 105H475" />
+              </g>
+              <g fill="currentColor" font-size="16">
+                <text x="6" y="76">Select spans</text>
+                <text x="154" y="42">Write from A</text>
+                <text x="154" y="111">Write from B</text>
+                <text x="317" y="42">Check A</text>
+                <text x="317" y="111">Check B</text>
+                <text x="485" y="42">Pass → cite in answer</text>
+                <text x="485" y="111">Fail → repair and recheck</text>
+              </g>
+            </svg>
+            <p>
+              In the diagnostic JSON, <code>application-selection</code> lists
+              the passage windows and records which supplied a claim. Each
+              <code>application-check</code> records the row, cited verses,
+              reader fit and finding. A finding of <code>off-question</code> can
+              withhold advice addressed to a different person even when the
+              passage supports the action.
+            </p>
             <div class="trial">
               <p class="trial-label">Application with no verse supplied</p>
               <p class="try-question">
@@ -1639,12 +1687,19 @@
               <p class="trial-result">
                 An early run read James 5 and addressed someone caring for a
                 sick person. The reader had asked about their own illness. That
-                run also recorded a proposed address of 2Co.12.9. The final test
-                resolved it to 2Cor.12.9 and reopened both passages. The
+                run also recorded a proposed address of 2Co.12.9. A subsequent
+                test resolved it to 2Cor.12.9 and reopened both passages. The
                 application combined several instructions from different
                 settings. The checker rejected both the draft and its repair for
                 claims outside the selected Greek. The run ended in an evidence
-                gap after 52.8 seconds.
+                gap after 52.8 seconds. With independent application slots, the
+                next live run reopened 2 Corinthians 12:7–10 and James 5:12–15.
+                The selector left Paul’s slot empty. The writer advised the
+                person who was ill to ask the elders for prayer, citing James
+                5:14. Six model calls took 16.5 seconds. This addressed the
+                right person but gave an action where the question asked for
+                perspective. The checker accepted it. The expected teaching
+                about grace in weakness was absent.
               </p>
             </div>
             <div class="trial">
