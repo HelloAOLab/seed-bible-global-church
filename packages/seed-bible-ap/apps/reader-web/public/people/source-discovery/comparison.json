@@ -1,6 +1,6 @@
 {
   "revision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
-  "frozenCandidatesSHA256": "a8ac1de4aacc128bfd642a980c9ec257dcc64f627003cf944c42479f6ff69ce1",
+  "frozenCandidatesSHA256": "ae0d3259b48a13304d04af01942c72fbdaeadf2cea5501a126efc11d68fff664",
   "comparisonInputs": {
     "questions": "76cfd85b501c4fc5a95567dac551adfb9740d5a7ca1be1a61d02d2f0a0dec10b",
     "episodeChecklist": "89c2e6ea99c73676672349f5bb0d99f51c435448a53d785b4c427b3999dba374"
@@ -130,8 +130,15 @@
       "occurrence": "occurred",
       "expected": "yes",
       "reading": "Tabitha sat up",
-      "matches": [],
-      "passed": false
+      "matches": [
+        {
+          "candidate": "11e64561821ca07d8fb5f55e74948d1582a57341a8cdb0aca6fbdad455b89ee8",
+          "role": "agent",
+          "route": "chapter participant",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
     },
     {
       "set": "development",
@@ -335,8 +342,15 @@
       "occurrence": "occurred,reported",
       "expected": "yes",
       "reading": "Onesiphorus repeatedly refreshed the writer",
-      "matches": [],
-      "passed": false
+      "matches": [
+        {
+          "candidate": "23449ed9f6742bad2323833aad27369fe14bb7f0d83caee3c356309d2069e9a9",
+          "role": "agent",
+          "route": "chapter participant",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
     },
     {
       "set": "development",
@@ -565,17 +579,17 @@
     }
   ],
   "positiveChecks": {
-    "found": 20,
-    "missed": 3
+    "found": 22,
+    "missed": 1
   },
   "negativeChecks": {
     "withheld": 9
   },
   "bySet": {
     "development": {
-      "found": 14,
+      "found": 16,
       "withheld": 6,
-      "missed": 3
+      "missed": 1
     },
     "held-out": {
       "found": 6,
@@ -583,541 +597,1011 @@
     }
   },
   "jesusComparison": {
-    "no personal candidate in passage": 7,
-    "participant on selected predicate": 64,
+    "participant on selected predicate": 73,
     "speaker on selected predicate": 17,
-    "surrounding passage only": 18
+    "surrounding passage only": 15,
+    "open alternative on selected predicate": 1
   },
   "episodes": [
     {
       "id": "growth-nazareth",
       "title": "The child grows after the family returns to Nazareth",
-      "strongest": "no personal candidate in passage"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "cb770a12cc397c273d73f3f5948b69f9166b492fc10cda81442404edb6d14600",
+        "predicate": "Luke.2.40#4",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "send-many",
       "title": "Jesus sends a larger group ahead in pairs",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "11633b4307205ea8a49da7392e0b0f5f61525c6f2062f078b1370aa9936ba3ef",
+        "predicate": "Luke.10.1#4",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "judea",
       "title": "Jesus and the disciples spend time in Judea",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "595bbef679b7d7f9792931951ad8bddc978d9bc51e140c7048d16c91c303f887",
+        "predicate": "John.3.22#16",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "lamb-witness",
       "title": "John identifies Jesus as the Lamb of God",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "9239dec1b44fd7946c4561211d84d505807f1472b01065c3c529e0747ef44515",
+        "predicate": "John.1.29#6",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "legion",
       "title": "Jesus asks the name of the spirit across the lake",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "d492df37a4c7c5945a2011454ad96fcfa491bd3263ef00b11c024411febca6e2",
+        "predicate": "Luke.8.30#9",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "return-many",
       "title": "The group returns and reports to Jesus",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "2d0cb6e8ae52062423eb263613eacc85c55266b3e5468c6e8d89f0ff8d6a8bc2",
+        "predicate": "Luke.10.17#8",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "andrew-follows",
       "title": "Two disciples follow Jesus and Andrew brings Simon",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "nathanael",
       "title": "Jesus meets Nathanael",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "956387b940b8886d41c2725930c6764257a1ea5b848058f5ef18166daa14d1e6",
+        "predicate": "John.1.47#1",
+        "roles": ["experiencer"]
+      }
     },
     {
       "id": "official-son",
       "title": "Jesus tells an official his son lives",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "980a5270a66bdb8c037116f6d3df9cdfa555405643e4a2c78c238d023aad6376",
+        "predicate": "John.4.50#16",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "growth-wisdom",
       "title": "Jesus advances in wisdom and stature",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "c8469e554a30ba2c8afbeaa671b5d9d6d844d084ad3a669b1c588124554232db",
+        "predicate": "Luke.2.52#3",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "unnamed-feast",
       "title": "John describes Jesus going up for an unnamed feast",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "2b87ecbb0f4279a0855a5282881fe4ec850b6072e2f5dc1428e8f4b722c6926f",
+        "predicate": "John.5.1#8",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "after-cana",
       "title": "Jesus goes down to Capernaum after Cana",
-      "strongest": "no personal candidate in passage"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "0f53a3937741c22343cf8474057940348259e43752b9c789e1beb11f79255ac1",
+        "predicate": "John.2.12#3",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "age-thirty",
       "title": "Luke gives Jesus’ approximate age at the beginning",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "ec8eb4daee4b3a836d0928a5d47747793427ff64a56e18805d01543136787c1f",
+        "predicate": "Luke.3.23#3",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "bethesda",
       "title": "Jesus tells a man by the pool to rise",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "5fd8d671fb88a422974b4eedc24cf9596f91e9c7f928a519eeb2013d3e6c98e7",
+        "predicate": "John.5.8#5",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "first-passover",
       "title": "Jesus goes up to Jerusalem for Passover",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "e60a06ea68faa43ba7727cb4e72626697b0af9242b68d737883f90fa6d3f6056",
+        "predicate": "John.2.13#9",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "four-thousand",
       "title": "Jesus feeds a crowd Mark numbers at four thousand",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "bread",
       "title": "Jesus speaks about the bread of life",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "ce880c709832e490470512711526c1c4774bea786017fb76ef26e208dc2c4a39",
+        "predicate": "John.6.35#6",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "leave-disciple",
       "title": "Many disciples cease accompanying Jesus",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "boy-after-mountain",
       "title": "Jesus raises the boy after coming down from the mountain",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "80aa185cd8732bbfac79cf7da35b63d8709d8f3245e1901402c1b84677a9c50e",
+        "predicate": "Luke.9.42#11",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "tabernacles",
       "title": "Jesus goes to the festival privately and later teaches",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "6311f54d9d4d29753fe3d5687e155454aeaf851e81ef001447625850dd82562b",
+        "predicate": "John.7.14#6",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "living-water",
       "title": "Jesus calls the thirsty to come to him",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "4764bb5e41fb1785b6de8fb634f52150359da1754a1b0776d737b551ed6f03c2",
+        "predicate": "John.7.37#10",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "dedication",
       "title": "Jesus walks in the temple at Dedication in winter",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "fdb1460be189af80543893f9353ff50aeeb376bdcb289b14f0fec1194bd2dfbb",
+        "predicate": "John.10.23#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "across-jordan",
       "title": "Jesus goes back across the Jordan",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "7a5367f35e6fbe8cb3112a0f43b1118faa1b97b8b358580813b5400efbfd980b",
+        "predicate": "John.10.40#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "ephraim",
       "title": "Jesus withdraws to Ephraim",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "94ecaeeec7925531319d0aa13a80484694d64d1659972d91db99e99352677b3a",
+        "predicate": "John.11.54#6",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "bethany-six-days",
       "title": "Jesus comes to Bethany six days before Passover",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "df46f83881612ca38df5bf22d1b5d13152ecdd0f72efbff4b30dbb4a736f535b",
+        "predicate": "John.12.1#9",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "bethany-anoint",
       "title": "Mary anoints Jesus’ feet at Bethany",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "betrayal-prediction",
       "title": "Jesus says one of his disciples will betray him",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "05953d54dd1412cb00ec0462f33ad24297f668dc849c89660a1c4d9315b894f6",
+        "predicate": "John.13.21#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "denial-prediction",
       "title": "Jesus tells Peter he will deny him",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "82f1d7b8575cd2e30109981809ebcc88839a23aece12113882e7d3d1c74c6179",
+        "predicate": "Luke.22.34#4",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "farewell",
       "title": "Jesus addresses his disciples before his arrest",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "c61832b31811b6e6d009f4467efc145d49fafdb1bfcb88d7cc3bdd230695c55f",
+        "predicate": "John.15.1#2",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "future-believers",
       "title": "Jesus prays for those who will believe through the disciples’ word",
-      "strongest": "speaker on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "188f4004fd78f29bdc536c2c0cc6eb0efbcfb2b2a86d6f5bf80a40a0842c812c",
+        "predicate": "John.17.20#5",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "pierced",
       "title": "A soldier pierces Jesus’ side",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "forty-days",
       "title": "Acts reports appearances over forty days",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "9b6ed14cc20d276fabe1970a67c2464d7d21861bdc1da089eb9436bea149ae32",
+        "predicate": "Acts.1.3#3",
+        "roles": ["patient"]
+      }
     },
     {
       "id": "ananias-vision",
       "title": "The Lord addresses Ananias in a vision",
-      "strongest": "no personal candidate in passage"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "54b09add2d33ae6ae63891b38ac7f81ef66f8a5c892e6c80e8b5e686a3bbe246",
+        "predicate": "Acts.9.10#10",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "paul-temple",
       "title": "Paul recounts seeing the Lord in a trance in the temple",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "b77603dbda65a9f459ade7d607f133cea7b4df8f2129c1117edf4a40bb5d4444",
+        "predicate": "Acts.22.18#4",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "anna",
       "title": "Anna gives thanks and speaks about the child",
-      "strongest": "no personal candidate in passage"
+      "strongest": "open alternative on selected predicate",
+      "example": {
+        "candidate": "87bf9a3cd48a1593bde782929006321ac74bf97057be3b7a95c221152d66d5f0",
+        "predicate": "Luke.2.38#10",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "annas",
       "title": "Jesus is brought first to Annas",
-      "strongest": "surrounding passage only"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "c9db10d7dd13f3f6a6e90313b89e9e68dd471a2d35408f0b3f8ba7a703504cf7",
+        "predicate": "John.18.13#2",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "anointed-luke",
       "title": "A woman anoints Jesus’ feet in a Pharisee’s house",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "authority",
       "title": "Leaders question Jesus’ authority",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "f7a533e4157c63af6fbd4317bf4db0d734c4579f431fa0d05be1c313c310ed78",
+        "predicate": "Matt.21.23#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "bartimaeus",
       "title": "Jesus answers Bartimaeus as he leaves Jericho",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "d93652369cfe3cdd5826fdd6f1d9eb0fd0e54954b808713874ba638d100d642a",
+        "predicate": "Mark.10.51#10",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "bent-woman",
       "title": "Jesus lays his hands on a woman on the Sabbath",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "6a7c05c31f65d1c2c4acdc45753826c071bef6ae5de058fa8df53da6ac3c48c4",
+        "predicate": "Luke.13.13#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "bethsaida-blind",
       "title": "Jesus lays his hands on a blind man at Bethsaida",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "blind-pair",
       "title": "Jesus touches the eyes of two blind men",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "6620edc120efba82f49612193e7467679dfb2e8eebfc4f975725c8a91a6d1eb9",
+        "predicate": "Matt.9.29#11",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "born-blind",
       "title": "Jesus sends the man born blind to wash",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "3ac850335e12fb95fd30b5ecf3503c44665130e2a63b911b73dafdb2938fec52",
+        "predicate": "John.9.7#4",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "brothers",
       "title": "John describes Jesus’ brothers’ unbelief",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "capernaum-home",
       "title": "Jesus settles in Capernaum",
-      "strongest": "surrounding passage only"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "6a2a12698cd3b483896ee332d7090ed78e935c253d120e386886bb6a8ad74f17",
+        "predicate": "Matt.4.13#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "catch",
       "title": "Jesus directs Simon to let down the nets",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "20159103bce0ab0249a0fc92a64574fb6a066dda291a64456aa9466412216753",
+        "predicate": "Luke.5.4#5",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "centurion",
       "title": "Jesus responds to a centurion’s request",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "3fc24f51b0468a4c64a6bd41b7bd6df0bf1f38a0a0727c90eaebf725cc27260d",
+        "predicate": "Luke.7.9#1",
+        "roles": ["experiencer"]
+      }
     },
     {
       "id": "children",
       "title": "Jesus takes children in his arms and blesses them",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "7ff375992d91001368dd825ebbec97a7758df5b13ed647afae262e83cec2c8bb",
+        "predicate": "Mark.10.16#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "criminal-promise",
       "title": "Jesus answers the criminal who appeals to him",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "0a2372b78e7a5cbff39ff2722180d625c507241d1d7aa0ba2b6288ca622083a0",
+        "predicate": "Luke.23.43#6",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "crown",
       "title": "Soldiers put a crown of thorns on Jesus",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "3cc23fbba5818f9fab8827d4e0bbf897e51d5b5cf9dd6a6e940f6b3ab50500bd",
+        "predicate": "John.19.2#15",
+        "roles": ["patient"]
+      }
     },
     {
       "id": "deaf-man",
       "title": "Jesus restores a man’s hearing and speech",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "dropsy",
       "title": "Jesus heals a man at a Pharisee’s house on the Sabbath",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "3851f0c1f2e09633677cf30573bc7e7e3f797e8f4cfebd0b0135c7894802cc19",
+        "predicate": "Luke.14.4#5",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "ear",
       "title": "Jesus heals the servant’s ear",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "c120d462504384eb28f61d9c742bf5cec2941b8554d490b096fe946ab0bdc37a",
+        "predicate": "Luke.22.51#10",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "explain-scriptures",
       "title": "Jesus opens the disciples’ minds to understand Scripture",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "663fe1525d4c2da81adb275ec9ea3a239ab3cba9159f783815935eecb9fac89f",
+        "predicate": "Luke.24.45#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "family",
       "title": "Jesus identifies those who do God’s will as his family",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "fig-word",
       "title": "Jesus addresses the fig tree",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "bbb4c64b700a0fc5f21b50d2d8f8fb5151a1b85daac86db379fa553baafe8d2c",
+        "predicate": "Mark.11.14#13",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "forgiveness",
       "title": "Jesus answers Peter about forgiveness",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "248f0d4a542211432620098385618a8d2ed6a6c0ba506ed4f8f2a99990d12d04",
+        "predicate": "Matt.18.22#6",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "gennesaret",
       "title": "People bring the sick to Jesus at Gennesaret",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "fa35358ab966255a11c0bf5fbed12c74255357c6760ae0b8d8aedda48d8b8ad6",
+        "predicate": "Mark.6.56#20",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "greatest",
       "title": "Jesus answers the question about the greatest commandment",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "herod-hearing",
       "title": "Pilate sends Jesus to Herod and Herod questions him",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "6065f2f8f60684ebf7f6b2c98365812100bf3eb6d6ab6eb2cac1ca468d13a49c",
+        "predicate": "Luke.23.9#1",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "john-death-news",
       "title": "Jesus withdraws by boat after hearing the news",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "cf251bb35ef0757cf50caf795cb18213762f0a7ce3e227c78d1f13d6f1ddf69b",
+        "predicate": "Matt.14.13#1",
+        "roles": ["experiencer"]
+      }
     },
     {
       "id": "john-messengers",
       "title": "John sends messengers to question Jesus",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "ea079874f0376a91ad03451b82e5d212fd9d0109d92ff582e9b2bc4aad61901e",
+        "predicate": "Luke.7.20#15",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "kingdom",
       "title": "Jesus answers a question about the coming kingdom",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "bed676cf7a655bc61895474cc0bdf05a1385b8bc74f728b71d43ce4f8f7b1711",
+        "predicate": "Luke.17.20#17",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "kiss",
       "title": "Judas greets Jesus with a kiss",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "25c4623dd3417c59ea4bdc53cb4041490e8261c2827a2e9ea76974f35b2832ed",
+        "predicate": "Matt.26.49#7",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "lazarus-parable",
       "title": "Jesus tells the story of a rich man and Lazarus",
-      "strongest": "no personal candidate in passage"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "d726a24114cd18e7f35ddd71b9fa4591f21d6470e33d34408d9482eb3cb9a1c0",
+        "predicate": "Luke.16.20#5",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "leper",
       "title": "Jesus touches and cleanses a man with a skin disease",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "29c5513565f32e202dc9879db3d8dd518f1f72d88b080c3ba5335ebb251d40e2",
+        "predicate": "Mark.1.41#11",
+        "roles": ["experiencer"]
+      }
     },
     {
       "id": "levi",
       "title": "Jesus calls Levi at the tax booth",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "014b282d3cac7c6828c650b9dab611d64b57606d7d5d0aff5f15b0519ab1eaed",
+        "predicate": "Mark.2.14#15",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "light",
       "title": "Jesus calls himself the light of the world",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "6a0255d055acbdcc37e99b60f67a25dcc3981e6627cd5ebdd4323c722aaa6b86",
+        "predicate": "John.8.12#9",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "martha-mary",
       "title": "Martha receives Jesus and Mary listens",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "mother-disciple",
       "title": "Jesus speaks to his mother and the disciple he loved",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "72edc1fc706fa524cfa6fca1d6355b50cac1b5868c1a5b1dbdae312678a9043e",
+        "predicate": "John.19.26#3",
+        "roles": ["experiencer"]
+      }
     },
     {
       "id": "mount",
       "title": "Jesus teaches the disciples on the mountain",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "5d0e0e25375e3f39bf1f48d41defe5e62a2f154d7697c23e3b860e23cb04015b",
+        "predicate": "Matt.7.28#4",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "nain",
       "title": "Jesus tells the widow’s son to rise at Nain",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "2e7e9806e55eec6705bc4a16d81bfa5519c510c19f03837f3cf3d2ab34a6ce05",
+        "predicate": "Luke.7.14#14",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "nazareth-rejection",
       "title": "The people in the synagogue drive Jesus out",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "72a09ae05146662650d9fe160ea20713e559ec9e9940ce2a9d507f7a0d938711",
+        "predicate": "Luke.4.29#3",
+        "roles": ["patient"]
+      }
     },
     {
       "id": "olives",
       "title": "Jesus answers the disciples on the Mount of Olives",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "b745f86968977844f4f3d32d842d253bd208de99b595bd522a0aa382fc3f349e",
+        "predicate": "Matt.24.3#1",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "passover-bread",
       "title": "John places the feeding near Passover",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "plain",
       "title": "Jesus speaks on a level place",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "1f40938d991f679810ba14e191753333c4e6a9ead194fd4b4d521555d22feec4",
+        "predicate": "Luke.6.20#3",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "prediction-again",
       "title": "Jesus again tells the disciples he will be handed over",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "934ad76e520e9e26ff036b19d6d0aee114a79f31e02a50135742fec1b4425f26",
+        "predicate": "Mark.9.31#1",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "prediction-road",
       "title": "Jesus describes coming suffering on the road to Jerusalem",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "13edf1c09d8325dc59224510bea8bd70bd4ad436eaf2355126705bc4e4cbc6c2",
+        "predicate": "Mark.10.33#18",
+        "roles": ["patient"]
+      }
     },
     {
       "id": "prepare-meal",
       "title": "Jesus sends Peter and John to prepare the Passover",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "4bb9393739444848e04cb972d9dd9283aa431eb021d5a67d34950f45a402461a",
+        "predicate": "Luke.22.8#8",
+        "roles": ["beneficiary"]
+      }
     },
     {
       "id": "promise-spirit",
       "title": "Jesus tells the disciples to wait for the Father’s promise",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "a75a41afd7e821610f78b9ecbbcca916d99d5f173f8b6a241c81fc686f5b12a0",
+        "predicate": "Acts.1.4#8",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "rich-man",
       "title": "A man asks Jesus about eternal life",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "f07c3f2b230db50b42b26ee5b58ee9e551c96b774d4951ac8646cfbdfe03244b",
+        "predicate": "Mark.10.17#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "sabbath-grain",
       "title": "The Pharisees question Jesus about picking grain",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "bd5c715ed5891437d3eb59302d31f3f07d47cd6f7cf9ad9a1f8e8360b433cfb8",
+        "predicate": "Mark.2.24#6",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "sadducees",
       "title": "Jesus answers the Sadducees about resurrection",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "bd0794a6311d83b56f7b440341a34ea2b20e453ea84c6238722919208bac5531",
+        "predicate": "Matt.22.29#1",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "samaritan-parable",
       "title": "Jesus tells the story of a Samaritan",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "ceb70eb52a6f062ff02dfd30634e08bfeee8a5c2f327da60170791b54e4095ea",
+        "predicate": "Luke.10.33#4",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "seaside",
       "title": "Jesus teaches in parables beside the sea",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "eae8b912c2e1cce64b58f91fe82cdf2c8bc65fdb02ec3cccea826af91bf2cce2",
+        "predicate": "Matt.13.3#8",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "sheep-coin",
       "title": "Jesus tells stories of a lost sheep and a lost coin",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "9d6cef87a66b91c027cf39733c404904a1e87de9830197871b2375f3dff24dd4",
+        "predicate": "Luke.15.8#5",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "shepherd-teaching",
       "title": "Jesus describes himself as the good shepherd",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "d3bd5a02ca1697f2d28a9c61feb70be548d8166a20e2f7fe0a737855d745ef71",
+        "predicate": "John.10.11#2",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "simon-house",
       "title": "Jesus raises Simon’s mother-in-law by the hand",
-      "strongest": "no personal candidate in passage"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "1e332cd6136cbfea05d3648d299c559094cb4fefdca9862eeff3db3ccef06d8d",
+        "predicate": "Mark.1.31#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "solitary-prayer",
       "title": "Jesus withdraws to pray before dawn",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "b2ba44d203ad3f24319de5aded3fa00c921622fff858a19ae07f623a040aa37a",
+        "predicate": "Mark.1.35#6",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "sons-parable",
       "title": "Jesus tells a story about a father and two sons",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "b6f02d87fabb69b83116378c9638ea48ea0b61850391574dd95dbdfd64a0d746",
+        "predicate": "Luke.15.11#5",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "spirit-teaching",
       "title": "Jesus teaches about the coming Advocate",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "a3e1c14d6fc088f70b67627a0d28f8a059c225e217c72082715453c4439ff46a",
+        "predicate": "John.14.26#25",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "syrophoenician",
       "title": "A Syrophoenician woman asks Jesus about her daughter",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "fe247a2618c830b8d8866979ef1c1422ed1cd72609c344cae709e1a08e33a0fc",
+        "predicate": "Mark.7.26#10",
+        "roles": ["addressee"]
+      }
     },
     {
       "id": "tax-caesar",
       "title": "Jesus answers a question about paying Caesar",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "cb6a91a9bc0f5d675c32ba7cf56a6aa14f90ffc3a2b66b916cbc74556c4237de",
+        "predicate": "Matt.22.21#7",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "teach-prayer",
       "title": "A disciple asks Jesus to teach them to pray",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "7093e79abe81c99908ea9a53d55bec2ab113acff19957cd7c379e34d4dfd44d1",
+        "predicate": "Luke.11.2#5",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "temple-prediction",
       "title": "Jesus predicts the destruction of the temple",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "b7fc6292a758472af4547c80875981e40dc990166c112b722f1bdfa63878b2bd",
+        "predicate": "Mark.13.2#4",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "temple-tax",
       "title": "Jesus instructs Peter about paying the temple tax",
-      "strongest": "speaker on selected predicate"
+      "strongest": "speaker on selected predicate",
+      "example": {
+        "candidate": "94c5e919cd56d361710774de2badd25a8beac7f4495320945bb5caa55c1a2e4b",
+        "predicate": "Matt.17.27#4",
+        "roles": ["speaker"]
+      }
     },
     {
       "id": "ten-lepers",
       "title": "Jesus sends ten men to show themselves to the priests",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "71b4ceca2ba33a74f6882d14b73dcc9cd5a28dafcffdb758c5021bef46a26f44",
+        "predicate": "Luke.17.14#2",
+        "roles": ["experiencer"]
+      }
     },
     {
       "id": "two-criminals",
       "title": "Jesus is crucified between two others",
-      "strongest": "no personal candidate in passage"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "1f00e139ce1693aa0311c44afd3533155ebcb939bfa86bbd0efd1c5a55efc451",
+        "predicate": "Luke.23.33#11",
+        "roles": ["patient"]
+      }
     },
     {
       "id": "unclean-spirit",
       "title": "Jesus commands an unclean spirit in the synagogue",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "b85405576f00dc417b1c70d5dba04b6aa9b1d110852f315dd807334526a127e8",
+        "predicate": "Mark.1.25#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "vine",
       "title": "Jesus speaks of the vine and the branches",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "9b865c6adeb714199ed37affc94f2a617ef6f57ee1ff3133ed10c9ae9f806472",
+        "predicate": "John.15.5#2",
+        "roles": ["theme"]
+      }
     },
     {
       "id": "weep-city",
       "title": "Jesus weeps over Jerusalem",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "widow",
       "title": "Jesus comments on a widow’s offering",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "1eef0f7ea33f331c8860dd91ffb8f0252684915be23a5df5b881b8fb60e33188",
+        "predicate": "Mark.12.43#9",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "withered-hand",
       "title": "Jesus tells a man to stretch out his hand",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "68212e2acc648e4424680940ed672819e2bd05788b2eae71849060fa62df9fbb",
+        "predicate": "Mark.3.5#2",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "women-jerusalem",
       "title": "Jesus addresses the women following him",
-      "strongest": "participant on selected predicate"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "a356a9eee53326d616d482ad7bd850dd968f9978160cf5534f934219e49b0114",
+        "predicate": "Luke.23.28#1",
+        "roles": ["agent"]
+      }
     },
     {
       "id": "women-support",
       "title": "Women accompany Jesus and provide for the company",
-      "strongest": "surrounding passage only"
+      "strongest": "surrounding passage only",
+      "example": null
     },
     {
       "id": "zebedee-request",
       "title": "James and John ask Jesus for places of honor",
-      "strongest": "surrounding passage only"
+      "strongest": "participant on selected predicate",
+      "example": {
+        "candidate": "27f18608be498e85ce3812862cdea8fa2eb37e5f44b27a3a0a954e8ede275c49",
+        "predicate": "Mark.10.37#5",
+        "roles": ["agent"]
+      }
     }
   ]
 }

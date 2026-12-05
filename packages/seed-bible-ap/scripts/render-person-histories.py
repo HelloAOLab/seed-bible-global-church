@@ -509,6 +509,111 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev, origin, has_su
     )
 
 
+def narrative_overview(account, greek):
+    body = [
+        '<section id="gospel-history"><h2>'
+        + escape(account["title"])
+        + "</h2><p>"
+        + escape(account["sequence"])
+        + "</p>"
+    ]
+    for step in account["milestones"]:
+        forms = defaultdict(list)
+        for anchor in step["anchors"]:
+            verse, pos = anchor["token"].split("#")
+            if greek[verse].split()[int(pos) - 1] != anchor["form"]:
+                raise ValueError(
+                    "Overview differs from the Greek edition at " + anchor["token"]
+                )
+            forms[verse].append(escape(anchor["form"]))
+        evidence = "".join(
+            "<li>"
+            + ref_link(verse)
+            + ' · <span lang="grc">'
+            + " ".join(words)
+            + "</span></li>"
+            for verse, words in forms.items()
+        )
+        body.append(
+            "<h3>"
+            + escape(step["heading"])
+            + "</h3><p>"
+            + escape(step["summary"])
+            + "</p><p>"
+            + refs(forms)
+            + "</p>"
+            + details("Greek words for this reading", "<ul>" + evidence + "</ul>")
+        )
+    return "".join(body) + "</section>"
+
+
+def narrative_role_reading(anchor):
+    body = []
+    for role in anchor["roles"]:
+        if "evidence" not in role:
+            continue
+        route = role["route"]
+        if route == "chapter participant":
+            reason = "The chapter review follows the same participant from a named mention to these words."
+            if role.get("fullArgument") != role["argument"]:
+                reason += " The Greek groups several participants. This link applies to the individual named here."
+        elif route == "continued speaking turn":
+            reason = "The review traces the storyteller to the earlier speaking turn. Characters inside the story keep their own roles."
+        elif route == "identity reported in speech":
+            reporter = role.get("reporter")
+            who = (
+                reporter.split("#person-", 1)[-1].split("_")[0]
+                if reporter
+                else "a speaker"
+            )
+            reason = (
+                "The chapter connects the title and personal name in a statement reported by "
+                + escape(who)
+                + "."
+            )
+        elif route == "open reference alternatives":
+            reason = (
+                "The Greek review leaves the reference open. It records these possible antecedents: "
+                + " or ".join(
+                    " / ".join(escape(x["form"]) for x in choice["antecedents"])
+                    for choice in role["alternatives"]
+                )
+                + "."
+            )
+        else:
+            continue
+        evidence = " · ".join(
+            ref_link(x["token"])
+            + ' <span lang="grc">'
+            + escape(x["form"])
+            + "</span> (word "
+            + escape(x["token"].split("#")[1])
+            + ")"
+            for x in role["evidence"]
+        )
+        body.append(
+            "<p>"
+            + reason
+            + "</p><p>"
+            + escape(role["role"].capitalize())
+            + ' · <span lang="grc">'
+            + " ".join(map(escape, role["argumentForms"]))
+            + "</span> · "
+            + escape(role["standing"])
+            + "</p><p>"
+            + evidence
+            + "</p>"
+        )
+    return (
+        details(
+            "Greek evidence for the personal link · " + escape(anchor["form"]),
+            "".join(body),
+        )
+        if body
+        else ""
+    )
+
+
 def cited_role_reading(anchor, english):
     participants = anchor.get("contextParticipants", [])
     if not participants:
@@ -625,6 +730,26 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
             body += details(
                 label + " and their results", "<ul>" + "".join(items) + "</ul>"
             )
+        body += '<section id="jesus-audit"><h2>What the Greek ingest found for the Jesus audit</h2><p>Each episode is counted once, under its closest match. A role on a selected Greek word supports part of the episode. Other details and the order of events need their own evidence.</p>'
+        for category, label in [
+            ("participant on selected predicate", "Jesus has a participant role on a selected action"),
+            ("speaker on selected predicate", "Jesus is the speaker on a selected action"),
+            ("subject syntax on selected predicate", "Jesus is the grammatical subject on a selected action"),
+            ("open alternative on selected predicate", "Jesus is a possible referent on a selected action"),
+            ("focal verse only", "A Jesus link elsewhere in the focal verse"),
+            ("surrounding passage only", "A Jesus link elsewhere in the passage"),
+            ("open alternative elsewhere in passage", "An open Jesus reference elsewhere in the passage"),
+            ("no personal candidate in passage", "No Jesus candidate in the passage"),
+        ]:
+            cases = [case for case in d["episodes"] if case["strongest"] == category]
+            if cases:
+                lines = []
+                for case in cases:
+                    example = case.get("example")
+                    link = f' · <a href="jesus/#c-{escape(example["candidate"])}">Read the evidence</a>' if example else ""
+                    lines.append("<li>" + escape(case["title"]) + link + "</li>")
+                body += details(f"{len(cases)} · {label}", "<ul>" + "".join(lines) + "</ul>")
+        body += "</section>"
         body += '<p><a href="comparison.json">Open all checks, including the comparison with the 106 Jesus audit candidates (JSON)</a></p>'
     else:
         (dest / "comparison.json").unlink(missing_ok=True)
@@ -663,13 +788,13 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
                 for a in r["anchors"]:
                     roles = ", ".join(dict.fromkeys(s["role"] for s in a["roles"]))
                     evidence.append(
-                        f'<span lang="grc">{escape(a["form"])}</span> ({escape(roles)})' + cited_role_reading(a, english)
+                        f'<span lang="grc">{escape(a["form"])}</span> ({escape(roles)})' + cited_role_reading(a, english) + narrative_role_reading(a)
                     )
                 text_range = refs([r["first"], r["last"]])
                 description = (
                     "grammatical subject only"
                     if r["track"] == "grammar"
-                    else " · ".join([r["track"], r["occurrence"], r["polarity"]])
+                    else " · ".join([("Open identity alternative" if r["track"] == "open" else r["track"]), r["occurrence"], r["polarity"]])
                 )
                 items.append(
                     f'<li id="c-{r["id"]}">{text_range} · {escape(description)}<br>{" · ".join(evidence)}</li>'
@@ -750,7 +875,13 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         if seq:
             evidence = f.with_name("history-evidence.json")
             if evidence.exists():
-                seq["indirect"] = read(evidence).get("indirect", [])
+                source_evidence = read(evidence)
+                seq["indirect"] = source_evidence.get("indirect", [])
+                account = source_evidence.get("account", {})
+                if isinstance(account, dict) and account.get("showOnPersonPage"):
+                    if account["person"] != who or account["revision"] != rev:
+                        raise ValueError("Overview belongs to another person or edition")
+                    seq["overview"] = account
             if seq["summary"]["revision"] != rev or seq["summary"]["person"] != who:
                 raise ValueError(who)
             prefix = f"urn:scripture:history:sequence:{rev}:{key}:entry:"
@@ -874,13 +1005,16 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
                 dest, label, chain["subject"], seq, audit, attribution, rev, origin, chain["subject"] in subjects
             )
             intro += '<p><a href="coverage/">See coverage, review decisions and passages still to investigate</a></p>'
+        overview = narrative_overview(seq["overview"], greek) if seq and seq.get("overview") else ""
+        if overview:
+            intro += '<p><a href="#gospel-history">Read the four-Gospel overview</a></p>'
         body = subject_page(chain, seq, all_events, names)
         dest = output / slug
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "index.html").write_text(
             page(
                 label,
-                intro + books + body,
+                intro + overview + books + body,
                 attribution + " Indexed identity " + chain["subject"],
                 rev,
             )

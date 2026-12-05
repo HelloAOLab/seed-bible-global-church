@@ -129,6 +129,29 @@
       "basis": "Named grammatical subject in a specific textual witness"
     },
     {
+      "id": "source-episode-discovery",
+      "producer": "scripts/situation_history/source_episode_candidates.py",
+      "after": ["clause-witnesses", "source-subject-recovery"],
+      "inputs": [
+        "pinned Greek clauses, cited discourse units, chapter participant continuity, named testimony, open alternative references and continued speakers, indexed name evidence and grammatical subjects"
+      ],
+      "outputs": [
+        "source-episode-candidates.jsonl.gz",
+        "source-episode-coverage.json"
+      ],
+      "basis": "Witness-scoped, provisional passage candidates for every selected identity"
+    },
+    {
+      "id": "source-episode-comparison",
+      "producer": "scripts/situation_history/score_source_candidates.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery"],
+      "inputs": [
+        "frozen discovery output, person-passage checks, submitted Jesus episode comparison"
+      ],
+      "outputs": ["comparison.json"]
+    },
+    {
       "id": "relationship-discovery",
       "producer": "scripts/situation_history/greek_relation_gate.py",
       "after": ["canonical-greek", "cohort"],
@@ -181,7 +204,12 @@
       "id": "reader-publication",
       "producer": "seed-bible-ap/scripts/render-person-histories.py",
       "mode": "downstream",
-      "after": ["coverage-check", "origin-control", "relationship-admission"],
+      "after": [
+        "coverage-check",
+        "origin-control",
+        "relationship-admission",
+        "source-episode-discovery"
+      ],
       "inputs": ["versioned snapshot and optional English reading text"],
       "outputs": ["Seed Reader /people/ pages"]
     },
