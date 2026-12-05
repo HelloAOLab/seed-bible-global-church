@@ -372,7 +372,7 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev):
         )
     body = f"""<a href="../">← {escape(label)}’s history</a><h1>What the history covers</h1>
 <p>The ingest reopened {audit["gospelChapters"]} Gospel chapters. Jesus’ history has {audit["jesusTimelineEpisodes"]} timeline episodes, {audit["jesusNamedReadings"]} named readings and {audit["jesusTemporalAnchors"]} time markers with Greek evidence. Related events can appear in the readings even when the actor is someone else.</p>
-<h2>What needs another reading</h2><p>In {len(leads)} Gospel discourse units, the Greek role index identifies Jesus acting or speaking in verses outside every named passage reading. A reviewer can open these verses to decide whether they supply a new event, an additional witness, or context for an existing episode. One episode can span several units.</p>"""
+<h2>What needs another reading</h2><p>In {len(leads)} Gospel discourse units, the Greek role index identifies Jesus as a participant or speaker in verses outside every named passage reading. A reviewer can open these verses to decide whether they supply a new event, an additional witness, or context for an existing episode. One episode can span several units.</p>"""
     for book in ("Matt", "Mark", "Luke", "John"):
         chosen = [
             v for lead in leads for v in lead["verses"] if v.split(".")[0] == book
