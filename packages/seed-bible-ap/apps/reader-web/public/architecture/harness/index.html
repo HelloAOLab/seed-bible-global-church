@@ -1483,6 +1483,44 @@
               </dd>
             </dl>
           </details>
+          <figure class="map-frame" id="scene-research">
+            <figcaption>
+              How a place and an action enter the same research turn
+            </figcaption>
+            <ol class="exchange">
+              <li>
+                <span class="actor">Assigned skill → search</span> The scene
+                skill states what the reading must establish, including the
+                setting, narrated action and distinct participant roles.
+              </li>
+              <li>
+                <span class="actor">Parallel lookups → proposed verses</span>
+                The Greek index checks the question’s terms. OntologyRAG follows
+                an action to its location and uses extra cues to rank passages.
+                When the place resolves uniquely, GraphDB can also find the
+                action word through inferred scene membership. Each provider
+                keeps its provenance.
+              </li>
+              <li>
+                <span class="actor">Proposed verses → Haiku</span>
+                The first research turn receives handles for the proposed
+                passages alongside the skill’s obligations. It can open a
+                passage immediately, follow a predicate, or ask MeMo for another
+                search key when eligible. The run JSON records the initial
+                handles under
+                <code>orchestration.research.initialHandles</code>.
+              </li>
+              <li>
+                <span class="actor">Proposed answer → Greek evidence</span> The
+                skill works backward from the requested role to the words that
+                establish who did what. A place match alone cannot establish the
+                actor. When ordinary wording claims a detail is absent, the
+                checker can point to a contradicting word elsewhere in the same
+                cited verse. Look for <code>verse-scope-check</code> in the
+                diagnostics.
+              </li>
+            </ol>
+          </figure>
           <h3>What can Haiku call during research?</h3>
           <dl class="logic">
             <dt><code>find_records</code> · search by predicate and role</dt>
@@ -1500,6 +1538,14 @@
             <dd>
               When the ontology library is available, expand an offered lemma or
               predicate anchor into candidate paths and passage leads.
+            </dd>
+            <dt><code>scene_words</code> · look up a word in a place</dt>
+            <dd>
+              The assigned scene skill must require a bound setting. The turn
+              can choose a released place and a Greek lemma. GraphDB follows
+              inferred scene membership and returns word addresses with their
+              review status. The Greek at each address still has to support the
+              requested event.
             </dd>
             <dt><code>graph_goal</code> · ask a bounded graph question</dt>
             <dd>
