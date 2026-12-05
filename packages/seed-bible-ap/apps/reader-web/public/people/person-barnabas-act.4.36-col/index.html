@@ -17,23 +17,34 @@
     </header>
     <main>
       <h1>Barnabas</h1>
-      <p class="lead">
-        2 recorded episodes. The passage index includes 53 references.
-      </p>
+      <p class="lead">2 recorded episodes · 55 source passages.</p>
       <p class="standing">Editorial reconstruction · awaiting review</p>
       <nav class="jump" aria-label="Sections">
-        <a href="#timeline">Timeline</a><a href="#witnesses">Passage readings</a
+        <a href="#timeline">Timeline</a
+        ><a href="#books">Witness history by book</a
+        ><a href="#witnesses">Passage readings</a
         ><a href="#passages">Passage index</a>
+      </nav>
+      <h2 id="books">Witness history by book</h2>
+      <p>
+        Each book opens the passages in reading order with the Greek text and
+        the evidence for this person’s role.
+      </p>
+      <nav class="jump" aria-label="Books">
+        <a href="/people/person-barnabas-act.4.36-col/acts/">Acts (43)</a
+        ><a href="/people/person-barnabas-act.4.36-col/1cor/"
+          >1 Corinthians (1)</a
+        ><a href="/people/person-barnabas-act.4.36-col/gal/">Galatians (10)</a
+        ><a href="/people/person-barnabas-act.4.36-col/col/">Colossians (1)</a>
       </nav>
       <h2 id="timeline">Timeline</h2>
       <p>
-        Follow “Why this follows” to see which events come earlier. Separate
-        branches can share a step. “Order open” means the relative time is
-        unresolved.
+        “Why this follows” opens the passages that establish an earlier and a
+        later event. Where that link is missing, the relative order stays open.
       </p>
       <ol class="timeline">
-        <li class="event" data-absent="false">
-          <div class="meta">Step 1</div>
+        <li class="event" id="event-early" data-absent="false">
+          <div class="meta"></div>
           <h3>Goes to Tarsus to find Saul</h3>
           <p class="refs"><a href="/en/BSB/acts/11?v=25">Acts 11:25</a></p>
           <p>
@@ -50,8 +61,8 @@
             </div>
           </details>
         </li>
-        <li class="event" data-absent="false">
-          <div class="meta">Step 2</div>
+        <li class="event" id="event-later" data-absent="false">
+          <div class="meta"></div>
           <h3>Brings Saul to Antioch</h3>
           <p class="refs"><a href="/en/BSB/acts/11?v=26">Acts 11:26</a></p>
           <p>
@@ -94,56 +105,80 @@
         Read each witness in its own setting, including letters, speeches and
         visions.
       </p>
-      <details>
-        <summary>Goes to Tarsus to find Saul</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/acts/11?v=22-25">Acts 11:22–25</a>
-            <span class="voice">(narrative)</span> Barnabas leaves for Tarsus to
-            look for Saul. · Identification: identity-across-books-by-name
-          </p>
-        </div>
-      </details>
-      <details>
-        <summary>Brings Saul to Antioch</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/acts/11?v=25-26">Acts 11:25–26</a>
-            <span class="voice">(narrative)</span> Having found Saul, Barnabas
-            brings him to Antioch. Their shared year is recorded separately in
-            the interval graph. · Identification: model-proposed
-          </p>
-        </div>
-      </details>
-      <details>
-        <summary>Finding Saul</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/acts/11?v=26">Acts 11:26</a>
-            <span class="voice">(shared-clause review)</span> Finding Saul
-          </p>
-        </div>
-      </details>
-      <details>
-        <summary>Bringing Saul to Antioch</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/acts/11?v=26">Acts 11:26</a>
-            <span class="voice">(shared-clause review)</span> Bringing Saul to
-            Antioch
-          </p>
-        </div>
-      </details>
-      <details>
-        <summary>Gathering with the church</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/acts/11?v=26">Acts 11:26</a>
-            <span class="voice">(shared-clause review)</span> Gathering with the
-            church
-          </p>
-        </div>
-      </details>
+      <div id="reading-early">
+        <details>
+          <summary>Goes to Tarsus to find Saul</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/acts/11?v=22-25">Acts 11:22–25</a>
+              <span class="voice">(narrative)</span> Barnabas leaves for Tarsus
+              to look for Saul. · Identification: identity-across-books-by-name
+            </p>
+          </div>
+        </details>
+      </div>
+      <div id="reading-later">
+        <details>
+          <summary>Brings Saul to Antioch</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/acts/11?v=25-26">Acts 11:25–26</a>
+              <span class="voice">(narrative)</span> Having found Saul, Barnabas
+              brings him to Antioch. Their shared year is recorded separately in
+              the interval graph. · Identification: model-proposed
+            </p>
+          </div>
+        </details>
+      </div>
+      <div id="reading-Acts.11.26-t2">
+        <details>
+          <summary>Finding Saul</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/acts/11?v=26">Acts 11:26</a>
+              <span class="voice">(shared-clause review)</span> Finding Saul
+            </p>
+            <details>
+              <summary>Greek words at the focal verse</summary>
+              <div class="details"><p lang="grc">Acts.11.26#2 εὑρὼν</p></div>
+            </details>
+          </div>
+        </details>
+      </div>
+      <div id="reading-Acts.11.26-t3">
+        <details>
+          <summary>Bringing Saul to Antioch</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/acts/11?v=26">Acts 11:26</a>
+              <span class="voice">(shared-clause review)</span> Bringing Saul to
+              Antioch
+            </p>
+            <details>
+              <summary>Greek words at the focal verse</summary>
+              <div class="details"><p lang="grc">Acts.11.26#3 ἤγαγεν</p></div>
+            </details>
+          </div>
+        </details>
+      </div>
+      <div id="reading-Acts.11.26-t12">
+        <details>
+          <summary>Gathering with the church</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/acts/11?v=26">Acts 11:26</a>
+              <span class="voice">(shared-clause review)</span> Gathering with
+              the church
+            </p>
+            <details>
+              <summary>Greek words at the focal verse</summary>
+              <div class="details">
+                <p lang="grc">Acts.11.26#12 συναχθῆναι</p>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
       <h2 id="passages">Passage index</h2>
       <p>
         These are references to investigate. A mention can occur in a quotation,
@@ -242,7 +277,8 @@
           Person identifiers: STEPBible TIPNR, Tyndale House Cambridge (CC BY
           4.0). Derived Scripture situation-history projection: CC BY-SA 4.0;
           upstream release also credits OpenBible.info (CC BY 4.0) and
-          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0).
+          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0). Indexed
+          identity https://skills.demo/scripture/kb#person-Barnabas_Act.4.36-Col
         </p>
         <p>
           Source revision <code>d30ac5874878a5dd40cabd6d4eae725a1a1c4a36</code>

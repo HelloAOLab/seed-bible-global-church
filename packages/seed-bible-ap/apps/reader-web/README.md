@@ -6,4 +6,12 @@ Layout (`src/backend`, `state/<domain>`, `components/<domain>`, `extensions/`, `
 
 ## People histories
 
-Discover links to `/people/`. The individual pages and their verse links render directly from the Scripture producer’s versioned snapshot. From the Seed package, run `python3 scripts/render-person-histories.py /path/to/extracted/d30ac587` to refresh them before the web build. The input archive is `evaluations/bible-translation/nt-person-histories/d30ac587-top30.tar.gz` in the Skills repository. Each page carries its source revision, attribution and review status.
+Discover opens `/people/`. Each profile links to the Greek witness passages by book. People with sourced episodes also have a timeline, and each relative-order link opens its evidence. The pages are rendered from a pinned producer snapshot at build time.
+
+Extract `evaluations/bible-translation/nt-person-histories/d30ac587-all.tar.gz` from the Skills repository. From the Seed package run the following command before the normal web build.
+
+```sh
+python3 scripts/render-person-histories.py /path/to/d30ac587-all --reader-text /path/to/bsb.txt
+```
+
+The optional public-domain Berean Standard Bible text supplies English for reading. The exporter checks its edition hash. Greek evidence, personal roles, related context, and temporal links all come from the snapshot. The earlier top-30 snapshot remains readable with the same renderer.

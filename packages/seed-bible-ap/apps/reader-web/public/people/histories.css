@@ -227,3 +227,20 @@ footer {
 [hidden] {
   display: none !important;
 }
+.case-table {
+  overflow-x: auto;
+}
+.case-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.case-table th,
+.case-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+[lang="grc"] {
+  font-family: Georgia, serif;
+}

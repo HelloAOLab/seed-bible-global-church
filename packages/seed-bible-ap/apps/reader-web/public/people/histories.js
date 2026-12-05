@@ -30,3 +30,12 @@ if (absences) {
   absences.addEventListener("change", filterEvents);
   window.addEventListener("pageshow", filterEvents);
 }
+
+function openLinkedReading() {
+  const fragment = window.location.hash.slice(1);
+  if (!fragment.startsWith("reading-")) return;
+  const reading = document.getElementById(fragment)?.querySelector("details");
+  if (reading) reading.open = true;
+}
+openLinkedReading();
+window.addEventListener("hashchange", openLinkedReading);

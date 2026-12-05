@@ -17,23 +17,41 @@
     </header>
     <main>
       <h1>Abraham</h1>
-      <p class="lead">
-        2 recorded episodes. The passage index includes 112 references.
-      </p>
+      <p class="lead">2 recorded episodes · 112 source passages.</p>
       <p class="standing">Editorial reconstruction · awaiting review</p>
       <nav class="jump" aria-label="Sections">
-        <a href="#timeline">Timeline</a><a href="#witnesses">Passage readings</a
+        <a href="#timeline">Timeline</a
+        ><a href="#books">Witness history by book</a
+        ><a href="#witnesses">Passage readings</a
         ><a href="#passages">Passage index</a>
+      </nav>
+      <h2 id="books">Witness history by book</h2>
+      <p>
+        Each book opens the passages in reading order with the Greek text and
+        the evidence for this person’s role.
+      </p>
+      <nav class="jump" aria-label="Books">
+        <a href="/people/person-abraham-gen.11.26-1pe/matt/">Matthew (6)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/mark/">Mark (1)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/luke/">Luke (20)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/john/">John (9)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/acts/">Acts (12)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/rom/">Romans (23)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/2cor/"
+          >2 Corinthians (1)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/gal/">Galatians (15)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/heb/">Hebrews (21)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/jas/">James (3)</a
+        ><a href="/people/person-abraham-gen.11.26-1pe/1pet/">1 Peter (1)</a>
       </nav>
       <h2 id="timeline">Timeline</h2>
       <p>
-        Follow “Why this follows” to see which events come earlier. Separate
-        branches can share a step. “Order open” means the relative time is
-        unresolved.
+        “Why this follows” opens the passages that establish an earlier and a
+        later event. Where that link is missing, the relative order stays open.
       </p>
       <ol class="timeline">
-        <li class="event" data-absent="false">
-          <div class="meta">Step 1</div>
+        <li class="event" id="event-early" data-absent="false">
+          <div class="meta"></div>
           <h3>Leaves when called</h3>
           <p class="refs"><a href="/en/BSB/hebrews/11?v=8">Hebrews 11:8</a></p>
           <p>
@@ -51,8 +69,8 @@
             </div>
           </details>
         </li>
-        <li class="event" data-absent="false">
-          <div class="meta">Step 2</div>
+        <li class="event" id="event-later" data-absent="false">
+          <div class="meta"></div>
           <h3>Lives in tents in the promised land</h3>
           <p class="refs"><a href="/en/BSB/hebrews/11?v=9">Hebrews 11:9</a></p>
           <p>
@@ -89,28 +107,32 @@
         Read each witness in its own setting, including letters, speeches and
         visions.
       </p>
-      <details>
-        <summary>Leaves when called</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/hebrews/11?v=8">Hebrews 11:8</a>
-            <span class="voice">(retrospective testimony)</span> Hebrews recalls
-            Abraham obeying a call to go out without knowing his destination. ·
-            Identification: identity-across-books-by-name
-          </p>
-        </div>
-      </details>
-      <details>
-        <summary>Lives in tents in the promised land</summary>
-        <div class="details">
-          <p>
-            <a href="/en/BSB/hebrews/11?v=9-10">Hebrews 11:9–10</a>
-            <span class="voice">(retrospective testimony)</span> The writer
-            describes Abraham living as a stranger in the land to which he had
-            gone. · Identification: model-proposed
-          </p>
-        </div>
-      </details>
+      <div id="reading-early">
+        <details>
+          <summary>Leaves when called</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/hebrews/11?v=8">Hebrews 11:8</a>
+              <span class="voice">(retrospective testimony)</span> Hebrews
+              recalls Abraham obeying a call to go out without knowing his
+              destination. · Identification: identity-across-books-by-name
+            </p>
+          </div>
+        </details>
+      </div>
+      <div id="reading-later">
+        <details>
+          <summary>Lives in tents in the promised land</summary>
+          <div class="details">
+            <p>
+              <a href="/en/BSB/hebrews/11?v=9-10">Hebrews 11:9–10</a>
+              <span class="voice">(retrospective testimony)</span> The writer
+              describes Abraham living as a stranger in the land to which he had
+              gone. · Identification: model-proposed
+            </p>
+          </div>
+        </details>
+      </div>
       <h2 id="passages">Passage index</h2>
       <p>
         These are references to investigate. A mention can occur in a quotation,
@@ -325,7 +347,8 @@
           Person identifiers: STEPBible TIPNR, Tyndale House Cambridge (CC BY
           4.0). Derived Scripture situation-history projection: CC BY-SA 4.0;
           upstream release also credits OpenBible.info (CC BY 4.0) and
-          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0).
+          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0). Indexed
+          identity https://skills.demo/scripture/kb#person-Abraham_Gen.11.26-1Pe
         </p>
         <p>
           Source revision <code>d30ac5874878a5dd40cabd6d4eae725a1a1c4a36</code>

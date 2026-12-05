@@ -1,6 +1,8 @@
 """Publish reader pages from a single prepared Scripture person-history snapshot."""
 
 import argparse
+import gzip
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -55,7 +57,113 @@ def witness(w):
         if identity.get("method")
         else ""
     )
-    return f'<p>{ref_link(w["passage"])} <span class="voice">({escape(w["voice"])})</span> {escape(w["reading"])}{note}</p>'
+    tokens = w["focus"].get("tokens", {})
+    anchors = " · ".join(
+        escape(w["focus"]["verse"] + "#" + pos) + " " + escape(form)
+        for pos, form in tokens.items()
+    )
+    evidence = (
+        details("Greek words at the focal verse", f'<p lang="grc">{anchors}</p>')
+        if tokens
+        else ""
+    )
+    return (
+        f'<p>{ref_link(w["passage"])} <span class="voice">({escape(w["voice"])})</span> {escape(w["reading"])}{note}</p>'
+        + evidence
+    )
+
+
+def book_pages(dest, slug, label, history, greek, english, attribution, rev):
+    by_book = defaultdict(list)
+    for item in history["passages"]:
+        by_book[item["verse"].split(".")[0]].append(item)
+    links = []
+    for book, passages in by_book.items():
+        book_name = BOOKS[book]
+        links.append(
+            f'<a href="/people/{slug}/{book.lower()}/">{book_name} ({len(passages)})</a>'
+        )
+        title = f"{label} in {book_name}"
+        body = [
+            f'<a href="/people/{slug}/">← {escape(label)}’s history</a><h1>{escape(title)}</h1>',
+            "<p>Read in the order this book presents the passages. Expand the Greek evidence to see which words the index connected to this identity. A name, a speech and a narrated action carry different kinds of evidence.</p>",
+        ]
+        for item in passages:
+            verse = item["verse"]
+            body.append(
+                f'<section id="v-{verse.split(".", 1)[1]}"><h2>{ref_link(verse)}</h2>'
+            )
+            if verse in english:
+                body.append(f"<p>{escape(english[verse])} <small>BSB</small></p>")
+            roles = []
+            for r in item["roles"]:
+                arguments = ", ".join(
+                    escape(t + " " + form)
+                    for t, form in zip(
+                        r["argument"],
+                        r.get("argumentForms", [""] * len(r["argument"])),
+                        strict=True,
+                    )
+                )
+                times = " · ".join(
+                    escape(t["form"]) + " " + escape(t["token"])
+                    for t in r.get("timeEvidence", [])
+                )
+                time_html = (
+                    " Time expression <code>" + times + "</code>." if times else ""
+                )
+                roles.append(
+                    f'<li><strong>{escape(r["role"])}</strong> · {escape(r["scope"])} · <span lang="grc">{escape(r["form"])}</span> <code>{escape(r["predicate"])}</code>. Participant evidence <code>{arguments}</code>. Identification method <code>{escape(r["method"])}</code>.{time_html}</li>'
+                )
+            evidence = (
+                f'<p lang="grc">{escape(greek[verse])}</p>'
+                if verse in greek
+                else "<p>This indexed reference has no verse text in the pinned Greek packets.</p>"
+            )
+            if roles:
+                evidence += "<ul>" + "".join(roles) + "</ul>"
+            else:
+                evidence += "<p>The index links this passage to the identity. The clause review has no uniquely assigned personal role here.</p>"
+            body.append(
+                details("Greek and participant evidence", evidence) + "</section>"
+            )
+        output = dest / book.lower()
+        output.mkdir(parents=True, exist_ok=True)
+        credit = (
+            attribution
+            + " Greek text from the pinned Nestle 1904 packets."
+            + (
+                " English reading text from the Berean Standard Bible (public domain)."
+                if english
+                else ""
+            )
+        )
+        (output / "index.html").write_text(page(title, "".join(body), credit, rev))
+    return (
+        '<h2 id="books">Witness history by book</h2><p>Each book opens the passages in reading order with the Greek text and the evidence for this person’s role.</p><nav class="jump" aria-label="Books">'
+        + "".join(links)
+        + "</nav>"
+    )
+
+
+def reader_text(path):
+    if path is None:
+        return {}
+    raw = path.read_bytes()
+    if (
+        hashlib.sha256(raw).hexdigest()
+        != "4ff20e60a9e12e2150b49caaa5e757936751c142a3ca0926ac82e11152f7676f"
+    ):
+        raise ValueError(
+            "Verify the BSB edition and attribution before changing the pinned reading text"
+        )
+    books = {v: k for k, v in BOOKS.items()}
+    readings = {}
+    for line in raw.decode("utf-8-sig").splitlines():
+        match = re.fullmatch(r"(.+) (\d+):(\d+)\t(.+)", line)
+        if match and match[1] in books:
+            readings[f"{books[match[1]]}.{match[2]}.{match[3]}"] = match[4]
+    return readings
 
 
 def subject_page(chain, seq, all_events, names):
@@ -71,7 +179,8 @@ def subject_page(chain, seq, all_events, names):
         end = by_state[link["laterState"]]["event"]
         start = by_state[link["earlierState"]]["event"]
         proofs[end][start] = link["proof"]
-    rows = []
+    linked = set(proofs) | {k for earlier in proofs.values() for k in earlier}
+    periods = defaultdict(list)
     for event, states in groups.items():
         state = states[0]
         entry = all_events[event]
@@ -87,19 +196,31 @@ def subject_page(chain, seq, all_events, names):
             )
         )
         level = state["orderLevel"]
-        marker = f"Step {level}" if level else "Order open"
+        marker = escape(entry.get("eventScope", ""))
         tags_html = "".join(
             f'<span class="status {tag.lower()}">{tag}</span>' for tag in tags
         )
         body = [
-            f'<li class="event" data-absent="{str("Absent" in tags).lower()}"><div class="meta">{marker} {tags_html}</div><h3>{escape(heading)}</h3>'
+            f'<li class="event" id="event-{escape(entry["id"])}" data-absent="{str("Absent" in tags).lower()}"><div class="meta">{marker} {tags_html}</div><h3>{escape(heading)}</h3>'
         ]
         body.extend(f"<p>{escape(v)}</p>" for v in summary[1:])
         body.append(f'<p class="refs">{refs(passages)}</p>')
+        if entry.get("partOf"):
+            parent = all_events[event.rsplit(":", 1)[0] + ":" + entry["partOf"]]
+            body.append("<p>Part of “" + escape(parent["title"]) + "”.</p>")
+        if "temporalAnchor" in entry:
+            a = entry["temporalAnchor"]
+            phrase = " ".join(t["form"] for t in a["tokens"])
+            body.append(
+                f'<p><strong>{escape(a["label"])}</strong> · <span lang="grc">{escape(phrase)}</span> · {ref_link(a["verse"])}</p>'
+            )
         if any(s.get("witness") for s in states):
             chosen = {s["verse"] for s in states if s.get("witness")}
             body.extend(
-                witness(w) for w in entry["witnesses"] if w["focus"]["verse"] in chosen
+                witness(w)
+                for w in entry["witnesses"]
+                if w["focus"]["verse"] in chosen
+                or w["voice"] == "context for identification"
             )
         basis = []
         for s in states:
@@ -130,11 +251,66 @@ def subject_page(chain, seq, all_events, names):
                     "<ol>" + why + "</ol>",
                 )
             )
-        rows.append("".join(body) + "</li>")
+        period = entry.get("period") or ""
+        periods[period].append(
+            (event in linked, level or 10**6, "".join(body) + "</li>")
+        )
     filters = ""
     if any(s.get("presence", {}).get("status") == "absent" for s in chain["states"]):
         filters = '<label class="absence-filter" hidden><input type="checkbox" id="absences"> Show explicit absences only</label>'
-    content = f'<h2 id="timeline">Timeline</h2><p>Follow “Why this follows” to see which events come earlier. Separate branches can share a step. “Order open” means the relative time is unresolved.</p>{filters}<ol class="timeline">{"".join(rows)}</ol>'
+    content = ""
+    period_order = [
+        "Birth and childhood",
+        "Ministry and journey to Jerusalem",
+        "Final meal, arrest, death and burial",
+        "Resurrection and appearances",
+        "After the ascension in the witness accounts",
+        "Paul’s testimony about an appearance",
+        "",
+    ]
+    if periods:
+        content = (
+            '<h2 id="timeline">Timeline</h2><p>“Why this follows” opens the passages that establish an earlier and a later event. Where that link is missing, the relative order stays open.</p>'
+            + filters
+        )
+        for period in dict.fromkeys([*period_order, *periods]):
+            if period not in periods:
+                continue
+            if period:
+                content += f"<h3>{escape(period)}</h3>"
+            elif len(periods) > 1:
+                content += "<h3>Other witness accounts</h3>"
+            for has_order in [True, False]:
+                section = [
+                    (level, html)
+                    for linked_to_others, level, html in periods[period]
+                    if linked_to_others == has_order
+                ]
+                if not section:
+                    continue
+                if not has_order:
+                    content += "<h4>Relative order still open</h4>"
+                content += (
+                    '<ol class="timeline">'
+                    + "".join(
+                        html for _, html in sorted(section, key=lambda item: item[0])
+                    )
+                    + "</ol>"
+                )
+    if seq:
+        for item in seq.get("intervalNotes", []):
+            content += details(
+                "Interval with limited narrative evidence",
+                f"<p>{escape(item['reading'])} {refs([item['from'], item['to']])}</p>",
+            )
+        if seq.get("identityNotes"):
+            content += details(
+                "Which accounts might describe the same event?",
+                "".join(
+                    f"<p>{escape(item['reading'])} {refs(item['passages'])}</p>"
+                    for item in seq["identityNotes"]
+                ),
+            )
     if names:
         content += "<h2>Names used in the text</h2>" + "".join(
             f"<p>{ref_link(n['verse'])} {escape(n['reading'])}</p>" for n in names
@@ -143,7 +319,17 @@ def subject_page(chain, seq, all_events, names):
         reading = []
         for e in seq["entries"]:
             reading.append(
-                details(escape(e["title"]), "".join(witness(w) for w in e["witnesses"]))
+                f'<div id="reading-{escape(e["id"])}">'
+                + details(
+                    escape(e["title"]),
+                    (
+                        "<p>Related context in this person’s history.</p>"
+                        if e.get("relatedOnly")
+                        else ""
+                    )
+                    + "".join(witness(w) for w in e["witnesses"]),
+                )
+                + "</div>"
             )
         content += f'<h2 id="witnesses">Passage readings</h2><p>Read each witness in its own setting, including letters, speeches and visions.</p>{"".join(reading)}'
         if seq.get("openComparisons"):
@@ -172,10 +358,65 @@ def subject_page(chain, seq, all_events, names):
     return content
 
 
-def generate(snapshot, output):
+def coverage_page(dest, label, who, seq, audit, attribution, rev):
+    if audit["revision"] != rev:
+        raise ValueError("Coverage audit and source revision differ")
+    entries = {e["id"]: e for e in seq["entries"]}
+    leads = audit["gospelUnitsOutsideNamedReadings"].get(who, [])
+    rows = []
+    for case in audit["reviewCases"]:
+        e = entries[case["episode"]]
+        passages = [p.split("@")[0] for p in case["passages"].split(",")]
+        rows.append(
+            f'<tr><th scope="row"><a href="../#reading-{escape(e["id"])}">{escape(e["title"])}</a></th><td>{escape(case["disposition"])}</td><td>{refs(passages)}</td></tr>'
+        )
+    body = f"""<a href="../">← {escape(label)}’s history</a><h1>What the history covers</h1>
+<p>The ingest reopened {audit["gospelChapters"]} Gospel chapters. Jesus’ history has {audit["jesusTimelineEpisodes"]} timeline episodes, {audit["jesusNamedReadings"]} named readings and {audit["jesusTemporalAnchors"]} time markers with Greek evidence. Related events can appear in the readings even when the actor is someone else.</p>
+<h2>What needs another reading</h2><p>In {len(leads)} Gospel discourse units, the Greek role index identifies Jesus acting or speaking in verses outside every named passage reading. A reviewer can open these verses to decide whether they supply a new event, an additional witness, or context for an existing episode. One episode can span several units.</p>"""
+    for book in ("Matt", "Mark", "Luke", "John"):
+        chosen = [
+            v for lead in leads for v in lead["verses"] if v.split(".")[0] == book
+        ]
+        if chosen:
+            body += details(
+                BOOKS[book] + " · passages to review", "<p>" + refs(chosen) + "</p>"
+            )
+    body += (
+        f'<h2>Decisions from the submitted review</h2><p>These {len(rows)} candidate records were checked against the Greek packets. Open a title for the wording and its evidence. A nested episode also belongs to a broader episode.</p><div class="case-table"><table><thead><tr><th>Candidate</th><th>Disposition</th><th>Passages</th></tr></thead><tbody>'
+        + "".join(rows)
+        + "</tbody></table></div>"
+    )
+    gap = [
+        v
+        for v in audit["versesWithoutReviewedPredicate"]
+        if v.split(".")[0] in {"Matt", "Mark", "Luke", "John"}
+    ]
+    body += (
+        "<h2>Limits of this check</h2><p>The audit checks passage coverage, word addresses and links. A Greek word match alone cannot decide event identity across Gospels. These Gospel verses have text but no separately annotated predicate in the current source release.</p><p>"
+        + refs(gap)
+        + "</p>"
+    )
+    output = dest / "coverage"
+    output.mkdir(exist_ok=True)
+    (output / "index.html").write_text(
+        page("Coverage of Jesus’ history", body, attribution, rev)
+    )
+
+
+def generate(snapshot, output, reading_text=None):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
+    directory = {r["canonical_id"]: r for r in cohort["people"]}
+    english = reader_text(reading_text)
+    greek_file = snapshot / "greek-passages.json.gz"
+    greek = {}
+    if greek_file.exists():
+        with gzip.open(greek_file, "rt") as f:
+            packet = json.load(f)
+        if packet["revision"] != rev:
+            raise ValueError("Mixed Greek editions")
+        greek = packet["verses"]
     cases = read(snapshot / "name-cases.json")
     if cases["revision"] != rev:
         raise ValueError("Mixed input revisions")
@@ -201,10 +442,15 @@ def generate(snapshot, output):
             prefix = f"urn:scripture:history:sequence:{rev}:{key}:entry:"
             for e in seq["entries"]:
                 all_events[prefix + e["id"]] = e
-        if not chain["states"]:
+        history_file = f.with_name("witness-history.json")
+        history = read(history_file) if history_file.exists() else None
+        if history and (history["subject"] != who or history["revision"] != rev):
+            raise ValueError("Mixed witness history")
+        if not chain["states"] and not history:
             continue
-        state = chain["states"][0]
-        label = state["label"]
+        label = (
+            directory[who]["label"] if who in directory else chain["states"][0]["label"]
+        ).replace("_", " ")
         if seq and seq["entries"] and seq["entries"][0]["id"] == "early":
             label = seq["entries"][0]["section"]
         elif key == "person-John_Mat.4.21-Rev":
@@ -222,17 +468,27 @@ def generate(snapshot, output):
             "person-Paul_Act.7.58-2Pe": "paul",
             "person-Thomas_Mat.10.3-Act": "thomas",
             "person-Peter_Mat.4.18-2Pe": "peter",
+            "person-Mary_Magdalene_Mat.27.56-Jhn": "mary-magdalene",
         }.get(key, key.lower().replace("_", "-"))
         if not re.fullmatch("[a-z0-9.-]+", slug):
             raise ValueError(key)
         names = [n for n in cases["cases"] if n["person"] == who]
-        rows.append((label, slug, chain, seq, names))
+        rows.append((label, slug, chain, seq, names, history))
     if len(rows) != len({r[1] for r in rows}):
         raise ValueError("Duplicate public person path")
     index = []
     counts = Counter()
-    for label, slug, chain, seq, names in sorted(rows, key=lambda r: r[0].casefold()):
-        group = chain["states"][0]["kind"] == "group"
+    duplicate = Counter(r[0] for r in rows)
+    for label, slug, chain, seq, names, history in sorted(
+        rows, key=lambda r: r[0].casefold()
+    ):
+        group = chain["subject"] not in directory or label in {
+            "Hebrews",
+            "Scythians",
+            "Parthians",
+        }
+        if duplicate[label] > 1 and history:
+            label += " · " + chain["subject"].split("#person-")[1].split("_")[-1]
         kind = "Groups" if group else "People"
         counts[kind] += 1
         n = len({s["event"] for s in chain["states"]})
@@ -248,6 +504,20 @@ def generate(snapshot, output):
             ]
         )
         note = f"{n} recorded {'episode' if n == 1 else 'episodes'}"
+        dest = output / slug
+        dest.mkdir(parents=True, exist_ok=True)
+        books = ""
+        if history:
+            passages = history["passages"]
+            count = len(passages)
+            note = (
+                (note + " · " if n else "")
+                + f"{count:,} source "
+                + ("passage" if count == 1 else "passages")
+            )
+            books = book_pages(
+                dest, slug, label, history, greek, english, attribution, rev
+            )
         index.append(
             (
                 kind,
@@ -255,12 +525,14 @@ def generate(snapshot, output):
             )
         )
         summary = f"{note.capitalize()}."
-        if seq:
-            summary += f" The passage index includes {seq['summary']['sourcePositions']:,} references."
+        if history and not n:
+            summary += " The available history is arranged by passage within each book."
         intro = f'<h1>{escape(label)}</h1><p class="lead">{summary}</p><p class="standing">Editorial reconstruction · awaiting review</p>'
         if seq:
             intro += (
-                '<nav class="jump" aria-label="Sections"><a href="#timeline">Timeline</a>'
+                '<nav class="jump" aria-label="Sections">'
+                + ('<a href="#timeline">Timeline</a>' if n else "")
+                + ('<a href="#books">Witness history by book</a>' if history else "")
                 + (
                     '<a href="#witnesses">Passage readings</a>'
                     if seq["entries"]
@@ -268,15 +540,26 @@ def generate(snapshot, output):
                 )
                 + '<a href="#passages">Passage index</a></nav>'
             )
+        if slug == "jesus" and (snapshot / "coverage-audit.json").exists():
+            audit = read(snapshot / "coverage-audit.json")
+            coverage_page(dest, label, chain["subject"], seq, audit, attribution, rev)
+            intro += '<p><a href="coverage/">See coverage, review decisions and passages still to investigate</a></p>'
         body = subject_page(chain, seq, all_events, names)
         dest = output / slug
         dest.mkdir(parents=True, exist_ok=True)
-        (dest / "index.html").write_text(page(label, intro + body, attribution, rev))
-    start = f'<h1>People histories</h1><p class="lead">Follow {counts["People"]} people through the New Testament. Open a history to see what happened and which passages establish the order.</p>'
+        (dest / "index.html").write_text(
+            page(
+                label,
+                intro + books + body,
+                attribution + " Indexed identity " + chain["subject"],
+                rev,
+            )
+        )
+    start = f'<h1>People histories</h1><p class="lead">Browse {counts["People"]} indexed identities and {counts["Groups"]} groups in the New Testament. Read the passages for each name and follow the timeline where the text establishes an order.</p>'
     by_slug = {slug: label for label, slug, *_ in rows}
     featured = "".join(
         f'<a href="/people/{slug}/">{escape(by_slug[slug])}</a>'
-        for slug in ("jesus", "paul", "peter", "thomas")
+        for slug in ("jesus", "paul", "peter", "mary-magdalene", "thomas")
         if slug in by_slug
     )
     if featured:
@@ -290,7 +573,7 @@ def generate(snapshot, output):
         page("People histories", start, attribution, rev)
     )
     print(
-        f"Published {counts['People']} individuals and {counts['Groups']} groups from {rev}."
+        f"Published {counts['People']} personal identities and {counts['Groups']} groups from {rev}."
     )
 
 
@@ -302,5 +585,10 @@ if __name__ == "__main__":
         type=Path,
         default=Path(__file__).resolve().parents[1] / "apps/reader-web/public/people",
     )
+    parser.add_argument(
+        "--reader-text",
+        type=Path,
+        help="Optional public-domain BSB text for reading alongside Greek evidence",
+    )
     args = parser.parse_args()
-    generate(args.snapshot, args.out)
+    generate(args.snapshot, args.out, args.reader_text)

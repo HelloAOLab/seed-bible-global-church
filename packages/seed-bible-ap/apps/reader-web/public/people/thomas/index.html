@@ -17,21 +17,38 @@
     </header>
     <main>
       <h1>Thomas</h1>
-      <p class="lead">3 recorded episodes.</p>
+      <p class="lead">3 recorded episodes · 19 source passages.</p>
       <p class="standing">Editorial reconstruction · awaiting review</p>
+      <nav class="jump" aria-label="Sections">
+        <a href="#timeline">Timeline</a
+        ><a href="#books">Witness history by book</a
+        ><a href="#passages">Passage index</a>
+      </nav>
+      <h2 id="books">Witness history by book</h2>
+      <p>
+        Each book opens the passages in reading order with the Greek text and
+        the evidence for this person’s role.
+      </p>
+      <nav class="jump" aria-label="Books">
+        <a href="/people/thomas/matt/">Matthew (1)</a
+        ><a href="/people/thomas/mark/">Mark (1)</a
+        ><a href="/people/thomas/luke/">Luke (1)</a
+        ><a href="/people/thomas/john/">John (15)</a
+        ><a href="/people/thomas/acts/">Acts (1)</a>
+      </nav>
       <h2 id="timeline">Timeline</h2>
       <p>
-        Follow “Why this follows” to see which events come earlier. Separate
-        branches can share a step. “Order open” means the relative time is
-        unresolved.
+        “Why this follows” opens the passages that establish an earlier and a
+        later event. Where that link is missing, the relative order stays open.
       </p>
       <label class="absence-filter" hidden
         ><input type="checkbox" id="absences" /> Show explicit absences
         only</label
       >
+      <h3>Ministry and journey to Jerusalem</h3>
       <ol class="timeline">
-        <li class="event" data-absent="false">
-          <div class="meta">Step 1</div>
+        <li class="event" id="event-sending" data-absent="false">
+          <div class="meta"></div>
           <h3>Sent by Jesus with the Twelve in Matthew 10</h3>
           <p class="refs">
             <a href="/en/BSB/matthew/10?v=5">Matthew 10:5</a> ·
@@ -54,10 +71,11 @@
             </div>
           </details>
         </li>
-        <li class="event" data-absent="true">
-          <div class="meta">
-            Step 2 <span class="status absent">Absent</span>
-          </div>
+      </ol>
+      <h3>Resurrection and appearances</h3>
+      <ol class="timeline">
+        <li class="event" id="event-gathered-john" data-absent="true">
+          <div class="meta"><span class="status absent">Absent</span></div>
           <h3>Thomas was absent when Jesus came to the disciples</h3>
           <p class="refs"><a href="/en/BSB/john/20?v=24">John 20:24</a></p>
           <details>
@@ -121,32 +139,18 @@
                   <a href="/en/BSB/luke/19?v=37">Luke 19:37</a>
                 </li>
                 <li>
-                  Mark takes Jesus out to Bethany after the entry and back to
-                  the temple the following day.
-                  <a href="/en/BSB/mark/11?v=11">Mark 11:11</a> ·
-                  <a href="/en/BSB/mark/11?v=12">Mark 11:12</a> ·
-                  <a href="/en/BSB/mark/11?v=15">Mark 11:15</a>
+                  John places the entry before the meal at which Jesus washes
+                  the disciples&#x27; feet.
+                  <a href="/en/BSB/john/12?v=12">John 12:12</a> ·
+                  <a href="/en/BSB/john/13?v=1">John 13:1</a> ·
+                  <a href="/en/BSB/john/13?v=5">John 13:5</a>
                 </li>
                 <li>
-                  Mark places the temple action earlier in the Jerusalem visit
-                  than the preparations and evening meal at Passover.
-                  <a href="/en/BSB/mark/11?v=15">Mark 11:15</a> ·
-                  <a href="/en/BSB/mark/14?v=1">Mark 14:1</a> ·
-                  <a href="/en/BSB/mark/14?v=17">Mark 14:17</a>
-                </li>
-                <li>
-                  After the meal they sing, go out to the Mount of Olives and
-                  reach Gethsemane.
-                  <a href="/en/BSB/mark/14?v=22">Mark 14:22</a> ·
-                  <a href="/en/BSB/mark/14?v=26">Mark 14:26</a> ·
-                  <a href="/en/BSB/mark/14?v=32">Mark 14:32</a>
-                </li>
-                <li>
-                  Jesus announces the approach of the betrayer. While he is
-                  speaking Judas arrives and the group seizes him.
-                  <a href="/en/BSB/mark/14?v=42">Mark 14:42</a> ·
-                  <a href="/en/BSB/mark/14?v=43">Mark 14:43</a> ·
-                  <a href="/en/BSB/mark/14?v=46">Mark 14:46</a>
+                  In John the meal and farewell precede crossing the Kidron and
+                  the arrest in the garden.
+                  <a href="/en/BSB/john/13?v=5">John 13:5</a> ·
+                  <a href="/en/BSB/john/18?v=1">John 18:1</a> ·
+                  <a href="/en/BSB/john/18?v=12">John 18:12</a>
                 </li>
                 <li>
                   Those who seize Jesus lead him to the high priest.
@@ -195,14 +199,17 @@
             </div>
           </details>
         </li>
-        <li class="event" data-absent="false">
-          <div class="meta">
-            Step 3 <span class="status present">Present</span>
-          </div>
+        <li class="event" id="event-thomas" data-absent="false">
+          <div class="meta"><span class="status present">Present</span></div>
           <h3>
             Thomas was with the disciples when Jesus came eight days later
           </h3>
           <p class="refs"><a href="/en/BSB/john/20?v=26">John 20:26</a></p>
+          <p>
+            <strong>Eight days later</strong> ·
+            <span lang="grc">μεθ’ ἡμέρας ὀκτὼ</span> ·
+            <a href="/en/BSB/john/20?v=26">John 20:26</a>
+          </p>
           <details>
             <summary>How this state was identified</summary>
             <div class="details">
@@ -235,6 +242,59 @@
           </details>
         </li>
       </ol>
+      <h2 id="passages">Passage index</h2>
+      <p>
+        These are references to investigate. A mention can occur in a quotation,
+        memory or prophecy.
+      </p>
+      <details>
+        <summary>Matthew · 1 references</summary>
+        <div class="details">
+          <p><a href="/en/BSB/matthew/10?v=3">Matthew 10:3</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Mark · 1 references</summary>
+        <div class="details">
+          <p><a href="/en/BSB/mark/3?v=18">Mark 3:18</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Luke · 1 references</summary>
+        <div class="details">
+          <p><a href="/en/BSB/luke/6?v=15">Luke 6:15</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>John · 15 references</summary>
+        <div class="details">
+          <p><a href="/en/BSB/john/11?v=16">John 11:16</a></p>
+          <p>
+            <a href="/en/BSB/john/14?v=5">John 14:5</a> ·
+            <a href="/en/BSB/john/14?v=6">John 14:6</a> ·
+            <a href="/en/BSB/john/14?v=7">John 14:7</a> ·
+            <a href="/en/BSB/john/14?v=8">John 14:8</a> ·
+            <a href="/en/BSB/john/14?v=9">John 14:9</a> ·
+            <a href="/en/BSB/john/14?v=10">John 14:10</a> ·
+            <a href="/en/BSB/john/14?v=11">John 14:11</a>
+          </p>
+          <p>
+            <a href="/en/BSB/john/20?v=24">John 20:24</a> ·
+            <a href="/en/BSB/john/20?v=25">John 20:25</a> ·
+            <a href="/en/BSB/john/20?v=26">John 20:26</a> ·
+            <a href="/en/BSB/john/20?v=27">John 20:27</a> ·
+            <a href="/en/BSB/john/20?v=28">John 20:28</a> ·
+            <a href="/en/BSB/john/20?v=29">John 20:29</a>
+          </p>
+          <p><a href="/en/BSB/john/21?v=2">John 21:2</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Acts · 1 references</summary>
+        <div class="details">
+          <p><a href="/en/BSB/acts/1?v=13">Acts 1:13</a></p>
+        </div>
+      </details>
     </main>
     <footer>
       <details>
@@ -243,7 +303,8 @@
           Person identifiers: STEPBible TIPNR, Tyndale House Cambridge (CC BY
           4.0). Derived Scripture situation-history projection: CC BY-SA 4.0;
           upstream release also credits OpenBible.info (CC BY 4.0) and
-          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0).
+          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0). Indexed
+          identity https://skills.demo/scripture/kb#person-Thomas_Mat.10.3-Act
         </p>
         <p>
           Source revision <code>d30ac5874878a5dd40cabd6d4eae725a1a1c4a36</code>
