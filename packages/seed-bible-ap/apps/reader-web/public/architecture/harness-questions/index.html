@@ -2254,7 +2254,9 @@
         button.textContent = "Copy question";
         button.addEventListener("click", async () => {
           try {
-            await navigator.clipboard.writeText(question.textContent.trim());
+            await navigator.clipboard.writeText(
+              question.textContent.replace(/\s+/g, " ").trim()
+            );
             button.textContent = "Copied";
           } catch {
             const range = document.createRange();
