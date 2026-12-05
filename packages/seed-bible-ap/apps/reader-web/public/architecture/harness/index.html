@@ -1533,11 +1533,134 @@
                 skill works backward from the requested role to the words that
                 establish who did what. A place match alone cannot establish the
                 actor. When ordinary wording claims a detail is absent, the
-                checker can point to a contradicting word elsewhere in the same
-                cited verse. Look for <code>verse-scope-check</code> in the
-                diagnostics.
+                checker can point to a contradicting word elsewhere in the
+                reader’s requested passage, including a later verse. Look for
+                <code>verse-scope-check</code> in the diagnostics.
               </li>
             </ol>
+          </figure>
+          <figure class="clause-proof" id="application-discovery">
+            <figcaption>
+              <strong
+                >How the application skill finds a teaching for a practical
+                question</strong
+              >
+            </figcaption>
+            <svg
+              viewBox="0 0 660 150"
+              role="img"
+              aria-labelledby="application-graph-title application-graph-desc"
+            >
+              <title id="application-graph-title">
+                Two search paths feed one application reader
+              </title>
+              <desc id="application-graph-desc">
+                The Greek lift can suggest lexical pairs or passage addresses.
+                The lexical query checks indexed words. The address lookup
+                checks the release catalog. Both branches hand candidates to the
+                same Greek reader and wording check.
+              </desc>
+              <g
+                fill="none"
+                stroke="currentColor"
+                marker-end="url(#clause-arrow)"
+              >
+                <path d="M81 75L155 35" />
+                <path d="M81 75L155 115" />
+                <path d="M356 35L435 71" />
+                <path d="M356 115L435 79" />
+                <path d="M530 75H574" />
+              </g>
+              <g font-size="16" fill="currentColor">
+                <text x="12" y="80">Greek lift</text>
+                <text x="165" y="38">Headword pair → index</text>
+                <text x="165" y="120">Address → catalog</text>
+                <text x="444" y="80">Read Greek</text>
+                <text x="582" y="80">Check</text>
+              </g>
+            </svg>
+            <ol>
+              <li>
+                <strong>Lift.</strong> When the application skill is the sole
+                assigned aspect and no passage has been supplied,
+                <code>lift_canonical_question</code> may offer two pairs of
+                Greek headwords and two candidate NT verse addresses. A proposed
+                address is recorded separately from the reader’s question and
+                from evidence.
+              </li>
+              <li>
+                <strong>Find.</strong> The Greek index, GraphDB and OntologyRAG
+                search for the headword pairs. Ask checks both words in reopened
+                Greek. For an address proposal, it resolves known book
+                abbreviations and checks the chapter against the release
+                catalog. Up to four distinct verse addresses from these paths go
+                to the same reader, which must reopen each passage it uses.
+              </li>
+              <li>
+                <strong>Read.</strong> The application skill selects Greek spans
+                and distinguishes the teaching in its original setting from a
+                practical response today using
+                <code>select_canonical_propositions</code>.
+                <code>render_canonical_wording</code> phrases the response. An
+                independent <code>check_canonical_wording</code> turn can reject
+                it. A rejected row can be shortened by
+                <code>repair_canonical_wording</code> and must pass a fresh
+                check.
+              </li>
+              <li>
+                <strong>Decide.</strong> A checked, cited application can
+                answer. If the first search misses, the other assigned searches
+                continue. Reopened event candidates can return to the
+                application reader. The diagnostics show the proposals, actual
+                reads and reason for each decision under “Teachings for the
+                reader’s situation.”
+              </li>
+            </ol>
+            <div class="trial">
+              <p class="trial-label">Application with no verse supplied</p>
+              <p class="try-question">
+                How should I respond when I have wronged a friend and an apology
+                alone seems insufficient?
+              </p>
+              <p class="trial-result">
+                The first address search found Luke 19:8 and Matthew 5:23. The
+                checker withheld the application twice. A later run used those
+                same leads and delivered a response about restitution and
+                seeking reconciliation in 17.6 seconds. It left listening and
+                the friend’s timing unaddressed.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Application and the reader’s role</p>
+              <p class="try-question">
+                How should I think about a chronic illness that has not been
+                healed?
+              </p>
+              <p class="trial-result">
+                An early run read James 5 and addressed someone caring for a
+                sick person. The reader had asked about their own illness. That
+                run also recorded a proposed address of 2Co.12.9. The final test
+                resolved it to 2Cor.12.9 and reopened both passages. The
+                application combined several instructions from different
+                settings. The checker rejected both the draft and its repair for
+                claims outside the selected Greek. The run ended in an evidence
+                gap after 52.8 seconds.
+              </p>
+            </div>
+            <div class="trial">
+              <p class="trial-label">Counterevidence across a named range</p>
+              <p class="try-question">
+                What happens at the Transfiguration in Mark 9:2–8?
+              </p>
+              <p class="trial-result">
+                The earlier answer stopped at verse 2 and said the appearance
+                was not described further. With the range check, the live answer
+                included the garments in verse 3, Elijah and Moses in verse 4,
+                and the voice in verse 7. In a controlled test, changing the
+                word for white in verse 3 reversed the check on a claim anchored
+                in verse 2.
+              </p>
+            </div>
           </figure>
           <h3>What can Haiku call during research?</h3>
           <dl class="logic">
