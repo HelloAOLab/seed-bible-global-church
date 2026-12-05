@@ -12,12 +12,13 @@
     "scripts/situation_history/candidates.py": "9d51df0f741a900d0901e18f5f00aee504b1e2e5975692ab7cab4c8a6ce58016",
     "scripts/situation_history/check.py": "428167f77e88b27543ec010cf8790f015316c720a76c1552315c52879125970e",
     "scripts/situation_history/check_sequence_example.py": "d4b52d67f86fbd1ee51a9148ac2e6f239933de2c523566978126d96f11e4126d",
+    "scripts/situation_history/context_roles.py": "086c91f562378faa475660b9656c09d37ab39552db5516a17d76107117ea3464",
     "scripts/situation_history/discover_roles.py": "64c40642fe8c92572ae742c3bace2ddf0b1b9e61d739590d09d7af0a14538232",
     "scripts/situation_history/event_history.py": "06cb6aef56f9e61d35230116cf94c4a04c016699b654d9e79510d4db650f260e",
     "scripts/situation_history/export.py": "c4fadf1fe4fe4c406c9801a5e5086d6cfbed16411ba9caf2cb29ee903c307d1e",
     "scripts/situation_history/greek_relation_gate.py": "a721bbf3310ab9032b402964acb1618d763c62e8743d62d4045ef92bd575a220",
     "scripts/situation_history/greek_subjects.py": "9136aa98d38a7619b9acdd5a61a13c1631523f4e7898aaa4a7a3374d4fde853d",
-    "scripts/situation_history/ingest_processes.json": "a8de6a03f99bb7721ab7ce719ad4a1fed2300141b1e13c04c6b4e720cca23e98",
+    "scripts/situation_history/ingest_processes.json": "26c24a1271d4ae2406a45d733c61990d7edc16142b488e56ed7995792ecd1f91",
     "scripts/situation_history/name_cases.py": "91b3d4126f26fb86d42669d9729bda4a4f08ba2c68024544ea9f1f3b39f10560",
     "scripts/situation_history/name_evidence.py": "da5cbab3999c7f1ceb87b4c1508a07ed1f3a8fbccb7c48e06ab25cbf52ef7089",
     "scripts/situation_history/named_role_rdf.py": "f6633510dcf10457d8266689dd8f2fb37d55443a0dbcfc9795ea3c8c5f161be2",
@@ -31,7 +32,7 @@
     "scripts/situation_history/score_source_candidates.py": "25e7e6f6ce812c0789d0c90c1ea180bc534110541cf948bede4b650f6d610876",
     "scripts/situation_history/shared_interval/episode.py": "530935489cdc345b5f728b3612287ffdae854daea62f7d4f206820da4f39120a",
     "scripts/situation_history/shared_interval/episode_rdf.py": "ea20e38491c4ea273ab0b5a0e0dc2b6d283bf8e3dfcf18e72bf9a302b8b827dd",
-    "scripts/situation_history/source_episode_candidates.py": "530773f53f0577c468c2c2143f84da95b8e7a534607a8226a5c9c3f57b74f50c",
+    "scripts/situation_history/source_episode_candidates.py": "376238bf04bc3aa58cf9905ab667fc0e4693bb67adc26b096058a5d0aec520df",
     "scripts/situation_history/timeline.py": "10e7032cd44e3421f79d5f90161aca17a7ed23dc4729f8018580a9609fefa8fc",
     "scripts/situation_history/verify_history_origin.py": "fb73fdfff8c76ca759b0669d185840e1604870bdb1e50e58b84ae6be51c73d57",
     "scripts/situation_history/verse_ledger.py": "71089c943cb6d2c0d908a905ff795d52c8f6bbdc64e6891cd2ff65eeb7b03328"
@@ -171,7 +172,7 @@
         "producer": "scripts/situation_history/source_episode_candidates.py",
         "after": ["clause-witnesses", "source-subject-recovery"],
         "inputs": [
-          "pinned Greek clauses, local cast, indexed name evidence and grammatical subjects"
+          "pinned Greek clauses, cited discourse units and participants, indexed name evidence and grammatical subjects"
         ],
         "outputs": [
           "source-episode-candidates.jsonl.gz",
@@ -2219,8 +2220,8 @@
     "source-episode-discovery": {
       "status": "completed",
       "products": {
-        "source-episode-candidates.jsonl.gz": "3fe56994c2304ff16e2cf7c14283de4dc00ba072593f98dc222e379ec145228f",
-        "source-episode-coverage.json": "c1b9b6af1bdf29a35b2552d08280c167266da0e096d99d4d193b56fdfb6e3a51"
+        "source-episode-candidates.jsonl.gz": "a8ac1de4aacc128bfd642a980c9ec257dcc64f627003cf944c42479f6ff69ce1",
+        "source-episode-coverage.json": "3089de73a441eb2fe4edb17142b15e17539d0cef633a7f2cbc0194bd59092a3d"
       }
     },
     "source-episode-comparison": {
@@ -2271,8 +2272,8 @@
     "event-states.nq.gz": "d63099921fc45c4261f523b2d67656b532799d24d85773eba29ce94fd06f2fe6",
     "event-witnesses.jsonl.gz": "6ff06e4eee148f1bf6ea0b8df4b7c6c5cdc33c561f866bd33f219676eb856ad0",
     "greek-passages.json.gz": "7ebac175aa365c90c27da3cbfa7dc9a819f04411e9862e23061a7f3c51cd3db5",
-    "source-episode-candidates.jsonl.gz": "3fe56994c2304ff16e2cf7c14283de4dc00ba072593f98dc222e379ec145228f",
-    "source-episode-coverage.json": "c1b9b6af1bdf29a35b2552d08280c167266da0e096d99d4d193b56fdfb6e3a51",
+    "source-episode-candidates.jsonl.gz": "a8ac1de4aacc128bfd642a980c9ec257dcc64f627003cf944c42479f6ff69ce1",
+    "source-episode-coverage.json": "3089de73a441eb2fe4edb17142b15e17539d0cef633a7f2cbc0194bd59092a3d",
     "greek-source-subjects.jsonl.gz": "8e697ff07f17a65aed1490a8933773cf2740d17d54c51840e6490b3fea5445b8",
     "greek-source-subjects.nq.gz": "b9d5a35eda64b004f5ccd89204e35e39ed4eb8b489b853ce65b35d73cfdbdd73",
     "greek-relation-queue.jsonl.gz": "1e8d5d96d40e9a3ccf05521b5ef5bd032a3a42490603dee02aa4aa50752a53f9",

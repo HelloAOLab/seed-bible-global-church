@@ -33,6 +33,17 @@ if (absences) {
 
 function openLinkedReading() {
   const fragment = window.location.hash.slice(1);
+  if (fragment.startsWith("c-")) {
+    const candidate = document.getElementById(fragment);
+    if (!candidate) return;
+    const book = candidate.closest("details");
+    if (book) book.open = true;
+    for (const evidence of candidate.querySelectorAll("details")) {
+      evidence.open = true;
+    }
+    candidate.scrollIntoView();
+    return;
+  }
   if (!fragment.startsWith("reading-")) return;
   const reading = document.getElementById(fragment)?.querySelector("details");
   if (reading) reading.open = true;

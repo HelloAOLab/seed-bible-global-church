@@ -509,7 +509,59 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev, origin, has_su
     )
 
 
-def discovery_pages(folder, output, people, attribution, revision, cohort_path):
+def cited_role_reading(anchor, english):
+    participants = anchor.get("contextParticipants", [])
+    if not participants:
+        return ""
+    verse = anchor["predicate"].split("#")[0]
+    body = "<p>" + ref_link(verse)
+    if verse in english:
+        body += " · " + escape(english[verse]) + " <small>BSB</small>"
+    body += "</p><ul>"
+    cited = {}
+    labels = {
+        "agent": "Person performing the action",
+        "patient": "Person affected",
+        "recipient": "Recipient",
+        "experiencer": "Person experiencing it",
+        "addressee": "Person addressed",
+    }
+    for person in participants:
+        local = " · ".join(
+            escape(f"{form} (word {addr.split('#')[1]})")
+            for addr, form in zip(
+                person["argument"], person["argumentForms"], strict=True
+            )
+        )
+        sources = []
+        for word in person["contextEvidence"]:
+            ref = word["token"].split("#")[0]
+            cited[ref] = True
+            sources.append(
+                f'{ref_link(ref)} <span lang="grc">{escape(word["form"])}</span> (word {escape(word["token"].split("#")[1])})'
+            )
+        reasons = []
+        if person["sameParticipantEvidence"]:
+            reasons.append("The review identifies the same participant at the cited words in the other clause.")
+        for proof in person["sharedPredicateEvidence"]:
+            other_role = labels.get(proof["role"], proof["role"]).lower()
+            reasons.append(
+                f'The other clause uses the same Greek verb and identifies the same {escape(other_role)}. '
+                f'The review classifies that use as {escape(proof["occurrence"])}.'
+            )
+        body += f'<li><strong>{escape(labels.get(person["role"], person["role"].capitalize()))}</strong> · <span lang="grc">{local}</span><br>Evidence cited by the Greek review · {", ".join(sources)}<br>{" ".join(dict.fromkeys(reasons))}<br>Source assessment · {escape(person["standing"])}</li>'
+    body += "</ul>"
+    for ref in cited:
+        if ref != verse and ref in english:
+            body += (
+                f"<p>{ref_link(ref)} · {escape(english[ref])} <small>BSB</small></p>"
+            )
+    return details(
+        "How the Greek review connects the participants · " + anchor["form"], body
+    )
+
+
+def discovery_pages(folder, output, people, attribution, revision, cohort_path, english):
     summary = read(folder / "source-episode-coverage.json")
     records = folder / "source-episode-candidates.jsonl.gz"
     sha = hashlib.sha256(records.read_bytes()).hexdigest()
@@ -551,7 +603,7 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path):
         if d["frozenCandidatesSHA256"] != sha or d["revision"] != revision:
             raise ValueError("Comparison describes different candidates")
         (dest / "comparison.json").write_bytes(comparison.read_bytes())
-        body += "<h2>How the passage checks did</h2><p>The additional passages were scored after the candidate file was frozen. Each check looks for a specific person, predicate, role, polarity and, where specified, the status of the action. All tested misses are shown.</p>"
+        body += "<h2>How the passage checks did</h2><p>These checks are replayed as regressions. Philip in Acts 8:38 was missed in the original additional-passage check and informed the cross-clause repair. Each check looks for a specific person, predicate, role, polarity and, where specified, the status of the action. All tested misses are shown.</p>"
         for group, label in [
             ("held-out", "Additional passages"),
             ("development", "Development passages"),
@@ -611,7 +663,7 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path):
                 for a in r["anchors"]:
                     roles = ", ".join(dict.fromkeys(s["role"] for s in a["roles"]))
                     evidence.append(
-                        f'<span lang="grc">{escape(a["form"])}</span> ({escape(roles)})'
+                        f'<span lang="grc">{escape(a["form"])}</span> ({escape(roles)})' + cited_role_reading(a, english)
                     )
                 text_range = refs([r["first"], r["last"]])
                 description = (
@@ -742,7 +794,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         discovery = snapshot
     candidate_counts = {}
     if discovery:
-        candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json")
+        candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json", english)
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()

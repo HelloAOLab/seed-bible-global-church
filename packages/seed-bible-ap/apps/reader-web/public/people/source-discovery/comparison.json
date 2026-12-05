@@ -1,6 +1,6 @@
 {
   "revision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
-  "frozenCandidatesSHA256": "3fe56994c2304ff16e2cf7c14283de4dc00ba072593f98dc222e379ec145228f",
+  "frozenCandidatesSHA256": "a8ac1de4aacc128bfd642a980c9ec257dcc64f627003cf944c42479f6ff69ce1",
   "comparisonInputs": {
     "questions": "76cfd85b501c4fc5a95567dac551adfb9740d5a7ca1be1a61d02d2f0a0dec10b",
     "episodeChecklist": "89c2e6ea99c73676672349f5bb0d99f51c435448a53d785b4c427b3999dba374"
@@ -540,8 +540,15 @@
       "occurrence": "occurred",
       "expected": "yes",
       "reading": "Philip the evangelist baptized him",
-      "matches": [],
-      "passed": false
+      "matches": [
+        {
+          "candidate": "5562d860fdbdb4c20d770518cbb50ba321fe0c21a9f83c7032cff130ac8d2a84",
+          "role": "agent",
+          "route": "cited Greek context",
+          "occurrence": "occurred"
+        }
+      ],
+      "passed": true
     },
     {
       "set": "held-out",
@@ -558,8 +565,8 @@
     }
   ],
   "positiveChecks": {
-    "found": 19,
-    "missed": 4
+    "found": 20,
+    "missed": 3
   },
   "negativeChecks": {
     "withheld": 9
@@ -571,16 +578,15 @@
       "missed": 3
     },
     "held-out": {
-      "found": 5,
-      "withheld": 3,
-      "missed": 1
+      "found": 6,
+      "withheld": 3
     }
   },
   "jesusComparison": {
-    "no personal candidate in passage": 8,
-    "participant on selected predicate": 58,
-    "speaker on selected predicate": 19,
-    "surrounding passage only": 21
+    "no personal candidate in passage": 7,
+    "participant on selected predicate": 64,
+    "speaker on selected predicate": 17,
+    "surrounding passage only": 18
   },
   "episodes": [
     {
@@ -696,7 +702,7 @@
     {
       "id": "across-jordan",
       "title": "Jesus goes back across the Jordan",
-      "strongest": "no personal candidate in passage"
+      "strongest": "participant on selected predicate"
     },
     {
       "id": "ephraim",
@@ -781,7 +787,7 @@
     {
       "id": "bent-woman",
       "title": "Jesus lays his hands on a woman on the Sabbath",
-      "strongest": "surrounding passage only"
+      "strongest": "participant on selected predicate"
     },
     {
       "id": "bethsaida-blind",
@@ -821,7 +827,7 @@
     {
       "id": "children",
       "title": "Jesus takes children in his arms and blesses them",
-      "strongest": "surrounding passage only"
+      "strongest": "participant on selected predicate"
     },
     {
       "id": "criminal-promise",
@@ -841,12 +847,12 @@
     {
       "id": "dropsy",
       "title": "Jesus heals a man at a Pharisee’s house on the Sabbath",
-      "strongest": "surrounding passage only"
+      "strongest": "participant on selected predicate"
     },
     {
       "id": "ear",
       "title": "Jesus heals the servant’s ear",
-      "strongest": "speaker on selected predicate"
+      "strongest": "participant on selected predicate"
     },
     {
       "id": "explain-scriptures",
@@ -1066,7 +1072,7 @@
     {
       "id": "ten-lepers",
       "title": "Jesus sends ten men to show themselves to the priests",
-      "strongest": "speaker on selected predicate"
+      "strongest": "participant on selected predicate"
     },
     {
       "id": "two-criminals",
