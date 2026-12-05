@@ -390,7 +390,7 @@ def origin_section(report):
     )
 
 
-def source_relationships(snapshot, output, people, attribution, rev):
+def source_relationships(snapshot, output, people, attribution, rev, repair_plan):
     report_file = snapshot / "greek-relation-verification.json"
     if not report_file.is_file():
         return {}
@@ -412,7 +412,21 @@ def source_relationships(snapshot, output, people, attribution, rev):
     body += '<p>Each row gives the noun and verb in the source edition. A grammatical subject can act, receive an action or appear inside quoted speech. Open the passage to read it in context. The identity comes from the cited chapter annotation.</p>'
     body += '<p><a href="evidence.json">Download all Greek words, identity evidence and review decisions (JSON)</a> · <a href="processes.json">Ingest process register (JSON)</a></p>'
     outcomes = {"same named argument": "Already linked to this verb", "different argument or role": "Earlier index recorded another role", "no personal role at predicate": "Earlier index had the verb without this person", "predicate omitted": "Verb missing from earlier clause index"}
-    body += '<p><a href="https://github.com/agentictrustlabs/skills/blob/master/docs/bible-translation/nt-person-history-next-ingest.md">Read the repair list and its Greek test passages for the next ingest</a></p>'
+    if repair_plan:
+        from markdown import markdown
+        plan_source = repair_plan.read_text()
+        source_dir = "../../evaluations/bible-translation/nt-person-histories/"
+        for original, published in {
+            "jesus-origin-d30ac587.json": "/people/jesus/coverage/origin.json",
+            "d30ac587-all.tar.gz": "/people/jesus/coverage/",
+            "greek-relations-r1": "/people/greek-relationships/evidence.json",
+        }.items():
+            plan_source = plan_source.replace("(" + source_dir + original + ")", "(" + published + ")")
+        plan = markdown(plan_source, extensions=["tables"]).replace("<table>", '<div class="case-table"><table>').replace("</table>", "</table></div>")
+        plan_folder = folder / "next-ingest"
+        plan_folder.mkdir(exist_ok=True)
+        (plan_folder / "index.html").write_text(page("Next NT ingest repairs", plan, attribution, rev))
+        body += '<p><a href="next-ingest/">Read the repair list and its Greek test passages for the next ingest</a></p>'
     ordered = sorted(by_person, key=lambda k: (people[k][0].casefold(), k))
     repeated = Counter(people[k][0] for k in ordered)
     labels = {k: people[k][0] + (" · " + k.rsplit("_", 1)[-1] if repeated[people[k][0]] > 1 else "") for k in ordered}
@@ -495,7 +509,7 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev, origin, has_su
     )
 
 
-def generate(snapshot, output, reading_text=None, origin_report=None):
+def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
@@ -585,7 +599,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None):
         rows.append((label, slug, chain, seq, names, history))
     if len(rows) != len({r[1] for r in rows}):
         raise ValueError("Duplicate public person path")
-    subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev)
+    subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
     duplicate = Counter(r[0] for r in rows)
@@ -711,5 +725,6 @@ if __name__ == "__main__":
         type=Path,
         help="Verified source-only comparison for this snapshot",
     )
+    parser.add_argument("--repair-plan", type=Path, help="Skills NT repair list in Markdown. Rendering it requires Python-Markdown.")
     args = parser.parse_args()
-    generate(args.snapshot, args.out, args.reader_text, args.origin_report)
+    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan)
