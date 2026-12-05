@@ -28,6 +28,11 @@ describe("isAppShellNavigation()", () => {
     expect(navigation(`${ORIGIN}/?embed=minimal&theme=dark`)).toBe(true);
   });
 
+  it("leaves person histories to the network", () => {
+    expect(navigation(`${ORIGIN}/people/`)).toBe(false);
+    expect(navigation(`${ORIGIN}/people/thomas/`)).toBe(false);
+  });
+
   it("leaves the architecture pages to the network", () => {
     expect(navigation(`${ORIGIN}/architecture`)).toBe(false);
     expect(navigation(`${ORIGIN}/architecture/`)).toBe(false);

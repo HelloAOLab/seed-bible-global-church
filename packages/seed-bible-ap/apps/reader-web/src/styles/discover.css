@@ -637,3 +637,11 @@
   text-align: start;
   cursor: pointer;
 }
+
+.sb-discover-histories {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem 1rem;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}

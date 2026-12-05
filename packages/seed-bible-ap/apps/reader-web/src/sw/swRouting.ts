@@ -11,8 +11,8 @@ export const STATIC_FILE_RE =
 /** Lanes the worker never answers: the reader's agent (ADR-0044) and the Worker's own API routes. */
 export const NETWORK_ONLY_PREFIXES = ["/a2a/", "/api/", "/harness/"];
 
-/** Static pages the build ships beside the app (public/architecture): served as themselves, never stored as the shell. */
-export const STATIC_PAGE_PREFIXES = ["/architecture"];
+/** Static pages the build ships beside the app (public/architecture and public/people): served as themselves, never stored as the shell. */
+export const STATIC_PAGE_PREFIXES = ["/architecture", "/people"];
 
 export interface AppShellNavigationInput {
   url: URL;

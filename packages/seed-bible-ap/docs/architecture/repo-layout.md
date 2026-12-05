@@ -87,6 +87,7 @@ apps/reader-web/
     ├── main.tsx                     client entry + hydration (keep)
     ├── entry-server.tsx             SSR entry (new)
     ├── App.tsx                      shell: routes, pane layout, modal host (keep; replace hello page)
+    ├── public/people/               passage-linked person histories generated from the Skills dossier release
     ├── session.ts                   @agenticprimitives/connect-client, three sign-in lanes (keep)
     ├── api.ts                       grows into backend/ (keep)
     ├── backend/                     THE ONLY NETWORK CODE in the UI

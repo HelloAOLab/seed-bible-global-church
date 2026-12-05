@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>People histories · Seed Reader</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/people/histories.css" />
+    <script src="/people/histories.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Breadcrumb">
+        <a href="/">Seed Reader</a><span aria-hidden="true">/</span
+        ><a href="/people/">People histories</a>
+      </nav>
+    </header>
+    <main>
+      <h1>People histories</h1>
+      <p class="lead">
+        Follow 39 people through the New Testament. Open a history to see what
+        happened and which passages establish the order.
+      </p>
+      <nav class="jump" aria-label="Featured histories">
+        <a href="/people/jesus/">Jesus</a><a href="/people/paul/">Saul / Paul</a
+        ><a href="/people/peter/">Peter</a><a href="/people/thomas/">Thomas</a>
+      </nav>
+      <label class="search" hidden
+        >Find a person or group<input
+          type="search"
+          id="search"
+          placeholder="Name or alias"
+          autocomplete="off"
+      /></label>
+      <p id="no-results" hidden>No matches. Try another name.</p>
+      <section class="directory">
+        <h2>People</h2>
+        <ul>
+          <li data-name="abraham">
+            <a href="/people/person-abraham-gen.11.26-1pe/"
+              ><strong>Abraham</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="andrew">
+            <a href="/people/person-andrew-mat.4.18-act/"
+              ><strong>Andrew</strong><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="barnabas joseph barnabas">
+            <a href="/people/person-barnabas-act.4.36-col/"
+              ><strong>Barnabas</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="bartholomew">
+            <a href="/people/person-bartholomew-mat.10.3-act/"
+              ><strong>Bartholomew</strong><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="claudius lysias">
+            <a href="/people/person-lysias-act.23.26-/"
+              ><strong>Claudius Lysias</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="cornelius">
+            <a href="/people/person-cornelius-act.10.1-/"
+              ><strong>Cornelius</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="david">
+            <a href="/people/person-david-rut.4.17-rev/"
+              ><strong>David</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="elijah">
+            <a href="/people/person-elijah-1ki.17.1-jas/"
+              ><strong>Elijah</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="felix">
+            <a href="/people/person-felix-act.23.24-/"
+              ><strong>Felix</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="festus">
+            <a href="/people/person-festus-act.24.27-/"
+              ><strong>Festus</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="herod antipas">
+            <a href="/people/person-herod-mat.14.1-act/"
+              ><strong>Herod Antipas</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="herod at the time of jesus’ birth">
+            <a href="/people/person-herod-mat.2.1-act/"
+              ><strong>Herod at the time of Jesus’ birth</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="isaac">
+            <a href="/people/person-isaac-gen.17.19-jas/"
+              ><strong>Isaac</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="isaiah">
+            <a href="/people/person-isaiah-2ki.19.2-rom/"
+              ><strong>Isaiah</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="jacob, also called israel">
+            <a href="/people/person-israel-gen.25.26-rev/"
+              ><strong>Jacob, also called Israel</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="james in the jerusalem assembly">
+            <a href="/people/person-james-mat.13.55-jud/"
+              ><strong>James in the Jerusalem assembly</strong
+              ><small>3 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="james, son of alphaeus">
+            <a href="/people/person-james-mat.10.3-act/"
+              ><strong>James, son of Alphaeus</strong
+              ><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="james, son of zebedee">
+            <a href="/people/person-james-mat.4.21-act/"
+              ><strong>James, son of Zebedee</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="jesus">
+            <a href="/people/jesus/"
+              ><strong>Jesus</strong><small>50 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="john the baptist">
+            <a href="/people/person-john-mat.3.1-act/"
+              ><strong>John the Baptist</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="john, son of zebedee">
+            <a href="/people/person-john-mat.4.21-rev/"
+              ><strong>John, son of Zebedee</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="joseph, husband of mary">
+            <a href="/people/person-joseph-mat.1.16-jhn/"
+              ><strong>Joseph, husband of Mary</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="judas iscariot">
+            <a href="/people/person-judas-mat.10.4-act/"
+              ><strong>Judas Iscariot</strong
+              ><small>3 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="lazarus of bethany">
+            <a href="/people/person-lazarus-jhn.11.1-/"
+              ><strong>Lazarus of Bethany</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="mary identified through joses in mark">
+            <a href="/people/person-mary-mat.27.56-jhn/"
+              ><strong>Mary identified through Joses in Mark</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="mary, mother of jesus">
+            <a href="/people/person-mary-mat.1.16-act/"
+              ><strong>Mary, mother of Jesus</strong
+              ><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="matthew">
+            <a href="/people/person-matthew-mat.9.9-act/"
+              ><strong>Matthew</strong><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="moses">
+            <a href="/people/person-moses-exo.2.10-rev/"
+              ><strong>Moses</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="peter simon cephas peter">
+            <a href="/people/peter/"
+              ><strong>Peter</strong><small>6 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="philemon">
+            <a href="/people/person-philemon-phm.1.1-/"
+              ><strong>Philemon</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="philip">
+            <a href="/people/person-philip-mat.10.3-act/"
+              ><strong>Philip</strong><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="pilate">
+            <a href="/people/person-pilate-mat.27.2-1ti/"
+              ><strong>Pilate</strong><small>3 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="saul / paul saul paul">
+            <a href="/people/paul/"
+              ><strong>Saul / Paul</strong
+              ><small>11 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="simon">
+            <a href="/people/person-simon-mat.10.4-act/"
+              ><strong>Simon</strong><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="thaddaeus (indexed as judas)">
+            <a href="/people/person-judas-mat.10.3-act/"
+              ><strong>Thaddaeus (indexed as Judas)</strong
+              ><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="thomas">
+            <a href="/people/thomas/"
+              ><strong>Thomas</strong><small>3 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="timothy">
+            <a href="/people/person-timothy-act.16.1-heb/"
+              ><strong>Timothy</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="titus">
+            <a href="/people/person-titus-2co.2.13-tit/"
+              ><strong>Titus</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+          <li data-name="zechariah">
+            <a href="/people/person-zechariah-luk.1.5-/"
+              ><strong>Zechariah</strong><small>2 recorded episodes</small></a
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="directory">
+        <h2>Groups</h2>
+        <ul>
+          <li data-name="all the apostles">
+            <a href="/people/entity-1cor-the-apostles/"
+              ><strong>all the apostles</strong
+              ><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="the twelve">
+            <a href="/people/entity-1cor-the-twelve/"
+              ><strong>the Twelve</strong><small>1 recorded episode</small></a
+            >
+          </li>
+          <li data-name="the twelve in matthew">
+            <a href="/people/entity-matt-the-twelve/"
+              ><strong>the Twelve in Matthew</strong
+              ><small>1 recorded episode</small></a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <details>
+        <summary>Source and attribution</summary>
+        <p>
+          Person identifiers: STEPBible TIPNR, Tyndale House Cambridge (CC BY
+          4.0). Derived Scripture situation-history projection: CC BY-SA 4.0;
+          upstream release also credits OpenBible.info (CC BY 4.0) and
+          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0).
+        </p>
+        <p>
+          Source revision <code>d30ac5874878a5dd40cabd6d4eae725a1a1c4a36</code>
+        </p>
+      </details>
+    </footer>
+  </body>
+</html>
