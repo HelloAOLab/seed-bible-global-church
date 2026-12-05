@@ -7,6 +7,7 @@ export const DIAGNOSTICS_SCHEMA = "ask-run-diagnostics/1";
 
 export type WayName =
   | "application-passages"
+  | "checkpoint-leads"
   | "memory-agreement"
   | "kb-relation"
   | "relation-lemmas"
@@ -428,6 +429,7 @@ export function durationText(ms: number | null | undefined): string {
 export function wayLabel(t: T, way: WayName): string {
   return {
     "application-passages": t("ask-diag-way-application-passages"),
+    "checkpoint-leads": t("ask-diag-way-checkpoint-leads"),
     "memory-agreement": t("ask-diag-way-memory-agreement"),
     "kb-relation": t("ask-diag-way-kb-relation"),
     "relation-lemmas": t("ask-diag-way-relation-lemmas"),

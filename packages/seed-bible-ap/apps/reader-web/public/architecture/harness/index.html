@@ -1817,6 +1817,52 @@
               searches finding the same verse still leave the same claim to
               prove.
             </dd>
+            <dt id="independent-memo">
+              Can either MeMo model suggest a name on its own?
+            </dt>
+            <dd>
+              Yes, in an opt-in trial. Set <code>context.orchestration</code> to
+              <code>plan+tools</code> and <code>context.memorySearch</code> to
+              <code>either-checkpoint</code> on an Ask request. The passage
+              finder looks up each suggested name and uses other words in the
+              question to rank verses. The reader then checks who did what, or
+              where it happened, against the Greek. In diagnostics, open “Check
+              a name suggested by either memory model” to see which verses it
+              tried.
+              <ul>
+                <li>
+                  <strong
+                    >Who was the seller of purple cloth from Thyatira?</strong
+                  >
+                  One model suggested Lydia. The trial found Acts 16:14. Its
+                  first read described her listening. The existing search read
+                  the verse again and identified her as the seller.
+                </li>
+                <li>
+                  <strong>Whose ear did Peter cut off?</strong> The existing
+                  clause search identified Malchus in John 18:10 before the
+                  trial needed a read.
+                </li>
+                <li>
+                  <strong
+                    >At Troas, who fell from the third story while Paul was
+                    speaking?</strong
+                  >
+                  The trial checked a verse mentioning Chloe and rejected it.
+                  The existing search found Eutychus in Acts 20:9.
+                </li>
+                <li>
+                  <strong>Where were believers first called Christians?</strong>
+                  One model suggested Antioch. The trial missed Acts 11:26
+                  because that verse lacks a place record for Antioch. Ask left
+                  the question unanswered. A separate word lookup found just one
+                  verse containing both “Antioch” and “Christian”, Acts 11:26.
+                </li>
+              </ul>
+              These four live questions on December 5, 2026 yielded the same
+              three identities as the earlier runs. The extra search supplied no
+              additional verified answer.
+            </dd>
             <dt id="forward-chaining">
               What does forward chaining contribute before the question arrives?
             </dt>
