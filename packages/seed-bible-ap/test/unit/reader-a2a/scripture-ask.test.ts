@@ -69,6 +69,14 @@ it("emits the intent before the answer even with split Greek characters and repo
 });
 
 it("resumes a completed reply and its citations only for the reader who received it", async () => {
+  const applicationFocus = {
+    wording: "Who",
+    prompt: "Which concern should we explore?",
+    options: [
+      { reply: "I want to give.", term: "δίδωμι" },
+      { reply: "I want to pray.", term: "προσευχή" },
+    ],
+  };
   const requests: any[] = [];
   const env = {
     A2A_INTERNAL_MARKER: "unit-test-workspace-secret",
@@ -80,6 +88,7 @@ it("resumes a completed reply and its citations only for the reader who received
             event: "answer",
             ok: true,
             answer: "Two names.",
+            applicationFocus,
             passages: ["Matt.10.5"],
             conversationPassages: ["Matt.10.2", "Matt.10.4"],
           }) + "\n",
@@ -111,7 +120,12 @@ it("resumes a completed reply and its citations only for the reader who received
   await call(a, [continuation]);
   expect(requests[1].context.history).toMatchObject([
     { role: "user", text: "Who?" },
-    { role: "agent", text: "Two names.", passages: ["Matt.10.2", "Matt.10.4"] },
+    {
+      role: "agent",
+      text: "Two names.",
+      applicationFocus,
+      passages: ["Matt.10.2", "Matt.10.4"],
+    },
   ]);
   expect(JSON.stringify(requests[1])).not.toContain(a.agent);
   await call(b, [continuation]);

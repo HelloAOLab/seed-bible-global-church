@@ -10,6 +10,11 @@ type Reply = {
   answer: string;
   passages: string[];
   followUps: string[];
+  applicationFocus?: {
+    wording: string;
+    prompt: string;
+    options: { reply: string; term: string }[];
+  };
   researchFocus?: {
     person: string;
     subject: string;
@@ -72,6 +77,7 @@ export async function streamScriptureAsk(
     passages?: string[];
     followUps?: string[];
     researchFocus?: Reply["researchFocus"];
+    applicationFocus?: Reply["applicationFocus"];
   }[] = Array.isArray(body?.history)
     ? body.history
         .slice(-4)
@@ -106,6 +112,7 @@ export async function streamScriptureAsk(
             passages: turn.passages,
             followUps: turn.followUps,
             researchFocus: turn.researchFocus,
+            applicationFocus: turn.applicationFocus,
           }
         );
       } catch {
@@ -178,6 +185,28 @@ export async function streamScriptureAsk(
           answer: e.answer.slice(0, 2000),
           passages: strings(e.conversationPassages ?? e.passages, 12, 45),
           followUps: strings(e.followUps, 4, 320),
+          ...(e.applicationFocus &&
+          typeof e.applicationFocus.wording === "string" &&
+          typeof e.applicationFocus.prompt === "string" &&
+          Array.isArray(e.applicationFocus.options) &&
+          e.applicationFocus.options.length === 2 &&
+          e.applicationFocus.options.every(
+            (o: { reply?: unknown; term?: unknown } | null) =>
+              o && typeof o.reply === "string" && typeof o.term === "string"
+          )
+            ? {
+                applicationFocus: {
+                  wording: e.applicationFocus.wording.slice(0, 180),
+                  prompt: e.applicationFocus.prompt.slice(0, 240),
+                  options: e.applicationFocus.options.map(
+                    (o: { reply: string; term: string }) => ({
+                      reply: o.reply.slice(0, 180),
+                      term: o.term.slice(0, 48),
+                    })
+                  ),
+                },
+              }
+            : {}),
           ...(["hasPartner", "hasParent", "hasSibling", "hasChild"].includes(
             e.researchFocus?.predicate
           ) &&

@@ -520,6 +520,7 @@
           <a href="#skill-routing">Skill routing</a>
           <a href="#model-tools">Model turns &amp; tools</a>
           <a href="#event-participant">Who did it?</a>
+          <a href="#application-dialogue">Practical follow-ups</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
           ><a href="/architecture/harness-questions/"
@@ -1824,6 +1825,63 @@
               can run concurrently. They contribute addresses to check. Two
               searches finding the same verse still leave the same claim to
               prove.
+            </dd>
+            <dt id="application-dialogue">
+              When does Ask ask the reader a question?
+            </dt>
+            <dd>
+              <ol>
+                <li>
+                  The Greek lift can flag an open practical question when two
+                  plausible reader goals would lead to different searches. It
+                  must point to the reader’s own wording and supply a distinct
+                  indexed Greek word for each goal.
+                </li>
+                <li>
+                  Before asking the reader to choose, Ask sends both possible
+                  follow-up questions in Greek to MeMo concurrently. Each
+                  checkpoint can suggest a word. The passage finder checks for
+                  that word alongside the word for the concern, and combines
+                  those matches with likely passage addresses and the ordinary
+                  search.
+                </li>
+                <li>
+                  The application skill reads the selected passages with both
+                  possibilities in mind. A separate check looks for a verified
+                  application that answers each concern. The same piece of
+                  guidance can cover both. If the visible answer also resolves
+                  the original request without assuming a choice, Ask sends it
+                  immediately.
+                </li>
+                <li>
+                  If the distinction still matters, Ask gives any checked
+                  guidance first and asks one focused question. The reader can
+                  choose a suggested reply or answer in their own words.
+                </li>
+                <li>
+                  The Reader carries the original question, options and passage
+                  addresses into the next turn in a signed conversation receipt.
+                  The lift uses the reply to narrow the Greek question.
+                  Previously opened passages can be read again alongside newly
+                  found ones.
+                </li>
+                <li>
+                  Both MeMo checkpoints receive the contextual Greek question.
+                  Either can offer words. Ask looks for a suggested word and a
+                  word for the clarified concern together in the Greek index. A
+                  small set of matches supplies addresses for the same passage
+                  reader. Each piece of advice still needs support in the
+                  reopened Greek and must fit the reader’s situation.
+                </li>
+              </ol>
+              A missing source or rejected wording by itself gives Ask no reason
+              to ask the reader for more information. The diagnostic records
+              <code>application-preview</code> and
+              <code>application-coverage</code>
+              show the two searches and whether the checked answer covered both.
+              <code>application-clarification</code> and
+              <code>application-memory</code>
+              show the choice and the searches on the next turn.
             </dd>
             <dt id="independent-memo">
               Can either MeMo model suggest a name on its own?
