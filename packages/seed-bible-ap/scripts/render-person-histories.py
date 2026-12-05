@@ -390,7 +390,61 @@ def origin_section(report):
     )
 
 
-def coverage_page(dest, label, who, seq, audit, attribution, rev, origin):
+def source_relationships(snapshot, output, people, attribution, rev):
+    report_file = snapshot / "greek-relation-verification.json"
+    if not report_file.is_file():
+        return {}
+    report = read(report_file)
+    native = report["nativeGrammar"]
+    record_file = snapshot / "greek-source-subjects.jsonl.gz"
+    if report["revision"] != rev or hashlib.sha256(record_file.read_bytes()).hexdigest() != native["recordsSHA256"]:
+        raise ValueError("Greek relationship evidence and person snapshot differ")
+    with gzip.open(record_file, "rt") as f:
+        records = [json.loads(line) for line in f]
+    by_person = defaultdict(list)
+    for r in records:
+        by_person[r["person"]].append(r)
+    if len(records) != native["bindings"] or len(by_person) != native["people"]:
+        raise ValueError("Incomplete Greek relationship evidence")
+    folder = output / "greek-relationships"
+    folder.mkdir(exist_ok=True, parents=True)
+    body = f'<h1>Who is the subject of the Greek verb?</h1><p>The ingest checked {native["chaptersScanned"]} New Testament chapters. It found {len(records)} links between an explicit Greek subject and its verb for {len(by_person)} indexed identities. The earlier clause index omitted the verb in {native["previous"].get("predicate omitted", 0)} of those links.</p>'
+    body += '<p>Each row gives the noun and verb in the source edition. A grammatical subject can act, receive an action or appear inside quoted speech. Open the passage to read it in context. The identity comes from the cited chapter annotation.</p>'
+    body += '<p><a href="evidence.json">Download all Greek words, identity evidence and review decisions (JSON)</a> · <a href="processes.json">Ingest process register (JSON)</a></p>'
+    outcomes = {"same named argument": "Already linked to this verb", "different argument or role": "Earlier index recorded another role", "no personal role at predicate": "Earlier index had the verb without this person", "predicate omitted": "Verb missing from earlier clause index"}
+    body += '<p><a href="https://github.com/agentictrustlabs/skills/blob/master/docs/bible-translation/nt-person-history-next-ingest.md">Read the repair list and its Greek test passages for the next ingest</a></p>'
+    ordered = sorted(by_person, key=lambda k: (people[k][0].casefold(), k))
+    repeated = Counter(people[k][0] for k in ordered)
+    labels = {k: people[k][0] + (" · " + k.rsplit("_", 1)[-1] if repeated[people[k][0]] > 1 else "") for k in ordered}
+    jump = " · ".join(f'<a href="#{people[k][1]}">{escape(labels[k])}</a>' for k in ordered)
+    body += details("Find a person in this evidence", "<p>" + jump + "</p>")
+    for who in ordered:
+        label, slug = labels[who], people[who][1]
+        rows = by_person[who]
+        body += f'<section id="{slug}"><h2><a href="../{slug}/">{escape(label)}</a></h2><p>{len(rows)} Greek subject–verb links. The earlier index omitted the verb in {native["byPerson"][who].get("predicate omitted", 0)}.</p>'
+        for book in BOOKS:
+            group = sorted((r for r in rows if r["predicate"].split(".")[0] == book),
+                           key=lambda r: tuple(map(int, re.split(r"[.#]", r["predicate"])[1:])))
+            if not group:
+                continue
+            cells = []
+            for r in group:
+                cells.append(f'<tr><th scope="row">{ref_link(r["predicate"])}</th><td lang="grc">{escape(r["subjectForm"])}</td><td lang="grc">{escape(r["verbForm"])}</td><td>{escape(outcomes[r["previous"]])}</td></tr>')
+            table = '<div class="case-table"><table><thead><tr><th>Verse</th><th>Subject</th><th>Verb</th><th>Earlier coverage</th></tr></thead><tbody>' + "".join(cells) + '</tbody></table></div>'
+            body += details(f'{BOOKS[book]} · {len(group)} subject–verb links', table)
+        body += '</section>'
+    decisions = [r for key, r in report["reviewed"].items() if key in report["admissions"]]
+    body += '<h2 id="readings">What the Greek supports in context</h2><p>Two separate model sessions read the same Greek independently. One parsed each proposed relationship and the other challenged the actor, scope and direction. The following readings passed both checks.</p><ul>'
+    for r in decisions:
+        body += '<li>' + ref_link(r["claim"]["right"]) + ' · ' + escape(r["scope"].replace("-", " ")) + '. ' + escape(r["reviews"][0]["reason"]) + '</li>'
+    body += '</ul>'
+    (folder / "index.html").write_text(page("Greek subjects and verified readings", body, attribution, rev))
+    (folder / "evidence.json").write_text(json.dumps(dict(revision=rev, attribution=attribution, subjects=records, verification=report), ensure_ascii=False, separators=(",", ":")) + "\n")
+    (folder / "processes.json").write_text(json.dumps(read(snapshot / "producer-manifest.json")["processRegistry"], indent=2) + "\n")
+    return by_person
+
+
+def coverage_page(dest, label, who, seq, audit, attribution, rev, origin, has_subjects):
     if audit["revision"] != rev:
         raise ValueError("Coverage audit and source revision differ")
     entries = {e["id"]: e for e in seq["entries"]}
@@ -405,6 +459,7 @@ def coverage_page(dest, label, who, seq, audit, attribution, rev, origin):
     body = f"""<a href="../">← {escape(label)}’s history</a><h1>What the history covers</h1>
 <p>The ingest reopened {audit["gospelChapters"]} Gospel chapters. Jesus’ history has {audit["jesusTimelineEpisodes"]} timeline episodes, {audit["jesusNamedReadings"]} named readings and {audit["jesusTemporalAnchors"]} time markers with Greek evidence. Related events can appear in the readings even when the actor is someone else.</p>
 {origin_section(origin) if origin else ""}
+{'<p><a href="/people/greek-relationships/#jesus">See the reprocessed Greek subject and verb links for Jesus</a></p>' if has_subjects else ""}
 <h2>What needs another reading</h2><p>In {len(leads)} Gospel discourse units, the Greek role index identifies Jesus as a participant or speaker in verses outside every named passage reading. A reviewer can open these verses to decide whether they supply a new event, an additional witness, or context for an existing episode. One episode can span several units.</p>"""
     for book in ("Matt", "Mark", "Luke", "John"):
         chosen = [
@@ -530,6 +585,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None):
         rows.append((label, slug, chain, seq, names, history))
     if len(rows) != len({r[1] for r in rows}):
         raise ValueError("Duplicate public person path")
+    subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev)
     index = []
     counts = Counter()
     duplicate = Counter(r[0] for r in rows)
@@ -594,10 +650,12 @@ def generate(snapshot, output, reading_text=None, origin_report=None):
                 )
                 + '<a href="#passages">Passage index</a></nav>'
             )
+        if chain["subject"] in subjects:
+            intro += f'<p><a href="/people/greek-relationships/#{slug}">Greek subject and verb evidence ({len(subjects[chain["subject"]])} links)</a></p>'
         if slug == "jesus" and (snapshot / "coverage-audit.json").exists():
             audit = read(snapshot / "coverage-audit.json")
             coverage_page(
-                dest, label, chain["subject"], seq, audit, attribution, rev, origin
+                dest, label, chain["subject"], seq, audit, attribution, rev, origin, chain["subject"] in subjects
             )
             intro += '<p><a href="coverage/">See coverage, review decisions and passages still to investigate</a></p>'
         body = subject_page(chain, seq, all_events, names)
@@ -612,6 +670,8 @@ def generate(snapshot, output, reading_text=None, origin_report=None):
             )
         )
     start = f'<h1>People histories</h1><p class="lead">Browse {counts["People"]} indexed identities and {counts["Groups"]} groups in the New Testament. Read the passages for each name and follow the timeline where the text establishes an order.</p>'
+    if subjects:
+        start += '<p><a href="/people/greek-relationships/">Explore Greek subject and verb evidence by person</a></p>'
     by_slug = {slug: label for label, slug, *_ in rows}
     featured = "".join(
         f'<a href="/people/{slug}/">{escape(by_slug[slug])}</a>'
