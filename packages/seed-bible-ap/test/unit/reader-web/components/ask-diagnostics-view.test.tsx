@@ -209,3 +209,30 @@ it("shows the actual research turn and its arguments on opening a gap's executio
     open: [],
   });
 });
+
+it("shows a verified scene word and a role that remains open", () => {
+  const trace = structuredClone(memoryFind.diagnostics);
+  Object.assign(trace.claims, {
+    optionChecks: [
+      {
+        option: "Barabbas",
+        from: ["memory checkpoint"],
+        graph: {
+          status: "scene and Greek word verified",
+          seeds: ["Mark.15.7"],
+          forward: [{ verse: "Mark.15.7" }],
+          verified: [{ token: "Mark.15.7#3", standing: "unreviewed" }],
+        },
+        read: ["Mark.15.7"],
+        claims: [],
+        outcome: "no checked answer for this option",
+      },
+    ],
+  });
+  const r = renderInHost(<AskDiagnostics trace={trace} />);
+  expect(r.getByText("Which possibilities did Ask check?")).toBeTruthy();
+  expect(
+    r.getByText("Barabbas · no checked answer for this option")
+  ).toBeTruthy();
+  expect(r.getByText("Mark.15.7#3 · unreviewed")).toBeTruthy();
+});

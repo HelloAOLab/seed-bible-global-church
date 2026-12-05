@@ -521,6 +521,7 @@
           <a href="#model-tools">Model turns &amp; tools</a>
           <a href="#event-participant">Who did it?</a>
           <a href="#application-dialogue">Practical follow-ups</a>
+          <a href="#option-checks">Comparing possible answers</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
           ><a href="/architecture/harness-questions/"
@@ -530,9 +531,10 @@
           ><a href="#answer-checks">Other live results</a>
         </nav>
         <p>
-          On December 5, 2026, the live Reader answered 27 of 50 documented
-          questions successfully. Seven answers were partial and 16 were
-          unsuccessful.
+          In the December 5 rerun with competing-option checks, the live Reader
+          answered 26 of 50 documented questions successfully. 9 answers were
+          partial and 15 were unsuccessful. The earlier run had 27 successful
+          answers.
           <a href="/architecture/harness-questions/"
             >See each question, answer, success rating and search path</a
           >.
@@ -1949,6 +1951,39 @@
               Scripture scene implies a more general scene relationship. A later
               search can use that relationship immediately. The derived link
               retains the source’s review status.
+            </dd>
+            <dt id="option-checks">How does Ask compare possible answers?</dt>
+            <dd>
+              Suppose MeMo suggests two people, or the reader’s question could
+              mean either repaying a loss or rebuilding trust. Each possibility
+              keeps its own Greek word and starting passages.
+              <ol>
+                <li>
+                  <strong>Find related words.</strong> GraphDB searches each
+                  starting verse and its immediate neighbors for the option’s
+                  Greek word. The verses must share a scene through the
+                  materialized scene relation.
+                </li>
+                <li>
+                  <strong>Check the premises.</strong> Ask retrieves the
+                  explicit Scripture scene memberships with inference off and
+                  reopens the exact word in the Greek archive. The scene’s
+                  review status travels with the match.
+                </li>
+                <li>
+                  <strong>Check the answer.</strong> For a name, a checked claim
+                  must identify that person in the role asked about. For advice,
+                  a checked application must address that particular concern.
+                  Several options can have support. A shared word or a shared
+                  scene alone leaves the question open.
+                </li>
+              </ol>
+              A missing scene link leaves the other passage searches available.
+              Open
+              <em>How this was answered</em> and then
+              <em>Which possibilities did Ask check?</em>
+              to inspect each option’s source, passages, verified words and
+              outcome.
             </dd>
             <dt id="backward-chaining">
               <span id="canonical-request"

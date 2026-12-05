@@ -205,6 +205,19 @@ export interface RunDiagnostics {
   };
   memory: DiagnosticMemory;
   claims: {
+    optionChecks?: {
+      option: string;
+      from: string[];
+      graph: {
+        status: string;
+        seeds: string[];
+        forward: { verse: string }[];
+        verified: { token: string; standing: string }[];
+      };
+      read: string[];
+      claims: string[];
+      outcome: string;
+    }[];
     withheld?: { id: string }[];
     delivered?: { id: string; text: string; verses: string[] }[];
     answerCheck?: string[] | null;

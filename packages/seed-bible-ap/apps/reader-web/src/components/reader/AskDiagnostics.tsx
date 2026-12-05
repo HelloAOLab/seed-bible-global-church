@@ -626,6 +626,46 @@ export function AskDiagnostics({ trace }: { trace: unknown }) {
               </ul>
             </section>
           </div>
+          {!!trace.claims.optionChecks?.length && (
+            <section>
+              <h4>{t("ask-diag-options")}</h4>
+              {trace.claims.optionChecks.map((option) => (
+                <details key={option.option}>
+                  <summary>
+                    {option.option} · {option.outcome}
+                  </summary>
+                  <Facts
+                    rows={[
+                      [t("ask-diag-option-source"), list(option.from)],
+                      [
+                        t("ask-diag-option-seeds"),
+                        versesText(option.graph.seeds),
+                      ],
+                      [
+                        t("ask-diag-option-forward"),
+                        versesText([
+                          ...new Set(
+                            option.graph.forward.map((row) => row.verse)
+                          ),
+                        ]),
+                      ],
+                      [t("ask-diag-option-backward"), option.graph.status],
+                      [
+                        t("ask-diag-option-words"),
+                        list(
+                          option.graph.verified.map(
+                            (row) => row.token + " · " + row.standing
+                          )
+                        ),
+                      ],
+                      [t("ask-diag-option-read"), versesText(option.read)],
+                      [t("ask-diag-option-claims"), list(option.claims)],
+                    ]}
+                  />
+                </details>
+              ))}
+            </section>
+          )}
           {expanded && <AskRunProvenance trace={trace} />}
           <RunFlow trace={trace} />
         </>
