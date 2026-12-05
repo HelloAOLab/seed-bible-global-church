@@ -1848,12 +1848,21 @@
                   search.
                 </li>
                 <li>
-                  The application skill reads the selected passages with both
-                  possibilities in mind. A separate check looks for a verified
-                  application that answers each concern. The same piece of
-                  guidance can cover both. If the visible answer also resolves
-                  the original request without assuming a choice, Ask sends it
-                  immediately.
+                  The application skill reads the passages against the original
+                  Greek question. A request for perspective stays a request for
+                  perspective. For passages where the first reading found no
+                  application, the skill can select a teaching and the nearby
+                  request, condition or event that gives it meaning. If a
+                  passage ends with a request marked in the Greek records, Ask
+                  opens the next verse when available and reads it for a
+                  possible reply. It sends the selected verses to the writer
+                  together. An independent reader checks the words against those
+                  same verses. A final model call reads the original question
+                  and checked guidance. It must point to a claim and quote the
+                  words that answer the reader. Code checks that the quote
+                  occurs in that claim. When the guidance answers the original
+                  question, Ask delivers it even if a suggested follow-up is
+                  still open.
                 </li>
                 <li>
                   If the distinction still matters, Ask gives any checked
@@ -1880,10 +1889,222 @@
               to ask the reader for more information. The diagnostic records
               <code>application-preview</code> and
               <code>application-coverage</code>
-              show the two searches and whether the checked answer covered both.
+              show both searches, the finding on the original question, its
+              supporting excerpt and the result for each suggested goal.
+              <code>application-teaching</code> shows which verses the second
+              reading selected and the kind of help they could support.
               <code>application-clarification</code> and
               <code>application-memory</code>
               show the choice and the searches on the next turn.
+            </dd>
+            <dt id="practical-recheck">
+              What happened on the six practical questions?
+            </dt>
+            <dd>
+              <p>
+                Each question received a fresh first turn in the signed-in
+                Reader. After correcting how the skill handles competing
+                passages, we repeated the illness and forgiveness questions. We
+                checked the passage window on the illness question and repeated
+                both questions after changing how Ask judges the original
+                request. Each row shows the latest observed answer for that
+                question. The success label is a review of how well the visible
+                reply addressed the question. The service status records whether
+                it withheld any claims. Open a question for its answer and run
+                receipt.
+              </p>
+              <details>
+                <summary>
+                  How should I think about a chronic illness that has not been
+                  healed?
+                </summary>
+                <p>
+                  <strong>Partially successful</strong> · Gives a first-turn
+                  perspective on continuing weakness from 2 Corinthians 12:9,
+                  then offers two follow-ups. The answer could distinguish
+                  Paul’s own weakness from the reader’s illness more clearly.
+                </p>
+                <p>
+                  Paul&#x27;s answer to a long-lasting illness that is not
+                  healed comes from his own experience of a reply he received.
+                  The words he quotes say that the grace of the Lord is enough
+                  for him, because power is made complete in weakness. He
+                  therefore says he will gladly boast all the more in his
+                  weaknesses, so that the power of Christ may rest upon him. The
+                  reader can take from this that a suffering which is not
+                  removed may still be a place where God&#x27;s grace is
+                  sufficient and his power is shown. This is a reading of the
+                  passage, not a promise that the illness will end. (2
+                  Corinthians 12:9)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>Which concern would you like help with?</p>
+                <ul>
+                  <li>
+                    I want to understand how faith relates to ongoing suffering.
+                  </li>
+                  <li>
+                    I want to know how to respond to God while my illness
+                    continues.
+                  </li>
+                </ul>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-2099c2b0-2d04-428f-9326-f062069d07ed</code>
+                </p>
+              </details>
+              <details>
+                <summary>How can I pray when I don’t know what to say?</summary>
+                <p>
+                  <strong>Successful</strong> · Connects not knowing what to
+                  pray for with the Spirit’s help in Romans 8:26. The answer
+                  repeats its point.
+                </p>
+                <p>
+                  The Spirit helps with our weakness. We do not know what we
+                  ought to pray for, but the Spirit himself intercedes for us
+                  with wordless groanings. So the reader who does not know what
+                  to say can still pray, because the passage places the
+                  Spirit&#x27;s intercession alongside human uncertainty. The
+                  text does not describe the content of those groanings. What
+                  the reader can take from it is that not knowing the right
+                  words does not stop prayer from being made. (Romans 8:26)
+                </p>
+                <p>
+                  The passage answers the question by saying that the Spirit
+                  helps with our weakness. We do not know what we ought to pray
+                  for as we should, but the Spirit himself intercedes for us
+                  with groanings too deep for words. The text does not say that
+                  the Spirit speaks in words; it describes wordless groaning.
+                  Read this way, it offers comfort to someone who lacks the
+                  right words, since prayer is supported by the Spirit&#x27;s
+                  help rather than depending only on our own knowledge. (Romans
+                  8:26)
+                </p>
+                <p>
+                  Service status <code>delivered</code>. Run receipt
+                  <code>run-6a40d54d-a867-474e-9501-0e42b40737e7</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  How should I respond when I have wronged a friend and an
+                  apology alone seems insufficient?
+                </summary>
+                <p>
+                  <strong>Partially successful</strong> · Gives reconciliation
+                  as a first step in Matthew 5:23–24. The wording stays close to
+                  the altar scene and offers little help on making amends beyond
+                  an apology.
+                </p>
+                <p>
+                  When you are bringing your gift to the altar and there
+                  remember that your brother has something against you, the
+                  passage places that moment at the altar itself. The words say
+                  the worshipper remembers a grievance held by a brother.
+                  (Matthew 5:23)
+                </p>
+                <p>
+                  If you remember, while bringing your gift to the altar, that
+                  your brother has something against you, first go and be
+                  reconciled to him. Only then come back and offer your gift.
+                  (Matthew 5:23, 24)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-bb473128-51be-403d-90ba-580ebd7f03d0</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  If I still feel anxious after praying, does Philippians 4:6–7
+                  mean I have failed God?
+                </summary>
+                <p>
+                  <strong>Successful</strong> · Directly addresses the fear of
+                  having failed God and cites the prayer and promise together in
+                  Philippians 4:6–7.
+                </p>
+                <p>
+                  The same passage says that requests are to be made known to
+                  God with thanksgiving. The wording names the requests as the
+                  thing brought to God and gives thanksgiving as the manner in
+                  which this is done. (Philippians 4:6)
+                </p>
+                <p>
+                  The passage tells believers to bring their requests to God in
+                  every situation through prayer and petition, with
+                  thanksgiving, and to let those requests be known to him. The
+                  command is set against worry, and it describes prayer as the
+                  way to bring anxious concerns before God. These words frame
+                  prayer as the ordinary response to worry rather than a measure
+                  of success. (Philippians 4:6, 7)
+                </p>
+                <p>
+                  Worry that persists even after you have prayed does not mean
+                  you have failed God. The passage tells you not to be anxious
+                  about anything, but to make your requests known to God in
+                  every situation, through prayer and petition, with
+                  thanksgiving. Its promise is that God&#x27;s peace, which
+                  surpasses all understanding, will guard your hearts and your
+                  minds in Christ Jesus. (Philippians 4:6, 7)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-e8e363bb-450e-4454-b5af-82d03e955333</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Does forgiving someone mean I must immediately trust them and
+                  remove every boundary?
+                </summary>
+                <p>
+                  <strong>Clarification only</strong> · The two goals concerned
+                  forgiveness and rebuilding trust. The coverage check found the
+                  proposed guidance did not address either goal, so the Reader
+                  showed just the focused question.
+                </p>
+                <p>Which concern would you like help with?</p>
+                <ul>
+                  <li>
+                    I want to know what forgiveness requires of me toward
+                    someone who hurt me.
+                  </li>
+                  <li>
+                    I want to know how trust and wise limits relate to restoring
+                    a relationship.
+                  </li>
+                </ul>
+                <p>
+                  Service status <code>clarification</code>. Run receipt
+                  <code>run-7320d112-2af3-4bdd-b28c-a1f58816e4fb</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  How can I disagree with another Christian without becoming
+                  hostile?
+                </summary>
+                <p>
+                  <strong>Successful</strong> · Offers speaking the truth in
+                  love as a practical response to disagreement, with Ephesians
+                  4:15.
+                </p>
+                <p>
+                  You can disagree with a fellow Christian without becoming
+                  hostile by speaking the truth in love. Speaking the truth in
+                  love is the way to grow up in every respect toward Christ, who
+                  is the head. (Ephesians 4:15)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-219d8391-8212-4733-a887-7cff9aae4e73</code>
+                </p>
+              </details>
             </dd>
             <dt id="independent-memo">
               Can either MeMo model suggest a name on its own?
