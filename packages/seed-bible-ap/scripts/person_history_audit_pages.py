@@ -429,4 +429,20 @@ def publish_ask_comparisons(folder, output, people, attribution, revision, page,
     links = '<h2>Testing the same questions in live Ask</h2><p>Compare the answers before and after Ask gained access to the personal witness records.</p><ul>'+''.join(cards)+'</ul>'
     if by_person:
         links += '<p><a href="/people/history-audits/bindings.json" download>Download the checked canonical IDs and Greek word addresses for these three people</a></p>'
+    comparison = folder / "clause-names.json"
+    if comparison.exists():
+        raw = comparison.read_bytes()
+        check = json.loads(raw)
+        manifest = json.loads((folder / "release.json").read_bytes())
+        remaining = len(check["needsOtherEvidence"])
+        if (sha256(raw).hexdigest() != manifest["clauseNamesSHA256"] or check["revision"] != revision
+                or check["total"] != check["matchedOnName"] + remaining):
+            raise ValueError("Clause name comparison differs from its manifest")
+        (output / "history-audits").mkdir(parents=True, exist_ok=True)
+        (output / "history-audits" / comparison.name).write_bytes(raw)
+        links += ('<h2>Identity across the existing Greek clause readings</h2><p>In '
+                  +str(check["matchedOnName"])+' of '+str(check["total"])
+                  +' readings, the chapter and the Greek name register identify the same person at a cited word. The other '
+                  +str(remaining)+' need additional identity evidence, such as an epithet or group membership.</p>'
+                  +'<p><a href="clause-names.json" download>Inspect the readings that need other identity evidence (JSON)</a></p>')
     return owners, links
