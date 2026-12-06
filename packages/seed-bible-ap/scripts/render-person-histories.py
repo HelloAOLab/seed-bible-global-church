@@ -1130,7 +1130,7 @@ def register_comparison(dest, path, baseline_file, baseline, attribution, rev):
     (out/"evidence.json").write_bytes(path.read_bytes())
 
 
-def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None, review_baselines=(), comparisons=()):
+def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None, review_baselines=(), comparisons=(), ask_comparisons=None):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
@@ -1231,10 +1231,15 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     candidate_counts = {}
     if discovery:
         candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json", english)
+    ask_people=set()
+    comparison_links=""
+    if ask_comparisons:
+        from person_history_audit_pages import publish_ask_comparisons
+        ask_people, comparison_links=publish_ask_comparisons(ask_comparisons,output,{r[2]["subject"]:(r[0],r[1]) for r in rows},attribution,rev,page,details,ref_link)
     audit_people=set()
     if discovery and (discovery/"person-audits"/"index.json").is_file():
         from person_history_audit_pages import publish_history_audits
-        audit_people=publish_history_audits(discovery,output,{r[2]["subject"]:(r[0],r[1]) for r in rows},attribution,rev,page,details,ref_link,BOOKS)
+        audit_people=publish_history_audits(discovery,output,{r[2]["subject"]:(r[0],r[1]) for r in rows},attribution,rev,page,details,ref_link,BOOKS,comparison_links)
     clause_people={}
     clause_coverage={}
     if discovery and (discovery/"clause-timelines.json").is_file():
@@ -1327,6 +1332,8 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         if history and not n:
             summary += " The available history is arranged by passage within each book."
         intro = f'<h1>{escape(label)}</h1><p class="lead">{summary}</p><p class="standing">Editorial reconstruction · awaiting review</p>'
+        if chain["subject"] in ask_people:
+            intro += '<p><a href="ask-audit/">Compare the live Ask answers and inspect the Greek audit</a></p>'
         if chain["subject"] in audit_people:
             intro += '<p><a href="ingest-audit/">Read the detailed person history, witness register and ingest audit</a></p>'
         if chain["subject"] in baselines:
@@ -1446,5 +1453,6 @@ if __name__ == "__main__":
     parser.add_argument("--source-discovery", type=Path, help="Frozen source candidates and optional independent comparison")
     parser.add_argument("--review-baseline", action="append", type=Path, default=[], help="Frozen person evidence for an independent comparison")
     parser.add_argument("--register-comparison", action="append", type=Path, default=[], help="Reviewed external register tied to an exact person baseline")
+    parser.add_argument("--ask-comparisons", type=Path, help="Person-specific live Ask answers and measured Greek findings")
     args = parser.parse_args()
-    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery, args.review_baseline, args.register_comparison)
+    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery, args.review_baseline, args.register_comparison, args.ask_comparisons)

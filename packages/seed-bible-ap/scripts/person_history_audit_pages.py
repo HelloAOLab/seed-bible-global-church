@@ -18,7 +18,7 @@ def public_roles(rows):
 
 
 def publish_history_audits(
-    folder, output, people, attribution, revision, page, details, ref_link, books
+    folder, output, people, attribution, revision, page, details, ref_link, books, comparison_links=""
 ):
     audits = folder / "person-audits"
     if not (audits / "index.json").is_file():
@@ -334,6 +334,65 @@ def publish_history_audits(
         + "<h2>A recurring gap</h2><p>Greek can express an ongoing action with two words. The current histories can lose the action when the parser records the form of “to be” separately from its participle. Compare John baptizing in John 3:23, Peter sleeping in Acts 12:6, and the two Marys sitting opposite the tomb in Matthew 27:61.</p>"
     )
     (directory / "index.html").write_text(
-        page("New Testament history audits", body, attribution, revision)
+        page("New Testament history audits", body+comparison_links, attribution, revision)
     )
     return owners
+
+
+def publish_ask_comparisons(folder, output, people, attribution, revision, page, details, ref):
+    """Render the actual before/after Ask answers beside the source-checked diagnostic findings."""
+    index = json.loads((folder / "index.json").read_bytes())
+    live = json.loads((folder / "live-comparison.json").read_bytes())
+    if index["revision"] != revision or live["revision"] != revision:
+        raise ValueError("Personal history revisions differ")
+    cards = []
+    owners = set()
+    for person in index["people"]:
+        key = person["person"]
+        owner = "https://skills.demo/scripture/kb#" + key
+        name, slug = people[owner]
+        src = folder / key
+        dest = output / slug / "ask-audit"
+        dest.mkdir(parents=True, exist_ok=True)
+        case = live["people"][key]
+        raw = (src / "readback.json").read_bytes()
+        if sha256(raw).hexdigest() != case["findingsSHA256"]:
+            raise ValueError("Diagnostic findings differ for " + key)
+        rows = json.loads(raw)
+        if len(rows) != person["count"] or any(r["addressCheck"] != "addresses located" for r in rows):
+            raise ValueError("Unresolved source addresses for " + key)
+        (dest / "findings.json").write_bytes(raw)
+        graph = (src / "sequence.nq.gz").read_bytes()
+        if sha256(graph).hexdigest() != case["rdfSHA256"]:
+            raise ValueError("Different person graph")
+        (dest / "sequence.nq.gz").write_bytes(graph)
+        body = [f'<p><a href="/people/{slug}/">← {escape(name)}’s history</a> · <a href="/people/history-audits/">All audits</a></p>',
+                f'<h1>{escape(name)} in Scripture Ask</h1>', '<h2>'+escape(case["question"])+'</h2>']
+        for stage, label in (("after", "Live answer after the change"), ("before", "Earlier live answer")):
+            run = case[stage]
+            body.append("<h3>" + label + "</h3>")
+            body.extend("<p>"+escape(line)+"</p>" for line in run["answer"].split("\n\n"))
+            body.append("<p><small>" + escape(run["runRef"]) + "</small></p>")
+        if case.get("detail"):
+            detail = case["detail"]
+            body += ["<h2>A specific question</h2>", "<h3>"+escape(detail["question"])+"</h3>"]
+            for part in ("before", "after") if "before" in detail else ("after",):
+                a = detail[part]
+                label = ("Before" if part == "before" else "After") if "before" in detail else "Live result"
+                body.append("<p>"+label+" · "+escape(a["status"])+"</p>")
+                body.extend("<p>"+escape(t)+"</p>" for t in a["answer"].split("\n\n"))
+                body.append("<p><small>"+escape(a["runRef"])+"</small></p>")
+        body += ["<h2>What the Greek review found</h2>",
+                 f"<p>Astra xhigh examined {person['verses']} selected verses. Each finding gives the proposed reading, the ingest stage, and a contrasting passage or clause. Greek word locations were checked against the source packets. The interpretations remain open to review.</p>"]
+        for row in rows:
+            p = row["proposal"]
+            anchors = " · ".join(escape(t["token"]) + " " + escape(t["form"]) for t in row["sourceEvidence"]["supportTokens"])
+            body.append(details(escape(p["predicate"]+" · "+p["greekForm"]),
+                                "<p>"+ref(p["predicate"])+" · "+escape(p["reading"])+"</p><p>"+escape(p["issue"])
+                                +"</p><p>Ingest stage · "+escape(row["ingestStage"])+"</p><p>Proposed change · "+escape(p["repair"])
+                                +"</p><p>Contrasting evidence · "+escape(p["control"])+"</p><p>"+anchors+"</p>"))
+        body.append('<p><a href="findings.json" download>Download findings and Greek evidence (JSON)</a> · <a href="sequence.nq.gz" download>Download the staged person graph (N-Quads, gzip)</a></p>')
+        (dest / "index.html").write_text(page(name+" in Scripture Ask","".join(body),attribution,revision))
+        cards.append(f'<li><a href="/people/{slug}/ask-audit/">{escape(name)}</a></li>')
+        owners.add(owner)
+    return owners, '<h2>Testing the same questions in live Ask</h2><p>Compare the answers before and after Ask gained access to the personal witness records.</p><ul>'+''.join(cards)+'</ul>'
