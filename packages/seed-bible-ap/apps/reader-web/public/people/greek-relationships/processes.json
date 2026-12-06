@@ -314,6 +314,43 @@
       "basis": "Edition-specific strings, name concordance, review overlap and provisional decision receipts."
     },
     {
+      "id": "contextual-person-ingest-audit",
+      "producer": "scripts/situation_history/diagnose_person_ingest.py",
+      "mode": "separate-comparison",
+      "after": ["clause-timeline-assembly", "independent-person-audit"],
+      "inputs": [
+        "frozen Greek passages, personal stage readback and previous audit proposals"
+      ],
+      "outputs": ["person-audits/*/turn.json"],
+      "basis": "One isolated GPT-6.2 Astra xhigh audit per selected person. Diagnostic feedback only."
+    },
+    {
+      "id": "contextual-person-evidence-readback",
+      "producer": "scripts/situation_history/readback_person_audit.py",
+      "mode": "separate-comparison",
+      "after": ["contextual-person-ingest-audit"],
+      "inputs": ["exact diagnostic request, reply and chapter tokens"],
+      "outputs": ["person-audits/*/readback.json"]
+    },
+    {
+      "id": "detailed-person-witness-register",
+      "producer": "scripts/situation_history/person_witness_register.py",
+      "mode": "separate-comparison",
+      "after": [
+        "contextual-person-evidence-readback",
+        "independent-person-audit"
+      ],
+      "inputs": [
+        "person-specific review, source text, earlier verification when available, baseline and revised stages"
+      ],
+      "outputs": [
+        "person-audits/*/register.json",
+        "person-audits/*/witness-register.csv",
+        "person-audits/*/ingest-findings.csv",
+        "person-audits/person-history-audits.xlsx"
+      ]
+    },
+    {
       "id": "clause-timeline-assembly",
       "producer": "scripts/situation_history/clause_timelines.py",
       "after": ["source-episode-discovery", "source-subject-recovery"],

@@ -237,6 +237,9 @@ def clause_timeline(rows, english, slug, coverage=None, passages=()):
                         + "</p>" + candidate_link,
                     )
                 )
+                if r.get("followingSpeech"):
+                    speech=r["followingSpeech"]
+                    items.append('<p>The narrator describes this before the quotation beginning at ' + ref_link(speech["token"]) + ' · <span lang="grc">' + escape(speech["form"]) + "</span>.</p>")
                 if r.get("timeEvidence"):
                     items.append('<p>Time in this clause · <span lang="grc">' +
                         escape(" ".join(t["form"] for t in r["timeEvidence"])) + "</span></p>")
@@ -1228,6 +1231,10 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     candidate_counts = {}
     if discovery:
         candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json", english)
+    audit_people=set()
+    if discovery and (discovery/"person-audits"/"index.json").is_file():
+        from person_history_audit_pages import publish_history_audits
+        audit_people=publish_history_audits(discovery,output,{r[2]["subject"]:(r[0],r[1]) for r in rows},attribution,rev,page,details,ref_link,BOOKS)
     clause_people={}
     clause_coverage={}
     if discovery and (discovery/"clause-timelines.json").is_file():
@@ -1320,6 +1327,8 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         if history and not n:
             summary += " The available history is arranged by passage within each book."
         intro = f'<h1>{escape(label)}</h1><p class="lead">{summary}</p><p class="standing">Editorial reconstruction · awaiting review</p>'
+        if chain["subject"] in audit_people:
+            intro += '<p><a href="ingest-audit/">Read the detailed person history, witness register and ingest audit</a></p>'
         if chain["subject"] in baselines:
             path, baseline = baselines[chain["subject"]]
             if baseline["slug"] != slug:
@@ -1403,6 +1412,8 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
             '<nav class="jump" aria-label="Featured histories">' + featured + "</nav>"
         )
     start += '<label class="search" hidden>Find a person or group<input type="search" id="search" placeholder="Name or alias" autocomplete="off"></label><p id="no-results" hidden>No matches. Try another name.</p>'
+    if audit_people:
+        start += '<p><a href="/people/history-audits/">Explore the detailed person histories and ingest audits</a></p>'
     for kind in ["People", "Groups"]:
         start += f'<section class="directory"><h2>{kind}</h2><ul>{"".join(html for k, html in index if k == kind)}</ul></section>'
     (output / "index.html").write_text(
