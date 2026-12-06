@@ -133,11 +133,12 @@
       "producer": "scripts/situation_history/source_episode_candidates.py",
       "after": ["clause-witnesses", "source-subject-recovery"],
       "inputs": [
-        "pinned Greek clauses, cited discourse units, chapter participant continuity, named testimony, open alternative references and continued speakers, indexed name evidence and grammatical subjects"
+        "pinned Greek clauses, cited discourse units, chapter participant continuity, named testimony, open alternative references and continued speakers, canonical verse-specific personal name forms, epithets, explicit group rosters, relative pronouns, coordinated subjects, scoped speakers and audiences, indexed name evidence and grammatical subjects"
       ],
       "outputs": [
         "source-episode-candidates.jsonl.gz",
-        "source-episode-coverage.json"
+        "source-episode-coverage.json",
+        "qualified-person-mentions.jsonl.gz"
       ],
       "basis": "Witness-scoped, provisional passage candidates for every selected identity"
     },

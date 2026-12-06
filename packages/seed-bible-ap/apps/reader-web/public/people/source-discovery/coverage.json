@@ -9,23 +9,30 @@
     "cohort": "ac35a70bf78dd5710d2e988d63223c487f8a020710d01fa65c9d72cce8a7b777",
     "database": "5afefa1b3623a895c9ae1cc7f47145790e2b10808f25df0e61c9667bbd17a56c",
     "catalog": "1fe96fad294dcbee65d7c723b4365c1478eaa37ed5943128b13f42a8da7da82a",
-    "personalNameForms": "66444648966dac60131e1704195abd3652fbdda8e72ee5271bd4060567ec5aee"
+    "personalNameForms": "66444648966dac60131e1704195abd3652fbdda8e72ee5271bd4060567ec5aee",
+    "placeNameForms": "796f7ef17feb19e4f01a3bc39a4fa1089a4b327db8d0fd10123564a233ef3289",
+    "qualifiedNames": "9ea8b6518f22d398a8801548d761af0e1a5c3ea949096bde8f370f4ddcdfbf29"
   },
-  "recordsSHA256": "ae0d3259b48a13304d04af01942c72fbdaeadf2cea5501a126efc11d68fff664",
-  "candidates": 9704,
+  "recordsSHA256": "6f6bc3c6e470126472fd093b843acea04eb2b6ede5d96ccfc0b034aabe940402",
+  "candidates": 10622,
   "candidatesByRoute": {
     "released role": 8259,
     "chapter participant": 698,
     "local participant": 272,
     "explicit syntax": 343,
+    "named antecedent of relative pronoun": 25,
     "cited Greek context": 245,
+    "attributed speech with audience": 555,
+    "coordinated grammatical subject": 30,
     "coordinated named agents": 4,
+    "participant in named group": 310,
     "identity reported in speech": 5,
     "open reference alternatives": 14,
-    "continued speaking turn": 2
+    "continued speaking turn": 2,
+    "qualified personal name": 3
   },
   "people": 374,
-  "peopleWithCandidates": 273,
+  "peopleWithCandidates": 283,
   "byPerson": {
     "https://skills.demo/scripture/kb#person-Aaron_Exo.4.14-Heb": {
       "participant": 3
@@ -58,15 +65,15 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Aeneas_Act.9.33-": {
-      "participant": 6
+      "participant": 7
     },
     "https://skills.demo/scripture/kb#person-Agabus_Act.11.28-": {
-      "speaker": 2,
+      "speaker": 3,
       "participant": 3
     },
     "https://skills.demo/scripture/kb#person-Agrippa_Act.25.13-": {
-      "participant": 14,
-      "speaker": 6
+      "participant": 15,
+      "speaker": 8
     },
     "https://skills.demo/scripture/kb#person-Ahaz_2Ki.15.38-Mat": {
       "participant": 1
@@ -108,15 +115,15 @@
       "speaker": 4
     },
     "https://skills.demo/scripture/kb#person-Andrew_Mat.4.18-Act": {
-      "participant": 6,
-      "speaker": 2
+      "participant": 31,
+      "speaker": 3
     },
     "https://skills.demo/scripture/kb#person-Andronicus_Rom.16.7": {},
     "https://skills.demo/scripture/kb#person-Anna_Luk.2.36": {
       "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Annas_Luk.3.2-Act": {
-      "participant": 1
+      "participant": 16
     },
     "https://skills.demo/scripture/kb#person-Antipas_Rev.2.13": {
       "participant": 2
@@ -131,7 +138,7 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Aquila_Act.18.2-2Ti": {
-      "participant": 3
+      "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Archelaus_Mat.2.22": {
       "participant": 1
@@ -143,7 +150,7 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Aristarchus_Act.19.29-Phm": {
-      "participant": 1
+      "participant": 3
     },
     "https://skills.demo/scripture/kb#person-Aristobulus_Rom.16.10": {},
     "https://skills.demo/scripture/kb#person-Arpachshad_Gen.10.22-Luk": {
@@ -166,15 +173,15 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Bar-jesus_Act.13.6-": {
-      "participant": 3
+      "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Barabbas_Mat.27.16-Jhn": {
       "participant": 14
     },
     "https://skills.demo/scripture/kb#person-Barak_Jdg.4.6-Heb": {},
     "https://skills.demo/scripture/kb#person-Barnabas_Act.4.36-Col": {
-      "participant": 12,
-      "speaker": 5
+      "participant": 18,
+      "speaker": 7
     },
     "https://skills.demo/scripture/kb#person-Bartholomew_Mat.10.3-Act": {},
     "https://skills.demo/scripture/kb#person-Bartimaeus_Mrk.10.46": {
@@ -183,7 +190,9 @@
     },
     "https://skills.demo/scripture/kb#person-Benjamin_Gen.35.18-Rev": {},
     "https://skills.demo/scripture/kb#person-Beor_Num.22.5-2Pe": {},
-    "https://skills.demo/scripture/kb#person-Bernice_Act.25.13-": {},
+    "https://skills.demo/scripture/kb#person-Bernice_Act.25.13-": {
+      "participant": 3
+    },
     "https://skills.demo/scripture/kb#person-Blastus_Act.12.20": {
       "participant": 1
     },
@@ -191,8 +200,8 @@
       "participant": 2
     },
     "https://skills.demo/scripture/kb#person-Caiaphas_Mat.26.3-Act": {
-      "participant": 10,
-      "speaker": 12
+      "participant": 25,
+      "speaker": 15
     },
     "https://skills.demo/scripture/kb#person-Cain_Gen.4.1-Jud": {
       "participant": 1
@@ -211,7 +220,7 @@
     "https://skills.demo/scripture/kb#person-Cornelius_Act.10.1-": {
       "grammar": 2,
       "participant": 14,
-      "speaker": 4
+      "speaker": 6
     },
     "https://skills.demo/scripture/kb#person-Cosam_Luk.3.28": {
       "participant": 1
@@ -235,7 +244,7 @@
     },
     "https://skills.demo/scripture/kb#person-Demetrius_Act.19.24-3Jn": {
       "participant": 2,
-      "speaker": 2
+      "speaker": 3
     },
     "https://skills.demo/scripture/kb#person-Dionysius_Act.17.34": {},
     "https://skills.demo/scripture/kb#person-Diotrephes_3Jn.1.9": {
@@ -268,7 +277,7 @@
     },
     "https://skills.demo/scripture/kb#person-Elizabeth_Luk.1.5-": {
       "participant": 10,
-      "speaker": 7
+      "speaker": 8
     },
     "https://skills.demo/scripture/kb#person-Elmadam_Luk.3.28": {
       "participant": 1
@@ -280,7 +289,7 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Epaenetus_Rom.16.5": {
-      "participant": 2
+      "participant": 3
     },
     "https://skills.demo/scripture/kb#person-Epaphras_Col.1.7-Phm": {
       "participant": 7
@@ -319,12 +328,12 @@
     "https://skills.demo/scripture/kb#person-Festus_Act.24.27-": {
       "participant": 24,
       "grammar": 4,
-      "speaker": 14
+      "speaker": 19
     },
     "https://skills.demo/scripture/kb#person-Fortunatus_1Co.16.17-": {},
     "https://skills.demo/scripture/kb#person-Gad_Gen.30.11-Rev": {},
     "https://skills.demo/scripture/kb#person-Gaius_3Jn.1.1": {
-      "participant": 14
+      "participant": 15
     },
     "https://skills.demo/scripture/kb#person-Gaius_Act.19.29": {},
     "https://skills.demo/scripture/kb#person-Gaius_Act.20.4": {
@@ -339,7 +348,7 @@
     },
     "https://skills.demo/scripture/kb#person-Gamaliel_Act.5.34-": {
       "participant": 2,
-      "speaker": 8
+      "speaker": 9
     },
     "https://skills.demo/scripture/kb#person-Gideon_Jdg.6.11-Heb": {},
     "https://skills.demo/scripture/kb#person-Hagar_Gen.16.1-Gal": {
@@ -395,25 +404,29 @@
     },
     "https://skills.demo/scripture/kb#person-Jairus_Mrk.5.22-Luk": {
       "participant": 10,
-      "speaker": 3
+      "speaker": 4
     },
-    "https://skills.demo/scripture/kb#person-Jambres_2Ti.3.8": {},
+    "https://skills.demo/scripture/kb#person-Jambres_2Ti.3.8": {
+      "participant": 1
+    },
     "https://skills.demo/scripture/kb#person-James_Luk.6.16-Act": {},
     "https://skills.demo/scripture/kb#person-James_Mat.10.3-Act": {
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-James_Mat.13.55-Jud": {
-      "participant": 9,
+      "participant": 13,
       "speaker": 37
     },
     "https://skills.demo/scripture/kb#person-James_Mat.4.21-Act": {
-      "participant": 4,
-      "speaker": 4
+      "participant": 65,
+      "speaker": 6
     },
     "https://skills.demo/scripture/kb#person-Jannai_Luk.3.24": {
       "participant": 1
     },
-    "https://skills.demo/scripture/kb#person-Jannes_2Ti.3.8": {},
+    "https://skills.demo/scripture/kb#person-Jannes_2Ti.3.8": {
+      "participant": 1
+    },
     "https://skills.demo/scripture/kb#person-Jared_Gen.5.15-Luk": {
       "participant": 1
     },
@@ -440,8 +453,8 @@
       "participant": 2
     },
     "https://skills.demo/scripture/kb#person-Jesus_Isa.7.14-Rev": {
-      "participant": 2478,
-      "speaker": 2476,
+      "participant": 2487,
+      "speaker": 2832,
       "open": 14,
       "grammar": 222
     },
@@ -451,7 +464,9 @@
     "https://skills.demo/scripture/kb#person-Joanan_Luk.3.27": {
       "participant": 1
     },
-    "https://skills.demo/scripture/kb#person-Joanna_Luk.8.3-": {},
+    "https://skills.demo/scripture/kb#person-Joanna_Luk.8.3-": {
+      "participant": 11
+    },
     "https://skills.demo/scripture/kb#person-Job_Job.1.1-Jas": {
       "participant": 1
     },
@@ -461,12 +476,12 @@
     "https://skills.demo/scripture/kb#person-John_Mat.3.1-Act": {
       "participant": 137,
       "grammar": 8,
-      "speaker": 50
+      "speaker": 56
     },
     "https://skills.demo/scripture/kb#person-John_Mat.4.21-Rev": {
+      "participant": 119,
       "grammar": 2,
-      "speaker": 7,
-      "participant": 115
+      "speaker": 7
     },
     "https://skills.demo/scripture/kb#person-Jonah_2Ki.14.25-Luk": {
       "participant": 2
@@ -610,29 +625,29 @@
     "https://skills.demo/scripture/kb#person-Martha_Luk.10.38-Jhn": {
       "grammar": 2,
       "participant": 19,
-      "speaker": 11
+      "speaker": 17
     },
     "https://skills.demo/scripture/kb#person-Mary_Act.12.12": {
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Mary_Luk.10.39-Jhn": {
-      "participant": 22,
-      "speaker": 2
+      "participant": 23,
+      "speaker": 3
     },
     "https://skills.demo/scripture/kb#person-Mary_Magdalene_Mat.27.56-Jhn": {
-      "participant": 20,
-      "speaker": 7
+      "participant": 63,
+      "speaker": 11
     },
     "https://skills.demo/scripture/kb#person-Mary_Mat.1.16-Act": {
       "grammar": 3,
       "participant": 25,
-      "speaker": 12
+      "speaker": 14
     },
     "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn": {
       "participant": 5
     },
     "https://skills.demo/scripture/kb#person-Mary_Rom.16.6": {
-      "participant": 2
+      "participant": 3
     },
     "https://skills.demo/scripture/kb#person-Mattatha_Luk.3.31": {
       "participant": 1
@@ -711,14 +726,16 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Nero_Php.4.22-2Ti": {},
-    "https://skills.demo/scripture/kb#person-Nicanor_Act.6.5": {},
+    "https://skills.demo/scripture/kb#person-Nicanor_Act.6.5": {
+      "participant": 4
+    },
     "https://skills.demo/scripture/kb#person-Nicodemus_Jhn.3.1-": {
       "participant": 14,
       "grammar": 3,
-      "speaker": 9
+      "speaker": 10
     },
     "https://skills.demo/scripture/kb#person-Nicolaus_Act.6.5": {
-      "participant": 1
+      "participant": 5
     },
     "https://skills.demo/scripture/kb#person-Noah_Gen.5.29-2Pe": {
       "participant": 6
@@ -729,17 +746,19 @@
     },
     "https://skills.demo/scripture/kb#person-Olympas_Rom.16.15": {},
     "https://skills.demo/scripture/kb#person-Onesimus_Col.4.9-Phm": {
-      "participant": 6
+      "participant": 7
     },
     "https://skills.demo/scripture/kb#person-Onesiphorus_2Ti.1.16-": {
       "participant": 4
     },
-    "https://skills.demo/scripture/kb#person-Parmenas_Act.6.5": {},
+    "https://skills.demo/scripture/kb#person-Parmenas_Act.6.5": {
+      "participant": 4
+    },
     "https://skills.demo/scripture/kb#person-Parthians_Act.2.9": {},
     "https://skills.demo/scripture/kb#person-Patrobas_Rom.16.14": {},
     "https://skills.demo/scripture/kb#person-Paul_Act.7.58-2Pe": {
-      "participant": 987,
-      "speaker": 725,
+      "participant": 1001,
+      "speaker": 795,
       "grammar": 16
     },
     "https://skills.demo/scripture/kb#person-Peleg_Gen.10.25-Luk": {
@@ -749,11 +768,11 @@
       "participant": 2
     },
     "https://skills.demo/scripture/kb#person-Persis_Rom.16.12": {
-      "participant": 3
+      "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Peter_Mat.4.18-2Pe": {
-      "participant": 288,
-      "speaker": 181,
+      "participant": 369,
+      "speaker": 235,
       "grammar": 38
     },
     "https://skills.demo/scripture/kb#person-Phanuel_Luk.2.36": {},
@@ -794,14 +813,16 @@
     "https://skills.demo/scripture/kb#person-Pilate_Mat.27.2-1Ti": {
       "participant": 94,
       "grammar": 18,
-      "speaker": 56
+      "speaker": 67
     },
     "https://skills.demo/scripture/kb#person-Priscilla_Act.18.2-2Ti": {
-      "participant": 3
+      "participant": 4
     },
-    "https://skills.demo/scripture/kb#person-Prochorus_Act.6.5": {},
+    "https://skills.demo/scripture/kb#person-Prochorus_Act.6.5": {
+      "participant": 4
+    },
     "https://skills.demo/scripture/kb#person-Publius_Act.28.7-": {
-      "participant": 3
+      "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Pudens_2Ti.4.21": {},
     "https://skills.demo/scripture/kb#person-Quartus_Rom.16.23": {
@@ -837,7 +858,7 @@
     },
     "https://skills.demo/scripture/kb#person-Rhoda_Act.12.13": {
       "participant": 3,
-      "speaker": 1
+      "speaker": 3
     },
     "https://skills.demo/scripture/kb#person-Rufus_Mrk.15.21": {},
     "https://skills.demo/scripture/kb#person-Rufus_Rom.16.13": {
@@ -847,14 +868,16 @@
     "https://skills.demo/scripture/kb#person-Salmon_Rut.4.20-Luk": {
       "participant": 2
     },
-    "https://skills.demo/scripture/kb#person-Salome_Mat.20.20-Mrk": {},
+    "https://skills.demo/scripture/kb#person-Salome_Mat.20.20-Mrk": {
+      "participant": 12
+    },
     "https://skills.demo/scripture/kb#person-Samson_Jdg.13.24-Heb": {},
     "https://skills.demo/scripture/kb#person-Samuel_1Sa.1.20-Heb": {
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Sapphira_Act.5.1": {
       "participant": 8,
-      "speaker": 1
+      "speaker": 2
     },
     "https://skills.demo/scripture/kb#person-Sarah_Gen.11.29-1Pe": {
       "participant": 3
@@ -866,7 +889,9 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Scythians_Col.3.11": {},
-    "https://skills.demo/scripture/kb#person-Secundus_Act.20.4": {},
+    "https://skills.demo/scripture/kb#person-Secundus_Act.20.4": {
+      "participant": 2
+    },
     "https://skills.demo/scripture/kb#person-Semein_Luk.3.26": {
       "participant": 1
     },
@@ -892,15 +917,15 @@
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Silas_Act.15.22-1Pe": {
-      "participant": 4
+      "participant": 8
     },
     "https://skills.demo/scripture/kb#person-Simeon_Act.13.1": {
       "participant": 1
     },
     "https://skills.demo/scripture/kb#person-Simeon_Gen.29.33-Rev": {},
     "https://skills.demo/scripture/kb#person-Simeon_Luk.2.25-": {
-      "participant": 5,
-      "speaker": 3
+      "participant": 6,
+      "speaker": 5
     },
     "https://skills.demo/scripture/kb#person-Simeon_Luk.3.30": {
       "participant": 1
@@ -920,7 +945,7 @@
     "https://skills.demo/scripture/kb#person-Simon_Mat.13.55-Mrk": {},
     "https://skills.demo/scripture/kb#person-Simon_Mat.26.6-Luk": {
       "grammar": 1,
-      "speaker": 5,
+      "speaker": 7,
       "participant": 8
     },
     "https://skills.demo/scripture/kb#person-Simon_Mat.27.32-Luk": {
@@ -930,7 +955,7 @@
       "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Sopater_Act.20.4-Rom": {
-      "participant": 1
+      "participant": 3
     },
     "https://skills.demo/scripture/kb#person-Sosthenes_Act.18.17-1Co": {
       "participant": 2
@@ -940,8 +965,8 @@
     },
     "https://skills.demo/scripture/kb#person-Stephanas_1Co.1.16-": {},
     "https://skills.demo/scripture/kb#person-Stephen_Act.6.5-": {
-      "participant": 8,
-      "speaker": 9
+      "participant": 12,
+      "speaker": 20
     },
     "https://skills.demo/scripture/kb#person-Susanna_Luk.8.3": {},
     "https://skills.demo/scripture/kb#person-Syntyche_Php.4.2": {
@@ -959,27 +984,29 @@
     },
     "https://skills.demo/scripture/kb#person-Tertullus_Act.24.1-": {
       "grammar": 1,
-      "speaker": 6,
+      "speaker": 8,
       "participant": 4
     },
     "https://skills.demo/scripture/kb#person-Theophilus_Luk.1.3-Act": {
       "participant": 2
     },
     "https://skills.demo/scripture/kb#person-Theudas_Act.5.36": {
-      "participant": 2
+      "participant": 3
     },
     "https://skills.demo/scripture/kb#person-Thomas_Mat.10.3-Act": {
       "grammar": 2,
       "participant": 12,
-      "speaker": 5
+      "speaker": 6
     },
     "https://skills.demo/scripture/kb#person-Tiberius_Mat.22.17-Jhn": {
       "participant": 10
     },
     "https://skills.demo/scripture/kb#person-Timaeus_Mrk.10.46": {},
-    "https://skills.demo/scripture/kb#person-Timon_Act.6.5": {},
+    "https://skills.demo/scripture/kb#person-Timon_Act.6.5": {
+      "participant": 4
+    },
     "https://skills.demo/scripture/kb#person-Timothy_Act.16.1-Heb": {
-      "participant": 85
+      "participant": 95
     },
     "https://skills.demo/scripture/kb#person-Titus_2Co.2.13-Tit": {
       "participant": 32
@@ -1003,7 +1030,7 @@
     "https://skills.demo/scripture/kb#person-Zacchaeus_Luk.19.2-": {
       "grammar": 1,
       "participant": 9,
-      "speaker": 2
+      "speaker": 3
     },
     "https://skills.demo/scripture/kb#person-Zadok_Mat.1.14": {
       "participant": 1

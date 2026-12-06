@@ -1,0 +1,422 @@
+{
+  "revision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
+  "person": "https://skills.demo/scripture/kb#person-Mary_Magdalene_Mat.27.56-Jhn",
+  "baseline": {
+    "indexedPassages": 25,
+    "nameVerses": 9,
+    "byBook": {
+      "John": 14,
+      "Luke": 3,
+      "Mark": 8
+    }
+  },
+  "current": {
+    "indexedPassages": 52,
+    "nameVerses": 12,
+    "byBook": {
+      "John": 14,
+      "Luke": 15,
+      "Mark": 13,
+      "Matt": 10
+    }
+  },
+  "published": {
+    "indexedPassages": 53,
+    "nameVerses": 12,
+    "byBook": {
+      "John": 14,
+      "Luke": 15,
+      "Mark": 13,
+      "Matt": 11
+    }
+  },
+  "candidateSHA256": "6f6bc3c6e470126472fd093b843acea04eb2b6ede5d96ccfc0b034aabe940402",
+  "workbookSHA256": "a13f0dc93f7f7f34cba90b3dd94bbb911ea3d8bc7d7347d702cb5292a1ed26ae",
+  "epithetVerses": {
+    "John.19.25": "Μαγδαληνή",
+    "John.20.1": "Μαγδαληνὴ",
+    "John.20.18": "Μαγδαληνὴ",
+    "Luke.24.10": "Μαγδαληνὴ",
+    "Luke.8.2": "Μαγδαληνή",
+    "Mark.15.40": "Μαγδαληνὴ",
+    "Mark.15.47": "Μαγδαληνὴ",
+    "Mark.16.1": "Μαγδαληνὴ",
+    "Mark.16.9": "Μαγδαληνῇ",
+    "Matt.27.56": "Μαγδαληνή",
+    "Matt.27.61": "Μαγδαληνὴ",
+    "Matt.28.1": "Μαγδαληνὴ"
+  },
+  "shorterWitness": {
+    "epithetVerses": 11,
+    "priorityClaimAvailable": false
+  },
+  "baselineIdsRetained": 9704,
+  "peopleWithNewEvidenceRoutes": 59,
+  "sourceCandidates": 74,
+  "timelineEpisodes": 24,
+  "matthew": {
+    "Matt.27.56": {
+      "name": [
+        {
+          "token": "Matt.27.56#4",
+          "form": "Μαρία"
+        },
+        {
+          "token": "Matt.27.56#6",
+          "form": "Μαγδαληνή"
+        }
+      ],
+      "competitors": {
+        "Matt.27.56#4": [
+          "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn"
+        ],
+        "Matt.27.56#6": [
+          "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn",
+          "https://skills.demo/scripture/kb#place-Magadan_Mat.15.39-Jhn"
+        ]
+      },
+      "unit": "review:Matt.c27:U45",
+      "sourceHash": "6e819b9d5840eb9eccf2e5c4304a3aa9f998ac2c76fe053c5a0f7a9ac1bdd8d4"
+    },
+    "Matt.27.61": {
+      "name": [
+        {
+          "token": "Matt.27.61#4",
+          "form": "Μαριὰμ"
+        },
+        {
+          "token": "Matt.27.61#6",
+          "form": "Μαγδαληνὴ"
+        }
+      ],
+      "competitors": {
+        "Matt.27.61#4": [
+          "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn"
+        ],
+        "Matt.27.61#6": [
+          "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn",
+          "https://skills.demo/scripture/kb#place-Magadan_Mat.15.39-Jhn"
+        ]
+      },
+      "unit": "review:Matt.c27:U49",
+      "sourceHash": "6e819b9d5840eb9eccf2e5c4304a3aa9f998ac2c76fe053c5a0f7a9ac1bdd8d4"
+    },
+    "Matt.28.1": {
+      "name": [
+        {
+          "token": "Matt.28.1#10",
+          "form": "Μαριὰμ"
+        },
+        {
+          "token": "Matt.28.1#12",
+          "form": "Μαγδαληνὴ"
+        }
+      ],
+      "competitors": {
+        "Matt.28.1#10": [
+          "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn"
+        ],
+        "Matt.28.1#12": [
+          "https://skills.demo/scripture/kb#person-Mary_Mat.27.56-Jhn",
+          "https://skills.demo/scripture/kb#place-Magadan_Mat.15.39-Jhn"
+        ]
+      },
+      "unit": "review:Matt.c28:U1",
+      "sourceHash": "719f56e9933f2f6083820f223e7a01462d3fa8af21537dbc97aaaad0809623b0"
+    }
+  },
+  "clauseChecks": [
+    {
+      "predicate": "Matt.28.9#11",
+      "route": "participant in named group",
+      "role": "agent",
+      "occurrence": "occurred",
+      "candidate": "0dfcf825989c1936ddb60acfafc54ca88d25ba9347ebe4c256d9f99b3f608840"
+    },
+    {
+      "predicate": "Matt.28.9#16",
+      "route": "participant in named group",
+      "role": "agent",
+      "occurrence": "occurred",
+      "candidate": "0dfcf825989c1936ddb60acfafc54ca88d25ba9347ebe4c256d9f99b3f608840"
+    },
+    {
+      "predicate": "Matt.27.61#11",
+      "route": "coordinated grammatical subject",
+      "role": "agent",
+      "occurrence": "occurred",
+      "candidate": "e796cba32e882f7644c34d7dec1f47c8d354ff8783e020fdf2104c777ba77411"
+    },
+    {
+      "predicate": "Mark.15.47#10",
+      "route": "coordinated grammatical subject",
+      "role": "experiencer",
+      "occurrence": "occurred",
+      "candidate": "8d8bc75bb76b096506d245408e005340a8241c1f849f9830d0b7c7bb95a5cc42"
+    },
+    {
+      "predicate": "Luke.24.8#2",
+      "route": "participant in named group",
+      "role": "experiencer",
+      "occurrence": "occurred",
+      "candidate": "1a2e946c85c3db10f80b9a7b13379a9d2d2c9ca1f0f75a739169e7d3cdd77e99"
+    },
+    {
+      "predicate": "Luke.24.9#6",
+      "route": "participant in named group",
+      "role": "agent",
+      "occurrence": "occurred",
+      "candidate": "1a2e946c85c3db10f80b9a7b13379a9d2d2c9ca1f0f75a739169e7d3cdd77e99"
+    },
+    {
+      "predicate": "Luke.8.2#20",
+      "route": "named antecedent of relative pronoun",
+      "role": "source",
+      "occurrence": "occurred",
+      "candidate": "92d91184c90754d543785e6c2c4ae62003aaeecce2dd6c63751af09ed9aa79d5"
+    },
+    {
+      "predicate": "Mark.16.1#15",
+      "route": "participant in named group",
+      "role": "agent",
+      "occurrence": "occurred",
+      "candidate": "b26d62e89da0dd618d00c9028f6b59d192b715fb7e2982c494c9e553130ed862"
+    },
+    {
+      "predicate": "Mark.16.1#19",
+      "route": "participant in named group",
+      "role": "agent",
+      "occurrence": "intended",
+      "candidate": "f108beb7b1fba468a2769d2a989e4e480205b64fcfdcf7b8f328fd945b293a3e"
+    },
+    {
+      "predicate": "Mark.16.9#6",
+      "route": "qualified personal name",
+      "role": "recipient",
+      "occurrence": "occurred",
+      "candidate": "10711c76726d4cdf6b236e9980d88c35c73b95f80121f828d737d53037d11682"
+    }
+  ],
+  "reports": [
+    {
+      "predicate": "John.20.2#20",
+      "candidate": "bc5f24d2e32bc399312393ba277e61f4f2f9d0fb3bdc057d898e61155d01116c",
+      "audience": [
+        {
+          "token": "John.20.2#6",
+          "form": "Σίμωνα"
+        },
+        {
+          "token": "John.20.2#7",
+          "form": "Πέτρον"
+        },
+        {
+          "token": "John.20.2#12",
+          "form": "μαθητὴν"
+        },
+        {
+          "token": "John.20.2#19",
+          "form": "αὐτοῖς"
+        }
+      ],
+      "contentSpan": ["John.20.2#20", "John.20.2#31"]
+    },
+    {
+      "predicate": "John.20.18#9",
+      "candidate": "49eb0eae1dac5771467df70c377f0ea928ddc96085915ff85439d0e456e0d2de",
+      "audience": [
+        {
+          "token": "John.20.18#5",
+          "form": "ἀγγέλλουσα"
+        },
+        {
+          "token": "John.20.18#7",
+          "form": "μαθηταῖς"
+        }
+      ],
+      "contentSpan": ["John.20.18#9", "John.20.18#11"]
+    }
+  ],
+  "checks": [
+    "All 12 Gospel epithet verses in publication; previously 9 of 12",
+    "Matt.27.56 has qualified Greek evidence, earlier conflicting token binding and published index entry",
+    "Matt.27.61 has qualified Greek evidence, earlier conflicting token binding and published index entry",
+    "Matt.28.1 has qualified Greek evidence, earlier conflicting token binding and published index entry",
+    "Matt.28.9#11 · agent · occurred",
+    "Matt.28.9#16 · agent · occurred",
+    "Matt.27.61#11 · agent · occurred",
+    "Mark.15.47#10 · experiencer · occurred",
+    "Luke.24.8#2 · experiencer · occurred",
+    "Luke.24.9#6 · agent · occurred",
+    "Luke.8.2#20 · source · occurred",
+    "Mark.16.1#15 · agent · occurred",
+    "Mark.16.1#19 · agent · intended",
+    "Mark.16.9#6 · recipient · occurred",
+    "John.20.2#20 is a speaker’s report with its own audience",
+    "John.20.18#9 is a speaker’s report with its own audience",
+    "Matt.28.4 has no personal candidate for Magdalene",
+    "John.19.26 has no personal candidate for Magdalene",
+    "John.19.27 has no personal candidate for Magdalene",
+    "John.20.10 has no personal candidate for Magdalene",
+    "Luke.24.13 has no personal candidate for Magdalene",
+    "Acts.1.14 has no personal candidate for Magdalene",
+    "Emmaus recollection retains the travelers’ speech frame",
+    "Joanna shares the attested group action at Luke.24.9#6",
+    "Salome shares the attested group action at Mark.16.1#15",
+    "With the longer ending set aside, Luke’s deliverance and Matthew’s and John’s encounters still have participant evidence",
+    "The explicit appeared-first claim loses all its cited witnesses when Mark 16:9–20 is set aside",
+    "Source-only run has no editorial episodes"
+  ],
+  "decisions": [
+    {
+      "passage": "Luke 8:1–3",
+      "question": "Earlier deliverance",
+      "disposition": "Timeline. Luke recalls an earlier deliverance. The longer ending of Mark explicitly names Jesus as agent.",
+      "episode": "deliverance"
+    },
+    {
+      "passage": "Luke 8:1–3",
+      "question": "Travel and support",
+      "disposition": "Timeline. The women provide from their own means. Individual expenditure is unspecified.",
+      "episode": "accompanies"
+    },
+    {
+      "passage": "Matthew 27:55–56",
+      "question": "Galilee and crucifixion",
+      "disposition": "Timeline. Matthew names her among the watchers and recalls their earlier service.",
+      "episode": "cross"
+    },
+    {
+      "passage": "Mark 15:40–41",
+      "question": "Galilee and crucifixion",
+      "disposition": "Timeline. Mark distinguishes present watching from past service in Galilee.",
+      "episode": "cross"
+    },
+    {
+      "passage": "John 19:25–27",
+      "question": "By the cross",
+      "disposition": "Timeline for verse 25. The words to Jesus’ mother and the beloved disciple in verses 26–27 belong to them.",
+      "episode": "cross"
+    },
+    {
+      "passage": "Luke 23:49, 55–56",
+      "question": "Death, burial and Sabbath",
+      "disposition": "Open participation. Luke’s women here are unnamed. Mary is named in the following chapter.",
+      "episode": null
+    },
+    {
+      "passage": "Matthew 27:57–61",
+      "question": "Sitting opposite the tomb",
+      "disposition": "Timeline. Matthew places the two women sitting opposite the tomb.",
+      "episode": "burial"
+    },
+    {
+      "passage": "Mark 15:46–47",
+      "question": "Observing the burial place",
+      "disposition": "Timeline. Mark records the two women watching where Jesus was laid.",
+      "episode": "burial"
+    },
+    {
+      "passage": "Mark 16:1–4",
+      "question": "Spices and arrival",
+      "disposition": "Timeline. The women buy spices and intend to anoint Jesus.",
+      "episode": "mark-spices"
+    },
+    {
+      "passage": "Mark 16:5–8",
+      "question": "Message and flight",
+      "disposition": "Timeline. The young man gives a message. Verse 8 closes with flight, fear and silence.",
+      "episode": "mark-flight"
+    },
+    {
+      "passage": "Matthew 28:1–7",
+      "question": "Two women and the angel",
+      "disposition": "Timeline. Matthew names the two visitors and records the angel’s message.",
+      "episode": "matt-angel"
+    },
+    {
+      "passage": "Matthew 28:8–10",
+      "question": "The women meet Jesus",
+      "disposition": "Timeline. The women run, meet Jesus, grasp his feet, worship, and receive instructions.",
+      "episode": "matt-meeting"
+    },
+    {
+      "passage": "Luke 24:1–8",
+      "question": "The empty tomb",
+      "disposition": "Timeline. Luke identifies the women retrospectively. The Galilee reference recalls earlier teaching.",
+      "episode": "luke-remember"
+    },
+    {
+      "passage": "Luke 24:9–11",
+      "question": "Collective report",
+      "disposition": "Timeline. The women report to the Eleven and others. The apostles disbelieve the report.",
+      "episode": "luke-report"
+    },
+    {
+      "passage": "Luke 24:22–24",
+      "question": "Emmaus retelling",
+      "disposition": "Reported recollection. The Emmaus travelers recount the women’s experience.",
+      "episode": null
+    },
+    {
+      "passage": "John 20:1–2",
+      "question": "First report",
+      "disposition": "Timeline. Mary reports the apparent removal to Peter and the beloved disciple.",
+      "episode": "john-first-report"
+    },
+    {
+      "passage": "John 20:3–10",
+      "question": "Visit by the two disciples",
+      "disposition": "Other participants. The two disciples visit the tomb and return home.",
+      "episode": null
+    },
+    {
+      "passage": "John 20:11–13",
+      "question": "Weeping and the angels",
+      "disposition": "Timeline. Mary weeps outside and tells the angels why.",
+      "episode": "john-weeping"
+    },
+    {
+      "passage": "John 20:14–16",
+      "question": "Recognition",
+      "disposition": "Timeline. Mary supposes Jesus is the gardener, then responds when he calls her by name.",
+      "episode": "address"
+    },
+    {
+      "passage": "John 20:17–18",
+      "question": "Commission and second report",
+      "disposition": "Timeline. Jesus sends Mary to his brothers. She reports seeing him and relays his words.",
+      "episode": "reports"
+    },
+    {
+      "passage": "Mark 16:9–11",
+      "question": "Appearance and testimony",
+      "disposition": "Timeline, longer ending. The priority claim and the mourners’ disbelief depend on this witness.",
+      "episode": "mark-first"
+    },
+    {
+      "passage": "Luke 7:36–50",
+      "question": "Identity control",
+      "disposition": "Unresolved identity. Luke leaves this woman unnamed.",
+      "episode": null
+    },
+    {
+      "passage": "John 11:1–2, 12:1–8",
+      "question": "Identity control",
+      "disposition": "Different identity. John places this Mary in the Bethany family.",
+      "episode": null
+    },
+    {
+      "passage": "Acts 1:14",
+      "question": "Later chronology",
+      "disposition": "Open attendance. Acts names Mary the mother of Jesus.",
+      "episode": null
+    },
+    {
+      "passage": "1 Corinthians 15:3–8",
+      "question": "Resurrection list",
+      "disposition": "No individual identification. Paul does not name Magdalene in this list.",
+      "episode": null
+    }
+  ]
+}

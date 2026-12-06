@@ -120,8 +120,19 @@ def book_pages(dest, slug, label, history, greek, english, attribution, rev):
                 if verse in greek
                 else "<p>This indexed reference has no verse text in the pinned Greek packets.</p>"
             )
+            for mention in item.get("personalNames", []):
+                words = " · ".join(escape(t["form"] + " " + t["token"]) for t in mention["name"])
+                evidence += "<p>Qualified Greek name <strong>" + words + "</strong>. The person’s name record lists this verse, and the chapter identifies this participant.</p>"
+                if mention["competingTokenBindings"]:
+                    alternatives = ", ".join(escape(t + " → " + ident.rsplit("#", 1)[-1]) for t, ids in mention["competingTokenBindings"].items() for ident in ids)
+                    evidence += details("Competing token identifications", "<p>" + alternatives + "</p>")
+            for role in item.get("witnessRoles", []):
+                text = escape(role["role"] + " · " + role["route"] + " · " + role["voice"] + " · " + role["occurrence"] + " · " + role["polarity"])
+                roles.append(f'<li>{text} · <span lang="grc">{escape(role["form"])}</span> <a href="/people/source-discovery/{slug}/#c-{escape(role["candidate"])}">Inspect this clause and its Greek evidence</a></li>')
             if roles:
                 evidence += "<ul>" + "".join(roles) + "</ul>"
+            elif item.get("coverage") == "role-only":
+                evidence += "<p>Indexed scene context. The review assigns no individual action to this person in this verse.</p>"
             else:
                 evidence += "<p>The index links this passage to the identity. The clause review has no uniquely assigned personal role here.</p>"
             body.append(
@@ -580,6 +591,18 @@ def narrative_role_reading(anchor):
                 )
                 + "."
             )
+        elif "nameWitness" in role:
+            explanations = {
+                "participant in named group": "The chapter links this argument to a group whose members are named together in the Greek.",
+                "qualified personal name": "The Greek name and its identifying qualifier agree with the person’s name record for this verse.",
+                "named antecedent of relative pronoun": "The Greek relative pronoun belongs to the same individual as the named participant in this unit.",
+                "coordinated grammatical subject": "The Greek subject annotation joins nominative personal names with a conjunction and a plural verb.",
+                "attributed speech with audience": "The speech annotation identifies who speaks and who hears this report."
+            }
+            reason = explanations[route]
+            for field, label in [("roster", "Named group"), ("audienceEvidence", "Audience")]:
+                if role.get(field):
+                    reason += " " + label + " · " + " · ".join(escape(x["form"] + " " + x["token"]) for x in role[field]) + "."
         else:
             continue
         evidence = " · ".join(
@@ -702,6 +725,15 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
         body += '<p><a href="producer-manifest.json">Open the process register, source hashes and replay manifest (JSON)</a></p>'
     else:
         (dest / "producer-manifest.json").unlink(missing_ok=True)
+    graph_receipt = folder / "witness-graph.json"
+    if graph_receipt.exists():
+        receipt = read(graph_receipt)
+        graph_file = folder / "proposed-witness-links.nq.gz"
+        if receipt["sourceSHA256"] != sha or hashlib.sha256(graph_file.read_bytes()).hexdigest() != receipt["sha256"]:
+            raise ValueError("Witness RDF and frozen candidates differ")
+        for asset in (graph_file, graph_receipt, folder / "qualified-person-mentions.jsonl.gz"):
+            (dest / asset.name).write_bytes(asset.read_bytes())
+        body += f'<p><a href="proposed-witness-links.nq.gz" download>Download {receipt["relationships"]:,} proposed witness relationships as RDF</a> · <a href="witness-graph.json">Graph checksum and readback</a> · <a href="qualified-person-mentions.jsonl.gz" download>Download qualified Greek name records</a></p>'
     comparison = folder / "comparison.json"
     if comparison.exists():
         d = read(comparison)
@@ -929,6 +961,11 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
+    witness_audit = None
+    if discovery and (discovery / "person-witness-audit.json").exists():
+        witness_audit = read(discovery / "person-witness-audit.json")
+        if witness_audit["candidateSHA256"] != read(discovery / "source-episode-coverage.json")["recordsSHA256"] or witness_audit["revision"] != rev:
+            raise ValueError("Person audit describes a different Greek release")
     duplicate = Counter(r[0] for r in rows)
     for label, slug, chain, seq, names, history in sorted(
         rows, key=lambda r: r[0].casefold()
@@ -1005,6 +1042,19 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
                 dest, label, chain["subject"], seq, audit, attribution, rev, origin, chain["subject"] in subjects
             )
             intro += '<p><a href="coverage/">See coverage, review decisions and passages still to investigate</a></p>'
+        if witness_audit and witness_audit["person"] == chain["subject"]:
+            audit = witness_audit
+            (dest / "evidence-audit.json").write_bytes((discovery / "person-witness-audit.json").read_bytes())
+            audit_rows = "".join("<tr><td>" + escape(row["passage"]) + "</td><td>" + escape(row["question"]) + "</td><td>" + escape(row["disposition"]) + "</td></tr>" for row in audit["decisions"])
+            audit_body = "<p>The prior passage index contained " + str(audit["baseline"]["nameVerses"]) + " of the " + str(len(audit["epithetVerses"])) + " verses that call Mary Magdalene by her epithet. The rebuilt index contains " + str(audit["current"]["nameVerses"]) + ". With Mark’s longer ending set aside, it contains all " + str(audit["shorterWitness"]["epithetVerses"]) + ".</p>"
+            audit_body += f'<p>The source-only index contains {audit["current"]["indexedPassages"]} verses. The published index contains {audit["published"]["indexedPassages"]}. An editor also included Matthew 27:55, where Matthew starts describing the women he names in verse 56.</p>'
+            audit_body += f'<p>The Greek ingest supplied {audit["sourceCandidates"]} passage candidates. The timeline presents {audit["timelineEpisodes"]} editorially selected episodes. The separate subject–verb count covers singular named subjects. The new evidence also covers coordinated subjects, group members, speakers, audiences and a named antecedent of a relative pronoun.</p>'
+            audit_body += "<p>The Greek ingest independently proposes links between people and clauses. Editors selected and ordered the timeline episodes. The supplied workbook was compared after the extraction.</p><div class='case-table'><table><thead><tr><th>Witness</th><th>Reading under review</th><th>Publication decision</th></tr></thead><tbody>" + audit_rows + "</tbody></table></div><p><a href='evidence-audit.json'>Download the evidence checks, Greek word addresses and release hashes</a></p>"
+            audit_body = audit_body.replace("href='evidence-audit.json'", f"href='/people/{slug}/evidence-audit.json'")
+            coverage = dest / "coverage"
+            coverage.mkdir(exist_ok=True)
+            (coverage / "index.html").write_text(page(label + " · Canonical evidence audit", f'<p><a href="/people/{slug}/">← {escape(label)}’s history</a></p><h1>Canonical evidence audit</h1>' + audit_body, attribution, rev))
+            intro += '<p id="evidence-audit"><a href="coverage/">Read the canonical evidence audit and all 25 passage decisions</a></p>'
         overview = narrative_overview(seq["overview"], greek) if seq and seq.get("overview") else ""
         if overview:
             intro += '<p><a href="#gospel-history">Read the four-Gospel overview</a></p>'
