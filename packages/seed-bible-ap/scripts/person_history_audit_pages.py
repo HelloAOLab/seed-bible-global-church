@@ -345,6 +345,21 @@ def publish_ask_comparisons(folder, output, people, attribution, revision, page,
     live = json.loads((folder / "live-comparison.json").read_bytes())
     if index["revision"] != revision or live["revision"] != revision:
         raise ValueError("Personal history revisions differ")
+    by_person = {}
+    binding_file = folder / "bindings.json"
+    if binding_file.exists():
+        raw = binding_file.read_bytes()
+        manifest = json.loads((folder / "release.json").read_bytes())
+        register = json.loads(raw)
+        if sha256(raw).hexdigest() != manifest["bindingsSHA256"] or register["revision"] != revision:
+            raise ValueError("Different canonical identity register")
+        hub = output / "history-audits"
+        hub.mkdir(parents=True, exist_ok=True)
+        (hub / "bindings.json").write_bytes(raw)
+        for record in register["witnesses"]:
+            if record["identity"]["owner"] != record["person"]:
+                raise ValueError("Witness and canonical name have different owners")
+            by_person.setdefault(record["person"], []).append(record)
     cards = []
     owners = set()
     for person in index["people"]:
@@ -382,6 +397,22 @@ def publish_ask_comparisons(folder, output, people, attribution, revision, page,
                 body.append("<p>"+label+" · "+escape(a["status"])+"</p>")
                 body.extend("<p>"+escape(t)+"</p>" for t in a["answer"].split("\n\n"))
                 body.append("<p><small>"+escape(a["runRef"])+"</small></p>")
+        if owner in by_person:
+            body += ["<h2>How this person is identified</h2>",
+                     "<p>The full canonical person ID is <code>"+escape(owner)+"</code>. Each entry identifies the Greek name, the action and any named place. The scene, catalogue event and situation class describe the source context. A personal action needs its own evidence.</p>"]
+            for fact in by_person[owner]:
+                ident = fact["identity"]
+                ctx = fact["context"]
+                fields = [("Name in the Greek", ident["token"]+" "+ident["form"]),
+                          ("Method in the pinned chapter", ident["method"]), ("Personal role", fact["role"]),
+                          ("Source state", ctx["state"]), ("Source scene", ctx["scene"]),
+                          ("Scene review", ctx["sceneStanding"])]
+                fields += [("Named place at "+p["token"]+" "+p["form"],p["owner"]) for p in fact["placeMentions"]]
+                fields += [("Catalogue event at this verse",v) for v in ctx["eventIds"]]
+                fields += [("Situation class for the scene",v) for v in ctx["situationKindIds"]]
+                body.append(details(escape(fact["predicate"]+" · "+fact["role"]), "<dl>"+
+                                    "".join("<dt>"+escape(k)+"</dt><dd><code>"+escape(v)+"</code></dd>" for k,v in fields)+"</dl>"))
+            body.append('<p><a href="/people/history-audits/bindings.json" download>Download all checked identifiers and source addresses (JSON)</a></p>')
         body += ["<h2>What the Greek review found</h2>",
                  f"<p>Astra xhigh examined {person['verses']} selected verses. Each finding gives the proposed reading, the ingest stage, and a contrasting passage or clause. Greek word locations were checked against the source packets. The interpretations remain open to review.</p>"]
         for row in rows:
@@ -395,4 +426,7 @@ def publish_ask_comparisons(folder, output, people, attribution, revision, page,
         (dest / "index.html").write_text(page(name+" in Scripture Ask","".join(body),attribution,revision))
         cards.append(f'<li><a href="/people/{slug}/ask-audit/">{escape(name)}</a></li>')
         owners.add(owner)
-    return owners, '<h2>Testing the same questions in live Ask</h2><p>Compare the answers before and after Ask gained access to the personal witness records.</p><ul>'+''.join(cards)+'</ul>'
+    links = '<h2>Testing the same questions in live Ask</h2><p>Compare the answers before and after Ask gained access to the personal witness records.</p><ul>'+''.join(cards)+'</ul>'
+    if by_person:
+        links += '<p><a href="/people/history-audits/bindings.json" download>Download the checked canonical IDs and Greek word addresses for these three people</a></p>'
+    return owners, links
