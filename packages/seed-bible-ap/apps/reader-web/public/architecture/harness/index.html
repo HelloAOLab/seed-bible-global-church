@@ -1953,10 +1953,19 @@
               question in Koine, the Greek of the requested verses and the
               accepted sentences. When the reader asks two to four separately
               punctuated questions and the Greek lift preserves that count, the
-              host gives each Greek question its own required field. Otherwise
-              the model identifies the material parts. For each part it
-              considers answered, it selects a numbered sentence. The host
-              retrieves that exact sentence and its row ID for the receipt.
+              host calls <code>check_question_translation</code> for an
+              independent translation. The model sees only the reader’s
+              questions. It copies the focus from the reader’s words and from
+              its own Koine rendering. Code checks that both phrases exist and
+              compares the result with the first translation. The initial
+              translation stays in its required field. A validated alternative
+              travels beside it. If one reading asks about an attitude toward an
+              experience and another asks about an attitude during it, a
+              sentence that answers only the alternative leaves the original
+              question open. Otherwise the model identifies the material parts.
+              For each part it considers answered, it selects a numbered
+              sentence. The host retrieves that exact sentence and its row ID
+              for the receipt.
             </li>
             <li>
               <strong>Reopen a missing part.</strong> The model can identify up
@@ -1995,6 +2004,70 @@
             <a href="/architecture/harness-questions/#regression-review"
               >Read the eight before-and-after comparisons and the live passage
               checks.</a
+            >
+          </p>
+        </section>
+        <section id="verse-citation" aria-labelledby="verse-citation-heading">
+          <h2 id="verse-citation-heading">
+            How does Ask know which verse contains an action?
+          </h2>
+          <p>
+            A verse packet can carry a neighboring clause to explain who took
+            part or how two clauses connect. When the typed reader makes a claim
+            about an action in a verse, it looks up the Greek words that express
+            the action. The predicate matcher makes the same check before
+            offering a match.
+          </p>
+          <p>
+            In James 1:2, ἡγήσασθε is the instruction to “consider” or “regard.”
+            The packet for verse 3 also includes that command because the
+            clauses connect. Its word address still points to verse 2. Ask cites
+            the command once at verse 2. Verse 3 supplies its own statement that
+            the testing of faith produces endurance. Both clauses can support
+            the answer, each with its own address.
+          </p>
+        </section>
+        <section
+          id="wording-objections"
+          aria-labelledby="wording-objections-heading"
+        >
+          <h2 id="wording-objections-heading">
+            What does the writer get when a sentence fails?
+          </h2>
+          <ol>
+            <li>
+              <strong>The checker locates the problem.</strong> When checking an
+              addition to a passage answer,
+              <code>check_canonical_wording</code> must identify the words at
+              issue in the draft. For an assertion that exceeds or contradicts
+              the source, it also selects the Greek word whose clause sets the
+              limit. If it claims a conflict or repetition with an accepted
+              sentence, it quotes that sentence’s relevant words.
+            </li>
+            <li>
+              <strong>The host checks those references.</strong> It finds the
+              phrase in the draft, reopens the Greek address in the claim’s own
+              evidence, and looks up the quotation in the accepted answer. Those
+              checks establish where the objection comes from. The independent
+              reader still judges what the words mean.
+            </li>
+            <li>
+              <strong>The writer gets one wording repair.</strong> The repair
+              receives the located phrase, its source and any cited earlier
+              wording. The independent reader checks the revision against the
+              same Greek before it can reach the answer. The receipt records the
+              model’s original finding, its located objection and the host’s
+              final decision.
+            </li>
+          </ol>
+          <p>
+            For a source paragraph with several sentences and a denial, the
+            checker can select one sentence that still answers the question. Ask
+            checks those exact words again on their own before keeping them. For
+            linked actions, the writer and checker can see each governing and
+            dependent verb’s Greek form, parsing and recorded mood.
+            <a href="/architecture/harness-questions/#wording-replay"
+              >See the live James, Matthew and Mark checks.</a
             >
           </p>
         </section>
