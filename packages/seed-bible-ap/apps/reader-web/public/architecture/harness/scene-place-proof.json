@@ -1,0 +1,116 @@
+{
+  "observed": "2026-12-06",
+  "repository": "scripture-kb",
+  "source": "scripture-kb (GraphDB), read-only",
+  "graphdbVersion": "10.6.2",
+  "profile": "ntScenePlacec700677128c6",
+  "before": {
+    "explicit": [
+      {
+        "test": "John4-Galilee"
+      }
+    ],
+    "inferred": [
+      {
+        "test": "John4-Galilee"
+      }
+    ]
+  },
+  "after": {
+    "explicit": [
+      {
+        "test": "John4-Galilee"
+      }
+    ],
+    "inferred": [
+      {
+        "test": "Acts.16.24"
+      },
+      {
+        "test": "Acts.20.9"
+      },
+      {
+        "test": "Acts.9.37"
+      },
+      {
+        "test": "John4-Galilee"
+      }
+    ],
+    "coverage": {
+      "False": [
+        {
+          "review": "unreviewed",
+          "states": "2367",
+          "scenes": "538",
+          "places": "73",
+          "observed": "0"
+        }
+      ],
+      "True": [
+        {
+          "review": "unreviewed",
+          "states": "2367",
+          "scenes": "538",
+          "places": "73",
+          "observed": "2367"
+        }
+      ]
+    }
+  },
+  "standing": "unreviewed scene setting",
+  "placeProofForActs16v24": [
+    {
+      "state": "https://skills.demo/scripture/discourse#state-Acts.16.24",
+      "ctx": "018c0642f00b4fe8bccbc4dbb59d60b990471",
+      "rule": "rule_nt_scene_place",
+      "s": "https://skills.demo/scripture/discourse#state-Acts.16.24",
+      "p": "https://skills.demo/scripture/scene-place#mayInheritFrom",
+      "o": "https://skills.demo/scripture/discourse#scene-Acts-16-22",
+      "graph": "urn:skills:context:scripture:derived:nt-scene-place:v1"
+    },
+    {
+      "state": "https://skills.demo/scripture/discourse#state-Acts.16.24",
+      "ctx": "018c0642f00b4fe8bccbc4dbb59d60b990471",
+      "rule": "rule_nt_scene_place",
+      "s": "https://skills.demo/scripture/discourse#state-Acts.16.24",
+      "p": "https://skills.demo/scripture#inScene",
+      "o": "https://skills.demo/scripture/discourse#scene-Acts-16-22",
+      "graph": "urn:skills:context:scripture:discourse"
+    },
+    {
+      "state": "https://skills.demo/scripture/discourse#state-Acts.16.24",
+      "ctx": "018c0642f00b4fe8bccbc4dbb59d60b990471",
+      "rule": "rule_nt_scene_place",
+      "s": "https://skills.demo/scripture/discourse#scene-Acts-16-22",
+      "p": "https://skills.demo/scripture#sceneSetting",
+      "o": "https://skills.demo/scripture/kb#place-Philippi_Act.16.12-1Th",
+      "graph": "urn:skills:context:scripture:discourse"
+    },
+    {
+      "state": "https://skills.demo/scripture/discourse#state-Acts.16.24",
+      "ctx": "018c0642f00b4fe8bccbc4dbb59d60b990471",
+      "rule": "rule_nt_scene_place",
+      "s": "https://skills.demo/scripture/discourse#scene-Acts-16-22",
+      "p": "https://skills.demo/scripture/scene-place#canonicalSetting",
+      "o": "https://skills.demo/scripture/kb#place-Philippi_Act.16.12-1Th",
+      "graph": "urn:skills:context:scripture:derived:nt-scene-place:v1"
+    }
+  ],
+  "reproduce": {
+    "method": "POST",
+    "url": "https://bsb.faithnet.io/tools/sparql_query",
+    "explicit": {
+      "query": "ASK { <https://skills.demo/scripture/discourse#state-Acts.16.24> <https://skills.demo/scripture#placeNow> <https://skills.demo/scripture/kb#place-Philippi_Act.16.12-1Th> }",
+      "infer": false
+    },
+    "closure": {
+      "query": "ASK { <https://skills.demo/scripture/discourse#state-Acts.16.24> <https://skills.demo/scripture#placeNow> <https://skills.demo/scripture/kb#place-Philippi_Act.16.12-1Th> }",
+      "infer": true
+    },
+    "proof": {
+      "query": "PREFIX proof: <http://www.ontotext.com/proof/>\nSELECT ?ctx ?rule ?s ?p ?o ?graph WHERE { ?ctx proof:explain (<https://skills.demo/scripture/discourse#state-Acts.16.24> <https://skills.demo/scripture#placeNow> <https://skills.demo/scripture/kb#place-Philippi_Act.16.12-1Th>) ; proof:rule ?rule ; proof:subject ?s ; proof:predicate ?p ; proof:object ?o ; proof:context ?graph } LIMIT 16",
+      "infer": true,
+      "limit": 16
+    }
+  }
+}

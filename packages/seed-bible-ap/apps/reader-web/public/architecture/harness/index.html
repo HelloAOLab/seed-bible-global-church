@@ -520,6 +520,7 @@
           <a href="#skill-routing">Skill routing</a>
           <a href="#model-tools">Model turns &amp; tools</a>
           <a href="#event-participant">Who did it?</a>
+          <a href="#scene-place-rule">Verse → scene → place</a>
           <a href="#application-dialogue">Practical follow-ups</a>
           <a href="#discourse-context">How a phrase gets its meaning</a>
           <a href="#clause-coverage"
@@ -2642,11 +2643,13 @@
               What does forward chaining contribute before the question arrives?
             </dt>
             <dd>
-              When Scripture data is loaded, GraphDB applies ontology rules to
-              the stored facts. For example, an event’s membership in a
-              Scripture scene implies a more general scene relationship. A later
-              search can use that relationship immediately. The derived link
-              retains the source’s review status.
+              GraphDB runs a named rule that gives a verse the place recorded
+              for its scene. An explicit verse-level place takes precedence. Ask
+              can use the derived place to find a passage and retrieve the proof
+              showing how GraphDB reached it.
+              <a href="#scene-place-rule"
+                >Follow Acts 16:24 through the rule.</a
+              >
             </dd>
             <dt id="option-checks">How does Ask compare possible answers?</dt>
             <dd>
@@ -3067,6 +3070,67 @@
               “unreviewed.”
             </p>
           </div>
+        </section>
+        <section id="scene-place-rule" aria-labelledby="scene-place-title">
+          <h2 id="scene-place-title">
+            How does Ask find Philippi when Acts 16:24 says “the inner prison”?
+          </h2>
+          <figure class="map-frame">
+            <div class="stack">
+              <div class="map-node evidence">
+                <strong>Source records</strong>
+                <p>
+                  Acts 16:24 belongs to the scene beginning at Acts 16:22. That
+                  scene carries the canonical place ID for Philippi and the
+                  review status “unreviewed”.
+                </p>
+              </div>
+              <div class="map-node">
+                <strong>Ingest checks each premise</strong>
+                <p>
+                  The verse has one scene and no explicit place of its own. The
+                  scene has one setting that resolves to a place in the
+                  knowledge base. Ingest records each check separately.
+                </p>
+              </div>
+              <div class="map-node gate">
+                <strong>GraphDB runs <code>nt_scene_place</code></strong>
+                <p>
+                  From those four facts the engine derives
+                  <code>Acts.16.24 → placeNow → Philippi</code>. The conclusion
+                  is available before anyone asks a question.
+                </p>
+              </div>
+              <div class="map-node">
+                <strong>Ask looks for the people put in the prison</strong>
+                <p>
+                  The scene skill searches for the Greek prison word at
+                  Philippi. It can ask the Proof plugin which rule fired and
+                  which source graphs supplied its premises. The place locates a
+                  candidate passage. To name Paul and Silas the reader still has
+                  to check who was seized and whom the jailer put inside in Acts
+                  16:19–24.
+                </p>
+              </div>
+            </div>
+            <figcaption>
+              Forward deduction supplies a place. Looking up its proof explains
+              the deduction. Working backward from “who?” to the required Greek
+              action, patient and names is a decision by the Ask skill.
+            </figcaption>
+          </figure>
+          <p>
+            On December 6, the live repository returned 2,367 inferred verse
+            settings across 538 scenes and 73 places. All 538 scenes were marked
+            “unreviewed”. For John 4:3 the verse has its own Galilee record. The
+            rule withholds the scene’s Judea setting there.
+          </p>
+          <p>
+            <a href="scene-place-proof.json"
+              >Inspect the live proof snapshot and copy the three queries</a
+            >. Run the same place query with inference off and on, then ask for
+            the four premises and their graph names.
+          </p>
         </section>
         <section id="event-participant" aria-labelledby="participant-heading">
           <h2 id="participant-heading">How Ask checks who did something</h2>
