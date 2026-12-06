@@ -174,6 +174,8 @@ export interface RunDiagnostics {
         verse: string;
         status: string;
         scene: string;
+        place?: string;
+        scenePlaceInference?: "active" | "not-used";
         proof?: {
           rule: string;
           conclusion: string[];

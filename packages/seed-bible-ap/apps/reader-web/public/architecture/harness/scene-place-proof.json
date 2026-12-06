@@ -112,5 +112,29 @@
       "infer": true,
       "limit": 16
     }
+  },
+  "reasoning": {
+    "status": "active",
+    "scope": "Inherited NT verse settings",
+    "humanReviewRequired": false,
+    "activeCoverage": [
+      {
+        "sourceReview": "unreviewed",
+        "activeScenes": "538",
+        "verseStates": "2367",
+        "places": "73"
+      }
+    ],
+    "queryActiveCoverage": {
+      "query": "PREFIX scr: <https://skills.demo/scripture#>\nPREFIX sp: <https://skills.demo/scripture/scene-place#>\nSELECT ?sourceReview (COUNT(DISTINCT ?scene) AS ?activeScenes) (COUNT(DISTINCT ?state) AS ?verseStates) (COUNT(DISTINCT ?place) AS ?places) WHERE {\n  GRAPH <urn:skills:context:scripture:derived:nt-scene-place:v1> {\n    ?state sp:mayInheritFrom ?scene . ?scene sp:canonicalSetting ?place .\n  }\n  GRAPH <urn:skills:context:scripture:discourse> {\n    ?state scr:inScene ?scene . ?scene scr:sceneSetting ?place ; scr:reviewStatus ?sourceReview .\n  }\n  ?state scr:placeNow ?place .\n} GROUP BY ?sourceReview",
+      "infer": true,
+      "limit": 16
+    },
+    "queryActiveScenes": {
+      "query": "PREFIX scr: <https://skills.demo/scripture#>\nPREFIX sp: <https://skills.demo/scripture/scene-place#>\nSELECT ?scene ?place ?sourceReview (COUNT(DISTINCT ?state) AS ?verseStates) WHERE {\n  GRAPH <urn:skills:context:scripture:derived:nt-scene-place:v1> {\n    ?state sp:mayInheritFrom ?scene . ?scene sp:canonicalSetting ?place .\n  }\n  GRAPH <urn:skills:context:scripture:discourse> {\n    ?state scr:inScene ?scene . ?scene scr:sceneSetting ?place ; scr:reviewStatus ?sourceReview .\n  }\n  ?state scr:placeNow ?place .\n} GROUP BY ?scene ?place ?sourceReview ORDER BY ?scene ?place LIMIT 40 OFFSET 0",
+      "infer": true,
+      "limit": 40
+    },
+    "paging": "Increase OFFSET by 40 to read the next group of active scenes."
   }
 }

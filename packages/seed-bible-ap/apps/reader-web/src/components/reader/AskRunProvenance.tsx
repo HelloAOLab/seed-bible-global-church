@@ -21,12 +21,18 @@ function RecordDetail({ label, value }: { label: string; value: unknown }) {
 export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
   const { t } = useI18n();
   const { execution, receipt } = trace;
-  const placeProofs = (receipt?.searches ?? [])
-    .flatMap((s) => s.occurrences ?? [])
-    .filter((row) => row.proof?.rule === "rule_nt_scene_place");
-  const distinctProofs = new Map(
-    placeProofs.map((row) => [JSON.stringify(row.proof?.conclusion), row])
+  const sceneRows = (receipt?.searches ?? []).flatMap(
+    (s) => s.occurrences ?? []
   );
+  const activeSettings = new Map<string, (typeof sceneRows)[number]>();
+  for (const row of sceneRows) {
+    const proven = row.proof?.rule === "rule_nt_scene_place";
+    if (row.scenePlaceInference !== "active" && !proven) continue;
+    const place = row.place ?? row.proof?.conclusion[2];
+    if (!place) continue;
+    const key = JSON.stringify([row.verse, row.scene, place]);
+    if (proven || !activeSettings.has(key)) activeSettings.set(key, row);
+  }
 
   const events: {
     at: number;
@@ -188,12 +194,12 @@ export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
           </div>
         ))}
       </dl>
-      {distinctProofs.size > 0 && (
+      {activeSettings.size > 0 && (
         <section>
           <h4>{t("ask-prov-scene-places")}</h4>
-          {Array.from(distinctProofs, ([key, row]) => {
-            const proof = row.proof!;
-            const place = proof.conclusion[2]
+          {Array.from(activeSettings, ([key, row]) => {
+            const proof = row.proof;
+            const place = (row.place ?? proof?.conclusion[2])
               ?.split("#place-")
               .pop()
               ?.replace(/_[1-3]?[A-Za-z]+\.\d+.*$/, "")
@@ -201,24 +207,33 @@ export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
             return (
               <details key={key}>
                 <summary>
-                  {row.verse} → {place} · {row.status}
+                  {row.verse} → {place} · {t("ask-prov-scene-active")}
                 </summary>
                 <p>
-                  {t("ask-prov-scene-rule", {
-                    rule: proof.rule,
-                    count: proof.premises.length,
-                  })}
+                  {t("ask-prov-scene-source-review", { status: row.status })}
                 </p>
-                <ul>
-                  {proof.premises.map((p) => (
-                    <li key={p.p}>
-                      {p.s.split("#").pop()} →{" "}
-                      <strong>{p.p.split("#").pop()}</strong> →{" "}
-                      {p.o.split("#").pop()}
-                      <small> ({p.graph})</small>
-                    </li>
-                  ))}
-                </ul>
+                {proof ? (
+                  <>
+                    <p>
+                      {t("ask-prov-scene-rule", {
+                        rule: proof.rule,
+                        count: proof.premises.length,
+                      })}
+                    </p>
+                    <ul>
+                      {proof.premises.map((p) => (
+                        <li key={p.p}>
+                          {p.s.split("#").pop()} →{" "}
+                          <strong>{p.p.split("#").pop()}</strong> →{" "}
+                          {p.o.split("#").pop()}
+                          <small> ({p.graph})</small>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p>{t("ask-prov-scene-without-proof")}</p>
+                )}
               </details>
             );
           })}
