@@ -1933,6 +1933,72 @@
           </p>
         </section>
         <section
+          id="passage-coverage"
+          aria-labelledby="passage-coverage-heading"
+        >
+          <h2 id="passage-coverage-heading">
+            Did the answer cover the whole question?
+          </h2>
+          <p>
+            A reader can ask what an episode reveals and receive three accurate
+            sentences about how it began. For a named range of three to eight
+            consecutive verses in one chapter, the passage-meaning skill can
+            check what the answer still owes the reader. It starts after at
+            least one sentence has passed the Greek wording check.
+          </p>
+          <ol>
+            <li>
+              <strong>Compare the question with the accepted sentences.</strong>
+              The <code>check_passage_coverage</code> model turn sees the
+              question in Koine, the Greek of the requested verses and the
+              accepted sentences. When the reader asks two to four separately
+              punctuated questions and the Greek lift preserves that count, the
+              host gives each Greek question its own required field. Otherwise
+              the model identifies the material parts. For each part it
+              considers answered, it selects a numbered sentence. The host
+              retrieves that exact sentence and its row ID for the receipt.
+            </li>
+            <li>
+              <strong>Reopen a missing part.</strong> The model can identify up
+              to three of those verses for one open question. The host binds
+              their Greek words to a new claim. The check can return an empty
+              list. If the reader named exactly three consecutive verses, the
+              host can give the writer the whole requested passage to check the
+              open point. This uses the same three-verse allowance. The
+              independent reader can still withhold the result.
+            </li>
+            <li>
+              <strong>Write and verify the addition.</strong> The writer
+              receives the open question, the Greek and what the reader already
+              has. An independent checker compares the new wording to the source
+              and the earlier answer, and identifies the phrase that supplies
+              the missing point. Code checks that the phrase occurs in the
+              proposed sentence. The usual source, language and formatting
+              checks also apply.
+            </li>
+            <li>
+              <strong>Keep what passed.</strong> An accepted addition gets its
+              own citation. If it is withheld, the original checked sentences
+              can still reach the reader. Diagnostics record the proposed parts,
+              accepted row IDs, selected verses, wording decision and any points
+              still open.
+            </li>
+          </ol>
+          <p>
+            Both the ordinary passage reader and a nominated verse flow can
+            reach this check. The verse flow can pass along the sentences that
+            survived its own Greek read-back. The host preserves their source
+            links and gives any addition a separate citation. Dedicated lookups
+            retain their own traces. The model proposes the parts, so the
+            published evaluation also checks the final answer against the
+            question a person actually asked.
+            <a href="/architecture/harness-questions/#regression-review"
+              >Read the eight before-and-after comparisons and the live passage
+              checks.</a
+            >
+          </p>
+        </section>
+        <section
           id="requested-expression"
           aria-labelledby="requested-expression-heading"
         >
