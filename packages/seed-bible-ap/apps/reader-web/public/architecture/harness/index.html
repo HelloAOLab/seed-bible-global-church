@@ -521,6 +521,7 @@
           <a href="#model-tools">Model turns &amp; tools</a>
           <a href="#event-participant">Who did it?</a>
           <a href="#application-dialogue">Practical follow-ups</a>
+          <a href="#discourse-context">How a phrase gets its meaning</a>
           <a href="#clause-coverage"
             >How Ask handles missing or disputed details</a
           >
@@ -1795,6 +1796,139 @@
             eight seconds within the overall Ask deadline. Two consecutive calls
             without progress also stop the loop. These limits apply to research
             inside the turn.
+          </p>
+        </section>
+        <section id="discourse-context" aria-labelledby="discourse-heading">
+          <h2 id="discourse-heading">
+            How does Ask work out what a phrase means in context?
+          </h2>
+          <p>
+            A reader asks what Paul means by “all things” in Philippians 4:13.
+            Quoting verse 13 gives the phrase back to the reader. Verse 12 names
+            the circumstances that give it meaning.
+          </p>
+          <figure
+            class="map-frame"
+            aria-label="From a question about a phrase to a checked answer"
+          >
+            <div class="map-node fork-hub">
+              <span class="actor">Greek lift · model</span
+              ><strong>What connection does the question ask for?</strong>
+              <p>
+                <code>lift_canonical_question</code> identifies a phrase’s
+                scope, a reason, a consequence, a qualification, or a contrast.
+                The passage skill opens the cited Greek and nearby verses.
+              </p>
+            </div>
+            <div class="route-fork">
+              <div class="route-lane">
+                <div class="map-node evidence">
+                  <span class="actor">GraphDB · forward inference</span
+                  ><strong>Which verses belong to one unit?</strong>
+                  <p>
+                    The ontology makes a reviewed discourse unit discoverable as
+                    a collection. A SPARQL query with inference enabled asks
+                    which of the opened verses that unit contains. Its named
+                    source graph supplies the membership and the first and last
+                    Greek word addresses.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node evidence">
+                  <span class="actor">Passage skill · backward check</span
+                  ><strong>What connects the two clauses?</strong>
+                  <p>
+                    Code reopens the matching unit in the pinned Greek edition.
+                    It looks for a directed clause link or for a Greek word
+                    named in the question that occurs in both spans. The rule
+                    checks the governing and dependent words against the same
+                    pinned unit, including whether the review labels their link
+                    marked or inferred. Crossing a marked change of voice or an
+                    aside disqualifies the pair.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="map-node gate">
+              <span class="actor"
+                >Passage skill → writer → independent check</span
+              ><strong>Do both spans support the proposed wording?</strong>
+              <p>
+                When both checks pass, the host submits the pair for its own
+                reading. <code>select_canonical_propositions</code> can select
+                other evidence alongside it. The writer sees both Greek spans.
+                <code>check_canonical_wording</code> checks the specific
+                connection and the scope of the answer. Other evidence paths can
+                still contribute. Copy diagnostics and look for
+                <code>discourse-context</code> to see the verses, unit, and
+                grounds for selection.
+              </p>
+            </div>
+          </figure>
+          <h3>What happened in the live Reader</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Question to try</th>
+                <th scope="col">What connected the passages</th>
+                <th scope="col">Latest targeted result · 6 December</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  In Philippians 4:13, what is the “all things” Paul can do
+                  through Christ?
+                </td>
+                <td>
+                  Verse 12 uses παντί and πᾶσιν. Verse 13 uses πάντα. All three
+                  forms belong to the same Greek word.
+                </td>
+                <td>
+                  <strong>Partial.</strong> The answer cited both verses and
+                  connected abundance and want to the statement about strength.
+                  It also named Christ, following the question. The released
+                  wording of verse 13 calls him “the one who strengthens me.”
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  What does Romans 8:28 promise, and how does Romans 8:29 help
+                  explain “good”?
+                </td>
+                <td>
+                  The review links the clause in verse 28 to the reason in verse
+                  29. It labels the relationship inferred.
+                </td>
+                <td>
+                  <strong>Unsuccessful.</strong> Ask found the link and read
+                  both verses. The independent check judged both drafts to claim
+                  more than the evidence established. The reader received an
+                  evidence gap.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  In James 1:2–3, why are readers told to count trials as joy?
+                </td>
+                <td>
+                  The review links the instruction in verse 2 with the “knowing”
+                  clause in verse 3.
+                </td>
+                <td>
+                  <strong>Partial.</strong> The answer gave the requested
+                  reason, that testing faith produces endurance, and cited both
+                  verses. It repeated the reason and withheld another claim.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            These were three targeted questions. An offline inventory of the 27
+            books found 1,570 nearby cross-verse links marked or inferred and
+            nine left open. Each answer still depends on the particular Greek
+            words the skill can reopen.
           </p>
         </section>
         <section id="clause-coverage" aria-labelledby="clause-coverage-heading">
