@@ -857,7 +857,7 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
     return summary["byPerson"]
 
 
-def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None):
+def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None, review_baselines=()):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
@@ -961,6 +961,12 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
+    baselines = {}
+    for baseline_file in review_baselines:
+        baseline = read(baseline_file)
+        if baseline["revision"] != rev or baseline["person"] in baselines:
+            raise ValueError("Mismatched or repeated person review baseline")
+        baselines[baseline["person"]] = (baseline_file, baseline)
     witness_audit = None
     if discovery and (discovery / "person-witness-audit.json").exists():
         witness_audit = read(discovery / "person-witness-audit.json")
@@ -1016,6 +1022,14 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         if history and not n:
             summary += " The available history is arranged by passage within each book."
         intro = f'<h1>{escape(label)}</h1><p class="lead">{summary}</p><p class="standing">Editorial reconstruction · awaiting review</p>'
+        if chain["subject"] in baselines:
+            path, baseline = baselines[chain["subject"]]
+            if baseline["slug"] != slug or baseline["published"]["indexedPassages"] != len(history["passages"]) or baseline["timelineEpisodes"] != n:
+                raise ValueError("Personal review baseline and published history disagree")
+            if hashlib.sha256((snapshot / "source-episode-candidates.jsonl.gz").read_bytes()).hexdigest() != baseline["candidateSHA256"]:
+                raise ValueError("Personal review baseline and frozen candidates disagree")
+            (dest / "evidence-audit.json").write_bytes(path.read_bytes())
+            intro += '<p><a href="evidence-audit.json">Open the pre-review evidence audit (JSON)</a></p>'
         if seq:
             intro += (
                 '<nav class="jump" aria-label="Sections">'
@@ -1115,5 +1129,6 @@ if __name__ == "__main__":
     )
     parser.add_argument("--repair-plan", type=Path, help="Skills NT repair list in Markdown. Rendering it requires Python-Markdown.")
     parser.add_argument("--source-discovery", type=Path, help="Frozen source candidates and optional independent comparison")
+    parser.add_argument("--review-baseline", action="append", type=Path, default=[], help="Frozen person evidence for an independent comparison")
     args = parser.parse_args()
-    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery)
+    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery, args.review_baseline)
