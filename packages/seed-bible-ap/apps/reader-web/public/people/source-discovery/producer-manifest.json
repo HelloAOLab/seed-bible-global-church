@@ -15,17 +15,18 @@
     "scripts/situation_history/candidates.py": "9d51df0f741a900d0901e18f5f00aee504b1e2e5975692ab7cab4c8a6ce58016",
     "scripts/situation_history/check.py": "428167f77e88b27543ec010cf8790f015316c720a76c1552315c52879125970e",
     "scripts/situation_history/check_sequence_example.py": "d4b52d67f86fbd1ee51a9148ac2e6f239933de2c523566978126d96f11e4126d",
-    "scripts/situation_history/clause_timelines.py": "87e1253b0c13951b3fe5354e065abe502ae4dd0100be13ba180c02ba0825ccec",
+    "scripts/situation_history/clause_participants.py": "b4e30feff7ab76da6fa150abdf7786f86962d4c514d9228bdfbab49223760960",
+    "scripts/situation_history/clause_timelines.py": "c9c80d80e64613023b15d01a60315af779a084daad9a779ff6cbfaef5a5db9b5",
     "scripts/situation_history/compare_witness_register.py": "ab40d289b12642cc2277cda72ee8d1093f538d6c0d183734cdff4071766c40b6",
     "scripts/situation_history/context_roles.py": "086c91f562378faa475660b9656c09d37ab39552db5516a17d76107117ea3464",
     "scripts/situation_history/custody.json": "0d13a8c7430be8044ae65e605b550fd03f3df3a13de74f55d9ade6d63eda5939",
     "scripts/situation_history/discover_roles.py": "64c40642fe8c92572ae742c3bace2ddf0b1b9e61d739590d09d7af0a14538232",
-    "scripts/situation_history/event_history.py": "b6ee2dddf9a2bcafa05437310f0237fe66c976df347901f65386df4af6838abd",
+    "scripts/situation_history/event_history.py": "2dcabafe0736685cf359640b6aa731b8e64e34c59007b2b6946dae88f26d481c",
     "scripts/situation_history/export.py": "c4fadf1fe4fe4c406c9801a5e5086d6cfbed16411ba9caf2cb29ee903c307d1e",
     "scripts/situation_history/greek_relation_gate.py": "a721bbf3310ab9032b402964acb1618d763c62e8743d62d4045ef92bd575a220",
     "scripts/situation_history/greek_subjects.py": "9136aa98d38a7619b9acdd5a61a13c1631523f4e7898aaa4a7a3374d4fde853d",
     "scripts/situation_history/individual_history_audit.py": "59d93cdedf4ccc57884acd7d343d0d9da888dcb288e1d76f9496a68d7aea1c3d",
-    "scripts/situation_history/ingest_processes.json": "9c9355f0d68387c1a8775d6689c39da56540dc38d5f3e2aac6dcdbeec6737043",
+    "scripts/situation_history/ingest_processes.json": "4cebc87601c1ae9737c8ada0c89756c924ca42e3600d062e0daa4615be0d0f29",
     "scripts/situation_history/name-cases.json": "3decd3d7f5595ddec3e2d418f21155607699acb78d28294f2c06d2f267e4653a",
     "scripts/situation_history/name_cases.py": "91b3d4126f26fb86d42669d9729bda4a4f08ba2c68024544ea9f1f3b39f10560",
     "scripts/situation_history/name_evidence.py": "da5cbab3999c7f1ceb87b4c1508a07ed1f3a8fbccb7c48e06ab25cbf52ef7089",
@@ -383,10 +384,10 @@
         "producer": "scripts/situation_history/clause_timelines.py",
         "after": ["source-episode-discovery", "source-subject-recovery"],
         "inputs": [
-          "scoped participant candidates, reopened Greek words, marked sender and named grammatical subjects"
+          "cohort, verse-specific Greek NameForms, scoped participant candidates, reopened words and named grammatical subjects"
         ],
         "outputs": ["clause-timelines.json", "clause-timelines.nq.gz"],
-        "basis": "One witnessed action per predicate and owner. Reading order is scoped by book. Historical order needs separate word evidence."
+        "basis": "Per-person event and role readings, separately scoped instructions and reports, name attestations, and unresolved identities. Greek time evidence remains separate from passage order."
       },
       {
         "id": "reader-publication",
@@ -2457,8 +2458,8 @@
     "clause-timeline-assembly": {
       "status": "completed",
       "products": {
-        "clause-timelines.json": "8eaf466c1953f6f2748395d7e29fccb08cd531f4d81475e5ab6087126ca77234",
-        "clause-timelines.nq.gz": "2d45a6c3af3c0a9b7403366688f8c31f8b3fb2ea68d4b645b9e6eff8ca875114"
+        "clause-timelines.json": "c7e74bd051a3ed88ca87fe5b1d74476866e29ecfea462c957834ed29d6a77844",
+        "clause-timelines.nq.gz": "99ea514727fd977550bbb8a93a1e388bfd768534efec442974bd343d1b21a240"
       }
     },
     "reader-publication": {
@@ -2485,8 +2486,8 @@
     "coverage-audit.json": "0e9acdd979bea24c9e2213fe017baff0790920bc8cd661116dc560cca38e4fa3",
     "source-episode-candidates.jsonl.gz": "32a4ef4e9dbbfd2a567a61d20aca901843d5f47ae22b31608eff38e81f6744fc",
     "source-episode-coverage.json": "8d9e04731ec10c970a0aa20871578f0f1584c44254c482e57a6c9a0fff1c6d72",
-    "clause-timelines.json": "8eaf466c1953f6f2748395d7e29fccb08cd531f4d81475e5ab6087126ca77234",
-    "clause-timelines.nq.gz": "2d45a6c3af3c0a9b7403366688f8c31f8b3fb2ea68d4b645b9e6eff8ca875114",
+    "clause-timelines.json": "c7e74bd051a3ed88ca87fe5b1d74476866e29ecfea462c957834ed29d6a77844",
+    "clause-timelines.nq.gz": "99ea514727fd977550bbb8a93a1e388bfd768534efec442974bd343d1b21a240",
     "qualified-person-mentions.jsonl.gz": "9ea8b6518f22d398a8801548d761af0e1a5c3ea949096bde8f370f4ddcdfbf29",
     "greek-source-subjects.jsonl.gz": "8e697ff07f17a65aed1490a8933773cf2740d17d54c51840e6490b3fea5445b8",
     "greek-source-subjects.nq.gz": "b9d5a35eda64b004f5ccd89204e35e39ed4eb8b489b853ce65b35d73cfdbdd73",

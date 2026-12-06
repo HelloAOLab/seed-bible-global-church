@@ -318,10 +318,10 @@
       "producer": "scripts/situation_history/clause_timelines.py",
       "after": ["source-episode-discovery", "source-subject-recovery"],
       "inputs": [
-        "scoped participant candidates, reopened Greek words, marked sender and named grammatical subjects"
+        "cohort, verse-specific Greek NameForms, scoped participant candidates, reopened words and named grammatical subjects"
       ],
       "outputs": ["clause-timelines.json", "clause-timelines.nq.gz"],
-      "basis": "One witnessed action per predicate and owner. Reading order is scoped by book. Historical order needs separate word evidence."
+      "basis": "Per-person event and role readings, separately scoped instructions and reports, name attestations, and unresolved identities. Greek time evidence remains separate from passage order."
     },
     {
       "id": "reader-publication",

@@ -177,15 +177,31 @@ def reader_text(path):
     return readings
 
 
-def clause_timeline(rows, english, slug):
-    if not rows:
+ROLE_LABELS = {
+    "agent": "actor", "recipient": "recipient", "patient": "person acted upon",
+    "experiencer": "person experiencing the event", "addressee": "person addressed",
+    "beneficiary": "person who benefits", "comitative": "companion", "source": "source",
+    "theme": "person the action concerns",
+}
+
+
+def clause_timeline(rows, english, slug, coverage=None, passages=()):
+    if not rows and coverage is None:
         return ""
     books = defaultdict(lambda: defaultdict(list))
     for r in rows:
         books[r["verse"].split(".")[0]][r["verse"]].append(r)
-    sections = [
-        '<h2 id="clause-timeline">Actions recorded in each book</h2><p>These readings connect a person to a past-tense Greek verb. Each book follows its own passage order. An earlier or later event is identified only where the wording establishes the sequence.</p>'
-    ]
+    sections = ['<h2 id="clause-timeline">What the Greek clauses record</h2>']
+    if rows:
+        sections.append('<p>These passages describe an action or experience and identify this person’s part in it. Each book follows its own passage order. Where a Greek expression establishes a sequence, the two actions are linked.</p>')
+    elif coverage and coverage["scopedClauses"]:
+        sections.append('<p>The Greek places this person in the clauses below. Open a reading to see whether the writer describes a report, instruction, intention, or another kind of statement. A completed event still needs supporting evidence.</p>')
+    elif coverage and coverage["mentions"]:
+        sections.append('<p>The Greek name can be located in the passages below. The clause review has yet to establish this person’s part in an action.</p>')
+    else:
+        sections.append('<p>The clause review has yet to resolve a Greek name or personal role for this identity.</p>')
+        if passages:
+            sections.append("<p>Indexed passages to investigate include " + refs([p["verse"] for p in passages[:3]]) + ".</p>")
     for book, verses in books.items():
         items = []
         for v, actions in verses.items():
@@ -195,7 +211,9 @@ def clause_timeline(rows, english, slug):
             for r in actions:
                 dest = " ".join(t["form"] for t in r["destination"])
                 heading = escape(r["form"] + (" · " + dest if dest else ""))
-                candidate = escape(r["candidates"][0])
+                candidate_link = ""
+                if r["candidates"]:
+                    candidate_link = '<p><a href="/people/source-discovery/' + slug + '/#c-' + escape(r["candidates"][0]) + '">Inspect the discovery evidence</a></p>'
                 identity = " · ".join(
                     ref_link(t["token"])
                     + ' <span lang="grc">'
@@ -209,20 +227,19 @@ def clause_timeline(rows, english, slug):
                         '<span lang="grc">'
                         + heading
                         + "</span> · "
-                        + escape(r["sourceVoice"]),
+                        + escape(ROLE_LABELS.get(r.get("role","agent"), r.get("role","actor"))) + " · " + escape(r["sourceVoice"]),
                         "<p>"
                         + escape(r["identityMethod"].capitalize())
                         + " · "
                         + identity
                         + '</p><p lang="grc">'
                         + basis
-                        + '</p><p><a href="/people/source-discovery/'
-                        + slug
-                        + "/#c-"
-                        + candidate
-                        + '">Inspect the clause and its word evidence</a></p>',
+                        + "</p>" + candidate_link,
                     )
                 )
+                if r.get("timeEvidence"):
+                    items.append('<p>Time in this clause · <span lang="grc">' +
+                        escape(" ".join(t["form"] for t in r["timeEvidence"])) + "</span></p>")
                 if r.get("after"):
                     items.append(
                         "<p>"
@@ -234,10 +251,31 @@ def clause_timeline(rows, english, slug):
             items.append("</li>")
         sections.append(
             details(
-                escape(BOOKS[book]) + f" · {sum(map(len,verses.values()))} actions",
+                escape(BOOKS[book]) + f" · {sum(map(len,verses.values()))} clause readings",
                 "<ol>" + "".join(items) + "</ol>",
             )
         )
+    if coverage:
+        scoped = defaultdict(list)
+        for r in coverage["scopedClauses"]:
+            verse = r["predicate"].split("#")[0]
+            role = ROLE_LABELS.get(r["role"], r["role"])
+            words = " · ".join(escape(t["form"]) + " (" + escape(t["token"]) + ")" for t in r["basis"])
+            name = " · ".join(ref_link(t["token"]) + ' <span lang="grc">' + escape(t["form"]) + "</span>" for t in r["name"])
+            text = "<p>" + escape(english[verse]) + " <small>BSB</small></p>" if verse in english else ""
+            scoped[verse.split(".")[0]].append("<li>" + ref_link(verse) + details(
+                escape(r["scope"].capitalize()) + " · " + escape(role) + ' · <span lang="grc">' + escape(r["form"]) + "</span>",
+                text + "<p>" + escape(r["method"].capitalize()) + " · " + name + '</p><p lang="grc">' + words + "</p>") + "</li>")
+        if scoped:
+            sections.append("<h3>Other clause evidence</h3>")
+            for book, items in scoped.items():
+                sections.append(details(escape(BOOKS[book]) + f" · {len(items)} readings", "<ol>" + "".join(items) + "</ol>"))
+        mentions = defaultdict(list)
+        for t in coverage["mentions"]:
+            mentions[t["token"].split("#")[0]].append('<span lang="grc">' + escape(t["form"]) + "</span>")
+        if mentions:
+            sections.append(details(f"Greek name references · {len(mentions)} passages", "<ul>" + "".join(
+                "<li>" + ref_link(v) + " · " + ", ".join(forms) + "</li>" for v, forms in mentions.items()) + "</ul>"))
     return "".join(sections)
 
 
@@ -803,6 +841,13 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
     if (folder/"clause-timelines.json").exists():
         for asset in ("clause-timelines.json","clause-timelines.nq.gz"):
             (dest/asset).write_bytes((folder/asset).read_bytes())
+        timelines = read(folder / "clause-timelines.json")
+        if "coverage" in timelines:
+            coverage_counts = Counter(v["status"] for v in timelines["coverage"].values())
+            body += "<h2>What reached the person histories</h2><p>All " + str(len(timelines["coverage"])) + " indexed identities were checked. Each identity appears once below, under the strongest evidence the clause review found.</p><ul>" + "".join(
+                "<li>" + label + " · " + str(coverage_counts[key]) + "</li>" for key, label in [
+                    ("event reading", "An action or experience in a passage"), ("other clause evidence", "Other clause evidence, such as a report or instruction"),
+                    ("name reference", "A Greek name reference"), ("unresolved", "Personal identification still open")]) + "</ul>"
         body += '<p>Download the <a href="clause-timelines.json">clause-based timelines and Greek evidence</a> or their <a href="clause-timelines.nq.gz" download>RDF graph</a>.</p>'
     comparison = folder / "comparison.json"
     if comparison.exists():
@@ -1184,11 +1229,15 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     if discovery:
         candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json", english)
     clause_people={}
+    clause_coverage={}
     if discovery and (discovery/"clause-timelines.json").is_file():
         timelines=read(discovery/"clause-timelines.json")
         if timelines["revision"]!=rev or timelines["candidatesSHA256"]!=read(discovery/"source-episode-coverage.json")["recordsSHA256"]:
             raise ValueError("Clause timeline and discovery witnesses differ")
         clause_people=timelines["people"]
+        clause_coverage=timelines.get("coverage", {})
+        if "coverage" in timelines and set(clause_coverage) != set(directory):
+            raise ValueError("Incomplete person coverage in Greek clause release")
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
@@ -1254,6 +1303,13 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         actions=clause_people.get(chain["subject"],[])
         if actions:
             note += f" · {len(actions)} Greek clause " + ("reading" if len(actions)==1 else "readings")
+        elif chain["subject"] in clause_coverage:
+            standing = clause_coverage[chain["subject"]]["status"]
+            note += " · " + {
+                "other clause evidence": "Other Greek clause evidence",
+                "name reference": "Greek name reference",
+                "unresolved": "Personal clause evidence unresolved",
+            }[standing]
         index.append(
             (
                 kind,
@@ -1281,7 +1337,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
             intro += (
                 '<nav class="jump" aria-label="Sections">'
                 + ('<a href="#timeline">Timeline</a>' if n else "")
-                + ('<a href="#clause-timeline">Actions in each book</a>' if chain["subject"] in clause_people else "")
+                + ('<a href="#clause-timeline">Greek clause evidence</a>' if chain["subject"] in clause_people or chain["subject"] in clause_coverage else "")
                 + ('<a href="#books">Witness history by book</a>' if history else "")
                 + (
                     '<a href="#witnesses">Passage readings</a>'
@@ -1320,7 +1376,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         overview = narrative_overview(seq["overview"], greek) if seq and seq.get("overview") else ""
         if overview:
             intro += '<p><a href="#gospel-history">Read the four-Gospel overview</a></p>'
-        body = subject_page(chain, seq, all_events, names, clause_timeline(actions,english,slug))
+        body = subject_page(chain, seq, all_events, names, clause_timeline(actions,english,slug,clause_coverage.get(chain["subject"]),history["passages"] if history else []))
         dest = output / slug
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "index.html").write_text(
