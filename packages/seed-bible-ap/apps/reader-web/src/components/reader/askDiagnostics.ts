@@ -166,7 +166,21 @@ export interface RunDiagnostics {
     };
     spentBySource?: Record<string, string[]>;
     openObligations?: { state: string; requirement: string }[];
-    searches?: { source: string; eligible?: number; retained?: number }[];
+    searches?: {
+      source: string;
+      eligible?: number;
+      retained?: number;
+      occurrences?: {
+        verse: string;
+        status: string;
+        scene: string;
+        proof?: {
+          rule: string;
+          conclusion: string[];
+          premises: { s: string; p: string; o: string; graph: string }[];
+        };
+      }[];
+    }[];
     errors?: string[];
   };
   schema: string;

@@ -21,6 +21,13 @@ function RecordDetail({ label, value }: { label: string; value: unknown }) {
 export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
   const { t } = useI18n();
   const { execution, receipt } = trace;
+  const placeProofs = (receipt?.searches ?? [])
+    .flatMap((s) => s.occurrences ?? [])
+    .filter((row) => row.proof?.rule === "rule_nt_scene_place");
+  const distinctProofs = new Map(
+    placeProofs.map((row) => [JSON.stringify(row.proof?.conclusion), row])
+  );
+
   const events: {
     at: number;
     seq: number;
@@ -181,6 +188,42 @@ export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
           </div>
         ))}
       </dl>
+      {distinctProofs.size > 0 && (
+        <section>
+          <h4>{t("ask-prov-scene-places")}</h4>
+          {Array.from(distinctProofs, ([key, row]) => {
+            const proof = row.proof!;
+            const place = proof.conclusion[2]
+              ?.split("#place-")
+              .pop()
+              ?.replace(/_[1-3]?[A-Za-z]+\.\d+.*$/, "")
+              .replaceAll("_", " ");
+            return (
+              <details key={key}>
+                <summary>
+                  {row.verse} → {place} · {row.status}
+                </summary>
+                <p>
+                  {t("ask-prov-scene-rule", {
+                    rule: proof.rule,
+                    count: proof.premises.length,
+                  })}
+                </p>
+                <ul>
+                  {proof.premises.map((p) => (
+                    <li key={p.p}>
+                      {p.s.split("#").pop()} →{" "}
+                      <strong>{p.p.split("#").pop()}</strong> →{" "}
+                      {p.o.split("#").pop()}
+                      <small> ({p.graph})</small>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
+        </section>
+      )}
       {!!receipt?.searches?.length && (
         <details>
           <summary>
