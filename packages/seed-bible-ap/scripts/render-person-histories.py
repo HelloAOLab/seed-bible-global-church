@@ -142,7 +142,7 @@ def book_pages(dest, slug, label, history, greek, english, attribution, rev):
         output.mkdir(parents=True, exist_ok=True)
         credit = (
             attribution
-            + " Greek text from the pinned Nestle 1904 packets."
+            + " Greek word forms come from the frozen Berean Greek table. The project compares this text with Nestle 1904 and STEPBible."
             + (
                 " English reading text from the Berean Standard Bible (public domain)."
                 if english
@@ -857,7 +857,162 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
     return summary["byPerson"]
 
 
-def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None, review_baselines=()):
+def register_comparison(dest, path, baseline_file, baseline, attribution, rev):
+    audit = read(path)
+    if (
+        audit["schema"] != "nt-paul-register-comparison/1"
+        or audit["person"] != baseline["person"]
+        or audit["revision"] != rev
+        or audit["baselineSHA256"]
+        != hashlib.sha256(baseline_file.read_bytes()).hexdigest()
+        or audit["candidateSHA256"] != baseline["candidateSHA256"]
+    ):
+        raise ValueError("Comparison belongs to a different frozen person dossier")
+    count = audit["counts"]
+    witnesses = sum(
+        n for kind, n in count["rowTypes"].items() if kind != "Diagnostic control"
+    )
+    concordance = audit["nameConcordance"]
+    by_disposition = {}
+    for kind, decisions in count["decisions"].items():
+        if kind != "Diagnostic control":
+            for label, total in decisions.items():
+                by_disposition[label] = by_disposition.get(label, 0) + total
+    title = "Paul and Saul · comparing the audits with the Greek"
+    body = [
+        f'<p><a href="../">Paul’s history</a> · <a href="../evidence-audit.json">Frozen dossier</a> · <a href="evidence.json">Download comparison and word addresses (JSON)</a></p><h1>{escape(title)}</h1>',
+        f'<p>The independent name search found {concordance["tokens"]} occurrences of the apostle’s names in {concordance["distinctVerses"]} verses. The frozen index contains {concordance["indexedVerses"]} of those verses. It published {audit["baseline"]["episodes"]} timeline episodes. The examples below show what falls between those two measures.</p>',
+        '<nav class="jump" aria-label="Comparison sections"><a href="#examples">Greek evidence</a><a href="#comparison">Independent reviews</a><a href="#register">Inspect each record</a></nav>',
+        '<h2 id="examples">What the Greek supports and where the ingest loses it</h2>',
+    ]
+    for ex in audit["examples"]:
+        body.append(
+            f'<p><strong>{ref_link(ex["verse"])}</strong> · <span lang="grc">{escape(ex["phrase"])}</span><br>{escape(ex["description"])}</p>'
+        )
+    body.append("<h2>Where the canonical evidence ends</h2><ul>")
+    body.extend("<li>" + escape(item) + "</li>" for item in audit["limits"])
+    body.append('</ul><h2 id="comparison">What the independent reviews found</h2>')
+    body.append(
+        f'<p>Before seeing the submitted register, the full-NT Greek review proposed {audit["independent"]["corpusClauses"]} Paul clauses, and the person-specific audit nominated {audit["independent"]["individualNominations"]} episodes. Among the {witnesses} submitted biographical records, the first review cited the same focal verse for {count["sameFocus"]["corpus"]}, the second for {count["sameFocus"]["individual"]}, and at least one for {count["sameFocus"]["either"]}. The same verse can contain several actions. A review can also describe the same scene from a neighboring verse.</p>'
+    )
+    diff = count["greek"]["berean"]["fullVerse"].get("unmatched", 0)
+    body.append(
+        f'<p>We compared the register against the pinned Nestle 1904 transcription and against the Berean Greek words used by the Reader. {count["greek"]["nestle"]["fullVerse"].get("exact Greek", 0)} of {len(audit["rows"])} submitted full verses reproduce the Nestle transcription exactly. For {diff} records the complete verse differs in the Reader even after disregarding accents, punctuation and case.</p>'
+    )
+    body.append(
+        "<p>Across the "
+        + str(witnesses)
+        + " biographical witness records, the review returned "
+        + escape(
+            ", ".join(
+                f"{n} {label}"
+                for label, n in sorted(by_disposition.items(), key=lambda x: -x[1])
+            )
+        )
+        + ". The diagnostic controls have their own counts below.</p>"
+    )
+    body.append(
+        '<h2 id="register">Record-by-record comparison</h2><p>Open a row for the submitted passage, the reviewer’s narrower reading, reservations, and the Greek it cited. Each verdict concerns the submitted title and account within the supplied passages. Order was assessed separately. A held row lacked uniquely located Greek evidence for part of the decision. These are review results. The ontology requires its own admission checks.</p>'
+    )
+    for kind in count["rowTypes"]:
+        rows = [r for r in audit["rows"] if r["kind"] == kind]
+        statuses = count["decisions"][kind]
+        body.append(
+            "<h3>"
+            + escape(kind)
+            + f" ({len(rows)})</h3><p>"
+            + escape(" · ".join(f"{n} {label}" for label, n in statuses.items()))
+            + "</p>"
+        )
+        for r in rows:
+            v = r["verification"]
+            verdict = v.get("disposition")
+            if not verdict:
+                raise ValueError("Comparison has an unreviewed record")
+            info = [
+                f'<p>{ref_link(r["anchor"])} · Frozen index: {escape(r["index"])}.</p>',
+                '<p>Submitted Greek focus: <span lang="grc">'
+                + escape(r["submittedFocus"])
+                + "</span>. Match in the Reader: "
+                + escape(r["editions"]["berean"]["focus"])
+                + ".</p>",
+            ]
+            if r["timelinePassages"]:
+                info.append(
+                    "<p>Published timeline passages containing this verse: "
+                    + escape(", ".join(r["timelinePassages"]))
+                    + ".</p>"
+                )
+            else:
+                info.append(
+                    "<p>No published timeline passage contains this focal verse.</p>"
+                )
+            for key, label in [
+                ("berean", "Reader · Berean Greek"),
+                ("nestle", "Nestle 1904"),
+            ]:
+                if "fullText" in r["editions"][key]:
+                    info.append(
+                        "<p>"
+                        + label
+                        + '<br><span lang="grc">'
+                        + escape(r["editions"][key]["fullText"])
+                        + "</span></p>"
+                    )
+            if v.get("reading"):
+                info.append(
+                    "<p><strong>Reviewer’s reading</strong> · "
+                    + escape(v["reading"])
+                    + "</p>"
+                )
+            if v.get("limitation") or v.get("reason"):
+                info.append(
+                    "<p><strong>Limit</strong> · "
+                    + escape(v.get("limitation") or v["reason"])
+                    + "</p>"
+                )
+            for e in v.get("unresolvedCitations", []):
+                info.append(
+                    "<p>Source check: "
+                    + escape(e["verse"] + " · " + e["quote"] + " · " + e["reason"])
+                    + ".</p>"
+                )
+            if v.get("missingEvidenceRoles"):
+                info.append(
+                    "<p>Missing word evidence: "
+                    + escape(", ".join(v["missingEvidenceRoles"]))
+                    + "</p>"
+                )
+            if v.get("order"):
+                info.append("<p>Order: " + escape(v["order"]) + ".</p>")
+            if v.get("evidence"):
+                info.append(
+                    "<ul>"
+                    + "".join(
+                        "<li>"
+                        + ref_link(e["verse"])
+                        + ' · <span lang="grc">'
+                        + escape(e["quote"])
+                        + "</span> · "
+                        + escape(e["function"])
+                        + "</li>"
+                        for e in v["evidence"]
+                    )
+                    + "</ul>"
+                )
+            body.append(
+                details(
+                    escape(f'{r["id"]} · {r["submittedTitle"]} · {verdict}'),
+                    "".join(info),
+                )
+            )
+    out = dest / "audit-comparison"
+    out.mkdir(parents=True,exist_ok=True)
+    (out/"index.html").write_text(page(title,"".join(body),attribution,rev))
+    (out/"evidence.json").write_bytes(path.read_bytes())
+
+
+def generate(snapshot, output, reading_text=None, origin_report=None, repair_plan=None, discovery=None, review_baselines=(), comparisons=()):
     cohort = read(snapshot / "cohort.json")
     rev = cohort["skills_revision"]
     attribution = cohort["source"]["attribution"]
@@ -961,12 +1116,20 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
+    comparison_by_person = {}
+    for file in comparisons:
+        who=read(file)["person"]
+        if who in comparison_by_person:
+            raise ValueError("Repeated person comparison")
+        comparison_by_person[who]=file
     baselines = {}
     for baseline_file in review_baselines:
         baseline = read(baseline_file)
         if baseline["revision"] != rev or baseline["person"] in baselines:
             raise ValueError("Mismatched or repeated person review baseline")
         baselines[baseline["person"]] = (baseline_file, baseline)
+    if comparison_by_person.keys() - baselines.keys():
+        raise ValueError("A comparison needs its original frozen baseline")
     witness_audit = None
     if discovery and (discovery / "person-witness-audit.json").exists():
         witness_audit = read(discovery / "person-witness-audit.json")
@@ -1030,6 +1193,9 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
                 raise ValueError("Personal review baseline and frozen candidates disagree")
             (dest / "evidence-audit.json").write_bytes(path.read_bytes())
             intro += '<p><a href="evidence-audit.json">Open the pre-review evidence audit (JSON)</a></p>'
+            if chain["subject"] in comparison_by_person:
+                register_comparison(dest, comparison_by_person[chain["subject"]], path, baseline, attribution, rev)
+                intro += '<p><a href="audit-comparison/">Compare the independent audits with the Greek evidence</a></p>'
         if seq:
             intro += (
                 '<nav class="jump" aria-label="Sections">'
@@ -1130,5 +1296,6 @@ if __name__ == "__main__":
     parser.add_argument("--repair-plan", type=Path, help="Skills NT repair list in Markdown. Rendering it requires Python-Markdown.")
     parser.add_argument("--source-discovery", type=Path, help="Frozen source candidates and optional independent comparison")
     parser.add_argument("--review-baseline", action="append", type=Path, default=[], help="Frozen person evidence for an independent comparison")
+    parser.add_argument("--register-comparison", action="append", type=Path, default=[], help="Reviewed external register tied to an exact person baseline")
     args = parser.parse_args()
-    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery, args.review_baseline)
+    generate(args.snapshot, args.out, args.reader_text, args.origin_report, args.repair_plan, args.source_discovery, args.review_baseline, args.register_comparison)
