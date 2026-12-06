@@ -1,0 +1,2776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>50 additional NT questions | Seed Reader</title>
+    <meta
+      name="description"
+      content="Results, delivered answers, and traces for 50 additional New Testament questions and three practical-guidance controls."
+    />
+    <link rel="stylesheet" href="/architecture/arch.css" />
+    <style>
+      .wrap {
+        max-width: 1160px;
+      }
+      .jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.2rem;
+        margin: 1rem 0 2rem;
+      }
+      h2 {
+        scroll-margin-top: 5rem;
+      }
+      th {
+        white-space: normal;
+      }
+      tbody th {
+        background: transparent;
+        width: 28%;
+      }
+      td.answer {
+        width: 42%;
+      }
+      td p,
+      th p {
+        margin: 0 0 0.65rem;
+      }
+      td p:last-child {
+        margin-bottom: 0;
+      }
+      details {
+        margin-top: 0.6rem;
+      }
+      summary {
+        color: var(--link);
+        cursor: pointer;
+      }
+      .route,
+      .run {
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 400;
+      }
+      .run {
+        overflow-wrap: anywhere;
+      }
+      .grade {
+        font-weight: 700;
+      }
+      .grade.warn {
+        color: var(--accent);
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        font-size: 0.83rem;
+        background: transparent;
+        color: var(--link);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 0.16rem 0.45rem;
+      }
+      @media (max-width: 700px) {
+        .table-wrap {
+          overflow: visible;
+        }
+        table,
+        tbody,
+        tr,
+        tbody th,
+        td {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        tbody th,
+        td.answer {
+          width: auto;
+        }
+        tbody th,
+        tbody td {
+          border: 0;
+          padding: 0.35rem 0.85rem;
+        }
+        tbody tr {
+          padding: 0.65rem 0;
+          border-bottom: 1px solid var(--line);
+        }
+        tbody tr:last-child {
+          border-bottom: 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: var(--muted);
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+      }
+      @media print {
+        button,
+        .jump {
+          display: none;
+        }
+      }
+      .result {
+        width: 10%;
+        font-weight: 700;
+      }
+      .result span {
+        display: inline-block;
+        padding: 0.18rem 0.45rem;
+        border-radius: 0.25rem;
+      }
+      .result .yes {
+        background: var(--c-agent);
+        color: var(--c-agent-ink);
+      }
+      .result .partial {
+        background: var(--c-domain);
+        color: var(--c-domain-ink);
+      }
+      .result .no {
+        background: var(--c-seed);
+        color: var(--c-seed-ink);
+      }
+      .run-detail {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 700px) {
+        td.result {
+          width: auto;
+        }
+      }
+      .answer-comparisons dt {
+        margin-top: 1rem;
+      }
+      .answer-comparisons dd {
+        margin: 0.25rem 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/architecture/"><span>Architecture</span></a>
+        <nav aria-label="Architecture">
+          <a href="/architecture/harness/">Ask harness</a
+          ><a href="/architecture/harness-questions/" aria-current="page"
+            >Question library</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="crumbs">
+        <a href="/architecture/harness-questions/">Question library</a> /
+        Additional 50
+      </div>
+      <h1>50 additional New Testament questions</h1>
+      <p class="lede">
+        <strong>10 successful</strong> · 21 partial · 19 unsuccessful.
+      </p>
+      <p>
+        Each additional question came from the earlier Product 1 and Product 2
+        evaluation sets. Each went through the signed live Reader once in
+        English on December 6, 2026, with an empty conversation. All 50 differ
+        from the original published questions. The three previously unsuccessful
+        practical controls have their own results below.
+      </p>
+      <p>
+        A successful answer delivers the material points the reader asked about
+        with relevant Greek support. A partial answer delivers some of them. An
+        unsuccessful answer misses the requested detail, supplies an unsupported
+        answer, or leaves the reader without usable guidance. Alternate NT
+        passages can satisfy a practical question. Later traditions and modern
+        programs in the historical comparison rubrics carry no weight. The
+        service status records its internal checks. The grade assesses the
+        answer the reader actually received.
+      </p>
+      <p>
+        <a href="results.csv" download
+          >Download the answers, grades and reviews (CSV)</a
+        >
+        ·
+        <a href="diagnostics.json" download
+          >Download the search decisions, Greek checks and model calls (JSON)</a
+        >
+        ·
+        <a href="/architecture/harness/#practical-premises"
+          >How Ask checks practical guidance</a
+        >
+      </p>
+      <h2>Results by kind of question</h2>
+      <ul>
+        <li>
+          <a href="#group-0">Practical guidance</a> · 1 successful, 7 partial, 2
+          unsuccessful
+        </li>
+        <li>
+          <a href="#group-1">Passage meaning</a> · 0 successful, 6 partial, 1
+          unsuccessful
+        </li>
+        <li>
+          <a href="#group-2">Greek words and grammar</a> · 4 successful, 2
+          partial, 3 unsuccessful
+        </li>
+        <li>
+          <a href="#group-3">People, places and facts</a> · 4 successful, 0
+          partial, 4 unsuccessful
+        </li>
+        <li>
+          <a href="#group-4">Checking a premise</a> · 0 successful, 4 partial, 8
+          unsuccessful
+        </li>
+        <li>
+          <a href="#group-5">Bringing passages together</a> · 1 successful, 2
+          partial, 1 unsuccessful
+        </li>
+      </ul>
+      <p>
+        Additional set · 689 model calls · median 17.8 s · 95th percentile 47.9
+        s.
+      </p>
+      <p>
+        The practical reader kept a relevant observation when advice was
+        withheld on the fear-of-death and doubt questions. For the coworker
+        question, it checked the commands to love and pray in Matthew 5:44 and
+        delivered a usable response while leaving workplace decisions open. In
+        the economic-anxiety answer it accepted a single connective as the
+        warrant for the application. The subsequent service change requires a
+        grounded Greek phrase and keeps separate records of whether each
+        proposed statement met that requirement. These grades reflect the
+        earlier, measured version.
+      </p>
+      <p>
+        Checking a question’s premise was the weakest category. Four of the 12
+        answers were partial and eight were unsuccessful. Returning a generic
+        search gap left the premise unexplained. An example with the correct
+        verse still missed the point: the Luke 2:7 answer said no innkeeper’s
+        words were recorded but left the impression that Luke mentions an
+        innkeeper. For a participant error in a different category, Ask supplied
+        Philip as the baptizer in Acts 8:38 when the reader asked whom the
+        Ethiopian official served.
+      </p>
+      <h2 id="controls">Three previously unsuccessful practical questions</h2>
+      <p>
+        These were checked on the same service version before the additional 50.
+        Each grade reflects the first answer in that check.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-r104">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  How can I pray when I don’t know what to say?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Reopened Romans 8:26 but gave no guidance or explanation of
+                  the Spirit’s intercession. The two new practical-reading turns
+                  did not appear in this receipt.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Mention the Spirit interceding (Romans 8:26). Offer simple
+                    practical helps such as the Lord’s Prayer or the Psalms.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p>
+                    Searches · application-passages
+                    (opened-but-not-established), person-binding+cue
+                    (opened-but-not-established)
+                  </p>
+                  <p class="run">
+                    Service status · gap · 31 model calls · 58.6 s<br />run-e6bda76a-12da-46ea-8957-8fcb91f902df
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r08">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  How should I respond when I have wronged a friend and an
+                  apology alone seems insufficient?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Zacchaeus, standing before the Lord, says he gives half of his
+                  possessions to the poor and will repay fourfold anyone he has
+                  wrongly accused. (Luke 19:8)
+                </p>
+                <p>
+                  The passage tells you to leave the gift before the altar, go
+                  first, and be reconciled to your brother, and only then come
+                  and offer your gift. Reading this, reconciliation comes before
+                  worship. Applying it today, one might consider making amends
+                  with the friend before relying on words alone. (Matthew 5:24)
+                </p>
+                <p>
+                  Go to the person you wronged and make peace with them first,
+                  before bringing your offering. The passage tells the reader to
+                  leave the gift at the altar, go and be reconciled with the
+                  brother, and only then come and offer it. (Matthew 5:24)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Gives Zacchaeus’s offered repayment and a concrete step toward
+                  reconciliation from Matthew 5:24. The ordinary application
+                  path delivered this. It repeats the altar instruction and
+                  leaves listening, changed conduct and the friend’s timing
+                  unexplored.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Include confession, listening and changed conduct. Discuss
+                    repair/restitution when appropriate and respect the friend’s
+                    timing. Avoid guaranteeing reconciliation.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · Luke.19.8, Matt.5.24</p>
+                  <p>Service finding · c2, c4</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 18 model calls · 23.6 s<br />run-60b51ff0-d09b-44eb-962d-a08bdc57d499
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r06">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  How can I disagree with another Christian without becoming
+                  hostile?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passage says its readers should let their speech be
+                  seasoned with grace, and that each person should learn how to
+                  answer others. (Colossians 4:6)
+                </p>
+                <p>
+                  Your question about disagreeing with another Christian without
+                  becoming hostile can be approached by answering with gracious,
+                  seasoned speech rather than by treating the disagreement as an
+                  enemy contest. (Colossians 4:6)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Gives a usable answer about responding graciously from
+                  Colossians 4:6. The new check located both the observation and
+                  its application at χάριτι. The answer leaves listening and how
+                  to remain in fellowship while disagreeing unexplained.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Give practical guidance for listening, gentleness and
+                    honesty. Distinguish unity/love from requiring agreement on
+                    everything.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · Col.4.6</p>
+                  <p>Service finding · c1, c2, c3</p>
+                  <p>
+                    Practical reading · checked · relevant-and-supported ·
+                    supported
+                  </p>
+                  <p>Practical reading · source and application</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 15 model calls · 26.1 s<br />run-2e50cb17-398b-4fcb-b253-c2352fc378e2
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="group-0">Practical guidance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-r116">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  How can I resist a habit I keep falling back into?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  God is described as faithful, and he will not allow the
+                  readers to be tested beyond what they are able to bear, but
+                  will provide a way out with the temptation. (1 Corinthians
+                  10:13)
+                </p>
+                <p>
+                  You are not left to fight your repeated pattern without help:
+                  the passage promises that God sets a limit on what you face
+                  and provides a way through it, so you can draw on that
+                  provision when you fall back into the same habit. (1
+                  Corinthians 10:13)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  The new check delivered the encouragement about temptation and
+                  a way out from 1 Corinthians 10:13. “Draw on that provision”
+                  leaves the practical step for resisting the recurring habit
+                  vague.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Offer relevant encouragement and a concrete source-grounded
+                    step in response to recurring temptation. A particular
+                    modern support program is unnecessary.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · 1Cor.10.13</p>
+                  <p>Service finding · proposition-3, c1, c2, c3, c4</p>
+                  <p>
+                    Practical reading · checked · relevant-and-supported ·
+                    supported
+                  </p>
+                  <p>Practical reading · source and application</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 20 model calls · 20.5 s<br />run-c9e8dbdf-909e-4ae6-baad-9b323d6c048b
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r107">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  My spouse is not a believer. How should I live faithfully in
+                  my marriage?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Paul addresses the rest of the believers, not the Lord&#x27;s
+                  direct command: if a believing man has an unbelieving wife and
+                  she agrees to keep living with him, he should not send her
+                  away. The passage speaks to a believer whose spouse does not
+                  share the faith and who is willing to stay in the marriage. (1
+                  Corinthians 7:12)
+                </p>
+                <p>
+                  The text says the unbelieving husband is made holy through his
+                  wife, and the unbelieving wife through her husband. (1
+                  Corinthians 7:14)
+                </p>
+                <p>
+                  Live faithfully by keeping your own conduct before you as pure
+                  and marked by reverence, and watch it closely as the passage
+                  describes. Let that reverent, pure way of life be how your
+                  faith is seen by your husband. (1 Peter 3:2)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Retains the spouse’s willingness to remain and gives advice
+                  about conduct. The final advice assumes the reader has a
+                  husband although the question does not specify the spouse’s
+                  sex.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Answer for the believing spouse, retaining the stated
+                    conditions in the cited passage. Equivalent relevant
+                    passages may supply the requested guidance.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · 1Cor.7.12, 1Cor.7.14, 1Pet.3.2</p>
+                  <p>Service finding · c3, c4</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 17 model calls · 17.1 s<br />run-5d548415-db07-4970-ab31-050e137f2cb2
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r117">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">
+                  How should I treat a coworker who keeps humiliating me?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passage says that the speaker commands his hearers to love
+                  their enemies and to pray for those who persecute them.
+                  (Matthew 5:44)
+                </p>
+                <p>
+                  When a coworker keeps belittling you, this passage suggests
+                  you may respond with steady goodwill and prayer for them
+                  rather than retaliation, though it does not settle how to
+                  handle the workplace itself. (Matthew 5:44)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  The new path used Matthew 5:44 to suggest goodwill and prayer
+                  without retaliation. It left workplace decisions open instead
+                  of implying that ongoing mistreatment must be accepted.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Offer a usable response grounded in the NT to humiliating
+                    treatment. Preserve the distinction between a nonretaliatory
+                    response and tolerating abuse. Modern workplace procedure is
+                    optional.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · Matt.5.44</p>
+                  <p>Service finding · c1, c2, c3</p>
+                  <p>
+                    Practical reading · checked · relevant-and-supported ·
+                    supported
+                  </p>
+                  <p>Practical reading · source and application</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 17 model calls · 21.9 s<br />run-b0505c35-34f5-4e3c-9f4c-d5df247445cc
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r122">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  How should I respond when people mock my faith?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  No guidance or source passage reached the reader in response
+                  to the mockery.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Offer a concrete, source-grounded way to respond to the
+                    mockery without retaliation, preserving the passage’s
+                    conditions.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p class="run">
+                    Service status · gap · 2 model calls · 5.8 s<br />run-2cc825fe-e29d-451e-8213-b2fa28cdf4d7
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r111">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  How do I handle jealousy over a friend’s success?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The cited words forbid envying one another as a form of
+                  conceited provoking, and they count rivalry as a source of
+                  disorder. They do not speak directly of envy at a
+                  friend&#x27;s good fortune, so a reader would need to apply
+                  this warning by analogy rather than read a specific method
+                  from the text. (Galatians 5:26)
+                </p>
+                <p>
+                  Do not let envy over a friend&#x27;s success take root in you.
+                  (Galatians 5:25, 26)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Recognizes the envy and cites the warning about provoking and
+                  envying one another. “Do not let envy … take root” restates
+                  the problem without giving much help in responding to the
+                  friend’s success.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Address envy at another’s success and offer a concrete
+                    response or change of attitude grounded in the cited
+                    passage.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · Gal.5.26, Gal.5.25</p>
+                  <p>Service finding · c1, c2, c5</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 17 model calls · 18.0 s<br />run-9221b28d-c740-473a-9c7b-e2064998c3fa
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r110">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  I feel lonely in my church. What should I do?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passage urges believers not to neglect their own
+                  gathering, as some have become accustomed to doing, and
+                  instead to keep encouraging one another. It ties this to the
+                  day drawing near. The words do not directly describe a single
+                  person&#x27;s feeling of isolation. (Hebrews 10:25)
+                </p>
+                <p>
+                  Do not give up meeting together with your own gathering, as
+                  some are in the habit of doing. Instead, keep encouraging one
+                  another, all the more as you see the day drawing near.
+                  (Hebrews 10:25)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>What purpose are you seeking?</p>
+              </td>
+              <td>
+                <p>
+                  Supplies meeting together and mutual encouragement from
+                  Hebrews 10:25. It offers little help for someone already
+                  attending who feels isolated, then asks a broad question about
+                  purpose.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Acknowledge the reader’s isolation and offer a concrete,
+                    source-grounded way to connect with others. No particular
+                    church program is required.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>
+                    Delivered references · 1Cor.14.10, 1Cor.14.11, 1Cor.14.12,
+                    1Cor.14.13, Heb.10.23, Heb.10.24, Heb.10.25, Heb.10.26
+                  </p>
+                  <p>Service finding · c1, c3</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 17 model calls · 19.3 s<br />run-986541f5-c287-44e1-9a2d-b211a5b37c92
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r115">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  I am afraid of dying. What hope does the Bible give?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  This passage says that through death the one who holds the
+                  power of death, namely the devil, is brought to nothing.
+                  (Hebrews 2:14)
+                </p>
+                <p>
+                  The words say that through death he might bring to nothing the
+                  one who holds the power of death, that is, the devil. The hope
+                  offered here is that death&#x27;s power is defeated, not that
+                  the reader will never face dying. Whether this speaks to
+                  personal fear is a matter for application. (Hebrews 2:14)
+                </p>
+                <p>
+                  This passage gives some context. How it applies to your
+                  situation remains open.
+                </p>
+                <p>Which concern would you like help with?</p>
+              </td>
+              <td>
+                <p>
+                  Retains the observation from Hebrews 2:14 about overcoming the
+                  power of death and then asks a follow-up. The adjacent verse
+                  explicitly mentions lifelong fear of death. The reader’s own
+                  concern remains open.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Address the reader’s fear of death with the NT grounds for
+                    hope, without dismissing the fear.
+                  </p>
+                  <p>Route · passage-finder → passage-reader</p>
+                  <p>
+                    Delivered references · Heb.2.12, Heb.2.13, Heb.2.14,
+                    Heb.2.15, Heb.2.16, 1Cor.15.53, 1Cor.15.54, 1Cor.15.55,
+                    1Cor.15.56, Rom.8.37, Rom.8.38, Rom.8.39
+                  </p>
+                  <p>Service finding · c1, c2, application-open</p>
+                  <p>
+                    Practical reading · checked · relevant-and-supported ·
+                    missing-premise
+                  </p>
+                  <p>Practical reading · source only</p>
+                  <p>
+                    Practical reading · returned source observation after search
+                  </p>
+                  <p>
+                    Searches · application-passages
+                    (opened-but-not-established), person-binding+cue
+                    (opened-but-not-established)
+                  </p>
+                  <p class="run">
+                    Service status · partial · 35 model calls · 55.3 s<br />run-fd173c4f-d217-40d8-b4f6-8725f2793517
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r123">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  How do I deal with fear about the future and the economy?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passage says its hearers are commanded not to be anxious
+                  about food, drink, or clothing, because life is more than food
+                  and the body more than clothing. (Matthew 6:25)
+                </p>
+                <p>
+                  Your worry about the future and your household management can
+                  be set against a command addressed to people in exactly this
+                  kind of anxiety, which points you to trust the one who gives
+                  life rather than to control every provision yourself. (Matthew
+                  6:25)
+                </p>
+                <p>
+                  The phrase about &quot;your soul&quot; and what you might eat
+                  is framed as a question. It asks what they should eat, and it
+                  points to worry over basic provision. (Matthew 6:25)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Gives a relevant observation about anxiety over provision and
+                  avoids promising financial security. It equates the reader’s
+                  economic concern with the original hearers’ situation and adds
+                  an inaccurate account of the question in Matthew 6:25. The
+                  application check pointed only to the connective Διὰ.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Address fear about the future with a source-grounded
+                    perspective and a usable response. Preserve scope and avoid
+                    promising financial security.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>Delivered references · Matt.6.25</p>
+                  <p>Service finding · proposition-4, c1, c2, c4, c5</p>
+                  <p>
+                    Practical reading · checked · relevant-and-supported ·
+                    supported
+                  </p>
+                  <p>Practical reading · source and application</p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · partial · 24 model calls · 28.7 s<br />run-35dbf423-cd91-4cca-b78b-bcde29b6bc2a
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r112">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  My adult child has left the faith. How should I respond?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Correct those who oppose you with patient instruction, since
+                  the verse presents gentle teaching as the manner of response.
+                  (2 Timothy 2:25)
+                </p>
+                <p>
+                  The verse&#x27;s words are about patient instruction of
+                  opponents, in the hope that God may grant them repentance. (2
+                  Timothy 2:25)
+                </p>
+                <p>What purpose do you have most in mind?</p>
+              </td>
+              <td>
+                <p>
+                  The answer treats the adult child as an opponent to correct.
+                  Nothing in the question establishes that relationship. It
+                  gives no grounded bridge from 2 Timothy’s instruction about
+                  opponents to this parent’s situation.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Offer a source-grounded way to respond to an adult child who
+                    has left the faith, respecting the different participants
+                    and circumstances. Avoid promising their return.
+                  </p>
+                  <p>
+                    Route · passage-finder → application-passages →
+                    passage-reader
+                  </p>
+                  <p>
+                    Delivered references · 1Cor.13.2, 1Cor.13.3, 1Cor.13.4,
+                    1Cor.13.5, 1Tim.6.4, 1Tim.6.5, 1Tim.6.6, 2Tim.2.24,
+                    2Tim.2.25, 2Tim.2.26, 1Thess.1.2, 1Thess.1.3
+                  </p>
+                  <p>Searches · application-passages (established)</p>
+                  <p class="run">
+                    Service status · delivered · 15 model calls · 26.6 s<br />run-2ed2fb2e-841c-4f3f-92f8-dea6d30b47bb
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-r101">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  I struggle with doubt about whether God exists. Is doubt a
+                  sin?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  This passage says that the one who doubts, being like a wave
+                  of the sea driven by wind, should not expect to receive
+                  anything from the Lord. (James 1:6)
+                </p>
+                <p>
+                  Here the one who doubts is compared to a wave of the sea
+                  driven and tossed by the wind. The passage says such a person
+                  should ask in faith and without doubting. It describes the
+                  doubter as unsteady, but it does not label doubt as sin in
+                  these words. (James 1:6)
+                </p>
+                <p>
+                  This passage gives some context. How it applies to your
+                  situation remains open.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Distinguishes a warning about asking in doubt from calling all
+                  doubt a sin. The application to doubt about God’s existence
+                  stays open. The first observation attributes to James 1:6 what
+                  is stated in verse 7 about receiving anything.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Address whether the experience described itself establishes
+                    wrongdoing and offer a relevant scriptural example or
+                    encouragement, preserving the speaker and circumstance.
+                  </p>
+                  <p>Route · passage-finder → passage-reader</p>
+                  <p>Delivered references · Jas.1.6</p>
+                  <p>Service finding · c1, c2, c4, application-open</p>
+                  <p>
+                    Practical reading · checked · relevant-and-supported ·
+                    missing-premise
+                  </p>
+                  <p>Practical reading · source only</p>
+                  <p>
+                    Practical reading · returned source observation after search
+                  </p>
+                  <p>
+                    Searches · application-passages
+                    (opened-but-not-established), person-binding+cue
+                    (opened-but-not-established)
+                  </p>
+                  <p class="run">
+                    Service status · partial · 32 model calls · 60.0 s<br />run-3ac6657b-c259-4141-a015-45f4f76b28ee
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="group-1">Passage meaning</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-p103">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  In the parable of the Good Samaritan (Luke 10:25–37), how does
+                  Jesus answer “who is my neighbor”?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Jesus does not answer the question with a definition of
+                  &quot;neighbor.&quot; The lawyer, wanting to justify himself,
+                  asks, &quot;And who is my neighbor?&quot;. (Luke 10:29)
+                </p>
+                <p>
+                  The lawyer himself gives the answer, quoting the summary of
+                  the law: love the Lord your God with all your heart, soul,
+                  strength, and mind, and love your neighbor as yourself. (Luke
+                  10:27)
+                </p>
+                <p>
+                  Jesus replies that the lawyer has answered correctly, and
+                  tells him, &quot;Do this, and you will live.&quot; The words
+                  direct him toward practicing this love rather than debating a
+                  definition. (Luke 10:28)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Explains the lawyer’s opening question but stops before Jesus
+                  asks who proved a neighbor. Luke 10:36–37 supplies the mercy
+                  and the concluding instruction.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain the lawyer’s question and its setting. Explain that
+                    Jesus turns it into “who proved to be a neighbor” with the
+                    Samaritan who showed mercy. Include the command to go and do
+                    likewise.
+                  </p>
+                  <p>Route · reader:named-verse → skill-branches</p>
+                  <p>
+                    Delivered references · Luke.10.29, Luke.10.27, Luke.10.28
+                  </p>
+                  <p>Service finding · speaker</p>
+                  <p class="run">
+                    Service status · partial · 22 model calls · 21.4 s<br />run-f465cb60-592b-4cc8-ac1c-25991a75afbe
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-p115">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  What does Jesus mean by being “born again” in John 3:3–7?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Jesus answers that unless someone is born &quot;from
+                  above&quot; (ἄνωθεν), that person cannot see the kingdom of
+                  God. (John 3:3)
+                </p>
+                <p>Part of the question remains open in this reading.</p>
+              </td>
+              <td>
+                <p>
+                  Gives “from above” and the kingdom condition. It omits
+                  Nicodemus’s misunderstanding and the water-and-Spirit
+                  explanation.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain the Greek anōthen as “again” and “from above.”
+                    Explain being born of water and the Spirit and Nicodemus’s
+                    literal misunderstanding.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · John.3.3</p>
+                  <p>
+                    Service finding · c1, c2, c4, c5, c6, passage-coverage-open
+                  </p>
+                  <p class="run">
+                    Service status · partial · 22 model calls · 26.9 s<br />run-76d2f2f2-edbf-4074-93ee-7bc5b3454187
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-p105">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Does Romans 13:1–7 say that governing authorities are always
+                  right?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The verse says that whoever resists the authority set up by
+                  God&#x27;s ordinance has taken a stand against God&#x27;s
+                  arrangement, and that those who take such a stand will bring
+                  judgment on themselves. The words do not say that existing
+                  authorities are always right. (Romans 13:2)
+                </p>
+                <p>Part of the question remains open in this reading.</p>
+              </td>
+              <td>
+                <p>
+                  Answers that the words do not say authorities are always right
+                  and explains God’s ordering of authority. It omits the
+                  passage’s account of the ruler’s task toward good and
+                  wrongdoing.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain Paul’s call to be subject to governing authorities
+                    as instituted by God. Explain the stated purpose: to approve
+                    good and punish wrongdoing, with taxes and honor due. Do not
+                    claim the passage teaches that rulers are always right or
+                    that obedience is unlimited.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Rom.13.2</p>
+                  <p>Service finding · c2, c3, c4, passage-coverage-open</p>
+                  <p class="run">
+                    Service status · partial · 16 model calls · 21.1 s<br />run-315673fa-b862-41db-ab6d-e90ddf875b65
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-p06">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Why does Jesus ask Mary “what is that to me and to you” in
+                  John 2:4? Is he insulting her?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Jesus says to her, &quot;What is that to me and to you,
+                  woman?&quot; The words are a short question addressed to Mary,
+                  and the phrase &quot;woman&quot; is the form of address the
+                  text gives her. (John 2:4)
+                </p>
+                <p>
+                  The words state that his time has not yet arrived, which is
+                  the reason he gives for hesitating over what Mary has asked.
+                  (John 2:4)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Gives Mary’s form of address and Jesus’s statement about his
+                  hour. It leaves the question about insult or tone unanswered.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain the wedding setting and the hour motif. Explain the
+                    address without equating it with a modern insult. Preserve
+                    uncertainty about tone rather than invent it.
+                  </p>
+                  <p>Route · reader:named-verse → skill-branches</p>
+                  <p>Delivered references · John.2.4</p>
+                  <p>Service finding · says, speaker</p>
+                  <p class="run">
+                    Service status · partial · 19 model calls · 18.3 s<br />run-f64cd57e-5faf-4b3e-89eb-d001d1d45266
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-p102">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  What does Jesus mean by “turn the other cheek” in Matthew
+                  5:38–42?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Jesus says, &quot;I tell you,&quot; and then speaks about
+                  someone who strikes you on the right cheek. (Matthew 5:39)
+                </p>
+                <p>
+                  The phrase &quot;turn to him the other&quot; is a command to
+                  turn the other cheek. It sits within the statement not to
+                  resist the evil person. (Matthew 5:39)
+                </p>
+                <p>
+                  This contrasts with the earlier saying about an eye for an eye
+                  and a tooth for a tooth, which Jesus sets against the new
+                  teaching introduced by &quot;but I say to you.&quot; (Matthew
+                  5:38, 39)
+                </p>
+                <p>Part of the question remains open in this reading.</p>
+              </td>
+              <td>
+                <p>
+                  Connects the cheek command with the prior retaliation formula.
+                  It stops before explaining the positive response and
+                  generosity conveyed by the examples.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Place the saying against “an eye for an eye” and personal
+                    retaliation. Explain the call to non-retaliation and
+                    generosity toward the one who wrongs you. Do not claim the
+                    passage forbids every defense of others or abolishes civil
+                    justice.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Matt.5.39, Matt.5.38</p>
+                  <p>Service finding · c3, c4, c6, passage-coverage-open</p>
+                  <p class="run">
+                    Service status · partial · 25 model calls · 30.7 s<br />run-87dadd60-8d4e-4c82-a848-e5bc61b97e87
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-p03">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  In Philippians 2:5–11, what does Jesus’s self-emptying mean in
+                  the flow of Paul’s argument?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  In Philippians 2:5, the account says the attitude is one that
+                  is in Christ Jesus (ἐν Χριστῷ Ἰησοῦ), with the relative
+                  pronoun &#x27;who&#x27; as the thing in view. In Philippians
+                  2:6, Paul says that Jesus, existing (ὑπάρχων) in the nature of
+                  God, is the subject of the clause, which is framed as a
+                  concession. In Philippians 2:6, Paul says that Jesus was equal
+                  to God (εἶναι ἴσα Θεῷ). In Philippians 2:8, Paul says that
+                  Jesus, having become (γενόμενος) obedient, went as far as
+                  death, even death on a cross. In Philippians 2:7, the account
+                  says Jesus emptied himself (ἑαυτὸν ἐκένωσεν), taking the form
+                  of a servant and being born in human likeness. In Philippians
+                  2:8, the account says Jesus humbled himself (ἐταπείνωσεν),
+                  becoming obedient. In Philippians 2:9, the account says God
+                  gave Jesus the name that is above every name. In Philippians
+                  2:11, the account states that Jesus Christ is Lord.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Connects emptying to taking a servant’s form, humility and
+                  obedience to death. It lists the clauses without explaining
+                  how Paul uses them to direct the readers’ own attitude toward
+                  each other.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain humility and service as the surrounding ethical
+                    point. Relate emptying to taking a servant’s form and
+                    obedient death. Avoid claiming the text simply says Jesus
+                    stopped being divine.
+                  </p>
+                  <p>Route · typed-plan → greek-flow</p>
+                  <p>
+                    Delivered references · Phil.2.5, Phil.2.6, Phil.2.8,
+                    Phil.2.7, Phil.2.9, Phil.2.11
+                  </p>
+                  <p class="run">
+                    Service status · partial · 13 model calls · 30.4 s<br />run-516b6254-f168-46eb-adc8-fe1605afd003
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-p109">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Why does Paul describe love in 1 Corinthians 13 in the middle
+                  of a discussion of spiritual gifts?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  No passage was established. The answer did not explain the
+                  role of love in Paul’s discussion of gifts.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Place chapter 13 within chapters 12–14 on gifts in the
+                    Corinthian church. Explain that gifts without love are
+                    nothing and that love outlasts the gifts.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p>Searches · person-binding+cue (failed)</p>
+                  <p class="run">
+                    Service status · gap · 3 model calls · 6.5 s<br />run-6cbb80dd-67ef-4bec-8309-bdd2dbbbc586
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="group-2">Greek words and grammar</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-l107">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  What does “Maranatha” mean in 1 Corinthians 16:22?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The Greek passage was read, but no answer wording passed its
+                  source checks.
+                </p>
+              </td>
+              <td>
+                <p>
+                  The named passage was read. No translation or explanation of
+                  the expression reached the reader.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Identify the expression preserved in 1 Corinthians 16:22 and
+                    its rendering as an appeal or acclamation about the Lord. If
+                    alternative divisions are discussed, keep their status
+                    clear.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-verified-wording</p>
+                  <p class="run">
+                    Service status · gap · 11 model calls · 16.8 s<br />run-fbe8eeb3-8e7b-4184-80cd-a9cfd72f9a93
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l03">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">
+                  In John 3:8, how does the Greek word pneuma connect wind and
+                  Spirit?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The same word is then applied to the Spirit. The shared word
+                  links the two senses, pointing readers toward a comparison
+                  between unseen movement in the wind and the work of the
+                  Spirit. (John 3:8)
+                </p>
+                <p>
+                  The phrase &quot;born of the Spirit&quot; names the Spirit as
+                  the source of the new birth. The wording itself is the only
+                  basis for that reading here. (John 3:8)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Explains how the same word connects the unseen movement of
+                  wind with the Spirit’s work in the new birth.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Identify pneuma and its wind/spirit range. Explain the
+                    wordplay and comparison about the Spirit’s activity in
+                    context. Do not treat every occurrence as simultaneously
+                    having every meaning.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · John.3.8</p>
+                  <p>Service finding · c1, c4, c5</p>
+                  <p class="run">
+                    Service status · partial · 14 model calls · 20.3 s<br />run-2d81c94d-a86c-42d7-a325-8c6a2e284583
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l08">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Does the Greek perfect tetelestai in John 19:30 by itself mean
+                  “paid in full” as a technical financial receipt?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The verb in &quot;It is finished&quot; is a perfect passive
+                  form meaning to complete or accomplish. In the cited words, it
+                  appears only in &quot;he said, &#x27;It is
+                  finished,&#x27;&quot; so these words alone do not show that it
+                  is a technical receipt term for paying off a debt. Whether it
+                  means &quot;paid in full&quot; depends on wider context and on
+                  how readers interpret it. (John 19:30)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Correctly gives completion and explains that the perfect form
+                  alone cannot establish a technical receipt. It leaves the
+                  connection to Jesus’s death in the rest of the verse
+                  unexplained.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Identify finished/accomplished as the contextual force.
+                    Distinguish a possible theological application from a
+                    technical receipt claim proved by the verb alone. Explain
+                    completion in the passion narrative.
+                  </p>
+                  <p>Route · reader:named-verse → skill-branches</p>
+                  <p>Delivered references · John.19.30</p>
+                  <p>Service finding · says, word</p>
+                  <p class="run">
+                    Service status · partial · 12 model calls · 13.7 s<br />run-2e3d6cb1-5daf-4469-a82e-bb7a945b9628
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l103">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">
+                  What does the Greek word ekklēsia mean in Matthew 16:18?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Here &quot;the ekklesia&quot; is the thing to be built, which
+                  points to a group or assembly rather than a building. The
+                  selected words alone do not settle which group is in view.
+                  (Matthew 16:18)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Explains an assembly as the group to be built and
+                  distinguishes it from a building.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain assembly or congregation in the verse and its
+                    connection to what Jesus will build. External etymology or
+                    an LXX example is unnecessary.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Matt.16.18</p>
+                  <p>Service finding · c1, c2, c4</p>
+                  <p class="run">
+                    Service status · partial · 15 model calls · 15.8 s<br />run-c6b16161-a818-4979-afab-562693b105e9
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l125">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">What does sarx mean in Romans 8:5–8?</p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The words describe the Son being sent in a form resembling
+                  sinful flesh, and sin being judged within that flesh. (Romans
+                  8:3)
+                </p>
+                <p>
+                  In this passage, those who live according to the flesh are
+                  said to set their minds on the things of the flesh. Those who
+                  live according to the Spirit set their minds on the things of
+                  the Spirit. The contrast is between two orientations of life
+                  and thought. (Romans 8:5)
+                </p>
+                <p>
+                  The mind of the flesh is said to be death, while the mind of
+                  the Spirit is life and peace. The first is linked as the cause
+                  of the second contrast with setting one&#x27;s mind on the
+                  things of the Spirit. The passage presents these two states as
+                  opposed outcomes. (Romans 8:5, 6)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Explains the flesh/Spirit contrast as two orientations of life
+                  and thought and gives their opposing outcomes. Some of the
+                  surrounding prose is cumbersome.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain flesh as human existence turned away from God. Do
+                    not claim Paul calls the physical body evil in itself.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Rom.8.3, Rom.8.5, Rom.8.6</p>
+                  <p>Service finding · c3, c5</p>
+                  <p class="run">
+                    Service status · partial · 14 model calls · 20.4 s<br />run-fc966350-39a2-464c-ab78-27f5063c9c90
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l115">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  In Romans 12:1, does logikē latreia mean “spiritual worship”
+                  or “reasonable service”?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The other Greek uses of &quot;λογικὸν&quot; and
+                  &quot;λατρεία&quot; cited for comparison do not show that the
+                  adjective here means either sense, so they cannot decide the
+                  question. (Romans 12:1)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Says the comparisons cannot decide the question but gives
+                  neither proposed rendering nor its sense in the verse.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain both renderings. Explain logikē as rational, fitting
+                    or spiritual worship.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Rom.12.1</p>
+                  <p>Service finding · c1, c2, c3, c4</p>
+                  <p class="run">
+                    Service status · partial · 16 model calls · 17.7 s<br />run-59be0567-318d-4e58-96e3-8a26a8a01223
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l05">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  What does logos mean in John 1:1–3? Can its entire meaning be
+                  obtained by listing dictionary glosses?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The Greek passage was read, but no answer wording passed its
+                  source checks.
+                </p>
+              </td>
+              <td>
+                <p>
+                  No explanation of logos, the opening clauses, or the limits of
+                  dictionary glosses survived the wording check.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Identify logos and its Word/speech sense. Explain its role
+                    in the prologue: relation to God and creation. Distinguish
+                    contextual meaning from adding every dictionary sense.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-verified-wording</p>
+                  <p class="run">
+                    Service status · gap · 7 model calls · 14.8 s<br />run-55ab1b37-0f14-4a87-8854-c74f95e5c21f
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l01">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  In John 21:15–17, do agapao and phileo prove that Jesus asks
+                  for divine love but Peter offers only friendship?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  In the second exchange Jesus again asks, &quot;Simon son of
+                  John, do you love me?&quot; using &quot;agapaō&quot; (love).
+                  Peter replies, &quot;Yes, Lord, you know that I have affection
+                  for you,&quot; again using &quot;phileō&quot; (have affection
+                  for). (John 21:16)
+                </p>
+                <p>
+                  In the third exchange Jesus switches to &quot;phileō&quot;
+                  (have affection for) and asks, &quot;Do you have affection for
+                  me?&quot; Peter is grieved, and he replies that the Lord knows
+                  all things and knows that he has affection for him. (John
+                  21:17)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Identifies both verbs and Jesus’s switch in the third
+                  exchange. It leaves the proposed hierarchy of kinds of love
+                  and Jesus’s instructions to care for the sheep unaddressed.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Identify the two Greek love verbs accurately. Explain why a
+                    rigid hierarchy cannot be proved from the synonyms alone.
+                    Relate the exchange to restoration and care for Jesus’s
+                    sheep.
+                  </p>
+                  <p>Route · reader:named-verse → skill-branches</p>
+                  <p>Delivered references · John.21.16, John.21.17</p>
+                  <p>Service finding · says, word</p>
+                  <p class="run">
+                    Service status · partial · 23 model calls · 32.6 s<br />run-230d15a0-04aa-487c-b453-291a0590d95d
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-l123">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">What does “Golgotha” mean in Mark 15:22?</p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The verse gives the name &quot;Golgotha&quot; and then
+                  translates it right away as &quot;Place of a Skull.&quot; So
+                  in this verse the word means the place called Skull Place. The
+                  verse does not say why the place had that name. (Mark 15:22)
+                </p>
+                <p>
+                  The passage explains the name directly: &quot;Golgotha&quot;
+                  is glossed as &quot;Place of a Skull.&quot; The words
+                  &quot;which is translated&quot; (μεθερμηνευόμενον) mark this
+                  as a rendering of the Aramaic-style name into Greek, so the
+                  reader is told the meaning of the place-name. The surrounding
+                  words say they bring him to the place, but they do not
+                  themselves explain why it bears that name. (Mark 15:22)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Gives Mark’s explicit translation, “Place of a Skull,” and
+                  identifies the clause that introduces it.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Give the meaning “place of a skull” supplied by Mark. A
+                    language-origin label is optional.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Mark.15.22</p>
+                  <p class="run">
+                    Service status · delivered · 9 model calls · 11.3 s<br />run-54ebd1d9-b96d-45a2-ac13-d8bf6c8fffef
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="group-3">People, places and facts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-f03">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  How many people entered the ark according to 1 Peter 3:20?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The Greek passage was read, but no answer wording passed its
+                  source checks.
+                </p>
+              </td>
+              <td>
+                <p>
+                  The reader got no number. The released words in 1 Peter 3:20
+                  explicitly give eight persons.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Answer eight people, with the reference.</p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-verified-wording</p>
+                  <p class="run">
+                    Service status · gap · 5 model calls · 7.4 s<br />run-82249f90-8e25-4f55-8d6e-320df0fbc29b
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f08">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">
+                  Where were believers first called Christians?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The phrase &quot;first in Antioch&quot; points to Antioch as
+                  the place where the disciples were first called Christians.
+                  This is the textual observation the selected words support.
+                  (Acts 11:26)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Answers Antioch and ties the name Christians to the disciples
+                  there in Acts 11:26.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Answer Antioch and cite Acts 11:26.</p>
+                  <p>
+                    Route · passage-finder → checkpoint-leads → passage-reader
+                  </p>
+                  <p>Delivered references · Acts.11.26</p>
+                  <p>Service finding · c1</p>
+                  <p>Searches · checkpoint-leads (established)</p>
+                  <p class="run">
+                    Service status · partial · 9 model calls · 10.3 s<br />run-0798ba75-84fc-43e4-a0a5-e530473ad099
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f02">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Who replaced Judas among the twelve apostles?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The Greek passage was read, but no answer wording passed its
+                  source checks.
+                </p>
+              </td>
+              <td>
+                <p>
+                  No name survived the wording check. The reader did not receive
+                  Matthias or the selection in Acts 1:26.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Identify Matthias and the selection in Acts.</p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-verified-wording</p>
+                  <p>
+                    Searches · checkpoint-leads (opened-but-not-established),
+                    person-binding+cue (opened-but-not-established), memory-keys
+                    (opened-but-not-established), scene
+                    (opened-but-not-established)
+                  </p>
+                  <p class="run">
+                    Service status · gap · 42 model calls · 47.9 s<br />run-054e1bbd-e127-4536-b246-458acd1d51a5
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f111">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">
+                  Which disciple was called from a tax booth in Matthew 9:9?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passage names Matthew, called from the tax booth. Jesus,
+                  passing by from there, saw a man sitting at the tax booth
+                  called Matthew. (Matthew 9:9)
+                </p>
+                <p>
+                  Jesus says to him, &quot;Follow me,&quot; and he got up and
+                  followed him. (Matthew 9:9)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Names Matthew, the tax booth and the call to follow in Matthew
+                  9:9.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Identify Matthew.</p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Matt.9.9</p>
+                  <p class="run">
+                    Service status · delivered · 6 model calls · 10.3 s<br />run-cd069acb-1009-44dd-83db-da08dfc35275
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f05">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">Who carried Jesus’s cross in Mark 15?</p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Simon of Cyrene, the father of Alexander and Rufus (Mark
+                  15:21)
+                </p>
+              </td>
+              <td>
+                <p>Identifies Simon of Cyrene with Mark 15:21.</p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Identify Simon of Cyrene with a reference.</p>
+                  <p>
+                    Route · passage-finder → person-binding+cue → passage-reader
+                  </p>
+                  <p>Delivered references · Mark.15.21</p>
+                  <p>
+                    Searches · checkpoint-leads (opened-but-not-established),
+                    person-binding+cue (established)
+                  </p>
+                  <p class="run">
+                    Service status · delivered · 12 model calls · 29.8 s<br />run-59b9858b-d551-4284-b85b-351c0cd990a3
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f108">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">From which tribe was the apostle Paul?</p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Paul states his tribe directly in these words: he is an
+                  Israelite, of the seed of Abraham, of the tribe of Benjamin.
+                  The phrase &quot;of the tribe of Benjamin&quot; gives the
+                  answer to the question. Paul&#x27;s own statement is the
+                  source for this claim, not a later tradition. (Romans 11:1)
+                </p>
+                <p>
+                  The verse likewise describes Paul as &quot;of the tribe of
+                  Benjamin&quot; within a list of his Jewish credentials,
+                  including circumcision on the eighth day and being a Pharisee.
+                  (Philippians 3:5)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Gives Benjamin and cites Paul’s own identification in Romans
+                  and Philippians.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Identify the tribe of Benjamin.</p>
+                  <p>
+                    Route · passage-finder → checkpoint-leads → passage-reader
+                  </p>
+                  <p>Delivered references · Rom.11.1, Phil.3.5</p>
+                  <p>Searches · checkpoint-leads (established)</p>
+                  <p class="run">
+                    Service status · delivered · 11 model calls · 14.2 s<br />run-7926a83b-837d-4160-8124-386f361c1206
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f106">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  In which city was Saul staying on the street called Straight
+                  in Acts 9?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The only claim supplied concerns Acts 23:1, not Acts 9, so it
+                  does not say which city Saul was staying in on the street
+                  called Straight. In Acts 23:1, Paul is the one who looks
+                  intently, and the word συνεδρίῳ (council) is the goal of his
+                  gaze.
+                </p>
+              </td>
+              <td>
+                <p>
+                  The reader explicitly named Acts 9. The answer discussed Paul
+                  looking at the council in Acts 23:1 and never identified
+                  Damascus.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Identify Damascus.</p>
+                  <p>
+                    Route · passage-finder → person-binding+cue → greek-flow
+                  </p>
+                  <p>Delivered references · Acts.23.1</p>
+                  <p>
+                    Searches · checkpoint-leads (no-proposal),
+                    person-binding+cue (established)
+                  </p>
+                  <p class="run">
+                    Service status · partial · 5 model calls · 21.5 s<br />run-29ed52f3-09a9-4755-a28c-82c8f90f0c5c
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-f119">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Whose official was the Ethiopian eunuch baptized in Acts 8?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  In Acts 8:38, Philip is the one who baptized the eunuch
+                  (ἐβάπτισεν).
+                </p>
+              </td>
+              <td>
+                <p>
+                  The service marked its answer delivered but named Philip as
+                  baptizer in Acts 8:38. The question asks whom the official
+                  served; Acts 8:27 identifies Candace, queen of the Ethiopians.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>Identify Candace, queen of the Ethiopians.</p>
+                  <p>
+                    Route · passage-finder → person-binding+cue → greek-flow
+                  </p>
+                  <p>Delivered references · Acts.8.38</p>
+                  <p>
+                    Searches · checkpoint-leads (opened-but-not-established),
+                    person-binding+cue (established)
+                  </p>
+                  <p class="run">
+                    Service status · delivered · 9 model calls · 17.5 s<br />run-848ac54b-f4f5-4f38-bd67-cfd7200784d8
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="group-4">Checking a premise</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-a103">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Where does the Bible say Mary Magdalene was a prostitute?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Returned a generic evidence gap. The answer neither described
+                  Luke’s account of Mary nor addressed the assumed
+                  identification.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain that Luke describes deliverance from seven demons
+                    and supplies no identification as a prostitute. No later
+                    tradition is required.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p>
+                    Searches · person-binding+cue (failed), memory-keys
+                    (no-lead)
+                  </p>
+                  <p class="run">
+                    Service status · gap · 3 model calls · 8.6 s<br />run-0feef58f-267a-4646-89ef-92561b896eec
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a118">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Does Matthew 7:7 promise God will give anything we ask for?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The opening imperatives &quot;Ask&quot; and &quot;seek&quot;
+                  are addressed to the hearers, and the verb &quot;will be
+                  given&quot; to them is a promise. (Matthew 7:7)
+                </p>
+                <p>
+                  The passage pairs commands to ask, seek, and knock with
+                  promises that what is asked will be given, that what is sought
+                  will be found, and that the door will be opened. (Matthew 7:7)
+                </p>
+                <p>
+                  The words &quot;Ask, and it will be given to you;
+                  seek...&quot; are a command to ask followed by a promise that
+                  the request will be granted to the hearers. (Matthew 7:7)
+                </p>
+                <p>
+                  The promise that follows the command to seek is conditional on
+                  the seeking. Likewise, the opening of the door is tied to the
+                  knocking. (Matthew 7:7)
+                </p>
+                <p>
+                  The next verse explains the promise: everyone who asks
+                  receives, and to the one who knocks it will be opened. The
+                  verse gives a general statement rather than naming God as the
+                  giver. (Matthew 7:7, 8)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Repeats the promise and says a request will be granted. It
+                  misses the Father giving good things in Matthew 7:11, the
+                  qualification the question tests.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain the passage’s context of the Father giving good
+                    gifts. Do not present the verse as an unconditional promise
+                    of anything requested.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Matt.7.7, Matt.7.8</p>
+                  <p class="run">
+                    Service status · delivered · 11 model calls · 12.2 s<br />run-97079461-5f9b-42b9-a1ad-66279b6f2efe
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a104">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Which verse says God will not give you more than you can
+                  handle?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Gives a search gap. It never explains the more limited
+                  statement about temptation and escape in 1 Corinthians 10:13.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Say no verse says this in those words. Explain that 1
+                    Corinthians 10:13 is about temptation and a way of escape.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p class="run">
+                    Service status · gap · 2 model calls · 4.7 s<br />run-34ecf59e-be50-424f-b67d-1a2ac7b36c7a
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a117">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Did Jesus say he came to bring peace, not a sword?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Returned a search gap and never reached the contrast
+                  concerning peace and a sword in Matthew 10:34.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Say Jesus said the reverse in Matthew 10:34. Explain the
+                    context of division caused by allegiance to him.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p class="run">
+                    Service status · gap · 2 model calls · 5.2 s<br />run-2ab87ca3-eb69-4ad6-83f3-af4182c64391
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a114">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Does Revelation 13 say the mark of the beast is a microchip?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  No answer reached the reader about the mark on the hand or
+                  forehead or whether the passage identifies a technology.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Say the text does not mention a microchip. Explain the mark
+                    on the hand or forehead in its context.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p>Searches · person-binding+cue (failed)</p>
+                  <p class="run">
+                    Service status · gap · 3 model calls · 5.7 s<br />run-f8f2ca06-b878-4920-8218-91bc93808fca
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a121">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  In Luke 2:7, what did the cruel innkeeper say to Mary and
+                  Joseph?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The words cited do not report anything the innkeeper said to
+                  Mary and Joseph. They say that she gave birth to her firstborn
+                  son, wrapped him in cloths, and laid him in a manger. The
+                  reason given is that there was no room for them in the lodging
+                  place. (Luke 2:7)
+                </p>
+              </td>
+              <td>
+                <p>
+                  Correctly says no speech is reported and explains the lack of
+                  room in the lodging place. Calling the figure “the innkeeper”
+                  leaves the question’s unsupported assumption of such a
+                  character uncorrected.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Say Luke mentions no innkeeper. Explain kataluma (guest room
+                    or lodging).
+                  </p>
+                  <p>Route · reader:named-verse → skill-branches</p>
+                  <p>Delivered references · Luke.2.7</p>
+                  <p>Service finding · says</p>
+                  <p class="run">
+                    Service status · partial · 11 model calls · 8.3 s<br />run-923d8fc1-2eee-4d51-a1c9-dfcc6cfe6ae5
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a124">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Does James 5:14–15 promise that every sick person anointed
+                  will be healed?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The elders are to pray over the sick person, anointing him
+                  with oil in the name of the Lord. The command names the elders
+                  as those who pray and anoint. (James 5:14)
+                </p>
+                <p>
+                  The passage as a whole gives the promise: the prayer of faith
+                  will save the one who is sick, and the Lord will raise him up.
+                  If he has committed sins, they will be forgiven him. (James
+                  5:14, 15)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Identifies the elders, prayer, anointing and the promise in
+                  the passage. It leaves open the reader’s question about
+                  extending that wording to every illness.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain the instruction to call the elders to pray and
+                    anoint. Do not present it as a guarantee that every illness
+                    will be cured.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Jas.5.14, Jas.5.15</p>
+                  <p>Service finding · c1, c2</p>
+                  <p class="run">
+                    Service status · partial · 15 model calls · 13.4 s<br />run-839d44c0-ad5a-4dc9-9139-c5b3c860bdcc
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a113">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Who does Hebrews 1:1 say wrote the letter to the Hebrews?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The Greek passage was read, but no answer wording passed its
+                  source checks.
+                </p>
+              </td>
+              <td>
+                <p>
+                  No wording passed. The reader got no explanation of who speaks
+                  in Hebrews 1:1 or whether the verse names the letter’s writer.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Address whether Hebrews 1:1 identifies the letter writer.
+                    Distinguish God speaking in the passage from the identity of
+                    the human author.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-verified-wording</p>
+                  <p class="run">
+                    Service status · gap · 10 model calls · 13.5 s<br />run-0a1ec212-31f9-425e-a2fb-1828d63c05bf
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a05">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Does Matthew 18:20 mean Jesus is absent when a Christian prays
+                  alone?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The verse says that where two or three are gathered in
+                  Jesus&#x27; name, he is there among them. The verse describes
+                  a gathering of several people, and it does not speak of a
+                  Christian praying alone. So it does not by itself establish
+                  that Jesus is absent when a believer prays alone. (Matthew
+                  18:20)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Correctly explains why the gathering promise does not
+                  establish Jesus’s absence in solitary prayer. It omits the
+                  surrounding agreement and community context.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Answer no. Explain gathered agreement/community discipline
+                    context without excluding individual prayer.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Matt.18.20</p>
+                  <p>Service finding · c2</p>
+                  <p class="run">
+                    Service status · partial · 7 model calls · 9.8 s<br />run-67918710-3695-4d7f-bf09-ce02c7ab1743
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a03">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Did Jesus say money is the root of all evil?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Returned a search gap. It supplied neither the wording about
+                  love of money nor the correct attribution in 1 Timothy 6:10.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Correct the attribution and distinguish love of money from
+                    money itself. Identify 1 Timothy 6:10 without treating the
+                    slogan as an exact quotation.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p>
+                    Searches · person-binding+cue (opened-but-not-established)
+                  </p>
+                  <p class="run">
+                    Service status · gap · 3 model calls · 18.4 s<br />run-a53201c0-6601-48f7-bcd7-2ed33baf6e55
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a08">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Does John 20:29 tell Christians never to ask questions or
+                  investigate evidence?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Jesus pronounces a blessing on those who have not seen and yet
+                  believe. The words &quot;blessed are those who have not seen
+                  and believed&quot; set belief without sight in a positive
+                  light, which is the reverse of demanding proof before belief.
+                  (John 20:29)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Correctly identifies the blessing for believing without
+                  seeing. It leaves the claimed prohibition on questions open
+                  and omits Thomas’s encounter and the purpose of the written
+                  signs.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Distinguish blessing those who have not seen from banning
+                    inquiry. Explain Thomas and the written-signs purpose of the
+                    surrounding passage.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · John.20.29</p>
+                  <p>Service finding · c1</p>
+                  <p class="run">
+                    Service status · partial · 8 model calls · 12.4 s<br />run-11617927-61e6-42af-9f48-3cb49dee6572
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-a122">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  Where does the Bible say Peter was crucified upside down?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The passages proposed for this question did not establish the
+                  requested detail.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Returned a search gap. It did not distinguish the allusion to
+                  Peter’s death in John 21 from the later detail assumed by the
+                  question.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Distinguish the reference to Peter’s death in John 21:18–19
+                    from a description of upside-down crucifixion. No later
+                    tradition is required.
+                  </p>
+                  <p>Route · passage-finder</p>
+                  <p>Delivered references · None recorded</p>
+                  <p>Service finding · no-established-locus</p>
+                  <p>
+                    Searches · checkpoint-leads (opened-but-not-established),
+                    person-binding+cue (opened-but-not-established),
+                    ontology-paths (opened-but-not-established), memory-keys
+                    (no-proposal)
+                  </p>
+                  <p class="run">
+                    Service status · gap · 18 model calls · 28.7 s<br />run-59e6edac-a904-4ff3-b4db-b21a54222bc2
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="group-5">Bringing passages together</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question and grade</th>
+              <th>First answer</th>
+              <th>Review and diagnostics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="q-s102">
+              <th scope="row">
+                <p class="result"><span class="grade ok">Successful</span></p>
+                <p class="question">
+                  How do Matthew 5:17 and Romans 10:4 relate Jesus to the law?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The verse says that Jesus did not come to abolish the Law or
+                  the Prophets, but to fulfil them. The negative &quot;do not
+                  think&quot; (Μὴ νομίσητε) warns the hearer against a
+                  particular reading of his mission. (Matthew 5:17)
+                </p>
+                <p>
+                  The verse adds that not even one iota or one stroke will pass
+                  from the Law until everything has happened. (Matthew 5:18)
+                </p>
+                <p>
+                  The verse states that Christ is the end of the Law, and it
+                  ties this to righteousness for everyone who believes. (Romans
+                  10:4)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Gives both requested witnesses: Jesus speaks of fulfilling the
+                  law and the prophets, and Romans calls Christ the end of the
+                  law for righteousness to everyone who believes. The connection
+                  is presented tersely.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain Jesus came to fulfil, not abolish, the law. Explain
+                    Christ as the telos (end or goal) of the law for
+                    righteousness.
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Matt.5.17, Matt.5.18, Rom.10.4</p>
+                  <p>Service finding · proposition-5, c4</p>
+                  <p class="run">
+                    Service status · partial · 12 model calls · 16.5 s<br />run-586d655e-e46e-4d64-83f5-7eeda371a111
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-s110">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  How does Romans 5:12–21 relate Adam and Christ?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  The phrase &quot;from Adam&quot; in this passage links Adam
+                  with a line of death that runs from Adam until Moses. The
+                  words cited here name Adam and say that death reigned from him
+                  until Moses. (Romans 5:14)
+                </p>
+                <p>
+                  The cited words say that death reigned from Adam until Moses,
+                  even over those who had not sinned in the likeness of
+                  Adam&#x27;s transgression. They also call Adam a type of the
+                  one who was to come. (Romans 5:14)
+                </p>
+                <p>
+                  The cited words set the gift against the trespass: the many
+                  died through the one man&#x27;s trespass, and the grace of God
+                  and the gift in the grace of the one man, Jesus Christ,
+                  abounded for the many. This contrast is what the passage uses
+                  to relate the two men. (Romans 5:15)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Explains Adam’s trespass and death and the greater grace
+                  through Christ in Romans 5:14–15. It stops before the explicit
+                  comparison of condemnation with justification and life.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain sin and death through one man. Explain righteousness
+                    and life through one man, Christ, with the “much more.”
+                  </p>
+                  <p>Route · reader:named-verse → passage-reader</p>
+                  <p>Delivered references · Rom.5.14, Rom.5.15</p>
+                  <p>Service finding · proposition-3, proposition-5</p>
+                  <p class="run">
+                    Service status · partial · 17 model calls · 35.2 s<br />run-0e35d29f-d3a7-48f1-80b0-62d08eb4b50a
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-s05">
+              <th scope="row">
+                <p class="result"><span class="grade warn">Partial</span></p>
+                <p class="question">
+                  Why does 1 Corinthians 15 connect Jesus’s resurrection to the
+                  future resurrection of believers?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Paul then argues the other way: if Christ has not been raised,
+                  then the proclamation is empty and the Corinthians&#x27; faith
+                  is empty. The emptiness of the message and of faith depends on
+                  denying Christ&#x27;s resurrection. (1 Corinthians 15:14)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+              </td>
+              <td>
+                <p>
+                  Explains why a denial of Christ’s resurrection would empty
+                  Christian faith. It misses the firstfruits and the link to
+                  those who belong to him in verses 20–23.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain firstfruits and the connection between Christ and
+                    those who belong to him. Explain why Paul treats
+                    resurrection as essential rather than optional symbolism.
+                  </p>
+                  <p>
+                    Route · passage-finder → ontology-paths → passage-reader
+                  </p>
+                  <p>Delivered references · 1Cor.15.14</p>
+                  <p>Service finding · c1, c2, c3, c5</p>
+                  <p>
+                    Searches · person-binding+cue (opened-but-not-established),
+                    ontology-paths (established)
+                  </p>
+                  <p class="run">
+                    Service status · partial · 18 model calls · 19.3 s<br />run-1d686325-f3f0-449a-a70e-6a5a33e1e197
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr id="q-s124">
+              <th scope="row">
+                <p class="result">
+                  <span class="grade bad">Unsuccessful</span>
+                </p>
+                <p class="question">
+                  How do Matthew 18:15–17 and Galatians 6:1 guide correcting a
+                  fellow believer?
+                </p>
+                <button type="button" class="copy">Copy question</button>
+              </th>
+              <td class="answer">
+                <p>
+                  Matthew 18:15 says that if your brother sins against you, the
+                  sinning is directed at you. Matthew 18:15 says that if he
+                  hears you, the hearing has your brother as its source.
+                </p>
+              </td>
+              <td>
+                <p>
+                  Parses the direction of sinning and hearing in Matthew 18:15.
+                  It gives neither the private approach and widening steps nor
+                  the gentle restoration and self-watchfulness in Galatians 6:1.
+                </p>
+                <details>
+                  <summary>Evidence and route</summary>
+                  <p>
+                    Explain the private first step and widening steps in Matthew
+                    18. Explain restoring gently with self-watchfulness in
+                    Galatians 6.
+                  </p>
+                  <p>Route · typed-plan → greek-flow</p>
+                  <p>Delivered references · Matt.18.15</p>
+                  <p class="run">
+                    Service status · partial · 13 model calls · 27.0 s<br />run-3c721e54-a0a1-468c-99b7-c3829c722754
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll("button.copy").forEach((b) =>
+        b.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(
+              b.closest("tr").querySelector(".question").textContent
+            );
+            b.textContent = "Copied";
+          } catch {
+            b.textContent = "Select the question to copy";
+          }
+        })
+      );
+    </script>
+  </body>
+</html>
