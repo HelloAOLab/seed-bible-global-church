@@ -536,10 +536,10 @@
           ><a href="#answer-checks">Other live results</a>
         </nav>
         <p>
-          In the December 5 rerun with competing-option checks, the live Reader
-          answered 26 of 50 documented questions successfully. 9 answers were
-          partial and 15 were unsuccessful. The earlier run had 27 successful
-          answers.
+          In the December 6 rerun, the live Reader answered 28 of the 50
+          questions completely, seven partially and 15 unsuccessfully. The
+          December 5 run had 26 complete answers. Nine questions improved, eight
+          declined and 33 held their grade.
           <a href="/architecture/harness-questions/"
             >See each question, answer, success rating and search path</a
           >.
@@ -1930,6 +1930,46 @@
             books found 1,570 nearby cross-verse links marked or inferred and
             nine left open. Each answer still depends on the particular Greek
             words the skill can reopen.
+          </p>
+        </section>
+        <section
+          id="requested-expression"
+          aria-labelledby="requested-expression-heading"
+        >
+          <h2 id="requested-expression-heading">
+            How Ask checks the meaning of a word or phrase
+          </h2>
+          <ol>
+            <li>
+              The Koine lift identifies the question and the assigned skill. For
+              a word study, the skill looks for the named word in the requested
+              Greek verse. An exact form, headword or recorded transliteration
+              can locate it. An English dictionary lookup also needs a matching
+              Greek form in the lift. For a quoted phrase, the passage skill
+              looks for the whole Greek sequence in the verses the reader named.
+            </li>
+            <li>
+              A unique match reserves one claim for that expression. The writer
+              sees the target with its complete verse and retained readings.
+              Other claim slots remain available for qualifications or related
+              passages.
+            </li>
+            <li>
+              An independent check locates the expression in the numbered Greek
+              and quotes the words in the proposed answer that explain it. Code
+              checks the position and that the explanation actually occurs in
+              the answer. If repair fails, the expression claim is withheld.
+              Other checked claims can still reach the reader.
+            </li>
+          </ol>
+          <p>
+            When the verse flow returns only part of a named range, the passage
+            reader can examine its quoted phrase separately. Its reading can
+            supply the answer once the claim that explains the phrase passes
+            checking. The run diagnostics record the Greek token, lookup method,
+            check and wording decision. If a supported sentence contains too
+            much Greek for the reader’s language, the writer gets its usual
+            repair opportunity. The revised sentence goes through both checks.
           </p>
         </section>
         <section id="clause-coverage" aria-labelledby="clause-coverage-heading">
