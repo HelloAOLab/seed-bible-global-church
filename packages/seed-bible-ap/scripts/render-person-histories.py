@@ -177,7 +177,71 @@ def reader_text(path):
     return readings
 
 
-def subject_page(chain, seq, all_events, names):
+def clause_timeline(rows, english, slug):
+    if not rows:
+        return ""
+    books = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        books[r["verse"].split(".")[0]][r["verse"]].append(r)
+    sections = [
+        '<h2 id="clause-timeline">Actions recorded in each book</h2><p>These readings connect a person to a past-tense Greek verb. Each book follows its own passage order. An earlier or later event is identified only where the wording establishes the sequence.</p>'
+    ]
+    for book, verses in books.items():
+        items = []
+        for v, actions in verses.items():
+            items.append("<li>" + ref_link(v))
+            if v in english:
+                items.append("<p>" + escape(english[v]) + " <small>BSB</small></p>")
+            for r in actions:
+                dest = " ".join(t["form"] for t in r["destination"])
+                heading = escape(r["form"] + (" · " + dest if dest else ""))
+                candidate = escape(r["candidates"][0])
+                identity = " · ".join(
+                    ref_link(t["token"])
+                    + ' <span lang="grc">'
+                    + escape(t["form"])
+                    + "</span>"
+                    for t in r["nameEvidence"]
+                )
+                basis = " · ".join(escape(t["form"]) + " (" + escape(t["token"]) + ")" for t in r["basis"])
+                items.append(
+                    details(
+                        '<span lang="grc">'
+                        + heading
+                        + "</span> · "
+                        + escape(r["sourceVoice"]),
+                        "<p>"
+                        + escape(r["identityMethod"].capitalize())
+                        + " · "
+                        + identity
+                        + '</p><p lang="grc">'
+                        + basis
+                        + '</p><p><a href="/people/source-discovery/'
+                        + slug
+                        + "/#c-"
+                        + candidate
+                        + '">Inspect the clause and its word evidence</a></p>',
+                    )
+                )
+                if r.get("after"):
+                    items.append(
+                        "<p>"
+                        + escape(r["after"]["reading"])
+                        + ' <span lang="grc">'
+                        + escape(" · ".join(t["form"] for t in r["after"]["basis"]))
+                        + "</span></p>"
+                    )
+            items.append("</li>")
+        sections.append(
+            details(
+                escape(BOOKS[book]) + f" · {sum(map(len,verses.values()))} actions",
+                "<ol>" + "".join(items) + "</ol>",
+            )
+        )
+    return "".join(sections)
+
+
+def subject_page(chain, seq, all_events, names, clause_section=""):
     groups = defaultdict(list)
     by_state = {}
     for state in chain["states"]:
@@ -308,6 +372,7 @@ def subject_page(chain, seq, all_events, names):
                     )
                     + "</ol>"
                 )
+    content += clause_section
     if seq:
         for item in seq.get("intervalNotes", []):
             content += details(
@@ -597,10 +662,11 @@ def narrative_role_reading(anchor):
                 "qualified personal name": "The Greek name and its identifying qualifier agree with the person’s name record for this verse.",
                 "named antecedent of relative pronoun": "The Greek relative pronoun belongs to the same individual as the named participant in this unit.",
                 "coordinated grammatical subject": "The Greek subject annotation joins nominative personal names with a conjunction and a plural verb.",
-                "attributed speech with audience": "The speech annotation identifies who speaks and who hears this report."
+                "attributed speech with audience": "The speech annotation identifies who speaks and who hears this report.",
+                "named letter speaker and first-person verb": "The letter names the speaker. The verb is first-person singular and the clause identifies the speaker as its actor."
             }
             reason = explanations[route]
-            for field, label in [("roster", "Named group"), ("audienceEvidence", "Audience")]:
+            for field, label in [("roster", "Named group"), ("audienceEvidence", "Audience"), ("speakerBasis", "Speaker evidence")]:
                 if role.get(field):
                     reason += " " + label + " · " + " · ".join(escape(x["form"] + " " + x["token"]) for x in role[field]) + "."
         else:
@@ -734,6 +800,10 @@ def discovery_pages(folder, output, people, attribution, revision, cohort_path, 
         for asset in (graph_file, graph_receipt, folder / "qualified-person-mentions.jsonl.gz"):
             (dest / asset.name).write_bytes(asset.read_bytes())
         body += f'<p><a href="proposed-witness-links.nq.gz" download>Download {receipt["relationships"]:,} proposed witness relationships as RDF</a> · <a href="witness-graph.json">Graph checksum and readback</a> · <a href="qualified-person-mentions.jsonl.gz" download>Download qualified Greek name records</a></p>'
+    if (folder/"clause-timelines.json").exists():
+        for asset in ("clause-timelines.json","clause-timelines.nq.gz"):
+            (dest/asset).write_bytes((folder/asset).read_bytes())
+        body += '<p>Download the <a href="clause-timelines.json">clause-based timelines and Greek evidence</a> or their <a href="clause-timelines.nq.gz" download>RDF graph</a>.</p>'
     comparison = folder / "comparison.json"
     if comparison.exists():
         d = read(comparison)
@@ -1113,6 +1183,12 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
     candidate_counts = {}
     if discovery:
         candidate_counts = discovery_pages(discovery, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, snapshot / "cohort.json", english)
+    clause_people={}
+    if discovery and (discovery/"clause-timelines.json").is_file():
+        timelines=read(discovery/"clause-timelines.json")
+        if timelines["revision"]!=rev or timelines["candidatesSHA256"]!=read(discovery/"source-episode-coverage.json")["recordsSHA256"]:
+            raise ValueError("Clause timeline and discovery witnesses differ")
+        clause_people=timelines["people"]
     subjects = source_relationships(snapshot, output, {r[2]["subject"]: (r[0], r[1]) for r in rows}, attribution, rev, repair_plan)
     index = []
     counts = Counter()
@@ -1175,6 +1251,9 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
             books = book_pages(
                 dest, slug, label, history, greek, english, attribution, rev
             )
+        actions=clause_people.get(chain["subject"],[])
+        if actions:
+            note += f" · {len(actions)} Greek clause " + ("reading" if len(actions)==1 else "readings")
         index.append(
             (
                 kind,
@@ -1187,10 +1266,12 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         intro = f'<h1>{escape(label)}</h1><p class="lead">{summary}</p><p class="standing">Editorial reconstruction · awaiting review</p>'
         if chain["subject"] in baselines:
             path, baseline = baselines[chain["subject"]]
-            if baseline["slug"] != slug or baseline["published"]["indexedPassages"] != len(history["passages"]) or baseline["timelineEpisodes"] != n:
-                raise ValueError("Personal review baseline and published history disagree")
-            if hashlib.sha256((snapshot / "source-episode-candidates.jsonl.gz").read_bytes()).hexdigest() != baseline["candidateSHA256"]:
-                raise ValueError("Personal review baseline and frozen candidates disagree")
+            if baseline["slug"] != slug:
+                raise ValueError("Personal review baseline and published identity disagree")
+            if chain["subject"] not in comparison_by_person and (baseline["published"]["indexedPassages"] != len(history["passages"]) or baseline["timelineEpisodes"] != n or hashlib.sha256((snapshot/"source-episode-candidates.jsonl.gz").read_bytes()).hexdigest() != baseline["candidateSHA256"]):
+                raise ValueError("Current dossier and comparison input disagree")
+            # register_comparison checks the historical candidate and baseline fingerprints.
+
             (dest / "evidence-audit.json").write_bytes(path.read_bytes())
             intro += '<p><a href="evidence-audit.json">Open the pre-review evidence audit (JSON)</a></p>'
             if chain["subject"] in comparison_by_person:
@@ -1200,6 +1281,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
             intro += (
                 '<nav class="jump" aria-label="Sections">'
                 + ('<a href="#timeline">Timeline</a>' if n else "")
+                + ('<a href="#clause-timeline">Actions in each book</a>' if chain["subject"] in clause_people else "")
                 + ('<a href="#books">Witness history by book</a>' if history else "")
                 + (
                     '<a href="#witnesses">Passage readings</a>'
@@ -1238,7 +1320,7 @@ def generate(snapshot, output, reading_text=None, origin_report=None, repair_pla
         overview = narrative_overview(seq["overview"], greek) if seq and seq.get("overview") else ""
         if overview:
             intro += '<p><a href="#gospel-history">Read the four-Gospel overview</a></p>'
-        body = subject_page(chain, seq, all_events, names)
+        body = subject_page(chain, seq, all_events, names, clause_timeline(actions,english,slug))
         dest = output / slug
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "index.html").write_text(

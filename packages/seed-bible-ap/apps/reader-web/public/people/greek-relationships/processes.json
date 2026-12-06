@@ -143,6 +143,24 @@
       "basis": "Witness-scoped, provisional passage candidates for every selected identity"
     },
     {
+      "id": "witness-evidence-rdf",
+      "producer": "scripts/situation_history/witness_evidence_rdf.py",
+      "mode": "downstream",
+      "after": ["source-episode-discovery"],
+      "inputs": ["frozen candidates, qualified mentions and release manifest"],
+      "outputs": ["proposed-witness-links.nq.gz", "witness-graph.json"]
+    },
+    {
+      "id": "person-witness-audit",
+      "producer": "scripts/situation_history/audit_magdalene_witnesses.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery", "episode-assembly"],
+      "inputs": [
+        "frozen current and previous histories, canonical Greek, comparison workbook"
+      ],
+      "outputs": ["person-witness-audit.json"]
+    },
+    {
       "id": "source-episode-comparison",
       "producer": "scripts/situation_history/score_source_candidates.py",
       "mode": "separate-comparison",
@@ -200,6 +218,110 @@
         "source-only run, editorial run, historical baseline and Greek syntax"
       ],
       "outputs": ["jesus-origin-d30ac587.json"]
+    },
+    {
+      "id": "person-review-baseline",
+      "producer": "scripts/situation_history/review_baseline.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery", "personal-time-order"],
+      "inputs": [
+        "frozen person dossier, candidate release, Greek text and alias record"
+      ],
+      "outputs": ["paul-baseline.json"],
+      "basis": "State of the published dossier before either independent audit"
+    },
+    {
+      "id": "whole-nt-person-review",
+      "producer": "scripts/situation_history/person_history_review.py",
+      "mode": "separate-comparison",
+      "after": ["canonical-greek", "cohort"],
+      "inputs": [
+        "all 260 chapters of pinned Greek, canonical subject list, rubric and schema"
+      ],
+      "outputs": ["corpus-turn.json"],
+      "basis": "Included GPT-6.2 Astra xhigh. Corpus-wide hypothesis generation; no timeline or outside audit"
+    },
+    {
+      "id": "independent-person-audit",
+      "producer": "scripts/situation_history/individual_history_audit.py",
+      "mode": "separate-comparison",
+      "after": ["cohort"],
+      "inputs": ["one directory identity, 27-book scope, rubric and schema"],
+      "outputs": ["individual-discovery/*.json"],
+      "basis": "Broad independent nominations including parallel witnesses, chronology and negative controls"
+    },
+    {
+      "id": "person-audit-source-reconciliation",
+      "producer": "scripts/situation_history/verify_person_history_review.py",
+      "mode": "separate-comparison",
+      "after": [
+        "independent-person-audit",
+        "canonical-greek",
+        "source-episode-discovery"
+      ],
+      "inputs": [
+        "review proposals, Greek windows, candidate and timeline readback"
+      ],
+      "outputs": ["reconciled/*.json"],
+      "basis": "Separate included review with cited tokens checked by code. Provisional audit evidence"
+    },
+    {
+      "id": "corpus-review-comparison",
+      "producer": "scripts/situation_history/reconcile_person_history.py",
+      "mode": "separate-comparison",
+      "after": ["whole-nt-person-review", "source-episode-discovery"],
+      "inputs": [
+        "frozen whole-NT turn, packets, candidate and timeline archives"
+      ],
+      "outputs": ["corpus-comparison.json"],
+      "basis": "Code checks citation, predicate, role and passage overlap independently of prose"
+    },
+    {
+      "id": "letter-speaker-coverage",
+      "producer": "scripts/situation_history/audit_speaker_coverage.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery"],
+      "inputs": [
+        "Greek letter clauses, named speaker, singular first-person morphology and established candidate roles"
+      ],
+      "outputs": ["letter-speaker-coverage.json"]
+    },
+    {
+      "id": "external-witness-register",
+      "producer": "scripts/situation_history/review_witness_register.py",
+      "mode": "separate-comparison",
+      "after": ["person-review-baseline", "canonical-greek"],
+      "inputs": [
+        "submitted titles, accounts and relative-order proposals",
+        "allowlisted NT packets"
+      ],
+      "outputs": ["external-register-review.json"],
+      "basis": "Hypotheses reviewed against verse-local Greek. No graph publication or promotion."
+    },
+    {
+      "id": "external-witness-collation",
+      "producer": "scripts/situation_history/compare_witness_register.py",
+      "mode": "separate-comparison",
+      "after": [
+        "external-witness-register",
+        "corpus-review-comparison",
+        "independent-person-audit"
+      ],
+      "inputs": [
+        "frozen reviews, exact baseline, edition register, submitted files and pinned Nestle transcription"
+      ],
+      "outputs": ["paul-register-comparison.json"],
+      "basis": "Edition-specific strings, name concordance, review overlap and provisional decision receipts."
+    },
+    {
+      "id": "clause-timeline-assembly",
+      "producer": "scripts/situation_history/clause_timelines.py",
+      "after": ["source-episode-discovery", "source-subject-recovery"],
+      "inputs": [
+        "scoped participant candidates, reopened Greek words, marked sender and named grammatical subjects"
+      ],
+      "outputs": ["clause-timelines.json", "clause-timelines.nq.gz"],
+      "basis": "One witnessed action per predicate and owner. Reading order is scoped by book. Historical order needs separate word evidence."
     },
     {
       "id": "reader-publication",
