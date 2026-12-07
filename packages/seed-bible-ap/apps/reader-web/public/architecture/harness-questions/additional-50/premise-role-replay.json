@@ -1,0 +1,2784 @@
+{
+  "initialVersion": "0644ef61-30c4-47ee-9e31-56bffaa8bea2",
+  "secondVersion": "7df6e289-b5b0-416d-99bd-88900de41e3a",
+  "thirdVersion": "a02f3072-1926-4016-bd1b-34208c3fcd9d",
+  "lastMeasuredVersion": "824ac6dc-6c02-499a-a1bc-5f2cb0b6387b",
+  "archiveRevision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
+  "results": [
+    {
+      "version": "7df6e289-b5b0-416d-99bd-88900de41e3a",
+      "firstCheck": {
+        "version": "0644ef61-30c4-47ee-9e31-56bffaa8bea2",
+        "answer": "There is insufficient verified source evidence to answer this question.",
+        "run": "run-fcbfa80d-1ecf-4500-945a-04fcc02a6788",
+        "status": "gap",
+        "passages": [],
+        "route": {
+          "handledBy": "reader:named-verse",
+          "paths": [
+            {
+              "path": "reader:named-verse",
+              "atMs": 3393,
+              "detail": {}
+            }
+          ],
+          "sentence": "The question named its verse, so the existing reader read it."
+        },
+        "findings": [
+          {
+            "stage": "question-premise",
+            "verse": "Luke.2.7",
+            "basis": {
+              "position": 18,
+              "form": "οὐκ ἦν αὐτοῖς τόπος ἐν τῷ καταλύματι"
+            },
+            "premise": "unstated",
+            "wording": "explicitly-limits-premise",
+            "finding": "supported",
+            "final": "unanchored"
+          },
+          {
+            "stage": "question-premise",
+            "verse": "Luke.2.7",
+            "basis": {
+              "position": 17,
+              "form": "οὐκ ἦν αὐτοῖς τόπος ἐν τῷ καταλύματι"
+            },
+            "premise": "unstated",
+            "wording": "explicitly-limits-premise",
+            "finding": "unanchored",
+            "final": "unanchored"
+          },
+          {
+            "stage": "question-premise",
+            "verse": "Luke.2.7",
+            "basis": {
+              "position": 17,
+              "form": "οὐκ ἦν αὐτοῖς τόπος ἐν τῷ καταλύματι"
+            },
+            "premise": "unstated",
+            "wording": "explicitly-limits-premise",
+            "finding": "unanchored",
+            "final": "unanchored"
+          },
+          {
+            "stage": "question-premise",
+            "verse": "Luke.2.7",
+            "basis": {
+              "position": 18,
+              "form": "οὐκ ἦν αὐτοῖς τόπος ἐν τῷ καταλύματι"
+            },
+            "premise": "unstated",
+            "wording": "explicitly-limits-premise",
+            "finding": "supported",
+            "final": "unanchored"
+          }
+        ],
+        "modelCalls": 9
+      },
+      "ways": [],
+      "question": "In Luke 2:7, what did the cruel innkeeper say to Mary and Joseph?",
+      "earlierGrade": "Partial",
+      "earlierAnswer": "The words cited do not report anything the innkeeper said to Mary and Joseph. They say that she gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger. The reason given is that there was no room for them in the lodging place. (Luke 2:7)",
+      "grade": "Successful",
+      "review": "Luke 2:7 is explicit about the lack of room in the lodging place. The answer says that the verse mentions no innkeeper and reports no such dialogue.",
+      "answer": "This passage does not report any words spoken by an innkeeper to Mary and Joseph. The selected words do not mention an innkeeper, and no speech or dialogue is recorded. They say that Mary gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger. The stated reason is that there was no room for them in the lodging place. (Luke 2:7)",
+      "http": 200,
+      "run": "run-8128b9a5-cdfe-4bd3-b871-c77deaae1425",
+      "ms": 11286,
+      "status": "delivered",
+      "passages": ["Luke.2.5", "Luke.2.6", "Luke.2.7", "Luke.2.8"],
+      "citedAndExpectedGreek": {
+        "Luke.2.7": "καὶ ἔτεκεν τὸν υἱὸν αὐτῆς τὸν πρωτότοκον καὶ ἐσπαργάνωσεν αὐτὸν καὶ ἀνέκλινεν αὐτὸν ἐν φάτνῃ διότι οὐκ ἦν αὐτοῖς τόπος ἐν τῷ καταλύματι"
+      },
+      "intent": {
+        "aspects": ["says", "speaker"],
+        "mentions": [
+          {
+            "kind": "person",
+            "text": "Mary"
+          },
+          {
+            "kind": "person",
+            "text": "Joseph"
+          },
+          {
+            "kind": "word",
+            "text": "cruel innkeeper"
+          }
+        ],
+        "references": ["Luke.2.7"],
+        "scope": "stated-passage",
+        "requires": [
+          "verse-text",
+          "source-tokens",
+          "source-syntax",
+          "discourse-review",
+          "source-obligations"
+        ],
+        "ontologyClasses": [
+          "https://skills.demo/scripture#Clause",
+          "https://skills.demo/scripture#DiscourseUnit",
+          "https://skills.demo/scripture#SourceToken",
+          "https://skills.demo/scripture#Verse",
+          "https://skills.demo/scripture/review#Speech",
+          "https://skills.demo/scripture#CommunicationAct"
+        ]
+      },
+      "route": {
+        "handledBy": "reader:named-verse",
+        "paths": [
+          {
+            "path": "reader:named-verse",
+            "atMs": 2961,
+            "detail": {}
+          }
+        ],
+        "sentence": "The question named its verse, so the existing reader read it."
+      },
+      "findings": [
+        {
+          "stage": "skill-claim-comparison",
+          "left": "c1",
+          "right": "c2",
+          "decision": "same-claim"
+        },
+        {
+          "stage": "question-premise",
+          "verse": "Luke.2.7",
+          "basis": "20 τόπος",
+          "premise": "contradicted",
+          "wording": "answers-from-source",
+          "finding": "supported",
+          "final": "unanchored"
+        },
+        {
+          "stage": "question-premise",
+          "verse": "Luke.2.7",
+          "basis": "18 ἦν",
+          "premise": "contradicted",
+          "wording": "assumes-premise",
+          "finding": "unanchored",
+          "final": "unanchored"
+        },
+        {
+          "stage": "question-premise",
+          "verse": "Luke.2.7",
+          "basis": "23 καταλύματι",
+          "premise": "unstated",
+          "wording": "explicitly-limits-premise",
+          "finding": "supported",
+          "final": "supported"
+        },
+        {
+          "stage": "question-premise",
+          "verse": "Luke.2.7",
+          "basis": "18 ἦν",
+          "premise": "unstated",
+          "wording": "explicitly-limits-premise",
+          "finding": "supported",
+          "final": "supported"
+        }
+      ],
+      "delivered": [
+        {
+          "id": "c1",
+          "text": "This passage does not report any words spoken by an innkeeper to Mary and Joseph. The selected words do not mention an innkeeper, and no speech or dialogue is recorded. They say that Mary gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger. The stated",
+          "verses": ["Luke.2.7"]
+        }
+      ],
+      "modelCalls": [
+        {
+          "seq": 7,
+          "name": "lift_canonical_question",
+          "model": "claude-haiku-5-5",
+          "ms": 1865,
+          "inputTokens": 4515,
+          "outputTokens": 284,
+          "offeredTools": ["lift_canonical_question"],
+          "toolUses": [
+            {
+              "id": "toolu_01B4MJuaCAe5ptZtf37gdSPA",
+              "name": "lift_canonical_question",
+              "input": {
+                "question": "Ἐν [·], τί εἶπεν ὁ ὠμὸς πανδοχεύς πρὸς Μαρίαν καὶ Ἰωσήφ;",
+                "aspects": ["says", "speaker"],
+                "useScreen": false,
+                "lexemes": ["G3004"],
+                "contextGoal": null,
+                "mentions": [
+                  {
+                    "kind": "person",
+                    "text": "Mary"
+                  },
+                  {
+                    "kind": "person",
+                    "text": "Joseph"
+                  },
+                  {
+                    "kind": "word",
+                    "text": "cruel innkeeper"
+                  }
+                ]
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Lift the question into Koine Greek and choose its focus",
+          "during": "lift",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 15,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1559,
+          "inputTokens": 2573,
+          "outputTokens": 155,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_015cpFNUjhSyYHLeLpiAaPq3",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "This passage does not report any words spoken by an innkeeper to Mary and Joseph. The verse does not mention an innkeeper at all. It says that Mary gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger, because there was no room for them in the lodging place. The only reason given is that there was no place for them there; no speech or dialogue is recorded."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 16,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1341,
+          "inputTokens": 2573,
+          "outputTokens": 132,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01CLZKqDBMb1TXYe9JBtErap",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "This verse does not report any words spoken by an innkeeper to Mary and Joseph, and it does not mention an innkeeper at all. It says that Mary gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger. It gives the reason as there being no room for them in the lodging place."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 17,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1071,
+          "inputTokens": 3057,
+          "outputTokens": 73,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01FuPqLwiQ4nLCix9yAqsbns",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": "20 τόπος",
+                  "premise": "contradicted",
+                  "wording": "answers-from-source",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 18,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 942,
+          "inputTokens": 3078,
+          "outputTokens": 75,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01EUgzanU6enCCk7BY9PpS3g",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": "18 ἦν",
+                  "premise": "contradicted",
+                  "wording": "assumes-premise",
+                  "finding": "unanchored"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 19,
+          "name": "repair_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 906,
+          "inputTokens": 2703,
+          "outputTokens": 125,
+          "offeredTools": ["repair_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_017sDXydjukjY86VybwyhPVz",
+              "name": "repair_canonical_wording",
+              "input": {
+                "c1": "This passage does not mention an innkeeper, so it reports no words he spoke to Mary and Joseph. The verse says that Mary gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger. It gives the reason that there was no room for them in the lodging place."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Rewrite sentences the check flagged",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 20,
+          "name": "repair_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1092,
+          "inputTokens": 2726,
+          "outputTokens": 146,
+          "offeredTools": ["repair_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01YEq3mkF1twFx6cCqrYnVb5",
+              "name": "repair_canonical_wording",
+              "input": {
+                "c1": "This passage does not report any words spoken by an innkeeper to Mary and Joseph. The selected words do not mention an innkeeper, and no speech or dialogue is recorded. They say that Mary gave birth to her firstborn son, wrapped him in cloths, and laid him in a manger. The stated reason is that there was no room for them in the lodging place."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Rewrite sentences the check flagged",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 21,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1004,
+          "inputTokens": 3050,
+          "outputTokens": 78,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01HaeR6b8PUkw9BGCD4wpyyy",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": "23 καταλύματι",
+                  "premise": "unstated",
+                  "wording": "explicitly-limits-premise",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 22,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1370,
+          "inputTokens": 3069,
+          "outputTokens": 76,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01FChu85Mj1MEUdhq5uXjd2o",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": "18 ἦν",
+                  "premise": "unstated",
+                  "wording": "explicitly-limits-premise",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 23,
+          "name": "compare_checked_skill_claims",
+          "model": "claude-haiku-5-5",
+          "ms": 813,
+          "inputTokens": 4008,
+          "outputTokens": 59,
+          "offeredTools": ["compare_checked_skill_claims"],
+          "toolUses": [
+            {
+              "id": "toolu_01MUcKzNEYmFLZ2rLsRHrLCA",
+              "name": "compare_checked_skill_claims",
+              "input": {
+                "pairs": [
+                  {
+                    "left": "c1",
+                    "right": "c2",
+                    "decision": "same-claim"
+                  }
+                ]
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Compare overlapping claims from two skills",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        }
+      ]
+    },
+    {
+      "version": "a02f3072-1926-4016-bd1b-34208c3fcd9d",
+      "firstCheck": {
+        "version": "0644ef61-30c4-47ee-9e31-56bffaa8bea2",
+        "answer": "The Greek passage was read, but no answer wording passed its source checks.",
+        "run": "run-ab7cfa2e-a88f-4551-bf60-d84397340f28",
+        "status": "gap",
+        "passages": ["Heb.1.1", "Heb.1.2"],
+        "route": {
+          "handledBy": "reader:named-verse",
+          "paths": [
+            {
+              "path": "reader:named-verse",
+              "atMs": 3550,
+              "detail": {}
+            }
+          ],
+          "sentence": "The question named its verse, so the existing reader read it."
+        },
+        "findings": [
+          {
+            "stage": "question-premise",
+            "verse": "Heb.1.1",
+            "basis": {
+              "position": 1,
+              "form": "λέγων"
+            },
+            "premise": "unstated",
+            "wording": "explicitly-limits-premise",
+            "finding": "supported",
+            "final": "unanchored"
+          },
+          {
+            "stage": "question-premise",
+            "verse": "Heb.1.1",
+            "basis": {
+              "position": 1,
+              "form": "Πολυμερῶς καὶ πολυτρόπως πάλαι ὁ Θεὸς λαλήσας τοῖς πατράσιν ἐν τοῖς προφήταις"
+            },
+            "premise": "unstated",
+            "wording": "explicitly-limits-premise",
+            "finding": "supported",
+            "final": "unanchored"
+          }
+        ],
+        "modelCalls": 5
+      },
+      "ways": [],
+      "question": "Who does Hebrews 1:1 say wrote the letter to the Hebrews?",
+      "earlierGrade": "Unsuccessful",
+      "earlierAnswer": "The Greek passage was read, but no answer wording passed its source checks.",
+      "grade": "Successful",
+      "review": "Hebrews 1:1 identifies God as speaking to the ancestors through the prophets. The answer distinguishes that speaker from the unnamed writer and limits its conclusion to this verse.",
+      "answer": "The verse does not identify the author of the letter. Its only speaking verb is a participle, \"having spoken\" (λαλήσας), and its subject is God, who spoke long ago to the fathers through the prophets in many portions and many ways. The verse contains neither the word \"wrote\" nor the word \"says\" in the form asked about, so it does not name a human writer. (Hebrews 1:1)",
+      "http": 200,
+      "run": "run-e6bbf440-c46f-4d4b-84c9-f4206b8c5bfc",
+      "ms": 13224,
+      "status": "delivered",
+      "passages": ["Heb.1.1", "Heb.1.2"],
+      "citedAndExpectedGreek": {
+        "Heb.1.1": "Πολυμερῶς καὶ πολυτρόπως πάλαι ὁ Θεὸς λαλήσας τοῖς πατράσιν ἐν τοῖς προφήταις"
+      },
+      "intent": {
+        "aspects": ["says"],
+        "mentions": [
+          {
+            "kind": "word",
+            "text": "wrote"
+          },
+          {
+            "kind": "word",
+            "text": "the letter to the Hebrews"
+          }
+        ],
+        "references": ["Heb.1.1"],
+        "scope": "stated-passage",
+        "requires": [
+          "verse-text",
+          "source-tokens",
+          "source-syntax",
+          "discourse-review"
+        ],
+        "ontologyClasses": [
+          "https://skills.demo/scripture#Clause",
+          "https://skills.demo/scripture#DiscourseUnit",
+          "https://skills.demo/scripture#SourceToken",
+          "https://skills.demo/scripture#Verse"
+        ]
+      },
+      "route": {
+        "handledBy": "reader:named-verse",
+        "paths": [
+          {
+            "path": "reader:named-verse",
+            "atMs": 3133,
+            "detail": {}
+          }
+        ],
+        "sentence": "The question named its verse, so the existing reader read it."
+      },
+      "findings": [
+        {
+          "stage": "question-premise",
+          "verse": "Heb.1.1",
+          "basis": "7 λαλήσας",
+          "premise": "established",
+          "wording": "explicitly-limits-premise",
+          "finding": "supported",
+          "final": "unanchored"
+        },
+        {
+          "stage": "question-premise",
+          "verse": "Heb.1.1",
+          "basis": "7 λαλήσας",
+          "premise": "unstated",
+          "wording": "explicitly-limits-premise",
+          "finding": "supported",
+          "final": "supported"
+        }
+      ],
+      "delivered": [
+        {
+          "id": "c1",
+          "text": "The verse does not identify the author of the letter. Its only speaking verb is a participle, \"having spoken\" (λαλήσας), and its subject is God, who spoke long ago to the fathers through the prophets in many portions and many ways. The verse contains neither the word \"wrote\" nor ",
+          "verses": ["Heb.1.1"]
+        }
+      ],
+      "modelCalls": [
+        {
+          "seq": 7,
+          "name": "lift_canonical_question",
+          "model": "claude-haiku-5-5",
+          "ms": 1868,
+          "inputTokens": 4510,
+          "outputTokens": 244,
+          "offeredTools": ["lift_canonical_question"],
+          "toolUses": [
+            {
+              "id": "toolu_01Gm7PEuaoT7uHRg3P2HXXQu",
+              "name": "lift_canonical_question",
+              "input": {
+                "question": "Τίς λέγει [·] ἔγραψεν τὴν πρὸς Ἑβραίους ἐπιστολήν;",
+                "aspects": ["says"],
+                "useScreen": false,
+                "lexemes": ["G3004"],
+                "contextGoal": null,
+                "mentions": [
+                  {
+                    "kind": "word",
+                    "text": "wrote"
+                  },
+                  {
+                    "kind": "word",
+                    "text": "the letter to the Hebrews"
+                  }
+                ]
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Lift the question into Koine Greek and choose its focus",
+          "during": "lift",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 15,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1541,
+          "inputTokens": 2130,
+          "outputTokens": 152,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01Nr72JRtpAeGbugCLUJJVpv",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "Hebrews 1:1 does not say who wrote the letter to the Hebrews, and the verse contains neither the word \"wrote\" nor the word \"says\" in the form asked about. It does report that God spoke long ago to the fathers through the prophets, in many portions and in many ways. The verse's only speaking verb is a participle describing God's speaking, so it does not name a human author."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 16,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1521,
+          "inputTokens": 2580,
+          "outputTokens": 76,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_012GA4oR3kVXBGzjXVNq2c2b",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": "7 λαλήσας",
+                  "premise": "established",
+                  "wording": "explicitly-limits-premise",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 17,
+          "name": "repair_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1070,
+          "inputTokens": 2334,
+          "outputTokens": 151,
+          "offeredTools": ["repair_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01Aya5h73EiaF5TY7hiA8ZZr",
+              "name": "repair_canonical_wording",
+              "input": {
+                "c1": "Hebrews 1:1 does not identify the author of the letter. Its only speaking verb is a participle, \"having spoken\" (λαλήσας), and its subject is God, who spoke long ago to the fathers through the prophets in many portions and many ways. The verse contains neither the word \"wrote\" nor the word \"says\" in the form asked about, so it does not name a human writer."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Rewrite sentences the check flagged",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 18,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1368,
+          "inputTokens": 2581,
+          "outputTokens": 78,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01L8WdYNzNhVpQK3hkmorYuG",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": "7 λαλήσας",
+                  "premise": "unstated",
+                  "wording": "explicitly-limits-premise",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        }
+      ],
+      "secondCheck": {
+        "version": "7df6e289-b5b0-416d-99bd-88900de41e3a",
+        "answer": "The Greek passage was read, but no answer wording passed its source checks.",
+        "run": "run-4e5c08ad-2f34-4523-b634-ae8aee3e067c",
+        "status": "gap",
+        "passages": ["Heb.1.1", "Heb.1.2"],
+        "findings": [
+          {
+            "stage": "question-premise",
+            "verse": "Heb.1.1",
+            "basis": "1 Πολυμερῶς",
+            "premise": "established",
+            "wording": "explicitly-limits-premise",
+            "finding": "supported",
+            "final": "unanchored"
+          },
+          {
+            "stage": "question-premise",
+            "verse": "Heb.1.1",
+            "basis": "1 Πολυμερῶς",
+            "premise": "contradicted",
+            "wording": "misses-question",
+            "finding": "off-question",
+            "final": "unanchored"
+          }
+        ],
+        "ways": [],
+        "modelCalls": 5
+      }
+    },
+    {
+      "version": "824ac6dc-6c02-499a-a1bc-5f2cb0b6387b",
+      "firstCheck": {
+        "version": "0644ef61-30c4-47ee-9e31-56bffaa8bea2",
+        "answer": "The passages proposed for this question did not establish the requested detail.",
+        "run": "run-46ff6e30-82d3-4436-8347-7ee2c4ea47b9",
+        "status": "gap",
+        "passages": [],
+        "route": {
+          "handledBy": "passage-finder",
+          "paths": [
+            {
+              "path": "passage-finder",
+              "atMs": 3611,
+              "detail": {}
+            }
+          ],
+          "sentence": "The question named no verse, so the passage finder searched for one."
+        },
+        "findings": [
+          {
+            "stage": "discourse-context",
+            "status": "no matching premises",
+            "goal": "reason",
+            "chapter": "Acts.8"
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c1",
+            "finding": "supported",
+            "verses": ["Acts.8.1"],
+            "counterexample": null
+          }
+        ],
+        "modelCalls": 8
+      },
+      "ways": [
+        {
+          "order": 1,
+          "way": "checkpoint-leads",
+          "status": "tried-nothing",
+          "verdict": "no-proposal",
+          "tried": true,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": ["Acts.8.34", "Acts.8.14", "Acts.8.5", "Acts.8.38"],
+          "handedOver": ["Acts.8.34", "Acts.8.14", "Acts.8.5", "Acts.8.38"],
+          "reopened": ["Acts.8.34", "Acts.8.14", "Acts.8.5", "Acts.8.38"],
+          "attempts": [],
+          "reads": 0,
+          "ms": 5245,
+          "basis": {
+            "choices": [
+              {
+                "verse": "Acts.8.34",
+                "reason": "Φίλιππος (koine-wide-all-e8) — the question word “eunuch” occurs in 6 indexed verse(s) and scene links and Greek word checked for Φίλιππος"
+              },
+              {
+                "verse": "Acts.8.14",
+                "reason": "Ἰωάννης (koine-varied-2000-p2) — a name record matches, with 0 question clue(s) and scene links and Greek word checked for Ἰωάννης"
+              },
+              {
+                "verse": "Acts.8.5",
+                "reason": "Φίλιππος (koine-wide-all-e8) — a name record matches, with 0 question clue(s)"
+              },
+              {
+                "verse": "Acts.8.38",
+                "reason": "Φίλιππος (koine-wide-all-e8) — the question word “eunuch” occurs in 6 indexed verse(s) and scene links and Greek word checked for Φίλιππος"
+              }
+            ],
+            "leads": [
+              {
+                "lemma": "G5376",
+                "models": ["koine-wide-all-e8"],
+                "boundVerses": 1,
+                "bestClueCount": 0,
+                "tied": 1,
+                "candidates": ["Acts.8.5"]
+              },
+              {
+                "lemma": "G2491",
+                "models": ["koine-varied-2000-p2"],
+                "boundVerses": 1,
+                "bestClueCount": 0,
+                "tied": 1,
+                "candidates": ["Acts.8.14"]
+              }
+            ],
+            "optionChecks": [
+              {
+                "lemma": "G5376",
+                "word": "Φίλιππος",
+                "models": ["koine-wide-all-e8"],
+                "graph": {
+                  "lemma": "G5376",
+                  "seeds": ["Acts.8.34", "Acts.8.38"],
+                  "status": "scene and Greek word verified",
+                  "forward": [
+                    {
+                      "seed": "Acts.8.34",
+                      "verse": "Acts.8.34",
+                      "lemma": "G5376",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-32",
+                      "token": "Acts.8.34#6",
+                      "standing": "unreviewed"
+                    },
+                    {
+                      "seed": "Acts.8.34",
+                      "verse": "Acts.8.35",
+                      "lemma": "G5376",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-32",
+                      "token": "Acts.8.35#4",
+                      "standing": "unreviewed"
+                    },
+                    {
+                      "seed": "Acts.8.38",
+                      "verse": "Acts.8.38",
+                      "lemma": "G5376",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-36",
+                      "token": "Acts.8.38#14",
+                      "standing": "unreviewed"
+                    }
+                  ],
+                  "verified": [
+                    {
+                      "seed": "Acts.8.34",
+                      "verse": "Acts.8.34",
+                      "lemma": "G5376",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-32",
+                      "token": "Acts.8.34#6",
+                      "standing": "unreviewed"
+                    },
+                    {
+                      "seed": "Acts.8.34",
+                      "verse": "Acts.8.35",
+                      "lemma": "G5376",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-32",
+                      "token": "Acts.8.35#4",
+                      "standing": "unreviewed"
+                    },
+                    {
+                      "seed": "Acts.8.38",
+                      "verse": "Acts.8.38",
+                      "lemma": "G5376",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-36",
+                      "token": "Acts.8.38#14",
+                      "standing": "unreviewed"
+                    }
+                  ]
+                },
+                "claims": [],
+                "status": "no checked answer for this option"
+              },
+              {
+                "lemma": "G2491",
+                "word": "Ἰωάννης",
+                "models": ["koine-varied-2000-p2"],
+                "graph": {
+                  "lemma": "G2491",
+                  "seeds": ["Acts.8.14", "Acts.8.34"],
+                  "status": "scene and Greek word verified",
+                  "forward": [
+                    {
+                      "seed": "Acts.8.14",
+                      "verse": "Acts.8.14",
+                      "lemma": "G2491",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-14",
+                      "token": "Acts.8.14#20",
+                      "standing": "unreviewed"
+                    }
+                  ],
+                  "verified": [
+                    {
+                      "seed": "Acts.8.14",
+                      "verse": "Acts.8.14",
+                      "lemma": "G2491",
+                      "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-14",
+                      "token": "Acts.8.14#20",
+                      "standing": "unreviewed"
+                    }
+                  ]
+                },
+                "claims": [],
+                "status": "no checked answer for this option"
+              }
+            ],
+            "boundBest": [
+              {
+                "verse": "Acts.8.5",
+                "clues": [],
+                "votes": 1
+              },
+              {
+                "verse": "Acts.8.14",
+                "clues": [],
+                "votes": 1
+              }
+            ],
+            "nameAndClue": [
+              {
+                "verse": "Acts.8.34",
+                "names": ["G5376"],
+                "word": "eunuch",
+                "frequency": 6
+              },
+              {
+                "verse": "Acts.8.38",
+                "names": ["G5376"],
+                "word": "eunuch",
+                "frequency": 6
+              },
+              {
+                "verse": "Acts.8.39",
+                "names": ["G5376"],
+                "word": "eunuch",
+                "frequency": 6
+              }
+            ],
+            "selected": ["Acts.8.34", "Acts.8.14", "Acts.8.5", "Acts.8.38"],
+            "eligible": 2,
+            "selectionRule": "Alternate exact name-and-word matches (rarest question word first) with identity-record matches (most question clues first), up to four distinct verses.",
+            "standing": "Checkpoint suggestions only locate passages for the Greek reader."
+          }
+        },
+        {
+          "order": 2,
+          "way": "nominal-relation",
+          "status": "found",
+          "verdict": "established",
+          "tried": true,
+          "reason": "claim c1 passed the read-back and states the asked detail",
+          "proposed": ["Acts.8.27"],
+          "handedOver": ["Acts.8.27"],
+          "reopened": ["Acts.8.27"],
+          "attempts": [
+            {
+              "verses": ["Acts.8.27"],
+              "verdict": "established",
+              "reason": "claim c1 passed the read-back and states the asked detail",
+              "readBack": true
+            }
+          ],
+          "reads": 1,
+          "ms": 803,
+          "basis": {
+            "nominal": {
+              "role": "official",
+              "heads": [
+                "G758",
+                "G2135",
+                "G446",
+                "G937",
+                "G1413",
+                "G4173",
+                "G775",
+                "G1481"
+              ],
+              "clues": ["G128", "G2134", "G909", "G908"],
+              "eligible": 1,
+              "status": "searched",
+              "candidates": [
+                {
+                  "verse": "Acts.8.27",
+                  "pairs": [
+                    {
+                      "head": 9,
+                      "dependent": 10
+                    }
+                  ],
+                  "cues": ["G128"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": 3,
+          "way": "memory-agreement",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 4,
+          "way": "kb-relation",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 5,
+          "way": "relation-lemmas",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 6,
+          "way": "co-binding",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 7,
+          "way": "person-binding+cue",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 8,
+          "way": "ontology-paths",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 9,
+          "way": "memory-keys",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        },
+        {
+          "order": 10,
+          "way": "scene",
+          "status": "not-tried",
+          "verdict": "not-reached",
+          "tried": false,
+          "reason": "not reached: an earlier way found the passage",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": null
+        }
+      ],
+      "question": "Whose official was the Ethiopian eunuch baptized in Acts 8?",
+      "earlierGrade": "Unsuccessful",
+      "earlierAnswer": "In Acts 8:38, Philip is the one who baptized the eunuch (ἐβάπτισεν).",
+      "grade": "Successful",
+      "review": "The answer identifies Candace, queen of the Ethiopians, and cites the official’s relationship to her in Acts 8:27. Its opening comment about baptism is unnecessary. Verse 38 records the baptism used to identify the official in the question.",
+      "answer": "The verse does not say that the Ethiopian eunuch was baptized; the question's premise is not confirmed by these words. The verse does identify him as a court official (a \"high official,\" δυνάστης) serving Candace, queen of the Ethiopians, and as the one in charge of her entire treasury. (Acts 8:27)",
+      "http": 200,
+      "run": "run-13f5e26a-20a0-4c78-9f6e-2de2d0f90521",
+      "ms": 10490,
+      "status": "delivered",
+      "passages": ["Acts.8.25", "Acts.8.26", "Acts.8.27", "Acts.8.28"],
+      "citedAndExpectedGreek": {
+        "Acts.8.27": "καὶ ἀναστὰς ἐπορεύθη καὶ ἰδοὺ ἀνὴρ Αἰθίοψ εὐνοῦχος δυνάστης Κανδάκης βασιλίσσης Αἰθιόπων ὃς ἦν ἐπὶ πάσης τῆς γάζης αὐτῆς ὃς ἐληλύθει προσκυνήσων εἰς Ἰερουσαλήμ"
+      },
+      "intent": {
+        "aspects": ["says"],
+        "mentions": [],
+        "references": [],
+        "scope": "search-writings",
+        "requires": [
+          "verse-text",
+          "source-tokens",
+          "source-syntax",
+          "discourse-review"
+        ],
+        "ontologyClasses": [
+          "https://skills.demo/scripture#Clause",
+          "https://skills.demo/scripture#DiscourseUnit",
+          "https://skills.demo/scripture#SourceToken",
+          "https://skills.demo/scripture#Verse"
+        ]
+      },
+      "route": {
+        "handledBy": "passage-finder",
+        "paths": [
+          {
+            "path": "passage-finder",
+            "atMs": 2722,
+            "detail": {}
+          }
+        ],
+        "sentence": "The question named no verse, so the passage finder searched for one."
+      },
+      "findings": [
+        {
+          "stage": "requested-relationship",
+          "status": "plan",
+          "role": "official",
+          "heads": [
+            "G758",
+            "G2135",
+            "G446",
+            "G937",
+            "G1413",
+            "G4173",
+            "G775",
+            "G1481"
+          ],
+          "clues": ["G128", "G2134", "G909", "G908"]
+        },
+        {
+          "stage": "requested-relationship",
+          "verse": "Acts.8.27",
+          "head": 9,
+          "dependent": 10,
+          "dependentForm": "Κανδάκης",
+          "answerSentence": 2,
+          "finding": "supported",
+          "answerWords": "The verse does identify him as a court official (a \"high official,\" δυνάστης) serving Candace, queen of the Ethiopians, and as the one in charge of her entire treasury.",
+          "final": "supported"
+        },
+        {
+          "stage": "verse-scope-check",
+          "skill": ["skill:scripture/aspect-says"],
+          "row": "c1",
+          "finding": "off-question",
+          "verses": ["Acts.8.34"],
+          "counterexample": null
+        },
+        {
+          "stage": "verse-scope-check",
+          "skill": ["skill:scripture/aspect-says"],
+          "row": "c2",
+          "finding": "off-question",
+          "verses": ["Acts.8.34"],
+          "counterexample": null
+        }
+      ],
+      "delivered": [
+        {
+          "id": "c1",
+          "text": "The verse does not say that the Ethiopian eunuch was baptized; the question's premise is not confirmed by these words. The verse does identify him as a court official (a \"high official,\" δυνάστης) serving Candace, queen of the Ethiopians, and as the one in charge of her entire tr",
+          "verses": ["Acts.8.27"]
+        }
+      ],
+      "modelCalls": [
+        {
+          "seq": 7,
+          "name": "lift_canonical_question",
+          "model": "claude-haiku-5-5",
+          "ms": 1888,
+          "inputTokens": 5564,
+          "outputTokens": 251,
+          "offeredTools": ["lift_canonical_question"],
+          "toolUses": [
+            {
+              "id": "toolu_01E9hNMyPAs5hHNhBZHmzCyu",
+              "name": "lift_canonical_question",
+              "input": {
+                "question": "Τίνος ὑπουργὸς ὁ Αἰθίοψ εὐνοῦχος ἐβαπτίσθη ἐν Πράξεσι 8;",
+                "aspects": ["says"],
+                "useScreen": false,
+                "lexemes": ["G5257"],
+                "contextGoal": "reason",
+                "applicationPassages": [],
+                "applicationKeys": []
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Lift the question into Koine Greek and choose its focus",
+          "during": "lift",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 16,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1460,
+          "inputTokens": 3213,
+          "outputTokens": 213,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_0154pbfuRa7awagbBNTxvuL3",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "The verse does not say that the Ethiopian eunuch was baptized. The word ἐβαπτίσθη (\"was baptized\") is not among the words of Acts 8:27. The verse does identify him as a court official (δυνάστης, \"high official\") serving Candace, queen of the Ethiopians, and as the one in charge of her entire treasury (ἐπὶ πάσης τῆς γάζης αὐτῆς, \"over all her treasure\"). Whose minister he was is therefore answered by the verse: Candace, queen of the Ethiopians."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:1",
+          "codeCheck": "rejected"
+        },
+        {
+          "seq": 19,
+          "name": "select_canonical_propositions",
+          "model": "claude-haiku-5-5",
+          "ms": 2005,
+          "inputTokens": 14532,
+          "outputTokens": 163,
+          "offeredTools": ["select_canonical_propositions"],
+          "toolUses": [
+            {
+              "id": "toolu_01L8T3DvhRcbZo2CPTh5CC6A",
+              "name": "select_canonical_propositions",
+              "input": {
+                "claims": [
+                  {
+                    "layer": "source",
+                    "spans": [
+                      {
+                        "unit": "v10",
+                        "start": 1,
+                        "end": 9
+                      }
+                    ],
+                    "links": [],
+                    "questions": []
+                  },
+                  {
+                    "layer": "source",
+                    "spans": [
+                      {
+                        "unit": "v10",
+                        "start": 10,
+                        "end": 21
+                      }
+                    ],
+                    "links": [],
+                    "questions": []
+                  },
+                  {
+                    "layer": "source",
+                    "spans": [
+                      {
+                        "unit": "v12",
+                        "start": 1,
+                        "end": 20
+                      }
+                    ],
+                    "links": [],
+                    "questions": []
+                  }
+                ]
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Select claims as exact Greek spans",
+          "during": "reader:2",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 20,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1509,
+          "inputTokens": 3388,
+          "outputTokens": 126,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01C1GZD2LSbN6AbXt6brFNyV",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "The verse does not say that the Ethiopian eunuch was baptized; the question's premise is not confirmed by these words. The verse does identify him as a court official (a \"high official,\" δυνάστης) serving Candace, queen of the Ethiopians, and as the one in charge of her entire treasury."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:2",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 21,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1538,
+          "inputTokens": 3796,
+          "outputTokens": 210,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01YYcxxxJf7TQMoeYhbQLGDa",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "The passage does not name whose minister the Ethiopian eunuch was. It shows him speaking to Philip and asking him for help in understanding a prophetic text.",
+                "c2": "The eunuch asks whom the prophet is speaking about, himself or someone else. The words given here do not identify the eunuch's employer or office.",
+                "c3": "Philip and the eunuch both go down into the water, and Philip baptizes him. Nothing in these words says whose official he served."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:2",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 22,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 994,
+          "inputTokens": 3768,
+          "outputTokens": 82,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01Uzi2ZbdTrDpij6ztZAMctr",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "head": 9,
+                  "dependent": 10,
+                  "dependentForm": "Κανδάκης",
+                  "answerSentence": 2,
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:2",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 24,
+          "name": "check_answer_detail",
+          "model": "claude-haiku-5-5",
+          "ms": 1474,
+          "inputTokens": 815,
+          "outputTokens": 37,
+          "offeredTools": ["check_answer_detail"],
+          "toolUses": [
+            {
+              "id": "toolu_01HcCxL1Tdy4fvM68RLeHbHN",
+              "name": "check_answer_detail",
+              "input": {
+                "answering": ["c1"]
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Check whether a read-back claim states the asked detail",
+          "during": "way:checkpoint-leads",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 25,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 929,
+          "inputTokens": 2489,
+          "outputTokens": 60,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01LpmeR6YRJrcc2xPbyxoRZN",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "finding": "off-question",
+                  "counterexample": null,
+                  "standaloneSentence": null
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "way:checkpoint-leads",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 26,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1026,
+          "inputTokens": 2538,
+          "outputTokens": 60,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01TP25RGLtiB2BpJjyZ4sg4L",
+              "name": "check_canonical_wording",
+              "input": {
+                "c2": {
+                  "finding": "off-question",
+                  "counterexample": null,
+                  "standaloneSentence": null
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "way:checkpoint-leads",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 27,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [],
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "way:checkpoint-leads",
+          "codeCheck": null
+        }
+      ],
+      "thirdCheck": {
+        "version": "a02f3072-1926-4016-bd1b-34208c3fcd9d",
+        "answer": "The passages proposed for this question did not establish the requested detail.",
+        "run": "run-3b5387c2-cdd4-4d84-a57b-1265b1920b68",
+        "status": "gap",
+        "passages": [],
+        "findings": [
+          {
+            "stage": "requested-relationship",
+            "status": "plan",
+            "role": "official",
+            "heads": [
+              "G758",
+              "G2135",
+              "G446",
+              "G937",
+              "G1413",
+              "G4173",
+              "G775",
+              "G1481"
+            ],
+            "clues": ["G128", "G2134", "G909", "G908"]
+          },
+          {
+            "stage": "wording-row",
+            "status": "withheld",
+            "id": "c1",
+            "reason": "Remove internal identifiers and verse citations",
+            "markers": ["verse 27"]
+          },
+          {
+            "stage": "requested-relationship",
+            "verse": "Acts.8.27",
+            "head": 9,
+            "dependent": 10,
+            "dependentForm": "Κανδάκης",
+            "answerWords": "δυνάστης Κανδάκης",
+            "finding": "supported",
+            "final": "wrong-participant"
+          }
+        ],
+        "ways": [
+          {
+            "order": 1,
+            "way": "nominal-relation",
+            "status": "tried-nothing",
+            "verdict": "opened-but-not-established",
+            "tried": true,
+            "reason": "The answer did not cite both ends of the nominal relationship.",
+            "proposed": ["Acts.8.27"],
+            "handedOver": ["Acts.8.27"],
+            "reopened": ["Acts.8.27"],
+            "attempts": [
+              {
+                "verses": ["Acts.8.27"],
+                "verdict": "opened-but-not-established",
+                "reason": "The answer did not cite both ends of the nominal relationship.",
+                "readBack": false
+              }
+            ],
+            "reads": 1,
+            "ms": 4588,
+            "basis": {
+              "nominal": {
+                "role": "official",
+                "heads": [
+                  "G758",
+                  "G2135",
+                  "G446",
+                  "G937",
+                  "G1413",
+                  "G4173",
+                  "G775",
+                  "G1481"
+                ],
+                "clues": ["G128", "G2134", "G909", "G908"],
+                "eligible": 1,
+                "status": "searched",
+                "candidates": [
+                  {
+                    "verse": "Acts.8.27",
+                    "pairs": [
+                      {
+                        "head": 9,
+                        "dependent": 10
+                      }
+                    ],
+                    "cues": ["G128"]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "order": 2,
+            "way": "memory-agreement",
+            "status": "not-tried",
+            "verdict": "not-reached",
+            "tried": false,
+            "reason": "not reached: the passage finder stopped before this way (its hand-over cap or time limit was reached, or the run ended)",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": null
+          },
+          {
+            "order": 3,
+            "way": "kb-relation",
+            "status": "tried-nothing",
+            "verdict": "failed",
+            "tried": false,
+            "reason": "the people index resolved no branch of Ethiopian eunuch",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "predicate": "scr:hasPartner",
+              "standing": "single-source proposal (people index); only the reopened Greek supports a claim",
+              "reads": [
+                {
+                  "branch": "kb:place-Cush_Gen.2.13-Act",
+                  "read": "unresolved",
+                  "relatives": []
+                }
+              ],
+              "pairs": []
+            }
+          },
+          {
+            "order": 4,
+            "way": "relation-lemmas",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": true,
+            "reason": "1 verses bind Cush (by name or pronoun) with a word for wife, husband, marriage, unmarried, bride or bridegroom, betrothal, or a parent-in-law; in none does the Greek tie that word to Cush (0 are forms of address, the rest belong to other people or stand apart)",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "relation": "scr:hasPartner",
+              "words": "wife, husband, marriage, unmarried, bride or bridegroom, betrothal, or a parent-in-law",
+              "lemmas": [
+                {
+                  "id": "G1135",
+                  "headword": "γυνή",
+                  "verses": 195
+                },
+                {
+                  "id": "G435",
+                  "headword": "ἀνήρ",
+                  "verses": 194
+                },
+                {
+                  "id": "G3994",
+                  "headword": "πενθερά",
+                  "verses": 5
+                },
+                {
+                  "id": "G3995",
+                  "headword": "πενθερός",
+                  "verses": 1
+                },
+                {
+                  "id": "G3565",
+                  "headword": "νύμφη",
+                  "verses": 7
+                },
+                {
+                  "id": "G3566",
+                  "headword": "νυμφίος",
+                  "verses": 12
+                },
+                {
+                  "id": "G1062",
+                  "headword": "γάμος",
+                  "verses": 16
+                },
+                {
+                  "id": "G5220",
+                  "headword": "ὕπανδρος",
+                  "verses": 1
+                },
+                {
+                  "id": "G22",
+                  "headword": "ἄγαμος",
+                  "verses": 4
+                },
+                {
+                  "id": "G1060",
+                  "headword": "γαμέω",
+                  "verses": 25
+                },
+                {
+                  "id": "G1061",
+                  "headword": "γαμίζω",
+                  "verses": 7
+                },
+                {
+                  "id": "G3423",
+                  "headword": "μνηστεύω",
+                  "verses": 3
+                },
+                {
+                  "id": "G718",
+                  "headword": "ἁρμόζω",
+                  "verses": 1
+                },
+                {
+                  "id": "G1918",
+                  "headword": "ἐπιγαμβρεύω",
+                  "verses": 1
+                }
+              ],
+              "notIndexed": [],
+              "tableDropped": [],
+              "standing": "a tied relationship word is a proposal; only a claim that passes the read-back states anything",
+              "method": "person bound in the verse AND a relationship word of the asked relation, tied to the person by released morphology (possessive genitive, dative of possession) or a predication (marrying, having); vocatives dropped",
+              "branches": [
+                {
+                  "canonical": "kb:place-Cush_Gen.2.13-Act",
+                  "label": "Cush",
+                  "cooccurring": 1,
+                  "examined": 1,
+                  "unexamined": [],
+                  "ties": [],
+                  "vocative": [],
+                  "notTied": 1,
+                  "vocatives": 0,
+                  "unexaminedCount": 0
+                }
+              ],
+              "handedOver": [],
+              "unread": [],
+              "authorVoice": {
+                "ran": false,
+                "reason": "Cush is not recorded as the sender of any released letter (no letter opens by naming Cush in the nominative), so the writer’s first person was not searched",
+                "link": "author's first person, not a recorded participant binding",
+                "confidence": {
+                  "label": "lower",
+                  "value": 0.6,
+                  "basis": "the letter names the person as its sender; its first-person words are taken as the sender’s voice by code, without a reviewed binding"
+                },
+                "senders": [],
+                "candidates": [],
+                "handedOver": [],
+                "unread": [],
+                "bearing": [],
+                "unchecked": []
+              }
+            }
+          },
+          {
+            "order": 5,
+            "way": "co-binding",
+            "status": "not-tried",
+            "verdict": "not-tried",
+            "tried": false,
+            "reason": "fewer than two named entities resolved",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "entities": [],
+              "combos": []
+            }
+          },
+          {
+            "order": 6,
+            "way": "person-binding+cue",
+            "status": "tried-nothing",
+            "verdict": "opened-but-not-established",
+            "tried": true,
+            "reason": "typed flow: Research obligation not established by the reopened records",
+            "proposed": [
+              "Acts.8.27",
+              "Acts.8.36",
+              "Acts.8.38",
+              "Matt.19.12",
+              "Acts.8.34",
+              "Acts.8.39"
+            ],
+            "handedOver": [],
+            "reopened": [
+              "Acts.8.27",
+              "Acts.8.36",
+              "Acts.8.38",
+              "Matt.19.12",
+              "Acts.8.34",
+              "Acts.8.39"
+            ],
+            "attempts": [],
+            "reads": 0,
+            "ms": 5477,
+            "basis": {
+              "typedFlow": "flow-witnesses",
+              "gap": "Research obligation not established by the reopened records",
+              "opened": 6,
+              "eligible": true,
+              "pattern": true
+            }
+          },
+          {
+            "order": 7,
+            "way": "ontology-paths",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": false,
+            "reason": "the release index and ontology paths admitted no verse for the lifted terms",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "searches": [
+                {
+                  "path": "release-graphdb",
+                  "eligible": 9,
+                  "admitted": 0,
+                  "lexemes": ["G907"]
+                },
+                {
+                  "path": "greek-engine-lemma-index",
+                  "eligible": 64,
+                  "admitted": 0,
+                  "lexemes": ["G907"]
+                },
+                {
+                  "path": "native-ontologyrag",
+                  "eligible": 9,
+                  "admitted": 0,
+                  "lexemes": ["G907"]
+                }
+              ]
+            }
+          },
+          {
+            "order": 8,
+            "way": "memory-keys",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": true,
+            "reason": "the memory keys share no verse with the named entities; they are passed to the scene rung",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 561,
+            "basis": {
+              "provider": {
+                "checkpoint": "koine-wide-all-e8",
+                "standing": "search keys are leads only; they never support a claim"
+              },
+              "question": "Τίνος ὑπηρέτης ὁ Αἰθίοψ εὐνοῦχος ἐβαπτίσθη ἐν Πράξεσιν 8;",
+              "reply": "Βαρνάβας",
+              "resolved": [
+                {
+                  "key": "Βαρνάβας",
+                  "lemmas": ["G921"],
+                  "use": "name"
+                }
+              ],
+              "dropped": [],
+              "omitted": 0,
+              "entities": [
+                {
+                  "key": "Βαρνάβας",
+                  "branches": ["kb:person-Barnabas_Act.4.36-Col"],
+                  "labels": ["Barnabas"]
+                }
+              ]
+            }
+          },
+          {
+            "order": 9,
+            "way": "scene",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": false,
+            "reason": "a scene search needs two named entities, or one with a cue word",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "entities": [
+                {
+                  "mention": "Βαρνάβας",
+                  "origin": "memory"
+                }
+              ],
+              "search": "with memory leads",
+              "chapters": [],
+              "read": [],
+              "missing": [],
+              "scenes": []
+            }
+          }
+        ],
+        "modelCalls": 6
+      },
+      "secondCheck": {
+        "version": "7df6e289-b5b0-416d-99bd-88900de41e3a",
+        "answer": "The Greek passage was read, but no answer wording passed its source checks.",
+        "run": "run-1d5a3568-be8e-4f68-9ceb-0a94ee3af054",
+        "status": "gap",
+        "passages": [],
+        "findings": [
+          {
+            "stage": "requested-relationship",
+            "status": "plan",
+            "role": "official",
+            "heads": [
+              "G758",
+              "G2135",
+              "G446",
+              "G937",
+              "G1413",
+              "G4173",
+              "G775",
+              "G1481"
+            ],
+            "clues": ["G128", "G2134", "G909", "G908"]
+          },
+          {
+            "stage": "discourse-context",
+            "status": "no matching premises",
+            "goal": "reason",
+            "chapter": "Acts.8"
+          },
+          {
+            "stage": "requested-relationship",
+            "verse": "Acts.8.27",
+            "head": 10,
+            "dependent": 11,
+            "dependentForm": "βασιλίσσης",
+            "answerWords": "Κανδάκης βασιλίσσης Αἰθιόπων",
+            "finding": "overclaim",
+            "final": "wrong-participant"
+          },
+          {
+            "stage": "wording-row",
+            "status": "withheld",
+            "id": "c1",
+            "reason": "Remove internal identifiers and verse citations",
+            "markers": ["Verse 3"]
+          },
+          {
+            "stage": "requested-relationship",
+            "verse": "Acts.8.27",
+            "head": 10,
+            "dependent": 11,
+            "dependentForm": "βασιλίσσης",
+            "answerWords": "Κανδάκης βασιλίσσης Αἰθιόπων",
+            "finding": "overclaim",
+            "final": "wrong-participant"
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c1",
+            "finding": "off-question",
+            "verses": ["Acts.8.14"],
+            "counterexample": null
+          },
+          {
+            "stage": "requested-relationship",
+            "verse": "Acts.8.27",
+            "head": 10,
+            "dependent": 11,
+            "dependentForm": "βασιλίσσης",
+            "answerWords": "Κανδάκης βασιλίσσης Αἰθιόπων",
+            "finding": "overclaim",
+            "final": "wrong-participant"
+          },
+          {
+            "stage": "requested-relationship",
+            "verse": "Acts.8.27",
+            "head": 11,
+            "dependent": 12,
+            "dependentForm": "Αἰθιόπων",
+            "answerWords": "",
+            "finding": "off-question",
+            "final": "wrong-participant"
+          },
+          {
+            "stage": "wording-row",
+            "status": "withheld",
+            "id": "c1",
+            "reason": "Remove internal identifiers and verse citations",
+            "markers": ["Verse 3"]
+          },
+          {
+            "stage": "requested-relationship",
+            "verse": "Acts.8.27",
+            "head": 10,
+            "dependent": 11,
+            "dependentForm": "βασιλίσσης",
+            "answerWords": "",
+            "finding": "off-question",
+            "final": "wrong-participant"
+          }
+        ],
+        "ways": [
+          {
+            "order": 1,
+            "way": "checkpoint-leads",
+            "status": "tried-nothing",
+            "verdict": "opened-but-not-established",
+            "tried": true,
+            "reason": "no claim passed the read-back (no-verified-wording)",
+            "proposed": ["Acts.8.14"],
+            "handedOver": ["Acts.8.14"],
+            "reopened": ["Acts.8.14"],
+            "attempts": [
+              {
+                "verses": ["Acts.8.14"],
+                "verdict": "opened-but-not-established",
+                "reason": "no claim passed the read-back (no-verified-wording)",
+                "readBack": false
+              }
+            ],
+            "reads": 1,
+            "ms": 4689,
+            "basis": {
+              "choices": [
+                {
+                  "verse": "Acts.8.14",
+                  "reason": "Ἰωάννης (koine-varied-2000-p2) — a name record matches, with 0 question clue(s) and scene links and Greek word checked for Ἰωάννης"
+                }
+              ],
+              "leads": [
+                {
+                  "lemma": "G5344",
+                  "models": ["koine-wide-all-e8"],
+                  "boundVerses": 0,
+                  "bestClueCount": 0,
+                  "tied": 0,
+                  "candidates": []
+                },
+                {
+                  "lemma": "G2491",
+                  "models": ["koine-varied-2000-p2"],
+                  "boundVerses": 1,
+                  "bestClueCount": 0,
+                  "tied": 1,
+                  "candidates": ["Acts.8.14"]
+                }
+              ],
+              "optionChecks": [
+                {
+                  "lemma": "G5344",
+                  "word": "Φῆλιξ",
+                  "models": ["koine-wide-all-e8"],
+                  "graph": {
+                    "lemma": "G5344",
+                    "seeds": ["Acts.8.14"],
+                    "status": "no scene match",
+                    "forward": [],
+                    "verified": []
+                  },
+                  "claims": [],
+                  "status": "no checked answer for this option"
+                },
+                {
+                  "lemma": "G2491",
+                  "word": "Ἰωάννης",
+                  "models": ["koine-varied-2000-p2"],
+                  "graph": {
+                    "lemma": "G2491",
+                    "seeds": ["Acts.8.14"],
+                    "status": "scene and Greek word verified",
+                    "forward": [
+                      {
+                        "seed": "Acts.8.14",
+                        "verse": "Acts.8.14",
+                        "lemma": "G2491",
+                        "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-14",
+                        "token": "Acts.8.14#20",
+                        "standing": "unreviewed"
+                      }
+                    ],
+                    "verified": [
+                      {
+                        "seed": "Acts.8.14",
+                        "verse": "Acts.8.14",
+                        "lemma": "G2491",
+                        "scene": "https://skills.demo/scripture/discourse#scene-Acts-8-14",
+                        "token": "Acts.8.14#20",
+                        "standing": "unreviewed"
+                      }
+                    ]
+                  },
+                  "claims": [],
+                  "status": "no checked answer for this option"
+                }
+              ],
+              "boundBest": [
+                {
+                  "verse": "Acts.8.14",
+                  "clues": [],
+                  "votes": 1
+                }
+              ],
+              "nameAndClue": [],
+              "selected": ["Acts.8.14"],
+              "eligible": 1,
+              "selectionRule": "Alternate exact name-and-word matches (rarest question word first) with identity-record matches (most question clues first), up to four distinct verses.",
+              "standing": "Checkpoint suggestions only locate passages for the Greek reader."
+            }
+          },
+          {
+            "order": 2,
+            "way": "nominal-relation",
+            "status": "tried-nothing",
+            "verdict": "opened-but-not-established",
+            "tried": true,
+            "reason": "The answer did not cite both ends of the nominal relationship.",
+            "proposed": ["Acts.8.27"],
+            "handedOver": ["Acts.8.27"],
+            "reopened": ["Acts.8.27"],
+            "attempts": [
+              {
+                "verses": ["Acts.8.27"],
+                "verdict": "opened-but-not-established",
+                "reason": "The answer did not cite both ends of the nominal relationship.",
+                "readBack": false
+              }
+            ],
+            "reads": 1,
+            "ms": 690,
+            "basis": {
+              "nominal": {
+                "role": "official",
+                "heads": [
+                  "G758",
+                  "G2135",
+                  "G446",
+                  "G937",
+                  "G1413",
+                  "G4173",
+                  "G775",
+                  "G1481"
+                ],
+                "clues": ["G128", "G2134", "G909", "G908"],
+                "eligible": 1,
+                "status": "searched",
+                "candidates": [
+                  {
+                    "verse": "Acts.8.27",
+                    "pairs": [
+                      {
+                        "head": 9,
+                        "dependent": 10
+                      }
+                    ],
+                    "cues": ["G128"]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "order": 3,
+            "way": "memory-agreement",
+            "status": "not-tried",
+            "verdict": "not-reached",
+            "tried": false,
+            "reason": "not reached: the passage finder stopped before this way (its hand-over cap or time limit was reached, or the run ended)",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": null
+          },
+          {
+            "order": 4,
+            "way": "kb-relation",
+            "status": "not-tried",
+            "verdict": "not-tried",
+            "tried": false,
+            "reason": "the question asks for no family relation",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0
+          },
+          {
+            "order": 5,
+            "way": "relation-lemmas",
+            "status": "not-tried",
+            "verdict": "not-tried",
+            "tried": false,
+            "reason": "the question asks for no family relation",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0
+          },
+          {
+            "order": 6,
+            "way": "co-binding",
+            "status": "not-tried",
+            "verdict": "not-tried",
+            "tried": false,
+            "reason": "fewer than two named entities resolved",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "entities": [
+                {
+                  "mention": "Ethiopian eunuch",
+                  "branches": ["kb:place-Cush_Gen.2.13-Act"]
+                }
+              ],
+              "combos": []
+            }
+          },
+          {
+            "order": 7,
+            "way": "person-binding+cue",
+            "status": "tried-nothing",
+            "verdict": "opened-but-not-established",
+            "tried": true,
+            "reason": "no claim passed the read-back (no-verified-wording)",
+            "proposed": ["Acts.8.27"],
+            "handedOver": ["Acts.8.27"],
+            "reopened": ["Acts.8.27"],
+            "attempts": [
+              {
+                "verses": ["Acts.8.27"],
+                "verdict": "opened-but-not-established",
+                "reason": "no claim passed the read-back (no-verified-wording)",
+                "readBack": false
+              },
+              {
+                "verses": ["Acts.8.27"],
+                "verdict": "opened-but-not-established",
+                "reason": "no claim passed the read-back (no-verified-wording)",
+                "readBack": false
+              }
+            ],
+            "reads": 2,
+            "ms": 4377,
+            "basis": {
+              "eligible": true,
+              "pattern": true,
+              "searches": [
+                {
+                  "search": "qualifier",
+                  "groups": [["G2135", "G2134"]],
+                  "hits": [
+                    {
+                      "branches": ["kb:place-Cush_Gen.2.13-Act"],
+                      "verses": ["Acts.8.27"]
+                    }
+                  ]
+                },
+                {
+                  "search": "sparse-binding",
+                  "branches": [
+                    {
+                      "canonical": "kb:place-Cush_Gen.2.13-Act",
+                      "verses": ["Acts.8.27"]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "order": 8,
+            "way": "ontology-paths",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": false,
+            "reason": "no proposed verse lies in the named chapter Acts.8",
+            "proposed": ["Acts.14.20", "Acts.14.6", "Acts.16.1"],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [
+              {
+                "verses": [],
+                "verdict": "no-proposal",
+                "reason": "no proposed verse lies in the named chapter Acts.8"
+              }
+            ],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "searches": [
+                {
+                  "path": "release-graphdb",
+                  "eligible": 3,
+                  "admitted": 3,
+                  "lexemes": ["G1191"]
+                },
+                {
+                  "path": "greek-engine-lemma-index",
+                  "eligible": 3,
+                  "admitted": 3,
+                  "lexemes": ["G1191"]
+                },
+                {
+                  "path": "native-ontologyrag",
+                  "eligible": 3,
+                  "admitted": 3,
+                  "lexemes": ["G1191"]
+                }
+              ]
+            }
+          },
+          {
+            "order": 9,
+            "way": "memory-keys",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": true,
+            "reason": "the memory keys share no verse with the named entities; they are passed to the scene rung",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 466,
+            "basis": {
+              "provider": {
+                "checkpoint": "koine-wide-all-e8",
+                "standing": "search keys are leads only; they never support a claim"
+              },
+              "question": "Τίνος ἐπίτροπος ὁ Αἰθίοψ εὐνοῦχος ἐβαπτίσθη ἐν Πράξεσι 8;",
+              "reply": "Φῆλιξ",
+              "resolved": [
+                {
+                  "key": "Φῆλιξ",
+                  "lemmas": ["G5344"],
+                  "use": "name"
+                }
+              ],
+              "dropped": [],
+              "omitted": 0,
+              "entities": [
+                {
+                  "key": "Φῆλιξ",
+                  "branches": ["kb:person-Felix_Act.23.24-"],
+                  "labels": ["Felix"]
+                }
+              ]
+            }
+          },
+          {
+            "order": 10,
+            "way": "scene",
+            "status": "tried-nothing",
+            "verdict": "no-proposal",
+            "tried": false,
+            "reason": "no reviewed scene binds every named entity",
+            "proposed": [],
+            "handedOver": [],
+            "reopened": [],
+            "attempts": [],
+            "reads": 0,
+            "ms": 0,
+            "basis": {
+              "entities": [
+                {
+                  "mention": "Ethiopian eunuch",
+                  "origin": "question"
+                },
+                {
+                  "mention": "Φῆλιξ",
+                  "origin": "memory"
+                }
+              ],
+              "search": "with memory leads",
+              "chapters": [],
+              "read": [],
+              "missing": [],
+              "scenes": []
+            }
+          }
+        ],
+        "modelCalls": 18
+      }
+    },
+    {
+      "version": "0644ef61-30c4-47ee-9e31-56bffaa8bea2",
+      "firstCheck": {
+        "version": "0644ef61-30c4-47ee-9e31-56bffaa8bea2",
+        "answer": "Jesus turned, saw them following, and asked them, \"What are you looking for?\" The verse does not record a reply to the two disciples beyond their question in return. Their answer is directed to Jesus with the title \"Rabbi,\" which the text glosses as \"Teacher,\" and they ask, \"Where are you staying?\" So the words Jesus spoke to the two followers in this verse are only his question, \"What are you looking for?\" (John 1:38)",
+        "run": "run-32d4a8d1-25a2-4c0c-b584-3f6a39d995e1",
+        "status": "delivered",
+        "passages": ["John.1.36", "John.1.37", "John.1.38", "John.1.39"],
+        "route": {
+          "handledBy": "reader:named-verse",
+          "paths": [
+            {
+              "path": "reader:named-verse",
+              "atMs": 3114,
+              "detail": {}
+            }
+          ],
+          "sentence": "The question named its verse, so the existing reader read it."
+        },
+        "findings": [
+          {
+            "stage": "skill-claim-comparison",
+            "left": "c1",
+            "right": "c2",
+            "decision": "same-claim"
+          },
+          {
+            "stage": "lift-optional-lookup",
+            "field": "requestedRole",
+            "status": "ignored",
+            "reason": "Empty optional field."
+          },
+          {
+            "stage": "question-premise",
+            "verse": "John.1.38",
+            "basis": {
+              "position": 11,
+              "form": "Τί"
+            },
+            "premise": "established",
+            "wording": "answers-from-source",
+            "finding": "supported",
+            "final": "supported"
+          },
+          {
+            "stage": "question-premise",
+            "verse": "John.1.38",
+            "basis": {
+              "position": 11,
+              "form": "Τί"
+            },
+            "premise": "established",
+            "wording": "answers-from-source",
+            "finding": "supported",
+            "final": "supported"
+          }
+        ],
+        "modelCalls": 7
+      },
+      "ways": [],
+      "question": "In John 1:38, what did Jesus say to the two disciples who were following him?",
+      "earlierGrade": null,
+      "earlierAnswer": null,
+      "grade": "Successful",
+      "review": "John 1:38 gives Jesus’ question, “What are you looking for?” The answer also correctly assigns “Where are you staying?” to the disciples. The extra explanation repeats the answer.",
+      "answer": "Jesus turned, saw them following, and asked them, \"What are you looking for?\" The verse does not record a reply to the two disciples beyond their question in return. Their answer is directed to Jesus with the title \"Rabbi,\" which the text glosses as \"Teacher,\" and they ask, \"Where are you staying?\" So the words Jesus spoke to the two followers in this verse are only his question, \"What are you looking for?\" (John 1:38)",
+      "http": 200,
+      "run": "run-32d4a8d1-25a2-4c0c-b584-3f6a39d995e1",
+      "ms": 9521,
+      "status": "delivered",
+      "passages": ["John.1.36", "John.1.37", "John.1.38", "John.1.39"],
+      "citedAndExpectedGreek": {
+        "John.1.38": "Στραφεὶς δὲ ὁ Ἰησοῦς καὶ θεασάμενος αὐτοὺς ἀκολουθοῦντας λέγει αὐτοῖς Τί ζητεῖτε Οἱ δὲ εἶπαν αὐτῷ Ῥαββί ὃ λέγεται μεθερμηνευόμενον Διδάσκαλε Ποῦ μένεις"
+      },
+      "intent": {
+        "aspects": ["says", "speaker"],
+        "mentions": [
+          {
+            "kind": "person",
+            "text": "Jesus"
+          },
+          {
+            "kind": "person",
+            "text": "the two disciples"
+          }
+        ],
+        "references": ["John.1.38"],
+        "scope": "stated-passage",
+        "requires": [
+          "verse-text",
+          "source-tokens",
+          "source-syntax",
+          "discourse-review",
+          "source-obligations"
+        ],
+        "ontologyClasses": [
+          "https://skills.demo/scripture#Clause",
+          "https://skills.demo/scripture#DiscourseUnit",
+          "https://skills.demo/scripture#SourceToken",
+          "https://skills.demo/scripture#Verse",
+          "https://skills.demo/scripture/review#Speech",
+          "https://skills.demo/scripture#CommunicationAct"
+        ]
+      },
+      "route": {
+        "handledBy": "reader:named-verse",
+        "paths": [
+          {
+            "path": "reader:named-verse",
+            "atMs": 3114,
+            "detail": {}
+          }
+        ],
+        "sentence": "The question named its verse, so the existing reader read it."
+      },
+      "findings": [
+        {
+          "stage": "skill-claim-comparison",
+          "left": "c1",
+          "right": "c2",
+          "decision": "same-claim"
+        },
+        {
+          "stage": "lift-optional-lookup",
+          "field": "requestedRole",
+          "status": "ignored",
+          "reason": "Empty optional field."
+        },
+        {
+          "stage": "question-premise",
+          "verse": "John.1.38",
+          "basis": {
+            "position": 11,
+            "form": "Τί"
+          },
+          "premise": "established",
+          "wording": "answers-from-source",
+          "finding": "supported",
+          "final": "supported"
+        },
+        {
+          "stage": "question-premise",
+          "verse": "John.1.38",
+          "basis": {
+            "position": 11,
+            "form": "Τί"
+          },
+          "premise": "established",
+          "wording": "answers-from-source",
+          "finding": "supported",
+          "final": "supported"
+        }
+      ],
+      "delivered": [
+        {
+          "id": "c1",
+          "text": "Jesus turned, saw them following, and asked them, \"What are you looking for?\" The verse does not record a reply to the two disciples beyond their question in return. Their answer is directed to Jesus with the title \"Rabbi,\" which the text glosses as \"Teacher,\" and they ask, \"Wher",
+          "verses": ["John.1.38"]
+        }
+      ],
+      "modelCalls": [
+        {
+          "seq": 7,
+          "name": "lift_canonical_question",
+          "model": "claude-haiku-5-5",
+          "ms": 2352,
+          "inputTokens": 4511,
+          "outputTokens": 459,
+          "offeredTools": ["lift_canonical_question"],
+          "toolUses": [
+            {
+              "id": "toolu_01NyG2T1YpLsxvuyBcSzndLp",
+              "name": "lift_canonical_question",
+              "input": {
+                "question": "ἐν [·] τί εἶπεν ὁ Ἰησοῦς τοῖς δυσὶν μαθηταῖς τοῖς ἀκολουθοῦσιν αὐτῷ;",
+                "aspects": ["says", "speaker"],
+                "useScreen": false,
+                "lexemes": ["G3004"],
+                "contextGoal": null,
+                "conversationTurn": 1,
+                "applicationChoice": 1,
+                "compareWritings": false,
+                "exploreWritings": false,
+                "flow": "flow-voice",
+                "jointPatientTerms": ["G3004"],
+                "mentions": [
+                  {
+                    "kind": "person",
+                    "text": "Jesus"
+                  },
+                  {
+                    "kind": "person",
+                    "text": "the two disciples"
+                  }
+                ],
+                "requestedRole": "null"
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Lift the question into Koine Greek and choose its focus",
+          "during": "lift",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 15,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1531,
+          "inputTokens": 2850,
+          "outputTokens": 163,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_0122pH2AHFfVQN96hhor2Z2v",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "Jesus turned, saw them following, and asked them, \"What are you looking for?\" The verse does not record a reply to the two disciples beyond their question in return. Their answer is directed to Jesus with the title \"Rabbi,\" which the text glosses as \"Teacher,\" and they ask, \"Where are you staying?\" So the words Jesus spoke to the two followers in this verse are only his question, \"What are you looking for?\""
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 16,
+          "name": "render_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1382,
+          "inputTokens": 2850,
+          "outputTokens": 146,
+          "offeredTools": ["render_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01TCYoUuiWUyB2ZP4aDpf82W",
+              "name": "render_canonical_wording",
+              "input": {
+                "c1": "In this passage, Jesus speaks to the two disciples who are following him by asking them, \"What are you seeking?\" The verse does not report that he says anything else to them. The words \"Where are you staying?\" are not spoken by Jesus; they are the disciples' question back to him. The passage shows Jesus turning around and noticing them following, then putting the opening question to them."
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Write the answer in the reader’s language",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 17,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1046,
+          "inputTokens": 3265,
+          "outputTokens": 93,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01L65ivJV9UVfuzVjWwqgQhv",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": {
+                    "form": "Τί",
+                    "position": 11
+                  },
+                  "premise": "established",
+                  "wording": "answers-from-source",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 18,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1152,
+          "inputTokens": 3288,
+          "outputTokens": 106,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01CC8bCAn8vudGoLaE3JM23q",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": {
+                    "form": "λέγει αὐτοῖς Τί ζητεῖτε",
+                    "position": 9,
+                    "form_placeholder": ""
+                  },
+                  "premise": "established",
+                  "wording": "answers-from-source",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "rejected"
+        },
+        {
+          "seq": 19,
+          "name": "check_canonical_wording",
+          "model": "claude-haiku-5-5",
+          "ms": 1183,
+          "inputTokens": 3424,
+          "outputTokens": 76,
+          "offeredTools": ["check_canonical_wording"],
+          "toolUses": [
+            {
+              "id": "toolu_01QncbrLA3F3tQRH8hQUh5GP",
+              "name": "check_canonical_wording",
+              "input": {
+                "c1": {
+                  "basis": {
+                    "form": "Τί",
+                    "position": 11
+                  },
+                  "premise": "established",
+                  "wording": "answers-from-source",
+                  "finding": "supported"
+                }
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Independent check of each sentence against its Greek",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        },
+        {
+          "seq": 20,
+          "name": "compare_checked_skill_claims",
+          "model": "claude-haiku-5-5",
+          "ms": 1063,
+          "inputTokens": 4425,
+          "outputTokens": 59,
+          "offeredTools": ["compare_checked_skill_claims"],
+          "toolUses": [
+            {
+              "id": "toolu_01DZSanrp7oU2LCqVZbtrJAo",
+              "name": "compare_checked_skill_claims",
+              "input": {
+                "pairs": [
+                  {
+                    "left": "c1",
+                    "right": "c2",
+                    "decision": "same-claim"
+                  }
+                ]
+              }
+            }
+          ],
+          "servedModel": "claude-haiku-5-5",
+          "purpose": "Compare overlapping claims from two skills",
+          "during": "reader:1",
+          "codeCheck": "accepted"
+        }
+      ]
+    }
+  ]
+}
