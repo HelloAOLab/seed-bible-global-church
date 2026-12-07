@@ -527,6 +527,7 @@
             >How Ask handles missing or disputed details</a
           >
           <a href="#remembered-sayings">Checking a remembered saying</a>
+          <a href="#reply-participant">Who does a reply describe?</a>
           <a href="#option-checks">Comparing possible answers</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
@@ -2215,6 +2216,113 @@
             <a
               href="/architecture/harness-questions/additional-50/#sayings-dialogue"
               >Read the four questions, answers and run results.</a
+            >
+          </p>
+        </section>
+        <section id="reply-participant" aria-labelledby="reply-heading">
+          <h2 id="reply-heading">Who does a reply describe?</h2>
+          <p>
+            In Luke 10:37 the questioner answers “the one who showed mercy.” How
+            can Ask tell that he means the Samaritan? The chapter review assigns
+            the Greek word for Samaritan in 10:33 and the participle in the
+            reply to the same figure in the story. It assigns the speaker of
+            that reply to a different person.
+          </p>
+          <figure class="clause-proof">
+            <figcaption>
+              <strong>Follow the two Greek clauses into one answer</strong>
+            </figcaption>
+            <svg
+              viewBox="0 0 600 150"
+              role="img"
+              aria-labelledby="reply-svg-title reply-svg-desc"
+            >
+              <title id="reply-svg-title">
+                Joining the description to its earlier name
+              </title>
+              <desc id="reply-svg-desc">
+                The earlier noun and the description in direct speech must point
+                to one participant in the same chapter review. The writer
+                renders the joined reading and an independent reader checks the
+                answer.
+              </desc>
+              <g
+                fill="none"
+                stroke="currentColor"
+                marker-end="url(#clause-arrow)"
+              >
+                <path d="M160 35L213 66" />
+                <path d="M160 108L213 78" />
+                <path d="M357 72H418" />
+              </g>
+              <g fill="currentColor" font-size="17">
+                <text x="8" y="29">Earlier noun</text>
+                <text x="8" y="52">Σαμαρίτης · 10:33</text>
+                <text x="8" y="101">Person described</text>
+                <text x="8" y="124">Ὁ ποιήσας · 10:37</text>
+                <text x="220" y="66">Same person in</text>
+                <text x="220" y="89">the chapter review</text>
+                <text x="428" y="66">Write and check</text>
+                <text x="428" y="89">the cited answer</text>
+              </g>
+            </svg>
+          </figure>
+          <ol>
+            <li>
+              <strong>Choose the clauses.</strong> The passage and speaker
+              skills can follow the closing reply to a repeated question in a
+              cited dialogue. A reader can also ask whom a quoted description
+              refers to. For that question Ask looks for a matching content word
+              in the description.
+            </li>
+            <li>
+              <strong>Check the link in code.</strong> Ask reopens the Greek
+              article, participle and earlier identifying noun. It checks the
+              words against the same released chapter review, the boundaries of
+              direct speech, and the participant assigned to the participle.
+              Sharing a group mention gives insufficient evidence. A conflicting
+              identity or changed source leaves the ordinary passage reader
+              available.
+            </li>
+            <li>
+              <strong>Write and check the answer.</strong> The writer receives
+              the named figure, the description and the Greek clauses. For a
+              direct question about whom a description means, code supplies an
+              opening sentence naming that person and asks the writer for the
+              explanation. When the reader asks a second question, the writer
+              translates the descriptive phrase and answers the follow-up
+              separately. The independent reader checks the combined wording
+              against the Greek, including the action and who spoke. The checker
+              selects the numbered sentence that describes the action. When the
+              chapter links an opening question to a cause, the checker also
+              selects the sentence that gives the questioner’s reason. Code
+              verifies the name in the answer and that both selections exist
+              when required. A named audience can add a citation when the Greek
+              words and the speech record identify the recipient.
+            </li>
+          </ol>
+          <p>
+            John 5:13 gives Ask a second check. The healed man is the subject of
+            “did not know who it was.” The explanation in the same verse names
+            Jesus. Ask can state what the speaker knew when the reopened words
+            identify that speaker, the negated verb, the identity question and
+            the person in the explanation. The independent model checks the
+            translation of the quoted description. With an unresolved subject or
+            missing negation, the rule leaves the knowledge claim open.
+          </p>
+          <p>
+            The run records the source graph, review status, participant ID,
+            Greek word positions and speech span under
+            <code>reply-participant</code>. The association is a reading of
+            those words. A local figure in a parable keeps its identity within
+            that story. This step uses the existing chapter review and runs in
+            the Ask service.
+          </p>
+          <p>
+            <a
+              href="/architecture/harness-questions/additional-50/#reply-participant"
+              >Read the signed Luke and John answers and inspect their
+              evidence</a
             >
           </p>
         </section>
