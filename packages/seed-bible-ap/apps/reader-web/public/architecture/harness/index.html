@@ -516,6 +516,7 @@
         </p>
         <nav class="jumps" aria-label="On this page">
           <a href="#ask-flow">Overview diagram</a>
+          <a href="#clause-answer">Checking disputed clauses</a>
           <a href="#greek-lift">English → Greek</a>
           <a href="#skill-routing">Skill routing</a>
           <a href="#model-tools">Model turns &amp; tools</a>
@@ -2050,6 +2051,68 @@
             <a href="/architecture/harness-questions/#regression-review"
               >Read the eight before-and-after comparisons and the live passage
               checks.</a
+            >
+          </p>
+        </section>
+        <section id="clause-answer" aria-labelledby="clause-answer-heading">
+          <h2 id="clause-answer-heading">
+            What happens when only part of a paragraph is supported?
+          </h2>
+          <p>
+            On a question about what a named passage says, a writer may put a
+            command and an application in one paragraph. The first check can
+            flag the whole paragraph. When an ordinary wording repair still
+            leaves a disputed claim, the passage skill can reopen up to eight
+            reader-named verses. A single-verse question can also trigger this
+            check when a Greek relative clause assigns a role named in the
+            question.
+          </p>
+          <figure>
+            <div class="translation">
+              <div class="map-node model">
+                <span class="actor">Writer tool · read_answer_clauses</span>
+                Translate short clauses. Attach the Greek words for each
+                assertion.
+              </div>
+              <span class="map-arrow" aria-hidden="true">→</span>
+              <div class="map-node evidence">
+                <span class="actor">Host code</span>
+                Locate each quotation at a unique position in its verse.
+                Withhold unbound wording.
+              </div>
+            </div>
+            <div class="translation">
+              <div class="map-node model">
+                <span class="actor">Checker tool · check_answer_clauses</span>
+                Check each clause against its words. Read the surviving clauses
+                together against the original question.
+              </div>
+              <span class="map-arrow" aria-hidden="true">→</span>
+              <div class="map-node evidence">
+                <span class="actor">Reader delivery</span>
+                Cite verified clauses, keep the previous answer, or show which
+                part remains open.
+              </div>
+            </div>
+          </figure>
+          <p>
+            A qualification can matter even when it cannot answer the question
+            on its own. In John 18:13, “to Annas first” answers where Jesus was
+            taken. The following clause identifies Caiaphas as high priest that
+            year. Code can match the requested title in the Greek lexicon and
+            locate a named person followed by “who was” and that noun. The
+            checker sees both the name and the predicate, then verifies the name
+            and title in the proposed answer.
+          </p>
+          <p>
+            The host requires a direct answer and an independent finding that
+            the replacement improves the answer and preserves the useful details
+            already accepted. The <code>clause-answer</code> decisions in the
+            diagnostics identify the disputed rows, the exact Greek, the
+            inclusion decision, the replacement claim IDs and any remaining
+            question.
+            <a href="/architecture/harness-questions/#clause-answer-checks"
+              >See the two live checks.</a
             >
           </p>
         </section>

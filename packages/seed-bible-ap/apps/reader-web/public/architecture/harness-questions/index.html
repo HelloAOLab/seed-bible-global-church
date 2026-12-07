@@ -270,6 +270,151 @@
         >
         · <a href="#earlier-findings">Earlier run and follow-ups</a>
       </p>
+      <section
+        id="clause-answer-checks"
+        aria-labelledby="clause-answer-checks-title"
+      >
+        <h2 id="clause-answer-checks-title">
+          Can the answer keep a supported clause?
+        </h2>
+        <p>
+          Two follow-up checks used the same reader questions and Greek grading
+          criteria as the 50-question table. The grades below apply to these
+          individual live answers. The table of 50 keeps its original run
+          intact.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Previous result</th>
+              <th scope="col">Live follow-up</th>
+              <th scope="col">What reached the reader</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                To which high priest was Jesus first taken in John 18:13?
+              </th>
+              <td data-label="Previous result">Partially successful</td>
+              <td data-label="Live follow-up">
+                First check · Partially successful<br />After the role fix ·
+                Unsuccessful<br />Delivery retry · Successful
+              </td>
+              <td data-label="What reached the reader">
+                <p>
+                  <strong>First check.</strong> The clause check recovered Annas
+                  as the first destination and his relationship to Caiaphas. It
+                  discarded the correctly translated statement about who was
+                  high priest that year as irrelevant.
+                </p>
+                <details>
+                  <summary>Read this answer</summary>
+                  <p>
+                    The passage says Jesus was first taken to Annas. (John
+                    18:13)
+                  </p>
+                  <p>
+                    Annas is identified as the father-in-law of Caiaphas. (John
+                    18:13)
+                  </p>
+                  <p>A claim was withheld after checking against the source.</p>
+                </details>
+                <p>
+                  <strong>After the role fix.</strong> The revised checker
+                  verified all three Greek-backed statements, including
+                  Caiaphas’s title. The service’s final confirmation of its
+                  assigned playbook returned HTTP 401. The reader received an
+                  error and no Scripture answer.
+                </p>
+                <details>
+                  <summary>Read this answer</summary>
+                  <p>
+                    The Scripture Agent could not answer: Scripture playbook
+                    vault read failed (HTTP 401)
+                  </p>
+                </details>
+                <p>
+                  <strong>Delivery retry.</strong> The reader received all three
+                  statements. Jesus was taken first to Annas. Annas was
+                  Caiaphas’s father-in-law. Caiaphas was high priest that year.
+                  The trace binds the name and role to the same Greek relative
+                  clause.
+                </p>
+                <details>
+                  <summary>Read this answer</summary>
+                  <p>They first led Jesus to Annas. (John 18:13)</p>
+                  <p>Annas was the father-in-law of Caiaphas. (John 18:13)</p>
+                  <p>Caiaphas was the high priest that year. (John 18:13)</p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">What does Jesus command in Matthew 28:18–20?</th>
+              <td data-label="Previous result">Partially successful</td>
+              <td data-label="Live follow-up">Successful</td>
+              <td data-label="What reached the reader">
+                <p>
+                  The ordinary passage reader recovered all five expected
+                  details. All authority in heaven and on earth is given to
+                  Jesus. He commands making disciples of all nations, baptizing
+                  and teaching them, and promises his presence. The answer
+                  repeats itself. One repeated statement of the promise cites
+                  only verses 18–19. Two earlier paragraphs cite verse 20
+                  correctly. The new clause check did not run.
+                </p>
+                <details>
+                  <summary>Read this answer</summary>
+                  <p>
+                    Jesus commands his followers to make disciples of all
+                    nations, baptizing them in the name of the Father, the Son,
+                    and the Holy Spirit, and teaching them to keep everything he
+                    has commanded. The main command is &quot;make
+                    disciples&quot;; baptizing and teaching describe how this
+                    discipleship is carried out. The passage also gives a
+                    promise: Jesus says he is with them always, to the end of
+                    the age. (Matthew 28:19, 20)
+                  </p>
+                  <p>
+                    Jesus gives authority as the basis for the commission. He
+                    says that all authority in heaven and on earth has been
+                    given to him. (Matthew 28:18)
+                  </p>
+                  <p>
+                    Jesus tells his followers to teach the people they reach to
+                    keep everything he has commanded them. He adds a promise
+                    that he will be with them every day until the end of the
+                    age. (Matthew 28:20)
+                  </p>
+                  <p>
+                    The disciples are to teach the nations to observe everything
+                    Jesus has commanded them. Jesus also promises to be with
+                    them always, until the end of the age. (Matthew 28:18, 19)
+                  </p>
+                  <p>
+                    Jesus tells his followers to go and make disciples of all
+                    nations, baptizing them in the name of the Father, the Son,
+                    and the Holy Spirit. The passage then adds that they are to
+                    teach these new disciples to keep all that Jesus commanded.
+                    (Matthew 28:19, 20)
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <a href="clause-answers.json"
+            >Download the exact answers, Greek evidence, tool calls and wording
+            decisions</a
+          >
+          ·
+          <a href="/architecture/harness/#clause-answer"
+            >See where clause recovery fits into the passage skill</a
+          >
+        </p>
+      </section>
       <nav class="jump" aria-label="Question groups">
         <a href="#scene">Greek scene reading (4)</a>
         <a href="#people">Family and group records (4)</a>
