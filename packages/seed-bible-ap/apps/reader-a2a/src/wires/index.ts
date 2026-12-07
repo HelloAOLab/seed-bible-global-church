@@ -72,12 +72,9 @@ export function wireProblem(
     return "the delegation is malformed";
   const why = checkSessionWireShape(
     wire as never,
-    {
-      timestamp: TOWN.contracts.enforcers.timestamp,
-      allowedMethods: TOWN.contracts.enforcers.allowedMethods,
-    },
+    TOWN.contracts.enforcers,
     nowSec,
-    { skill: "harness.ask" }
+    { target: reader, skill: "harness.ask" }
   );
   return why
     ? `the Home returned a delegation that is not an ask-as-me wire (${why})`
@@ -100,7 +97,10 @@ export async function wireFor(
     .first<{ wire_json: string }>();
   if (!row) return null;
   try {
-    return JSON.parse(row.wire_json) as DelegationWire;
+    const wire = JSON.parse(row.wire_json) as DelegationWire;
+    return wireProblem(wire, reader, askingKeyAddress(env)) === null
+      ? wire
+      : null;
   } catch {
     return null;
   }

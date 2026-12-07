@@ -82,10 +82,10 @@ describe("log hygiene", () => {
     await state.highlights.set("JHN.3", 16, 16, "yellow");
     expect((await state.outbox.flush()).error).toBeUndefined();
     await backend.readBucket("highlights", "JHN.3");
-    // The wire lapses: the refusal is logged by the bucket store in the agent's words.
+    // The workspace requires fresh permission when the stored wire lapses.
     vi.setSystemTime(hours(1.5));
     await state.highlights.set("JHN.3", 17, 17, "green");
-    expect((await state.outbox.flush()).error).toMatch(/wire/);
+    expect((await state.outbox.flush()).error).toMatch(/sign in again/);
     await state.buckets.resync();
     // The token lapses too.
     vi.setSystemTime(hours(3));

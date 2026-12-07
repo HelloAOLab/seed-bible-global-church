@@ -702,7 +702,9 @@ export function invokers(
         refused?: string;
       }>([{ toolId: "person.friend.list", args: {} }], "who are my friends");
       if (out.result.refused) throw new WireRefusal(403, out.result.refused);
-      const friends = out.result.friends ?? [];
+      const friends = out.result.friends;
+      if (!Array.isArray(friends))
+        throw new WireRefusal(502, "Your agent did not return a friends list.");
       const requests = out.result.requests ?? [];
       const requested = out.result.requested ?? [];
       // Friends who removed the reader: the reader's own half still stands (their profile is still shared) until

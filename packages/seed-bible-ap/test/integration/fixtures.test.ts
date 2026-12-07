@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { privateKeyToAccount } from "viem/accounts";
 import { createA2aBackend } from "../../apps/reader-web/src/backend/a2a";
+import { connectRoutes } from "../../apps/reader-a2a/src/routes/connect";
 import { createTestReaderState } from "../helpers/createTestReaderState";
 import { fakeHomeJwks } from "../helpers/fakeHomeJwks";
 import { fakeLibrary } from "../helpers/fakeLibrary";
@@ -25,6 +26,49 @@ const inOrder = (seen: readonly string[], want: readonly string[]) => {
 };
 
 describe("the test fixtures", () => {
+  it("reads two existing Faithnet friends after the signed-in reader grants access", async () => {
+    const home = fakeHomeJwks("https://reader.faithnet.me");
+    const library = fakeLibrary();
+    const roster = {
+      friends: [
+        { agent: "0x" + "ab".repeat(20) },
+        { agent: "0x" + "cd".repeat(20) },
+      ],
+      requests: [{ agent: "0x" + "ef".repeat(20) }],
+      requested: [],
+    };
+    const agent = fakePersonAgent({ library, friends: { [READER]: roster } });
+    const workspace = fakeWorkspace({ library });
+    installFakeNetwork({
+      "a2a.faithnet.io": agent.app,
+      "reader.faithnet.me": home.app,
+    });
+    const token = await home.issueIdToken({ sub: READER });
+    const session = await workspace.sessionFor(token);
+    const backend = createA2aBackend(() => session, workspace.fetch);
+    await expect(backend.friends()).rejects.toThrow(/no permission/);
+
+    const delegation = await syntheticAskAsMeWire({
+      reader: READER,
+      askKey: workspace.askKey,
+    });
+    const connected = await connectRoutes.request(
+      "/api/connect",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ delegation }),
+      },
+      workspace.env
+    );
+    expect(connected.status).toBe(200);
+    await expect(backend.friends()).resolves.toEqual({ ...roster, ended: [] });
+    expect(agent.refusals).toEqual([]);
+  });
+
   it("sign in with a fake token, highlight, flush, read back from the fake Library — no network", async () => {
     const home = fakeHomeJwks();
     const library = fakeLibrary();
