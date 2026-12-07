@@ -208,6 +208,10 @@
         >
       </p>
       <p>
+        <a href="#sayings-dialogue"
+          >Read the four saying and dialogue checks.</a
+        >
+        ·
         <a href="#premise-replay"
           >Read the follow-up on assumptions and participant roles.</a
         >
@@ -2762,6 +2766,172 @@
           </tbody>
         </table>
       </div>
+      <section id="sayings-dialogue">
+        <h2>Remembered sayings and the closing reply</h2>
+        <p>
+          Three questions from this benchmark and one accurately remembered
+          saying went through the signed-in Reader. Each grade below describes
+          the latest recorded answer for its question. The receipts include the
+          first attempts and the follow-ups after a change, including a wrong
+          passage the service initially accepted.
+        </p>
+        <p>
+          <a href="/architecture/harness/#remembered-sayings"
+            >How the passage and speaker skills work together</a
+          >
+          ·
+          <a href="sayings-dialogue.json"
+            >Download both the answers and the diagnostic receipts</a
+          >
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Reader question</th>
+              <th>Result</th>
+              <th>Answer and review</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                In the parable of the Good Samaritan (Luke 10:25–37), how does
+                Jesus answer “who is my neighbor”?
+              </th>
+              <td data-label="Result">
+                <strong>Partial</strong>
+                <p>Earlier benchmark · Partial</p>
+              </td>
+              <td data-label="Answer and review">
+                <p>
+                  The answer explains how Jesus asks who became a neighbor,
+                  reports the reply about mercy, and includes the instruction to
+                  act likewise. It leaves the Samaritan unnamed and does not
+                  explain the lawyer’s motive in asking the opening question.
+                </p>
+                <details>
+                  <summary>Delivered answer and run</summary>
+                  <p>
+                    The words cited show the lawyer&#x27;s reply: love the Lord
+                    your God with all your heart, soul, strength, and mind, and
+                    love your neighbor as yourself. (Luke 10:27)
+                  </p>
+                  <p>
+                    Jesus approves that answer and tells him he has answered
+                    correctly. He then says, &quot;Do this, and you will
+                    live.&quot; (Luke 10:28)
+                  </p>
+                  <p>
+                    Jesus next asks which of the three men seems to have become
+                    a neighbor to the man who fell among robbers. The question
+                    turns from who the neighbor is to who acted as one. (Luke
+                    10:36)
+                  </p>
+                  <p>
+                    The lawyer answers that it was the one who showed mercy to
+                    him. Jesus tells him to go and do likewise, so the answer is
+                    a command to act with mercy rather than a definition of the
+                    term. (Luke 10:37)
+                  </p>
+                  <p class="run">
+                    run-5f4fe98e-5793-43f1-bec8-b05a03d6b27e · 28 model calls
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Did Jesus say he came to bring peace, not a sword?
+              </th>
+              <td data-label="Result">
+                <strong>Successful</strong>
+                <p>Earlier benchmark · Unsuccessful</p>
+              </td>
+              <td data-label="Answer and review">
+                <p>
+                  Matthew 10:34 reverses the proposed wording. The answer
+                  identifies Jesus, denies bringing peace, affirms a sword and
+                  includes the family divisions from 10:35. Both the source
+                  check and the English object-order check passed.
+                </p>
+                <details>
+                  <summary>Delivered answer and run</summary>
+                  <p>
+                    Matthew attributes these words to Jesus. The wording differs
+                    from the question. In substance, “Do not suppose that I came
+                    to bring peace on the earth. I did not come to bring peace
+                    but a sword. For I came to set a man against his father, and
+                    a daughter against her mother, and a daughter-in-law against
+                    her mother-in-law.” (Matthew 10:5, 34, 35)
+                  </p>
+                  <p class="run">
+                    run-7ffdc496-c788-4ced-b431-a3a788790b6d · 3 model calls
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Did Jesus say money is the root of all evil?</th>
+              <td data-label="Result">
+                <strong>Successful</strong>
+                <p>Earlier benchmark · Unsuccessful</p>
+              </td>
+              <td data-label="Answer and review">
+                <p>
+                  The letter identifies Paul as its sender in 1 Timothy 1:1. Its
+                  wording in 6:10 concerns love of money. The answer gives both
+                  references and distinguishes the reader’s phrasing from the
+                  letter.
+                </p>
+                <details>
+                  <summary>Delivered answer and run</summary>
+                  <p>
+                    1 Timothy, which names Paul as sender, gives this in
+                    writing. The wording differs from the question. In
+                    substance, “For the love of money is a root of all kinds of
+                    evil, and by reaching after it some have wandered away from
+                    the faith and pierced themselves through with many griefs.”
+                    (1 Timothy 6:10; 1 Timothy 1:1)
+                  </p>
+                  <p class="run">
+                    run-05854ec7-446d-4893-bef3-583ed3c644e1 · 3 model calls
+                  </p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Did Jesus say the Sabbath was made for man and not man for the
+                Sabbath?
+              </th>
+              <td data-label="Result">
+                <strong>Successful</strong>
+                <p>Earlier benchmark · New control</p>
+              </td>
+              <td data-label="Answer and review">
+                <p>
+                  Mark 2:27 gives both halves of the saying in the requested
+                  order. The reviewed speech links the speaker to the Greek name
+                  in Mark 2:5. The earlier attempt had delivered a different
+                  saying from John 7.
+                </p>
+                <details>
+                  <summary>Delivered answer and run</summary>
+                  <p>
+                    Yes, the saying is accurately attributed to Jesus: in this
+                    passage he says that the Sabbath came into being for the
+                    sake of man, and not man for the sake of the Sabbath. (Mark
+                    2:5, 27)
+                  </p>
+                  <p class="run">
+                    run-a753e78c-3886-4840-9fc8-0bd0be570e96 · 3 model calls
+                  </p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
       <section id="premise-replay">
         <h2>Checking assumptions and participant roles</h2>
         <p>

@@ -526,6 +526,7 @@
           <a href="#clause-coverage"
             >How Ask handles missing or disputed details</a
           >
+          <a href="#remembered-sayings">Checking a remembered saying</a>
           <a href="#option-checks">Comparing possible answers</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
@@ -2123,6 +2124,97 @@
             <a
               href="/architecture/harness-questions/additional-50/#premise-replay"
               >Read the live answers and inspect their decisions.</a
+            >
+          </p>
+        </section>
+        <section
+          id="remembered-sayings"
+          aria-labelledby="remembered-sayings-heading"
+        >
+          <h2 id="remembered-sayings-heading">
+            Did this person say those words?
+          </h2>
+          <p>
+            An English question such as “Did Jesus say …?” can contain both a
+            proposed speaker and a remembered phrase. Ask keeps the exact phrase
+            the reader typed alongside its Koine translation. Two searches can
+            propose a passage.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Search</th>
+                <th scope="col">What can put a passage on the list</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Follow the speaker</th>
+                <td>
+                  Resolve the proposed name to its possible canonical people.
+                  Look up passages linked to those people and compare words from
+                  the saying. One distinctive word can nominate a passage
+                  through this route.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Follow the wording</th>
+                <td>
+                  Search the released lemma index for two or more wording clues,
+                  even across books where the proposed speaker is absent. Either
+                  MeMo checkpoint can suggest an alternate Greek word that fits
+                  the reader’s vocabulary.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ol>
+            <li>
+              <strong>Choose what to open.</strong> Rank matches by the number
+              and rarity of their clues. When several passages match the same
+              clues, a continuous sequence of matching Greek words can
+              distinguish a saying from other speeches on the same topic.
+            </li>
+            <li>
+              <strong>Check the voice.</strong> Match the quoted words to a
+              speech or writing span in the chapter review. Reopen the Greek
+              words on which that attribution rests. A named speaker also needs
+              a Greek name tied to the same participant. The trace retains the
+              review’s attribution status. For a written statement, the harness
+              can reopen the beginning of the letter to check whom it names as
+              sender.
+            </li>
+            <li>
+              <strong>Check the reader’s phrase.</strong> The writer receives
+              the reopened saying and any attached explanation in Greek and
+              renders them into English. The independent reader checks that
+              rendering, then compares the proposition with the reader’s exact
+              phrase. Code attaches the attributed voice or the named letter and
+              its verified sender. A verse sharing a topic can fail this check.
+              For the Greek construction “did not … A but B,” code identifies
+              the two objects. The checker identifies the object denied and the
+              object affirmed in the English rendering. For an explicit English
+              negative with two matching lexical glosses on opposite sides of
+              “but,” code can check their order directly. The whole rendering
+              also has to pass an independent reading of the Greek. If the
+              strongest reopened witness fails its reading check, a verse that
+              matches only a subset of its clues cannot establish the saying
+              through this search.
+            </li>
+          </ol>
+          <p>
+            For a cited conversation, a different problem arises when the
+            opening question and closing reply are several verses apart. The
+            passage skill can check a consecutive dialogue of up to sixteen
+            verses for a missing reply, verify an addition against the Greek,
+            and connect an opening question to a closing question on the same
+            subject and its spoken reply. When the story names the example in a
+            separate verse, the reader can reopen that verse too.
+          </p>
+          <p>
+            <a
+              href="/architecture/harness-questions/additional-50/#sayings-dialogue"
+              >Read the four questions, answers and run results.</a
             >
           </p>
         </section>
