@@ -33,6 +33,7 @@ import {
 import {
   ALL_ESTATES,
   READER_CLIENT_ID,
+  TOWN,
   estateById,
   type EstateId,
 } from "../../../estate/faithnet";
@@ -326,7 +327,9 @@ export async function finish(
 /** A silent attempt came back as someone other than the person it asked for. */
 export class SilentSignInMismatch extends Error {
   constructor() {
-    super("the Home answered for a different person than the one asked for");
+    super(
+      "Faithnet returned a different account. Sign in with the account you use in Seed Bible."
+    );
     this.name = "SilentSignInMismatch";
   }
 }
@@ -428,6 +431,7 @@ export async function connectViaHome(
     then?: string;
     signal?: AbortSignal;
     differentAccount?: boolean;
+    renewFor?: string;
   } = {}
 ): Promise<ReaderSession | null> {
   if (!HOME_SIGNIN_AVAILABLE)
@@ -438,9 +442,16 @@ export async function connectViaHome(
     clearHint(deviceStore());
     markSilentTried(tabStore());
   }
+  // Older saved sessions may carry the plain account address. The Home expects a chain-qualified login hint.
+  const expected =
+    opts.renewFor && /^0x[0-9a-f]{40}$/i.test(opts.renewFor)
+      ? `eip155:${TOWN.chainId}:${opts.renewFor.toLowerCase()}`
+      : opts.renewFor;
   const c = clientFor(estateId, {
     ...(opts.then ? { then: opts.then } : {}),
-    mode: { kind: opts.differentAccount ? "choose" : "default" },
+    mode: expected
+      ? { kind: "renew", loginHint: expected }
+      : { kind: opts.differentAccount ? "choose" : "default" },
   });
   onProgress?.("Opening your Home…");
   const popup = await signInPopup(c, onProgress, opts.signal);
@@ -452,7 +463,8 @@ export async function connectViaHome(
       popup.authOrigin,
       popup.code,
       popup.codeVerifier,
-      popup.stash.nonce
+      popup.stash.nonce,
+      expected
     );
   }
   if (popup.status === "cancelled") return null;
@@ -460,7 +472,18 @@ export async function connectViaHome(
   const start = await connectViaRedirect(c);
   sessionStorage.setItem(
     PENDING_KEY,
-    JSON.stringify({ ...start.stash, estate: estateId })
+    JSON.stringify({
+      ...start.stash,
+      estate: estateId,
+      ...(expected
+        ? {
+            expectSub: expected,
+            returnTo: safeReturnTo(
+              location.pathname + location.search + location.hash
+            ),
+          }
+        : {}),
+    })
   );
   location.href = start.url;
   return null;
@@ -519,10 +542,9 @@ export async function completeRedirectIfReturning(): Promise<ReaderSession | nul
       back.code,
       stash.codeVerifier,
       stash.nonce,
-      stash.silent ? stash.expectSub : undefined
+      stash.expectSub
     );
   } catch (e) {
-    if (e instanceof SilentSignInMismatch) return null;
     // A silent attempt that fails for any reason leaves the reader signed out, with nothing said.
     if (stash.silent) return null;
     throw e;
@@ -535,7 +557,7 @@ export function restoreSilentReturnAddress(): void {
   const back = homeReturnOf(location.search);
   if (back.kind === "none") return;
   const stash = pendingSignIn();
-  if (!stash?.silent || stash.state !== back.state || !stash.returnTo) return;
+  if (!stash?.returnTo || stash.state !== back.state) return;
   history.replaceState(
     {},
     "",

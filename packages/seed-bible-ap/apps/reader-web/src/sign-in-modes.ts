@@ -11,6 +11,7 @@ import type { EstateId } from "../../../estate/faithnet";
 export type SignInMode =
   | { readonly kind: "default" }
   | { readonly kind: "choose" }
+  | { readonly kind: "renew"; readonly loginHint: string }
   | { readonly kind: "silent"; readonly loginHint: string };
 
 const ASK_AS_ME = "ask-as-me";
@@ -26,8 +27,8 @@ export function authorizeUrlFor(
   u.searchParams.delete("prompt");
   u.searchParams.delete("login_hint");
   if (mode.kind === "choose") u.searchParams.set("prompt", "select_account");
-  if (mode.kind === "silent") {
-    u.searchParams.set("prompt", "none");
+  if (mode.kind === "silent" || mode.kind === "renew") {
+    u.searchParams.set("prompt", mode.kind === "renew" ? "consent" : "none");
     u.searchParams.set("login_hint", mode.loginHint);
   }
   // One friend act the same Home window takes after signing in (the Home accepts only that).

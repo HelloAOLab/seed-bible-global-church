@@ -240,7 +240,12 @@ export function createA2aBackend(
     },
     async contacts() {
       const r = await ask("seed.workspace.contacts", {}, "who are my contacts");
-      return (r.contacts as Contact[] | undefined) ?? [];
+      if (!Array.isArray(r.contacts))
+        throw new BackendError(
+          "The reader workspace did not return a contacts list.",
+          "unavailable"
+        );
+      return r.contacts as Contact[];
     },
     async presenceBeat(beat) {
       const s = getSession();
@@ -291,8 +296,13 @@ export function createA2aBackend(
     },
     async friends() {
       const r = await ask("seed.workspace.friends", {}, "who are my friends");
+      if (!Array.isArray(r.friends))
+        throw new BackendError(
+          "The reader workspace did not return a friends list.",
+          "unavailable"
+        );
       return {
-        friends: (r.friends as FriendsView["friends"] | undefined) ?? [],
+        friends: r.friends as FriendsView["friends"],
         requests: (r.requests as FriendsView["requests"] | undefined) ?? [],
         requested: (r.requested as FriendsView["requested"] | undefined) ?? [],
         ended: (r.ended as FriendsView["ended"] | undefined) ?? [],

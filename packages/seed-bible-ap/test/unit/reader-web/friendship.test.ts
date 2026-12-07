@@ -33,7 +33,7 @@ function setup(start: FriendsView) {
   const f = createFriendship({
     prefs: stores.prefs,
     friendsView: () => current,
-    refresh: async () => {},
+    refresh: async () => current,
     homeOrigin: "https://www.faithnet.me",
     openWindow: (u) => opened.push(u),
   });
@@ -145,6 +145,30 @@ describe("adding a friend", () => {
 });
 
 describe("removing a friend, or taking back a request", () => {
+  it("waits for a fresh Faithnet roster before confirming a removal", async () => {
+    vi.useFakeTimers();
+    const ruth = { agent: RUTH, name: "ruth.me", since: "2026-10-22" };
+    const refresh = vi
+      .fn<() => Promise<FriendsView | null>>()
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(view({ friends: [ruth] }))
+      .mockResolvedValueOnce(view({}));
+    const f = createFriendship({
+      prefs: memoryStores().prefs,
+      friendsView: () => null,
+      refresh,
+      homeOrigin: "https://www.faithnet.me",
+      openWindow: () => {},
+    });
+    f.remove(RUTH, "ruth.me");
+    await vi.advanceTimersByTimeAsync(WATCH_EVERY_MS);
+    expect(f.removing.value?.done).toBe(false);
+    await vi.advanceTimersByTimeAsync(WATCH_EVERY_MS);
+    expect(f.removing.value?.done).toBe(false);
+    await vi.advanceTimersByTimeAsync(WATCH_EVERY_MS);
+    expect(f.removing.value?.done).toBe(true);
+  });
+
   it("opens the Home to remove exactly that person and reports it once they are gone", async () => {
     vi.useFakeTimers();
     const ruth = { agent: RUTH, name: "ruth.me", since: "2026-10-22" };
@@ -194,7 +218,7 @@ describe("Not now", () => {
     const again = createFriendship({
       prefs: stores.prefs,
       friendsView: () => view({ requests: [asked] }),
-      refresh: async () => {},
+      refresh: async () => view({ requests: [asked] }),
       homeOrigin: "https://www.faithnet.me",
       openWindow: () => {},
     });
@@ -211,7 +235,7 @@ describe("the one just added is the one named", () => {
     const f = createFriendship({
       prefs: memoryStores().prefs,
       friendsView: () => current,
-      refresh: async () => {},
+      refresh: async () => current,
       homeOrigin: "https://www.faithnet.me",
       openWindow: () => {},
     });

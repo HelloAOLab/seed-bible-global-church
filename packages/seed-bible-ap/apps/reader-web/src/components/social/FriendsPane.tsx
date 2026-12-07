@@ -10,12 +10,7 @@ import { useI18n } from "../../i18n";
 import { friendLink, standingOf } from "../../state/social/friendship";
 import { isEmail } from "../../state/social/invites";
 import { addFriendOrInvite, isPersonName, myFriendlyName } from "./addFriend";
-import {
-  DEFAULT_ESTATE,
-  HOME_SIGNIN_AVAILABLE,
-  connectViaHome,
-} from "../../session";
-import { FriendWaiting } from "./TodayPane";
+import { FriendsReadNotice, FriendWaiting } from "./TodayPane";
 import { AccountCard } from "../chrome/AccountPane";
 import { sessionEmail } from "../../session";
 import { Description } from "../chrome/ProfilePane";
@@ -174,9 +169,21 @@ function Removing({ state }: { state: ReaderState }) {
           : t("friend-remove-confirm-window", {
               name: r.label,
               defaultValue:
-                "A small window opened. Tap “Yes, remove them” there to remove {{name}}. It closes by itself.",
+                "Confirm the removal of {{name}} in Faithnet. Seed Bible will check your friends list again.",
             })}
       </p>
+      {!r.done && (
+        <a
+          className="sb-note-button"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={state.friendship.homeUrl("remove", r.who, r.label)}
+        >
+          {t("open-friend-removal", {
+            defaultValue: "Open Faithnet confirmation",
+          })}
+        </a>
+      )}
       <button
         type="button"
         className="sb-note-button"
@@ -213,7 +220,16 @@ export function FriendsPane({ state }: { state: ReaderState }) {
     void state.invites.loadFindable();
     const address = s.sub.match(/0x[0-9a-fA-F]{40}$/)?.[0];
     if (address) void state.invites.loadPublicName(address);
-  }, [!!s]);
+    const onReturn = () => {
+      if (
+        document.visibilityState === "visible" &&
+        today.contactsStatus.peek() === "ready"
+      )
+        void today.refreshContacts();
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
+  }, [s, today]);
 
   if (!s)
     return (
@@ -255,6 +271,8 @@ export function FriendsPane({ state }: { state: ReaderState }) {
   // They joined from your invitation and are not friends yet: inviting them was your yes, so this is one tap to
   // finish, never a request to weigh with Decline — whether or not their side has landed.
   const joined = [...joinedFrom].filter(([agent]) => {
+    if (!today.friendsView.value || today.contactsStatus.value !== "ready")
+      return false;
     const st = standingOf(today.friendsView.value, agent);
     return st === "none" || st === "asked-you";
   });
@@ -330,13 +348,15 @@ export function FriendsPane({ state }: { state: ReaderState }) {
                           className="sb-friends-button"
                           aria-label={t("friend-joined-dismiss-user", {
                             name,
-                            defaultValue: "Remove {{name}} from this list",
+                            defaultValue: "Dismiss invitation from {{name}}",
                           })}
                           onClick={() =>
                             void state.invites.clearAccepted(agent)
                           }
                         >
-                          {t("remove", { defaultValue: "Remove" })}
+                          {t("dismiss-joined-invitation", {
+                            defaultValue: "Dismiss invitation",
+                          })}
                         </button>
                       </span>
                     </li>
@@ -438,9 +458,9 @@ export function FriendsPane({ state }: { state: ReaderState }) {
                   );
                 })}
               </ul>
-            ) : (
+            ) : today.contactsError.value ? null : (
               <p className="sb-friends-empty">
-                {today.contactsLoading.value
+                {today.contactsStatus.value !== "ready"
                   ? t("loading", { defaultValue: "Loading…" })
                   : t("friends-empty", {
                       defaultValue:
@@ -448,9 +468,7 @@ export function FriendsPane({ state }: { state: ReaderState }) {
                     })}
               </p>
             )}
-            {today.contactsError.value && (
-              <p className="sb-small sb-muted">{today.contactsError.value}</p>
-            )}
+            <FriendsReadNotice state={state} />
           </section>
 
           {ended.length > 0 && (

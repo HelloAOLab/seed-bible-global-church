@@ -72,6 +72,25 @@ describe("the wire after a Home sign-in", () => {
     expect(handed).toEqual([WIRE]);
   });
 
+  it("leaves the current session alone when renewal comes back for a different account", async () => {
+    const handed = stubNetwork({ id_token: "t", delegation: WIRE });
+    const setItem = vi.fn();
+    vi.stubGlobal("localStorage", { setItem });
+    await expect(
+      finish(
+        client,
+        "faithnet",
+        "https://www.faithnet.me",
+        "code",
+        "verifier",
+        "nonce",
+        "0x123"
+      )
+    ).rejects.toThrow("different account");
+    expect(handed).toEqual([]);
+    expect(setItem).not.toHaveBeenCalled();
+  });
+
   it("says plainly when the Home returned no wire at all", async () => {
     const handed = stubNetwork({ id_token: "t" });
     const s = await finish(
