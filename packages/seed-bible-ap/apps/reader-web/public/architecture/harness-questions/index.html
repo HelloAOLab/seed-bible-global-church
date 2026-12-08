@@ -193,6 +193,84 @@
         <strong>24 of 50 successful (48%).</strong> 14 partially successful and
         12 unsuccessful in the December 6 evening replay.
       </p>
+      <section aria-labelledby="role-evidence">
+        <h2 id="role-evidence">
+          December 8 · Does Ask find the role the reader asked about?
+        </h2>
+        <p>
+          Four questions from earlier runs received signed first answers. Two
+          received a second attempt after a change to the passage reader. Each
+          request used Claude Haiku 5.5 at low effort. These development
+          questions are separate from the 50-question totals.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>What the reader received</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Question">Which apostles were brothers?</td>
+              <td data-label="What the reader received">
+                The earlier search found no answer. The new search reached
+                Matthew 10:2 and the answer named both pairs, Simon Peter and
+                Andrew, and James and John. The people graph supported the
+                second pair. The verse supplied both kinship expressions.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Why does Paul describe love amid spiritual gifts?
+              </td>
+              <td data-label="What the reader received">
+                The first answer cited only the ranking of love in 1 Corinthians
+                13:13. The retry connected love to gifts that pass away (13:8)
+                and to the instruction to pursue love and seek spiritual gifts
+                (14:1). It was partial. The opening sentence included prophecy
+                and knowledge from 13:2 but cited only 13:1.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Who replaced Judas among the twelve apostles?
+              </td>
+              <td data-label="What the reader received">
+                The first search reached Acts 1:25–26. Its wording failed
+                verification, and the answer switched to Acts 9:15. The retry
+                lost Judas from the list of named people and delivered an
+                unrelated statement from 2 Corinthians 6:17. Both failed. In an
+                offline replay, requiring a marked selection role blocked both
+                wrong answers and admitted a test sentence naming Matthias from
+                Acts 1:26.
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Question">
+                Where does the Bible say Mary Magdalene was a prostitute?
+              </td>
+              <td data-label="What the reader received">
+                Ask left the premise unverified. It gave the reader no passage
+                explaining what Luke 8:2 does establish.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          In a separate replay using fixed search inputs, 18 of 27 questions
+          yielded a verified Greek lead, up from six. Four reached a listed
+          evidence verse, up from three.
+          <a href="role-evidence.json"
+            >Read all six signed answers, their run IDs and the offline
+            controls.</a
+          >
+          ·
+          <a href="/architecture/harness/#requested-evidence"
+            >Follow the passage search.</a
+          >
+        </p>
+      </section>
       <h2 id="findings">How did the same 50 questions change?</h2>
       <p>
         The preceding full run had 28 successful, 7 partial and 15 unsuccessful

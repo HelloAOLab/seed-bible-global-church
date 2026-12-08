@@ -2054,6 +2054,86 @@
             >
           </p>
         </section>
+        <section
+          id="requested-evidence"
+          aria-labelledby="requested-evidence-heading"
+        >
+          <h2 id="requested-evidence-heading">
+            How the requested fact changes the passage search
+          </h2>
+          <p>
+            The Koine question and the assigned passage skill guide an early
+            search in the passage finder. Each lead goes through the same
+            reader, writer and independent Greek check. If the proposed passage
+            leaves the question open, the finder can try its other searches.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Tool and decision</th>
+                <th>Evidence the reader must check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Why does Paul describe love in 1 Corinthians 13?</td>
+                <td>
+                  The lift can mark Paul as the source of the argument. Code
+                  searches the named chapter for the topic lemmas and reopens
+                  the matching words. When the reader asks about the surrounding
+                  discussion, the following chapter’s opening can also be read
+                  if it repeats a verified theme.
+                </td>
+                <td>
+                  The Greek clauses must explain how love relates to the gifts
+                  discussed. An author's name in the question does not require
+                  that name in each verse.
+                </td>
+              </tr>
+              <tr>
+                <td>Which apostles were brothers?</td>
+                <td>
+                  The Greek index proposes group and kinship word matches.
+                  GraphDB checks whether named people in a candidate verse have
+                  a sibling edge.
+                </td>
+                <td>
+                  The verse must identify the related people. An edge selects
+                  the reading. The names and specific pairs come from its Greek.
+                </td>
+              </tr>
+              <tr>
+                <td>Who replaced Judas among the apostles?</td>
+                <td>
+                  Code looks up the predecessor named in the question even when
+                  the lift omits the person chip. GraphDB checks that the
+                  vacancy and selection share a discourse scene.
+                </td>
+                <td>
+                  A positive answer names a person bound to the marked selection
+                  role. The sentence must cite the predicate and participant. In
+                  a lot narrative it must also cite the lot that fell.
+                  <a href="/architecture/harness-questions/#role-evidence"
+                    >See the two failed live answers and the offline
+                    correction.</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The reader can reopen disputed wording from the focused passages
+            clause by clause. A second reading checks each clause against its
+            exact Greek quotation. For a broader lookup, the finder checks up to
+            eight distinct verse addresses. A named chapter and narrow provider
+            results have priority. The diagnostic records which provider
+            suggested a verse, which Greek words matched and when the limit
+            excluded candidates. In a signed answer, open “How this was
+            answered” and expand the passage-finder step to see the requested
+            fact, tools, passages and outcome.
+          </p>
+        </section>
         <section id="clause-answer" aria-labelledby="clause-answer-heading">
           <h2 id="clause-answer-heading">
             What happens when only part of a paragraph is supported?

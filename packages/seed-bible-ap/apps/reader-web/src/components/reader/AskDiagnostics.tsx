@@ -198,7 +198,11 @@ function WayDetail({
   const { t } = useI18n();
   const m = trace.memory;
   const basis = way.basis as
-    | { choices?: { verse?: string; reason?: string }[] }
+    | {
+        choices?: { verse?: string; reason?: string }[];
+        plan?: { obligation?: string };
+        tools?: string[];
+      }
     | undefined;
   const choices =
     way.way === "checkpoint-leads" && Array.isArray(basis?.choices)
@@ -208,6 +212,12 @@ function WayDetail({
     <>
       <Facts
         rows={[
+          ...(way.way === "requested-evidence" && basis?.plan?.obligation
+            ? ([
+                [t("ask-diag-evidence-obligation"), basis.plan.obligation],
+                [t("ask-diag-evidence-tools"), list(basis.tools ?? [])],
+              ] as [string, string][])
+            : []),
           [t("ask-diag-why"), <code key="r">{way.verdict}</code>],
           ["", way.reason],
           [
