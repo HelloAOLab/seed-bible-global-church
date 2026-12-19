@@ -23,6 +23,7 @@ type Session = {
   engine?: Recognition;
   timer?: ReturnType<typeof setTimeout>;
   finishing?: boolean;
+  send?: (text: string) => void;
   silent: number;
 };
 
@@ -37,6 +38,7 @@ export function useAskMicrophone(
   const Recognizer = api.SpeechRecognition ?? api.webkitSpeechRecognition;
   const session = useRef<Session | null>(null);
   const [listening, setListening] = useState(false);
+  const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
 
   function release() {
@@ -53,7 +55,11 @@ export function useAskMicrophone(
     if (session.current !== s) return;
     release();
     setListening(false);
+    setSending(false);
     setProblem(error ?? (s.text === s.original ? "empty" : null));
+    // A tap on Ask owns this session only. Cancel, unmount, hiding the
+    // page or exceeding the limit must never send a partial question.
+    if (!error && !document.hidden && s.text.trim()) s.send?.(s.text);
   }
   useEffect(() => {
     const hide = () => {
@@ -70,6 +76,7 @@ export function useAskMicrophone(
     if (session.current) setText(session.current.original);
     release();
     setListening(false);
+    setSending(false);
     setProblem(null);
   }
 
@@ -133,9 +140,14 @@ export function useAskMicrophone(
     listen(s);
   }
 
-  function stop() {
+  function stop(send?: (text: string) => void) {
     const s = session.current;
-    if (!s || s.finishing) return;
+    if (!s) return;
+    if (send && !s.send) {
+      s.send = send;
+      setSending(true);
+    }
+    if (s.finishing) return;
     s.finishing = true;
     if (!s.engine) return finish(s);
     // stop() may still deliver the final corrected transcript before onend.
@@ -146,5 +158,15 @@ export function useAskMicrophone(
       finish(s);
     }
   }
-  return { supported: !!Recognizer, listening, problem, start, cancel, stop };
+  return {
+    supported: !!Recognizer,
+    listening,
+    sending,
+    problem,
+    start,
+    cancel,
+    stop,
+    // Completion callbacks can still hold the render from before stop().
+    isActive: () => session.current !== null,
+  };
 }

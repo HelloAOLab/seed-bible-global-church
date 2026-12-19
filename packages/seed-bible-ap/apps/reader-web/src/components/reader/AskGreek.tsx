@@ -53,10 +53,9 @@ export function GreekEvidence({
           {history.length > 0 && (
             <details>
               <summary>
-                {t(
-                  showCurrent ? "ask-previous-verses" : "ask-reviewed-verses",
-                  { count: history.length }
-                )}
+                {showCurrent
+                  ? t("ask-previous-verses", { count: history.length })
+                  : t("ask-reviewed-verses", { count: history.length })}
               </summary>
               <div className="sb-ask-earlier">
                 {history.map((row) => (

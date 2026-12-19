@@ -213,7 +213,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
     setPlaying(null);
   }
   function speak(text: string, index: number) {
-    if (!voice || mic.listening) return;
+    if (!voice || mic.isActive()) return;
     state.playback.value.pause();
     speechOwner.current = index;
     setPlaying(index);
@@ -275,7 +275,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
   async function submit(next?: string) {
     const session = state.session.value;
     const text = (next ?? question).trim();
-    if (!session || !text || active.current || mic.listening) return;
+    if (!session || !text || active.current || mic.isActive()) return;
     stopReading();
     const controller = new AbortController();
     active.current = controller;
@@ -412,11 +412,9 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
               <>
                 {turn.greekAnswer && (
                   <h4 className="sb-ask-locale">
-                    {t(
-                      language.startsWith("es")
-                        ? "ask-answer-spanish"
-                        : "ask-answer-english"
-                    )}
+                    {language.startsWith("es")
+                      ? t("ask-answer-spanish")
+                      : t("ask-answer-english")}
                   </h4>
                 )}
                 <p className="sb-ask-answer">{turn.answer}</p>
@@ -540,7 +538,8 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            void submit();
+            if (mic.listening) mic.stop((text) => void submit(text));
+            else void submit();
           }}
         >
           <label for="sb-scripture-question">
@@ -572,7 +571,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                 type="button"
                 className="sb-ask-pill"
                 aria-pressed={mic.listening}
-                disabled={busy}
+                disabled={busy || mic.sending}
                 onClick={() => {
                   if (mic.listening) {
                     mic.stop();
@@ -587,7 +586,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                 <span className="material-symbols-outlined" aria-hidden="true">
                   {mic.listening ? "stop_circle" : "mic"}
                 </span>
-                {t(mic.listening ? "ask-mic-stop" : "ask-mic-start")}
+                {mic.listening ? t("ask-mic-stop") : t("ask-mic-start")}
               </button>
             )}
             {mic.listening && (
@@ -604,7 +603,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             )}
             <button
               type="submit"
-              disabled={busy || mic.listening || !question.trim()}
+              disabled={busy || mic.sending || !question.trim()}
             >
               {t("ask-scripture-menu")}
             </button>
@@ -612,19 +611,17 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           {mic.listening && <span role="status">{t("ask-listening")}</span>}
           {mic.problem && (
             <span role="alert">
-              {t(
-                mic.problem === "limit"
-                  ? "ask-mic-limit"
-                  : mic.problem === "permission"
-                    ? "ask-mic-permission"
-                    : mic.problem === "empty"
-                      ? "ask-mic-empty"
-                      : "ask-mic-failed"
-              )}
+              {mic.problem === "limit"
+                ? t("ask-mic-limit")
+                : mic.problem === "permission"
+                  ? t("ask-mic-permission")
+                  : mic.problem === "empty"
+                    ? t("ask-mic-empty")
+                    : t("ask-mic-failed")}
             </span>
           )}
           <small>
-            {t(mic.supported ? "ask-mic-note" : "ask-mic-unavailable")}
+            {mic.supported ? t("ask-mic-note") : t("ask-mic-unavailable")}
           </small>
           {voice && (
             <label className="sb-ask-auto">

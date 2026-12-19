@@ -245,3 +245,89 @@ it("stops automatic restarts on finish, accepts the final correction and reports
     2000
   );
 });
+
+it("submits once from Ask while listening, taking the final correction before speaking", async () => {
+  const { r, click, ask, send, audio, close } = await openPane();
+  click("Speak your question");
+  const mic = Mic.current;
+  mic.stop = vi.fn();
+  act(() => mic.say("when was first Paul in the New"));
+  click("Ask");
+  click("Ask");
+  expect(mic.stop).toHaveBeenCalledTimes(1);
+  expect(ask).not.toHaveBeenCalled();
+  act(() => {
+    mic.say("when was first Paul in the New Testament");
+    mic.onend();
+    mic.onend();
+    mic.say("late event");
+  });
+  expect(ask).toHaveBeenCalledTimes(1);
+  const [url, init] = ask.mock.calls[0] as unknown as [string, RequestInit];
+  expect(url).toMatch(/scripture\/ask$/);
+  expect(JSON.parse(String(init.body)).question).toBe(
+    "when was first Paul in the New Testament"
+  );
+  expect(r.getByText("when was first Paul in the New Testament")).toBeTruthy();
+  send({ event: "answer", ok: true, answer: english, greekAnswer: reply });
+  close();
+  await r.findByText(english);
+  await waitFor(() => expect(audio.speak).toHaveBeenCalledTimes(1));
+});
+
+it("submits the preserved text during a recognition restart without reopening the mic", async () => {
+  const { click, ask, close } = await openPane();
+  click("Speak your question");
+  const first = Mic.current;
+  act(() => {
+    first.say("Where is Paul?");
+    first.onend();
+  });
+  click("Ask");
+  expect(ask).toHaveBeenCalledTimes(1);
+  const args = ask.mock.calls[0] as unknown as [string, RequestInit];
+  expect(JSON.parse(String(args[1].body)).question).toBe("Where is Paul?");
+  close();
+  await new Promise((resolve) => setTimeout(resolve, 210));
+  expect(Mic.current).toBe(first);
+});
+
+it("cancels a pending voice submission without sending late words", async () => {
+  const { click, ask, r } = await openPane();
+  click("Speak your question");
+  const mic = Mic.current;
+  mic.stop = vi.fn();
+  act(() => mic.say("provisional text"));
+  click("Ask");
+  click("Cancel");
+  act(() => {
+    mic.say("corrected");
+    mic.onend();
+  });
+  expect(ask).not.toHaveBeenCalled();
+  expect((r.getByRole("textbox") as HTMLTextAreaElement).value).toBe("");
+});
+
+it("sends the visible draft once if a stopped recognizer never ends", async () => {
+  const { click, ask, close } = await openPane();
+  vi.useFakeTimers();
+  try {
+    click("Speak your question");
+    const mic = Mic.current;
+    mic.stop = vi.fn();
+    act(() => mic.say(text));
+    click("Ask");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1600);
+    });
+    act(() => mic.onend());
+    const submissions = (
+      ask.mock.calls as unknown as [string, RequestInit][]
+    ).filter(([url]) => url.endsWith("/scripture/ask"));
+    expect(submissions).toHaveLength(1);
+    expect(JSON.parse(String(submissions[0]![1].body)).question).toBe(text);
+    close();
+  } finally {
+    vi.useRealTimers();
+  }
+});
