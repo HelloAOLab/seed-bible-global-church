@@ -52,6 +52,7 @@ export interface Env
   /** The live reading rooms (rooms/ReadingSession.ts), bound by class name as the Agents SDK routes them. */
   ReadingSession?: DurableObjectNamespace;
   A2A_INTERNAL_MARKER?: string;
+  SCRIPTURE_PREVIEW?: { fetch: (request: Request) => Promise<Response> };
 }
 
 /** A dev agent address for a worker that has no chartered Smart Agent yet — never used to sign anything. */
@@ -191,6 +192,25 @@ app.all(
     (await readerHost(c).fetch(c.req.raw)) ??
     c.json({ ok: false, error: "no such route" }, 404)
 );
+
+/** A signed-in reader may preview dictated words without starting a run or signing a turn. */
+app.post("/scripture/ask/preview", async (c) => {
+  if (!(await readerFromToken(c.env, bearerOf(c.req.raw))))
+    return c.body(null, 401);
+  const body = await c.req.json().catch(() => null);
+  const question =
+    typeof body?.question === "string" ? body.question.trim() : "";
+  if (!question || question.length > 2000) return c.body(null, 400);
+  if (!c.env.SCRIPTURE_PREVIEW) return c.body(null, 503);
+  return c.env.SCRIPTURE_PREVIEW.fetch(
+    new Request("https://scripture.internal/preview", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question }),
+      signal: c.req.raw.signal,
+    })
+  );
+});
 
 /** An open question has no implicit verse. The Scripture service emits the intent and answer from one run. */
 app.post("/scripture/ask", async (c) => {

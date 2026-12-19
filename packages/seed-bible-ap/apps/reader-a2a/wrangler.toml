@@ -88,6 +88,11 @@ service = "seed-bible-reader-mcp-faithnet"
 binding = "SCRIPTURE"
 service = "demo-bible-a2a-faithnet"
 
+[[env.faithnet.services]]
+binding = "SCRIPTURE_PREVIEW"
+service = "demo-bible-a2a-faithnet"
+entrypoint = "ScriptureQuestionPreview"
+
 # seed-bible.svc — the serving plane (the Seed registry), over a service binding.
 # The publishing gateway (publishing.faithnet.io's API): published works by verse — the Dead Sea Scroll lines. Read only.
 [[env.faithnet.services]]
