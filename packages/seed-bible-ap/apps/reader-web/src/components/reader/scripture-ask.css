@@ -491,3 +491,16 @@
 .sb-ask-locale + .sb-ask-answer {
   margin-block-start: 0.45rem;
 }
+.sb-ask-content .sb-ask-preview {
+  margin: 0;
+  border-inline-start: 3px solid currentColor;
+  padding: 0.6rem 0.8rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.sb-ask-preview p[lang="grc"] {
+  max-height: min(22vh, 10rem);
+  overflow: auto;
+}
+.sb-ask-content form {
+  grid-template-columns: minmax(0, 1fr);
+}

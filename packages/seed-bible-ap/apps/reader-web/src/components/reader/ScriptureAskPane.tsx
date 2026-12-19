@@ -3,6 +3,7 @@ import { A2A_BASE } from "../../api";
 import { useI18n } from "../../i18n";
 import type { ReaderState } from "../../state";
 import "./scripture-ask.css";
+import { AskGreekPreview } from "./AskGreekPreview";
 import { GreekEvidence } from "./AskGreek";
 import { useAskMicrophone } from "./useAskMicrophone";
 import { AskDiagnostics } from "./AskDiagnostics";
@@ -192,7 +193,11 @@ function IntentChips({
 export function ScriptureAskPane({ state }: { state: ReaderState }) {
   const { t, language } = useI18n();
   const [question, setQuestion] = useState("");
-  const mic = useAskMicrophone(language, setQuestion);
+  const [dictated, setDictated] = useState(false);
+  const mic = useAskMicrophone(language, (text) => {
+    setDictated(true);
+    setQuestion(text);
+  });
   const [autoSpeak, setAutoSpeak] = useState(false);
   const voiceChoice = useRef(false);
   const [playing, setPlaying] = useState<number | null>(null);
@@ -243,6 +248,10 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
     );
   }, [owner, turns, busy]);
   const input = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (mic.listening && input.current)
+      input.current.scrollTop = input.current.scrollHeight;
+  }, [mic.listening, question]);
   const article = useRef<HTMLElement>(null);
   useEffect(
     () => () => {
@@ -271,6 +280,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
     const controller = new AbortController();
     active.current = controller;
     setTurns((list) => [...list, { question: text, startedAt: Date.now() }]);
+    setDictated(false);
     setBusy(true);
     setQuestion("");
     const update = (patch: Partial<Turn> | ((turn: Turn) => Partial<Turn>)) => {
@@ -481,6 +491,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
               <button
                 className="sb-ask-revise"
                 onClick={() => {
+                  setDictated(false);
                   setQuestion(turn.question);
                   input.current?.focus();
                 }}
@@ -518,6 +529,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             onClick={() => {
               stopReading();
               setTurns([]);
+              setDictated(false);
               setQuestion("");
               input.current?.focus();
             }}
@@ -542,8 +554,18 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             value={question}
             readOnly={mic.listening}
             placeholder={t("ask-placeholder")}
-            onInput={(e) => setQuestion(e.currentTarget.value)}
+            onInput={(e) => {
+              setDictated(false);
+              setQuestion(e.currentTarget.value);
+            }}
           />
+          {dictated && question.trim() && !busy && (
+            <AskGreekPreview
+              text={question.trim()}
+              token={owner.token}
+              listening={mic.listening}
+            />
+          )}
           <div className="sb-ask-actions">
             {mic.supported && (
               <button
@@ -572,7 +594,10 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
               <button
                 type="button"
                 className="sb-ask-revise"
-                onClick={mic.cancel}
+                onClick={() => {
+                  mic.cancel();
+                  setDictated(false);
+                }}
               >
                 {t("ask-mic-cancel")}
               </button>
@@ -588,11 +613,13 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           {mic.problem && (
             <span role="alert">
               {t(
-                mic.problem === "permission"
-                  ? "ask-mic-permission"
-                  : mic.problem === "empty"
-                    ? "ask-mic-empty"
-                    : "ask-mic-failed"
+                mic.problem === "limit"
+                  ? "ask-mic-limit"
+                  : mic.problem === "permission"
+                    ? "ask-mic-permission"
+                    : mic.problem === "empty"
+                      ? "ask-mic-empty"
+                      : "ask-mic-failed"
               )}
             </span>
           )}

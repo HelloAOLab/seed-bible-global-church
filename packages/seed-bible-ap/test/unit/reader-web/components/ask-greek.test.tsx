@@ -11,6 +11,7 @@ afterEach(() => {
 
 class Mic {
   static current: Mic;
+  continuous = false;
   start() {
     Mic.current = this;
   }
@@ -128,8 +129,8 @@ it("withdraws both wordings after a failed final event without playing a provisi
   click("Speak your question");
   act(() => {
     Mic.current.say(text);
-    Mic.current.stop();
   });
+  click("Finish speaking");
   click("Ask");
   send({
     event: "answer-ready",
@@ -144,4 +145,103 @@ it("withdraws both wordings after a failed final event without playing a provisi
   expect(r.queryByText(reply)).toBeNull();
   expect(r.queryByText(english)).toBeNull();
   expect(audio.speak).not.toHaveBeenCalled();
+});
+
+it("keeps the transcript across a browser pause, replaces interim words and waits for explicit Finish", async () => {
+  const { r, click, ask } = await openPane();
+  click("Speak your question");
+  const first = Mic.current;
+  expect(first.continuous).toBe(true);
+  act(() => {
+    first.say("Where did Paul");
+    first.onend();
+  });
+  expect(r.getByText("Finish speaking")).toBeTruthy();
+  await waitFor(() => expect(Mic.current).not.toBe(first));
+  act(() => {
+    first.say("late");
+    Mic.current.say("first up here");
+    Mic.current.say("first appear");
+    Mic.current.onresult({
+      results: [
+        [{ transcript: "first appear" }],
+        [{ transcript: "in the Bible" }],
+      ],
+    });
+  });
+  click("Finish speaking");
+  click("Ask");
+  const args = ask.mock.calls.at(-1) as unknown as [string, RequestInit];
+  expect(JSON.parse(String(args[1].body)).question).toBe(
+    "Where did Paul first appear in the Bible"
+  );
+});
+
+it("previews a draft during speech, coalesces changes and never sends the draft to the answer route", async () => {
+  const { r, click } = await openPane();
+  vi.useFakeTimers();
+  try {
+    let complete!: (response: Response) => void;
+    const preview = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          complete = resolve;
+        })
+    );
+    vi.stubGlobal("fetch", preview);
+    click("Speak your question");
+    act(() => Mic.current.say("Where did Paul"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(490);
+    });
+    act(() => Mic.current.say("Where did Saul appear"));
+    await act(async () => {
+      complete(Response.json({ greek: "ποῦ ὁ Παῦλος;" }));
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(r.queryByText("ποῦ ὁ Παῦλος;")).toBeNull();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2250);
+    });
+    await act(async () => {
+      complete(Response.json({ greek: "ποῦ ὁ Σαῦλος;" }));
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(r.getByText("ποῦ ὁ Σαῦλος;").lang).toBe("grc");
+    expect(preview).toHaveBeenCalledTimes(2);
+    for (const [url] of preview.mock.calls as unknown as [string][])
+      expect(url).toMatch(/scripture\/ask\/preview$/);
+    click("Cancel");
+    expect(r.queryByText("ποῦ ὁ Σαῦλος;")).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("stops automatic restarts on finish, accepts the final correction and reports the input limit", async () => {
+  const { r, click } = await openPane();
+  click("Speak your question");
+  const first = Mic.current;
+  act(() => {
+    first.say("Is that");
+    first.onend();
+  });
+  click("Finish speaking");
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  expect(Mic.current).toBe(first);
+  click("Speak your question");
+  Mic.current.stop = () => {
+    Mic.current.say("Saul or Paul");
+    Mic.current.onend();
+  };
+  click("Finish speaking");
+  expect((r.getByRole("textbox") as HTMLTextAreaElement).value).toBe(
+    "Is that Saul or Paul"
+  );
+  click("Speak your question");
+  act(() => Mic.current.say("more ".repeat(500)));
+  expect(r.getByRole("alert").textContent).toContain("2,000");
+  expect((r.getByRole("textbox") as HTMLTextAreaElement).value).toHaveLength(
+    2000
+  );
 });

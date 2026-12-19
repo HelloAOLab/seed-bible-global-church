@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 
-// Both constructors implement the same browser API. Some TypeScript DOM libraries omit it.
+interface Result {
+  0: { transcript: string };
+  isFinal?: boolean;
+}
 interface Recognition {
   lang: string;
   continuous: boolean;
@@ -8,13 +11,20 @@ interface Recognition {
   start(): void;
   stop(): void;
   abort(): void;
-  onresult: (event: {
-    results: ArrayLike<{ 0: { transcript: string } }>;
-  }) => void;
+  onresult: (event: { results: ArrayLike<Result> }) => void;
   onerror: (event: { error: string }) => void;
   onend: () => void;
 }
 type RecognitionConstructor = new () => Recognition;
+type Problem = "permission" | "failed" | "empty" | "limit";
+type Session = {
+  original: string;
+  text: string;
+  engine?: Recognition;
+  timer?: ReturnType<typeof setTimeout>;
+  finishing?: boolean;
+  silent: number;
+};
 
 export function useAskMicrophone(
   locale: string,
@@ -25,82 +35,116 @@ export function useAskMicrophone(
     webkitSpeechRecognition?: RecognitionConstructor;
   };
   const Recognizer = api.SpeechRecognition ?? api.webkitSpeechRecognition;
-  const session = useRef<{ engine: Recognition; original: string } | null>(
-    null
-  );
+  const session = useRef<Session | null>(null);
   const [listening, setListening] = useState(false);
-  const [problem, setProblem] = useState<
-    "permission" | "empty" | "failed" | null
-  >(null);
+  const [problem, setProblem] = useState<Problem | null>(null);
 
-  function abort() {
-    const active = session.current;
+  function release() {
+    const s = session.current;
     session.current = null;
-    active?.engine.abort();
+    clearTimeout(s?.timer);
+    try {
+      s?.engine?.abort();
+    } catch {
+      /* already closed */
+    }
   }
-  useEffect(() => () => abort(), []);
+  function finish(s: Session, error?: Problem) {
+    if (session.current !== s) return;
+    release();
+    setListening(false);
+    setProblem(error ?? (s.text === s.original ? "empty" : null));
+  }
+  useEffect(() => {
+    const hide = () => {
+      if (document.hidden && session.current) finish(session.current);
+    };
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      document.removeEventListener("visibilitychange", hide);
+      release();
+    };
+  }, []);
 
   function cancel() {
     if (session.current) setText(session.current.original);
-    abort();
+    release();
     setListening(false);
     setProblem(null);
   }
 
-  function start(original: string) {
-    if (!Recognizer || session.current) return;
-    setProblem(null);
+  function listen(s: Session) {
+    if (!Recognizer || session.current !== s || s.finishing) return;
     try {
       const engine = new Recognizer();
-      session.current = { engine, original };
+      s.engine = engine;
+      const before = s.text;
+      const current = () => session.current === s && s.engine === engine;
       engine.lang = locale.startsWith("en") ? "en-US" : locale;
-      engine.continuous = false;
+      engine.continuous = true;
       engine.interimResults = true;
-      let heard = false;
-      const current = () => session.current?.engine === engine;
       engine.onresult = ({ results }) => {
         if (!current()) return;
-        const text = Array.from(results, (r) => r[0].transcript.trim())
+        // Each result list covers just this recognition session. Rebuild its
+        // mutable tail on every correction, keeping earlier sessions intact.
+        const phrase = Array.from(results, (r) => r[0].transcript.trim())
           .filter(Boolean)
           .join(" ");
-        heard = !!text;
-        setText(
-          [original.trimEnd(), text].filter(Boolean).join(" ").slice(0, 2000)
-        );
+        if (!phrase) return;
+        const full = [before.trimEnd(), phrase].filter(Boolean).join(" ");
+        s.text = full.slice(0, 2000);
+        setText(s.text);
+        if (full.length >= 2000) finish(s, "limit");
       };
       engine.onerror = ({ error }) => {
         if (!current()) return;
-        session.current = null;
-        setListening(false);
-        setProblem(
+        if (s.finishing) return finish(s);
+        if (error === "no-speech") return; // The following end event owns any restart.
+        finish(
+          s,
           ["not-allowed", "service-not-allowed"].includes(error)
             ? "permission"
-            : error === "no-speech"
-              ? "empty"
-              : "failed"
+            : "failed"
         );
       };
       engine.onend = () => {
         if (!current()) return;
-        session.current = null;
-        setListening(false);
-        if (!heard) setProblem("empty");
+        s.engine = undefined;
+        if (s.finishing || document.hidden) return finish(s);
+        // Mobile recognizers can close at a pause even in continuous mode.
+        // Stop a broken recognizer from cycling indefinitely without any speech.
+        s.silent = s.text === before ? s.silent + 1 : 0;
+        if (s.silent >= 3) return finish(s);
+        s.timer = setTimeout(() => listen(s), 150);
       };
-      setListening(true);
       engine.start();
     } catch {
-      session.current = null;
-      setListening(false);
-      setProblem("failed");
+      finish(s, "failed");
     }
   }
 
-  return {
-    supported: !!Recognizer,
-    listening,
-    problem,
-    start,
-    cancel,
-    stop: () => session.current?.engine.stop(),
-  };
+  function start(original: string) {
+    if (!Recognizer || session.current) return;
+    if (original.length >= 2000) return setProblem("limit");
+    const s = { original, text: original, silent: 0 };
+    session.current = s;
+    setListening(true);
+    setProblem(null);
+    listen(s);
+  }
+
+  function stop() {
+    const s = session.current;
+    if (!s || s.finishing) return;
+    s.finishing = true;
+    if (!s.engine) return finish(s);
+    // stop() may still deliver the final corrected transcript before onend.
+    s.timer = setTimeout(() => finish(s), 1500);
+    try {
+      s.engine.stop();
+    } catch {
+      finish(s);
+    }
+  }
+  return { supported: !!Recognizer, listening, problem, start, cancel, stop };
 }
