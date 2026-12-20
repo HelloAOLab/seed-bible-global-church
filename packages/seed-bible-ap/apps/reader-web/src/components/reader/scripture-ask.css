@@ -386,8 +386,7 @@
 
 .sb-ask-actions,
 .sb-ask-pill,
-.sb-ask-source,
-.sb-ask-auto {
+.sb-ask-source {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -418,15 +417,47 @@
   line-height: 1.45;
   opacity: 0.8;
 }
-.sb-ask-content .sb-ask-auto {
-  font-size: 0.93rem;
-  cursor: pointer;
-  font-weight: 500;
+.sb-ask-voices {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0.35rem 0 0;
 }
-.sb-ask-auto input {
-  height: 1.15rem;
-  width: 1.15rem;
-  accent-color: var(--sb-font-color);
+.sb-ask-voices legend {
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.sb-ask-voices > div {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.45rem 0;
+  gap: 0.3rem;
+}
+.sb-ask-voices button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  padding: 0.4rem;
+}
+.sb-ask-voices button[aria-pressed="true"] {
+  background: var(--sb-font-color, #24231f);
+  color: var(--sb-reader-background, #fff);
+  border-color: transparent;
+}
+.sb-ask-phrase span[lang] {
+  font:
+    1.25rem/1.5 "Gentium Plus",
+    "Noto Serif",
+    Georgia,
+    serif;
+}
+.sb-ask-pill + small {
+  margin-top: 0.4rem;
 }
 .sb-ask-content article {
   scroll-margin-block: 1rem;

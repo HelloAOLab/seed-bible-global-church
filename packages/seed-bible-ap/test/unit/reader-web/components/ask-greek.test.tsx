@@ -2,10 +2,12 @@ import { afterEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/preact";
 import { renderInHost } from "../../../helpers/TestHost";
 import { createTestReaderState } from "../../../helpers/createTestReaderState";
+import { aramaicPhrases } from "../../../../apps/reader-web/src/components/reader/ask-pronunciation";
 import { ScriptureAskPane } from "../../../../apps/reader-web/src/components/reader/ScriptureAskPane";
 
 afterEach(() => {
   cleanup();
+  localStorage.removeItem("sb.ask.reply-voice.en");
   vi.unstubAllGlobals();
 });
 
@@ -38,7 +40,7 @@ const verse = {
   edition: "wlc-ne1904",
 };
 
-async function openPane() {
+async function openPane(voices = ["el-GR"]) {
   vi.stubGlobal("webkitSpeechRecognition", Mic);
   class Utterance {
     constructor(public text: string) {}
@@ -47,7 +49,7 @@ async function openPane() {
   const audio = Object.assign(new EventTarget(), {
     speak: vi.fn(),
     cancel: vi.fn(),
-    getVoices: () => [{ lang: "el-GR" }],
+    getVoices: () => voices.map((lang) => ({ lang })),
   });
   vi.stubGlobal("speechSynthesis", audio);
   const { state } = await createTestReaderState();
@@ -330,4 +332,128 @@ it("sends the visible draft once if a stopped recognizer never ends", async () =
   } finally {
     vi.useRealTimers();
   }
+});
+
+const mark = {
+  ...verse,
+  stage: "read" as const,
+  event: "verse" as const,
+  verse: "Mark.5.41",
+  label: "Mark 5:41",
+  greek:
+    "καὶ κρατήσας τῆς χειρὸς τοῦ παιδίου λέγει αὐτῇ Ταλιθὰ κούμ ὅ ἐστιν μεθερμηνευόμενον Τὸ Κοράσιον σοὶ λέγω ἔγειρε",
+};
+
+it("requires the matching released Aramaic phrase, edition, address, read and final passage", () => {
+  const final = [mark.verse];
+  expect(aramaicPhrases([mark], final)).toMatchObject([
+    { words: "Ταλιθὰ κούμ", verse: mark.verse },
+  ]);
+  expect(aramaicPhrases([mark], [])).toEqual([]);
+  for (const row of [
+    { ...mark, stage: "scan" as const },
+    { ...mark, edition: "other" },
+    { ...mark, verse: "Acts.9.5" },
+    { ...mark, greek: mark.greek.replace("κούμ", "λέγω") },
+    { ...mark, greek: "Ταλιθὰ κούμ" },
+  ])
+    expect(aramaicPhrases([row], [row.verse])).toEqual([]);
+});
+
+it("speaks the final answer automatically after dictation on English-only devices", async () => {
+  const { r, click, send, close, audio } = await openPane(["en-US"]);
+  click("Speak your question");
+  act(() => Mic.current.say(text));
+  click("Ask");
+  send({ event: "answer-ready", ok: true, answer: "Still being checked." });
+  await r.findByText("Still being checked.");
+  expect(audio.speak).not.toHaveBeenCalled();
+  expect(r.queryByRole("button", { name: "Listen in English" })).toBeNull();
+  send({ event: "answer", ok: true, answer: english, greekAnswer: reply });
+  close();
+  await waitFor(() => expect(audio.speak).toHaveBeenCalledTimes(1));
+  expect(audio.speak.mock.calls[0]![0]).toMatchObject({
+    text: english,
+    lang: "en",
+    voice: { lang: "en-US" },
+  });
+  click("Stop reading");
+  click("Listen in English");
+  expect(audio.speak).toHaveBeenCalledTimes(2);
+  expect(r.getByRole("button", { name: "Listen in Greek" })).toBeTruthy();
+});
+
+it("remembers a language, switches the playing answer and honors Off on later dictation", async () => {
+  const voices = ["el-GR", "grc", "en-GB"];
+  const a = await openPane(voices);
+  a.click("English");
+  a.r.unmount();
+  const b = await openPane(voices);
+  expect(
+    b.r.getByRole("button", { name: "English" }).getAttribute("aria-pressed")
+  ).toBe("true");
+  fireEvent.input(b.r.getByRole("textbox"), { target: { value: text } });
+  b.click("Ask");
+  b.send({ event: "answer", ok: true, answer: english, greekAnswer: reply });
+  b.close();
+  await waitFor(() => expect(b.audio.speak).toHaveBeenCalledTimes(1));
+  expect(b.audio.speak.mock.calls[0]![0].text).toBe(english);
+  b.click("Listen in Greek");
+  expect(b.audio.speak.mock.calls[1]![0]).toMatchObject({
+    text: reply,
+    lang: "grc",
+  });
+  b.click("Off");
+  expect(b.r.queryByRole("button", { name: "Stop reading" })).toBeNull();
+  b.r.unmount();
+  const c = await openPane(voices);
+  c.click("Speak your question");
+  act(() => Mic.current.say(text));
+  c.click("Ask");
+  c.send({ event: "answer", ok: true, answer: english, greekAnswer: reply });
+  c.close();
+  await c.r.findByRole("button", { name: "Listen in English" });
+  expect(c.audio.speak).not.toHaveBeenCalled();
+});
+
+it.each(["Greek", "Aramaic"])(
+  "uses the final English reading if the selected %s is missing",
+  async (lang) => {
+    const { r, click, send, close, audio } = await openPane(["el-GR", "en-US"]);
+    click(lang);
+    fireEvent.input(r.getByRole("textbox"), { target: { value: text } });
+    click("Ask");
+    send(mark);
+    send({
+      event: "answer",
+      ok: true,
+      answer: english,
+      passages: ["Acts.9.5"],
+    });
+    close();
+    await waitFor(() => expect(audio.speak).toHaveBeenCalledTimes(1));
+    expect(audio.speak.mock.calls[0]![0]).toMatchObject({
+      text: english,
+      lang: "en",
+    });
+    expect(r.queryByRole("button", { name: "Hear Aramaic" })).toBeNull();
+    expect(r.getByText(/reply voice uses English/)).toBeTruthy();
+  }
+);
+
+it("does not read a gap aloud even when it includes an explanation", async () => {
+  const { r, click, send, close, audio } = await openPane(["en-US"]);
+  click("English");
+  fireEvent.input(r.getByRole("textbox"), { target: { value: text } });
+  click("Ask");
+  send({
+    event: "answer",
+    ok: false,
+    answer: "No verified wording.",
+    reason: "no-verified-wording",
+  });
+  close();
+  await r.findByText("No verified wording.");
+  expect(audio.speak).not.toHaveBeenCalled();
+  expect(r.queryByRole("button", { name: "Listen in English" })).toBeNull();
 });

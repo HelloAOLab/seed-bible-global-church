@@ -5,6 +5,9 @@ import type { ReaderState } from "../../state";
 import "./scripture-ask.css";
 import { AskGreekPreview } from "./AskGreekPreview";
 import { GreekEvidence } from "./AskGreek";
+import { aramaicPhrases, type AramaicPhrase } from "./ask-pronunciation";
+import { useAskVoice } from "./useAskVoice";
+import type { SpeechRequest } from "../../state/media/answerSpeech.worker";
 import { useAskMicrophone } from "./useAskMicrophone";
 import { AskDiagnostics } from "./AskDiagnostics";
 
@@ -17,7 +20,7 @@ import {
   type Intent,
 } from "./scripture-ask-stream";
 
-type Turn = AskTurn;
+type Turn = AskTurn & { playable?: boolean; phrases?: AramaicPhrase[] };
 /** The latest orchestration (additive typed plan, passage finder, memory step); other callers keep the default. */
 const ORCHESTRATION = "plan+tools";
 const conversations = new WeakMap<object, Turn[]>();
@@ -198,36 +201,32 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
     setDictated(true);
     setQuestion(text);
   });
-  const [autoSpeak, setAutoSpeak] = useState(false);
-  const voiceChoice = useRef(false);
-  const [playing, setPlaying] = useState<number | null>(null);
-  const speechOwner = useRef<number | null>(null);
-  const voice = state.tts.canSpeakLanguage("grc")
-    ? "grc"
-    : state.tts.canSpeakLanguage("el-GR")
-      ? "el-GR"
-      : null;
-  function stopReading() {
-    if (speechOwner.current !== null) state.tts.stop();
-    speechOwner.current = null;
-    setPlaying(null);
-  }
-  function speak(text: string, index: number) {
-    if (!voice || mic.isActive()) return;
-    state.playback.value.pause();
-    speechOwner.current = index;
-    setPlaying(index);
-    try {
-      state.tts.speak([{ number: 0, text }], {
-        lang: voice,
-        onFinished: () => {
-          speechOwner.current = null;
-          setPlaying(null);
-        },
-      });
-    } catch {
-      stopReading();
-    }
+  const voice = useAskVoice(state, language.startsWith("es"));
+  const localName =
+    voice.local === "es" ? t("ask-answer-spanish") : t("ask-answer-english");
+  function listen(key: string, request: SpeechRequest, label: string) {
+    const playing = voice.playing === key;
+    return (
+      <>
+        <button
+          type="button"
+          className="sb-ask-pill"
+          disabled={busy || mic.listening}
+          onClick={() => voice.play(key, request)}
+        >
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {playing ? "stop" : "volume_up"}
+          </span>
+          {playing ? t("ask-stop-voice") : label}
+        </button>
+        {playing && voice.loading && (
+          <small role="status">{t("ask-voice-loading")}</small>
+        )}
+        {voice.failed === key && (
+          <small role="alert">{t("ask-voice-failed")}</small>
+        )}
+      </>
+    );
   }
   const [busy, setBusy] = useState(false);
   const active = useRef<AbortController | null>(null);
@@ -256,7 +255,6 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
   useEffect(
     () => () => {
       active.current?.abort();
-      if (speechOwner.current !== null) state.tts.stop();
     },
     []
   );
@@ -276,21 +274,22 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
     const session = state.session.value;
     const text = (next ?? question).trim();
     if (!session || !text || active.current || mic.isActive()) return;
-    stopReading();
+    voice.stop();
+    if (voice.selected !== "off") voice.prepare();
     const controller = new AbortController();
     active.current = controller;
     setTurns((list) => [...list, { question: text, startedAt: Date.now() }]);
     setDictated(false);
     setBusy(true);
     setQuestion("");
-    const update = (patch: Partial<Turn> | ((turn: Turn) => Partial<Turn>)) => {
+    const update = (patch: Partial<Turn>) => {
       if (!controller.signal.aborted)
         setTurns((list) =>
           list.map((turn, i) =>
             i === list.length - 1
               ? {
                   ...turn,
-                  ...(typeof patch === "function" ? patch(turn) : patch),
+                  ...patch,
                 }
               : turn
           )
@@ -325,19 +324,29 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
             ?.error ?? t("ask-unavailable")
         );
       let final: Extract<AskEvent, { event: "answer" }> | undefined;
+      let current: Turn = { question: text };
       await readAskStream(res.body, (event) => {
         if (event.event === "answer") final = event;
-        update((turn) => askEventPatch(event, Date.now(), turn));
+        const patch = askEventPatch(event, Date.now(), current);
+        current = { ...current, ...patch };
+        update(patch);
       });
-      // A ready result can still be withdrawn. Only a completed turn may start the device voice.
+      // A ready event can be withdrawn. Wait for a successful final event
+      // and a clean stream close before offering manual or automatic speech.
       if (
         !controller.signal.aborted &&
         final?.ok &&
-        final.greekAnswer &&
-        autoSpeak &&
-        document.visibilityState !== "hidden"
-      )
-        speak(final.greekAnswer, turns.length);
+        !final.reason &&
+        final.answer.trim()
+      ) {
+        const phrases = aramaicPhrases(current.readings, final.passages);
+        update({ playable: true, phrases });
+        voice.respond(turns.length, {
+          answer: final.answer,
+          greekAnswer: final.greekAnswer,
+          phrases,
+        });
+      }
     } catch (err) {
       update({
         answer: undefined,
@@ -380,32 +389,12 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                 <p lang="grc" dir="ltr">
                   {turn.greekAnswer}
                 </p>
-                {voice ? (
-                  <button
-                    className="sb-ask-pill"
-                    type="button"
-                    disabled={busy || mic.listening}
-                    onClick={() =>
-                      playing === i && state.tts.isSpeaking.value
-                        ? stopReading()
-                        : speak(turn.greekAnswer!, i)
-                    }
-                  >
-                    <span
-                      className="material-symbols-outlined"
-                      aria-hidden="true"
-                    >
-                      {playing === i && state.tts.isSpeaking.value
-                        ? "stop"
-                        : "volume_up"}
-                    </span>
-                    {playing === i && state.tts.isSpeaking.value
-                      ? t("ask-stop-voice")
-                      : t("ask-play-voice")}
-                  </button>
-                ) : (
-                  <small>{t("ask-no-voice")}</small>
-                )}
+                {turn.playable &&
+                  listen(
+                    i + "-grc",
+                    { language: "grc", text: turn.greekAnswer },
+                    t("ask-play-voice")
+                  )}
               </div>
             )}
             {turn.answer && (
@@ -418,6 +407,47 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                   </h4>
                 )}
                 <p className="sb-ask-answer">{turn.answer}</p>
+                {turn.playable &&
+                  listen(
+                    i + "-local",
+                    { language: voice.local, text: turn.answer },
+                    voice.local === "es"
+                      ? t("ask-play-spanish")
+                      : t("ask-play-english")
+                  )}
+                {turn.playable && !!turn.phrases?.length && (
+                  <section className="sb-ask-koine sb-ask-phrase">
+                    <h4>{t("ask-voice-phrases")}</h4>
+                    {turn.phrases.map((p) => (
+                      <p key={p.verse}>
+                        <span lang="arc-Grek">{p.words}</span> · {p.label}
+                      </p>
+                    ))}
+                    {listen(
+                      i + "-arc",
+                      {
+                        language: "arc",
+                        phones: turn.phrases.map((p) => p.phones).join(" || "),
+                      },
+                      t("ask-play-aramaic")
+                    )}
+                    <small>{t("ask-voice-approximate")}</small>
+                  </section>
+                )}
+                {turn.playable &&
+                  voice.selected === "arc" &&
+                  !turn.phrases?.length && (
+                    <small>
+                      {t("ask-voice-no-phrase", { language: localName })}
+                    </small>
+                  )}
+                {turn.playable &&
+                  voice.selected === "grc" &&
+                  !turn.greekAnswer && (
+                    <small>
+                      {t("ask-voice-no-greek", { language: localName })}
+                    </small>
+                  )}
               </>
             )}
             {turn.intent && (
@@ -525,7 +555,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
           <button
             className="sb-ask-revise"
             onClick={() => {
-              stopReading();
+              voice.stop();
               setTurns([]);
               setDictated(false);
               setQuestion("");
@@ -538,6 +568,7 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (voice.selected !== "off") voice.prepare();
             if (mic.listening) mic.stop((text) => void submit(text));
             else void submit();
           }}
@@ -577,9 +608,9 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                     mic.stop();
                     return;
                   }
-                  stopReading();
+                  voice.stop();
                   state.playback.value.pause();
-                  if (voice && !voiceChoice.current) setAutoSpeak(true);
+                  voice.dictate();
                   mic.start(question);
                 }}
               >
@@ -620,24 +651,42 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                     : t("ask-mic-failed")}
             </span>
           )}
+          <fieldset className="sb-ask-voices" disabled={busy}>
+            <legend>{t("ask-voice-replies")}</legend>
+            <div>
+              {(
+                [
+                  [voice.local, localName],
+                  ["grc", t("ask-voice-greek")],
+                  ["arc", t("ask-voice-aramaic")],
+                  ["off", t("ask-voice-off")],
+                ] as const
+              ).map(([id, name]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={voice.selected === id}
+                  onClick={() => voice.select(id)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            {voice.selected === "arc" && (
+              <small>{t("ask-voice-arc-note", { language: localName })}</small>
+            )}
+            {voice.selected === "grc" && voice.greek === "el-GR" && (
+              <small>{t("ask-voice-pronunciation")}</small>
+            )}
+            {((voice.selected === "grc" && !voice.greek) ||
+              (voice.selected === voice.local && !voice.regional) ||
+              voice.selected === "arc") && (
+              <small>{t("ask-voice-local")}</small>
+            )}
+          </fieldset>
           <small>
             {mic.supported ? t("ask-mic-note") : t("ask-mic-unavailable")}
           </small>
-          {voice && (
-            <label className="sb-ask-auto">
-              <input
-                type="checkbox"
-                checked={autoSpeak}
-                disabled={busy}
-                onChange={(e) => {
-                  voiceChoice.current = true;
-                  setAutoSpeak(e.currentTarget.checked);
-                }}
-              />
-              {t("ask-auto-voice")}
-            </label>
-          )}
-          {voice === "el-GR" && <small>{t("ask-voice-pronunciation")}</small>}
         </form>
       </div>
     </section>
