@@ -21,7 +21,7 @@ function preference(lang: string): Voice | undefined {
 }
 
 export function useAskVoice(state: ReaderState, spanish: boolean) {
-  const local = spanish ? "es" : "en";
+  const local: "es" | "en" = spanish ? "es" : "en";
   const [choice, setChoice] = useState<Voice | undefined>(() =>
     preference(local)
   );
@@ -96,12 +96,14 @@ export function useAskVoice(state: ReaderState, spanish: boolean) {
           : regional
             ? local
             : null;
-    function builtIn() {
+    function builtIn(canRetry = true) {
       prepare();
       const ctx = audio.current;
       let worker: Worker | undefined;
       let node: AudioBufferSourceNode | undefined;
+      let pending: ReturnType<typeof setTimeout> | undefined;
       const cancel = () => {
+        clearTimeout(pending);
         worker?.terminate();
         node?.stop();
       };
@@ -114,6 +116,16 @@ export function useAskVoice(state: ReaderState, spanish: boolean) {
         setPlaying(null);
         if (error) setFailed(key);
       };
+      // A failed module import is cached for the worker's lifetime. Retry
+      // once in a fresh worker, only if this reply still owns playback.
+      const loadFailed = () => {
+        if (run.current !== cancel || pending !== undefined) return;
+        worker?.terminate();
+        if (!canRetry) return finish(true);
+        pending = setTimeout(() => {
+          if (run.current === cancel) builtIn(false);
+        }, 450);
+      };
       if (!ctx) return finish(true);
       try {
         setLoading(true);
@@ -121,14 +133,15 @@ export function useAskVoice(state: ReaderState, spanish: boolean) {
           new URL("../../state/media/answerSpeech.worker.ts", import.meta.url),
           { type: "module" }
         );
-        worker.onerror = () => finish(true);
+        worker.onerror = loadFailed;
         worker.onmessage = async ({
           data,
         }: MessageEvent<ArrayBuffer | null>) => {
           if (run.current !== cancel) return;
           worker?.terminate();
           try {
-            if (!data || ctx.state !== "running") return finish(true);
+            if (!data) return loadFailed();
+            if (ctx.state !== "running") return finish(true);
             const buffer = await ctx.decodeAudioData(data);
             if (run.current !== cancel) return;
             node = ctx.createBufferSource();
@@ -182,7 +195,7 @@ export function useAskVoice(state: ReaderState, spanish: boolean) {
   }
 
   return {
-    local: local as "es" | "en",
+    local,
     greek,
     regional,
     selected,
@@ -198,5 +211,5 @@ export function useAskVoice(state: ReaderState, spanish: boolean) {
       setDictating(true);
       if (choice !== "off") prepare();
     },
-  };
+  } as const;
 }
