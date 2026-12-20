@@ -449,11 +449,12 @@ it("does not read a gap aloud even when it includes an explanation", async () =>
   send({
     event: "answer",
     ok: false,
-    answer: "No verified wording.",
+    answer: "I couldn’t answer that from the passages I found.",
     reason: "no-verified-wording",
   });
   close();
-  await r.findByText("No verified wording.");
+  await r.findByText("I couldn’t answer that from the passages I found.");
+  expect(r.queryByText(/evidence gap|no verified wording/i)).toBeNull();
   expect(audio.speak).not.toHaveBeenCalled();
   expect(r.queryByRole("button", { name: "Listen in English" })).toBeNull();
 });

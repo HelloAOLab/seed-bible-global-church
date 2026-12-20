@@ -482,19 +482,12 @@ export function ScriptureAskPane({ state }: { state: ReaderState }) {
                 ))}
               </section>
             )}
-            {turn.reason &&
-              !["relation-unattested", "joint-event-unverified"].includes(
-                turn.reason
-              ) && (
-                <p>
-                  {t("ask-gap")}{" "}
-                  {turn.reason === "no-bounded-source-locus"
-                    ? t("ask-gap-no-bounded-source-locus")
-                    : turn.reason === "canonical-coverage-missing"
-                      ? t("ask-gap-canonical-coverage-missing")
-                      : turn.reason.replaceAll("-", " ")}
-                </p>
-              )}
+            {turn.reason === "no-bounded-source-locus" && (
+              <p>{t("ask-gap-no-bounded-source-locus")}</p>
+            )}
+            {turn.reason === "canonical-coverage-missing" && (
+              <p>{t("ask-gap-canonical-coverage-missing")}</p>
+            )}
             {!!turn.passages?.length && (
               <p>
                 <strong>{t("ask-records")}</strong> {turn.passages.join(" · ")}
