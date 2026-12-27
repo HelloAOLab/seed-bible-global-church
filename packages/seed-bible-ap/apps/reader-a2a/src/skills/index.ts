@@ -320,6 +320,25 @@ export const TOOLS: ToolSpec[] = [
   ...CHURCH_TOOLS,
 ];
 
+/** What a person of another estate may use (estate `reach: "own"`): their own Library, and what anyone may see. */
+export const OWN_TOOLS: ReadonlySet<string> = new Set(
+  [
+    HELLO_TOOL,
+    HIGHLIGHT_PUT,
+    ANNOTATION_PUT,
+    BOOKMARK_PUT,
+    BUCKET_READ,
+    BUCKET_LIST,
+    BUCKET_MERGE,
+    WORK_SAVE,
+    WORK_LIST,
+    WORK_READ,
+    DISCOVER,
+    PREVIEW,
+    ...CHURCH_TOOLS,
+  ].map((t) => t.id)
+);
+
 const COLLECTIONS: ReadonlySet<string> = new Set([
   "highlights",
   "annotations",

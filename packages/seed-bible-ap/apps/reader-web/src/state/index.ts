@@ -42,6 +42,7 @@ import {
   invitationsDone,
   parseInviteLink,
 } from "./social/invites";
+import { createScriptureMembers } from "./library/scriptureMembers";
 import { createHomeProfile } from "./social/homeProfile";
 import { estateById } from "../../../../estate/faithnet";
 import { createLiveSession } from "./sessions/live";
@@ -78,9 +79,11 @@ import { createSpeechPlayback } from "./media/speechPlayback";
 import { createTextToSpeechManager } from "./media/textToSpeech";
 import { bibleLanguageToBcp47 } from "./media/languages";
 import { getVersePlainText } from "../components/reader/chapterContent";
-import { computed, effect } from "@preact/signals";
+import { computed, effect, untracked } from "@preact/signals";
 import {
   DEFAULT_ESTATE,
+  homeOf,
+  isTownsPerson,
   isSessionCleared,
   loadSession,
   sessionExpiresAt,
@@ -210,7 +213,7 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
   });
   // What friends shared is read again whenever the reader signs in (their agent reads it under each grant).
   effect(() => {
-    if (session.value) void share.refresh();
+    if (session.value && isTownsPerson(session.value)) void share.refresh();
   });
   const invites = createInvites({
     base: A2A_BASE,
@@ -221,7 +224,7 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
     homeOrigin: estateById(DEFAULT_ESTATE)?.home ?? "",
   });
   effect(() => {
-    if (!session.value) return;
+    if (!session.value || !isTownsPerson(session.value)) return;
     void faith.refresh();
     void invites.refresh();
     void invites.loadFindable();
@@ -247,7 +250,19 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
       const s = session.value;
       return s && s.via !== "dev-stub" ? s.token : null;
     },
-    homeOrigin: estateById(DEFAULT_ESTATE)?.home ?? "",
+    homeOrigin: () => homeOf(session.value).home,
+  });
+  const scriptureMembers = createScriptureMembers({
+    base: A2A_BASE,
+    bearer: () => {
+      const s = session.value;
+      return s && s.via !== "dev-stub" ? s.token : null;
+    },
+  });
+  // What was opened was opened for the person signed in: anyone else, or nobody, starts from nothing.
+  effect(() => {
+    session.value?.sub;
+    untracked(() => scriptureMembers.reset());
   });
   effect(() => {
     if (session.value) void homeProfile.load();
@@ -440,14 +455,14 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
   effect(() => {
     readingOf().chapterRef.value;
     readingOf().chapterData.value;
-    if (session.value) void presence.beat();
+    if (session.value && isTownsPerson(session.value)) void presence.beat();
   });
   // Starting or ending a session tells friends at once ("Ruth is sharing — Join"), not at the next beat.
   effect(() => {
     live.sessionId.value;
     live.isHost.value;
     live.code.value;
-    if (session.value) void presence.beat();
+    if (session.value && isTownsPerson(session.value)) void presence.beat();
   });
   effect(() => {
     const id = live.sessionId.value;
@@ -786,7 +801,9 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
   async function signIn(s: ReaderSession, opts: { announce?: boolean } = {}) {
     // Someone else's copy on this device (their profile, playlists, friends…) is forgotten, and the page starts
     // again so nothing of theirs stays in memory; the session is saved, so it comes back signed in as this person.
-    const person = s.sub.match(/0x[0-9a-fA-F]{40}$/)?.[0] ?? s.sub;
+    // An address is one person on one chain: a person of another town is remembered here with their chain.
+    const person =
+      (isTownsPerson(s) && s.sub.match(/0x[0-9a-fA-F]{40}$/)?.[0]) || s.sub;
     if (await claimDevice(stores.prefs, person)) {
       if (typeof location !== "undefined") location.reload();
       return;
@@ -811,7 +828,7 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
       };
     }
     await buckets.resync();
-    void today.refresh();
+    if (isTownsPerson(s)) void today.refresh();
     void playlists.refresh();
     void plans.refresh();
     void customizations.mine.refresh();
@@ -848,6 +865,7 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
   });
 
   async function signOut() {
+    const home = homeOf(session.value).home;
     await presence.gone();
     await forgetPerson(stores.prefs);
     forgetSession();
@@ -857,11 +875,8 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
     // Out of the Home too (its single sign-on), so the next sign-in asks who you are rather than reusing the last
     // person; the Home's /logout ends its session and returns here to a fresh start page.
     if (typeof location !== "undefined") {
-      const home = estateById(DEFAULT_ESTATE)?.home;
       location.assign(
-        home
-          ? `${home}/logout?return=${encodeURIComponent(`${location.origin}/`)}`
-          : "/"
+        `${home}/logout?return=${encodeURIComponent(`${location.origin}/`)}`
       );
     }
   }
@@ -1225,6 +1240,7 @@ export function createReaderState(opts: ReaderStateOptions = {}) {
     setSidebarCollapsed,
     invites,
     homeProfile,
+    scriptureMembers,
     presence,
     live,
     /** The tab the live session lives in (its Shared tab); null when not in one. */

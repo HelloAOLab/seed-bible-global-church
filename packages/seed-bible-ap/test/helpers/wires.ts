@@ -23,17 +23,20 @@ export async function syntheticAskAsMeWire(opts: {
   askKey: string;
   validUntil?: number;
   skill?: string;
+  /** Another chain's enforcers; the town's by default. */
+  enforcers?: { timestamp: string; allowedMethods: string };
 }): Promise<DelegationWire> {
   const validUntil =
     opts.validUntil ?? Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30;
+  const enforcers = opts.enforcers ?? TOWN.contracts.enforcers;
   const caveats = [
     {
-      enforcer: TOWN.contracts.enforcers.timestamp,
+      enforcer: enforcers.timestamp,
       terms: encodeTimestampTerms(0, validUntil),
       args: "0x",
     },
     {
-      enforcer: TOWN.contracts.enforcers.allowedMethods,
+      enforcer: enforcers.allowedMethods,
       terms: encodeAllowedMethodsTerms([
         skillSelector(opts.skill ?? "harness.ask"),
       ]),

@@ -3,6 +3,7 @@
 // Home, or send your friend link; your address to copy), and the requests you sent (Cancel). Being friends is the
 // two contact grants each person signs at their own Home, so adding, removing and cancelling open the Home for that
 // one step; this page watches until it lands. Decline is Not now, kept on this device (declining is doing nothing).
+import { TOWN } from "../../../../../estate/faithnet";
 import { useEffect, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { ReaderState } from "../../state";
@@ -13,6 +14,7 @@ import { addFriendOrInvite, isPersonName, myFriendlyName } from "./addFriend";
 import {
   DEFAULT_ESTATE,
   HOME_SIGNIN_AVAILABLE,
+  isTownsPerson,
   connectViaHome,
 } from "../../session";
 import { FriendWaiting } from "./TodayPane";
@@ -207,7 +209,7 @@ export function FriendsPane({ state }: { state: ReaderState }) {
     name: string;
   } | null>(null);
   useEffect(() => {
-    if (!s) return;
+    if (!s || !isTownsPerson(s)) return;
     void today.refresh();
     void state.invites.refresh();
     void state.invites.loadFindable();
@@ -228,6 +230,24 @@ export function FriendsPane({ state }: { state: ReaderState }) {
               })}
             </p>
             <AccountCard state={state} />
+          </div>
+        </div>
+      </section>
+    );
+
+  if (!isTownsPerson(s))
+    return (
+      <section className="sb-pane sb-friends-pane">
+        <Header state={state} />
+        <div className="sb-friends-screen">
+          <div className="sb-friends-inner">
+            <p>
+              {t("friends-other-town", {
+                town: TOWN.label,
+                defaultValue:
+                  "Friends here are people whose Home is on {{town}}. Yours is in another town, so this is not available to you yet.",
+              })}
+            </p>
           </div>
         </div>
       </section>

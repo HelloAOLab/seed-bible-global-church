@@ -29,13 +29,20 @@ import {
   DEFAULT_ESTATE,
   DEV_READER_AVAILABLE,
   HOME_SIGNIN_AVAILABLE,
+  OFFERED_ESTATES,
+  homeOf,
+  isTownsPerson,
   CLIENT_ID,
   connectAsSamplePerson,
   connectViaHome,
   listSamplePeople,
   signInAsDevReader,
 } from "../../session";
-import { TOWN, estateById } from "../../../../../estate/faithnet";
+import {
+  TOWN,
+  estateById,
+  type EstateId,
+} from "../../../../../estate/faithnet";
 import type {
   BookOrder,
   FontSize,
@@ -51,7 +58,14 @@ const error = signal("");
 
 /** What to do when the person's agent refuses one of the reader's acts because its playbook predates it (the Home
  *  gives the agent the missing behaviour the next time it is opened): said in words, with the way there. */
-export function NeedsHomeHint({ error }: { error: string | null | undefined }) {
+export function NeedsHomeHint({
+  error,
+  home = estateById(DEFAULT_ESTATE)!.home,
+}: {
+  error: string | null | undefined;
+  /** The signed-in person's own Home; the town's unless said. */
+  home?: string;
+}) {
   const { t } = useI18n();
   if (!error || !NEEDS_HOME.test(error)) return null;
   return (
@@ -60,11 +74,7 @@ export function NeedsHomeHint({ error }: { error: string | null | undefined }) {
         defaultValue:
           "Your agent does not offer the reader's behaviour yet. Open your Home once — it gives your agent the behaviour by itself — then come back here: the reader retries on its own.",
       })}{" "}
-      <a
-        href={`${estateById(DEFAULT_ESTATE)!.home}/`}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a href={`${home}/`} target="_blank" rel="noreferrer">
         {t("open-home", { defaultValue: "Open your Home" })}
       </a>
     </p>
@@ -382,7 +392,7 @@ export function ConnectorsCard({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const [rows, setRows] = useState<Connector[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const estate = estateById(DEFAULT_ESTATE)!;
+  const estate = homeOf(state.session.value);
   useEffect(() => {
     let live = true;
     state.backend
@@ -690,16 +700,25 @@ export function ToolbarCard({ state }: { state: ReaderState }) {
 export function AccountCard({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const s = state.session.value;
-  const estate = estateById(DEFAULT_ESTATE)!;
+  /** Which Home the sign-in below goes to. Someone whose sign-in is being renewed goes back to their own. */
+  const [chosen, setChosen] = useState<EstateId>(DEFAULT_ESTATE);
+  const estate = s ? homeOf(s) : estateById(chosen)!;
   const report = (e: unknown) =>
     (error.value = e instanceof Error ? e.message : String(e));
 
   useEffect(() => {
     if (s) return;
-    listSamplePeople(DEFAULT_ESTATE).then((p) => (samplePeople.value = p));
+    let current = true;
+    samplePeople.value = [];
+    listSamplePeople(chosen).then((p) => {
+      if (current) samplePeople.value = p;
+    });
     if (DEV_READER_AVAILABLE)
       listDevReaders().then((r) => (devReaders.value = r));
-  }, [s]);
+    return () => {
+      current = false;
+    };
+  }, [s, chosen]);
 
   // The old reader's sign-in asks for the terms first; a lapsed sign-in being renewed already agreed.
   const [agreed, setAgreed] = useState(false);
@@ -722,11 +741,10 @@ export function AccountCard({ state }: { state: ReaderState }) {
     try {
       stopSignIn?.abort();
       stopSignIn = new AbortController();
-      const out = await connectViaHome(
-        DEFAULT_ESTATE,
-        (m) => (progress.value = m),
-        { signal: stopSignIn.signal, differentAccount }
-      );
+      const out = await connectViaHome(estate.id, (m) => (progress.value = m), {
+        signal: stopSignIn.signal,
+        differentAccount,
+      });
       if (out) await state.signIn(out, { announce: true });
     } catch (e) {
       report(e);
@@ -818,7 +836,19 @@ export function AccountCard({ state }: { state: ReaderState }) {
               <> · {state.outbox.lastError.value}</>
             )}
           </p>
-          <NeedsHomeHint error={state.outbox.lastError.value} />
+          <NeedsHomeHint
+            error={state.outbox.lastError.value}
+            home={estate.home}
+          />
+          {!isTownsPerson(s) && (
+            <p className="sb-small sb-muted">
+              {t("account-other-town", {
+                town: TOWN.label,
+                defaultValue:
+                  "Friends, live sessions and publishing are for people whose Home is on {{town}}. Reading, your own marks and the companion work the same.",
+              })}
+            </p>
+          )}
           <div className="sb-note-card-actions">
             {pending > 0 && (
               <button
@@ -875,6 +905,24 @@ export function AccountCard({ state }: { state: ReaderState }) {
               </a>
             </span>
           </label>
+          {OFFERED_ESTATES.length > 1 && (
+            <fieldset className="sb-signin-homes">
+              <legend className="sb-small">
+                {t("which-home", { defaultValue: "Where is your Home?" })}
+              </legend>
+              {OFFERED_ESTATES.map((e) => (
+                <label key={e.id} className="sb-small">
+                  <input
+                    type="radio"
+                    name="sb-signin-home"
+                    checked={chosen === e.id}
+                    onChange={() => setChosen(e.id)}
+                  />{" "}
+                  {e.label} <span className="sb-muted">{e.homeHost}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
           <button
             className="sb-note-button sb-note-button-primary sb-signin-button"
             onClick={() => void onHome()}
@@ -898,8 +946,8 @@ export function AccountCard({ state }: { state: ReaderState }) {
             </button>
           </p>
           <p className="sb-small sb-muted sb-signin-estate">
-            {TOWN.label} · {estate.label} ·{" "}
-            <a href={estate.home}>{estate.homeHost}</a>
+            {estate.reach === "all" && <>{TOWN.label} · </>}
+            {estate.label} · <a href={estate.home}>{estate.homeHost}</a>
           </p>
           <div className="sb-login-legal">
             <a
@@ -970,7 +1018,7 @@ export function AccountCard({ state }: { state: ReaderState }) {
                       onClick={() => {
                         if (needAgreement()) return;
                         error.value = "";
-                        connectAsSamplePerson(DEFAULT_ESTATE, p.handle).then(
+                        connectAsSamplePerson(chosen, p.handle).then(
                           (out) => state.signIn(out, { announce: true }),
                           report
                         );

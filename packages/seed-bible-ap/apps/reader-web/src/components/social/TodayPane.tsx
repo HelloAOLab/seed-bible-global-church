@@ -10,8 +10,7 @@ import { CommunityFeed } from "./CommunityFeed";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
 import { AccountCard } from "../chrome/AccountPane";
-import { DEFAULT_ESTATE } from "../../session";
-import { estateById } from "../../../../../estate/faithnet";
+import { homeOf, isTownsPerson } from "../../session";
 import { parseRoute } from "../../state/reading/route";
 import { friendLink } from "../../state/social/friendship";
 import { isEmail } from "../../state/social/invites";
@@ -28,10 +27,15 @@ export function TodayPane({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const { today, bookmarks, saves, reading } = state;
   const signedIn = !!state.session.value;
-  const home = estateById(DEFAULT_ESTATE)!.home;
+  const home = homeOf(state.session.value).home;
 
   useEffect(() => {
-    if (signedIn && !today.loadedFor.value) void today.refresh();
+    if (
+      state.session.value &&
+      isTownsPerson(state.session.value) &&
+      !today.loadedFor.value
+    )
+      void today.refresh();
   }, [signedIn]);
   const [recent, setRecent] = useState<RecentReading[]>([]);
   const [recentRead, setRecentRead] = useState(false);

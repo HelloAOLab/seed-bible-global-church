@@ -46,6 +46,8 @@ export interface PersonAgentOutcome<T> {
 export class PersonAgent {
   /** The reader's bucket cache, when this workspace has one (skills/vault.ts `agentFor`). */
   cache?: BucketCacheHandle;
+  /** Whose shelf the remembered document ids are for (session.ts `keyOf`). */
+  shelf: string;
   private readonly key: Hex;
   private readonly origin: string;
 
@@ -58,6 +60,7 @@ export class PersonAgent {
     if (!env.READER_ASK_PRIVATE_KEY)
       throw new WireRefusal(503, "this workspace holds no asking key");
     if (!env.A2A_URL) throw new WireRefusal(503, "A2A_URL is not configured");
+    this.shelf = reader.toLowerCase();
     this.key = env.READER_ASK_PRIVATE_KEY as Hex;
     this.origin = env.A2A_URL.replace(/\/+$/, "");
     this.fetch = (input, init) => fetchImpl(input, init);

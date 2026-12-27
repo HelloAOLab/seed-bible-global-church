@@ -33,6 +33,7 @@ import type {
   CachedBucket,
 } from "../rooms/BucketCache";
 import { WireRefusal, wireFor, type WireEnv } from "../wires";
+import { keyOf } from "../session";
 
 export type VaultEnv = PersonAgentEnv &
   WireEnv & {
@@ -50,7 +51,7 @@ function bucketCacheFor(
 ): BucketCacheHandle | undefined {
   const ns = env.BUCKET_CACHE;
   if (!ns) return undefined;
-  const stub = ns.get(ns.idFromName(reader.toLowerCase()) as never);
+  const stub = ns.get(ns.idFromName(keyOf(env, reader)) as never);
   const call = async (body: Record<string, unknown>) =>
     (await (
       await stub.fetch("https://bucket-cache/", {
@@ -172,6 +173,7 @@ export async function agentFor(
     );
   const agent = new PersonAgent(env, reader, wire);
   agent.cache = bucketCacheFor(env, reader);
+  agent.shelf = keyOf(env, reader);
   return agent;
 }
 
@@ -195,7 +197,7 @@ export async function readBucket(
       file: { id: cached.id, version: cached.version },
       runRef: null,
     };
-  const known = await knownDocId(agent.reader, folder, name);
+  const known = await knownDocId(agent.shelf, folder, name);
   const read = (id?: string) =>
     agent.run<LibraryRead>(
       [readStep(folder, name, id)],
@@ -207,12 +209,12 @@ export async function readBucket(
     // A remembered id that names nothing (the document was removed and made again) is forgotten and the read is made
     // by name — a stale id must never make a bucket look empty.
     if (known && !out.result.read && isMissing(out.result)) {
-      await forgetDocId(agent.reader, folder, name);
+      await forgetDocId(agent.shelf, folder, name);
       out = await read();
     }
   } catch (e) {
     if (known && missingShelf(e)) {
-      await forgetDocId(agent.reader, folder, name);
+      await forgetDocId(agent.shelf, folder, name);
       return readBucket(agent, collection, chapterRef);
     }
     if (missingShelf(e))
@@ -240,7 +242,7 @@ export async function readBucket(
     ? { id: r.file.id, version: Number(r.file.version ?? 1) }
     : undefined;
   if (file && file.id !== known)
-    await rememberDocId(agent.reader, folder, name, file.id);
+    await rememberDocId(agent.shelf, folder, name, file.id);
   if (file)
     await agent.cache?.put(`${folder}/${name}`, {
       text: r.text ?? "",
@@ -308,7 +310,7 @@ async function saveDoc(
       r.refused ?? `your agent did not save ${folder}/${name}`
     );
   if (r.file.id !== id)
-    await rememberDocId(agent.reader, folder, name, r.file.id);
+    await rememberDocId(agent.shelf, folder, name, r.file.id);
   return {
     file: { id: r.file.id, version: Number(r.file.version ?? 1) },
     runRef: out.runRef,

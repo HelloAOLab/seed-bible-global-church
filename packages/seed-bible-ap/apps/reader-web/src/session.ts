@@ -34,6 +34,8 @@ import {
   ALL_ESTATES,
   READER_CLIENT_ID,
   estateById,
+  isHomeHost,
+  servedEstates,
   type EstateId,
 } from "../../../estate/faithnet";
 import { connectWire, whoAmI } from "./api";
@@ -58,6 +60,19 @@ export const CLIENT_ID = READER_CLIENT_ID;
 export const RELAY_CHANNEL = "seed-bible-reader-connect-relay";
 export const ESTATES = ALL_ESTATES;
 export const DEFAULT_ESTATE: EstateId = "faithnet";
+/** The Homes a person may sign in with here: this build's `VITE_ESTATE_IDS`, the town's own unless it says more. The
+ *  workspace has its own list (`ESTATE_IDS`) and is the one that decides. */
+export const OFFERED_ESTATES = servedEstates({
+  ESTATE_IDS:
+    (import.meta.env["VITE_ESTATE_IDS"] as string | undefined) ??
+    DEFAULT_ESTATE,
+});
+/** The Home of whoever is signed in; the town's own for nobody, or a session naming an estate no longer known. */
+export const homeOf = (s: Pick<ReaderSession, "estate"> | null) =>
+  estateById(s?.estate) ?? estateById(DEFAULT_ESTATE)!;
+/** Whether the reader's town features (friends, sessions, publishing) are for this person. */
+export const isTownsPerson = (s: Pick<ReaderSession, "estate">) =>
+  homeOf(s).reach === "all";
 /** The relying delegate the Home registers for `seed-bible-reader` — set at client registration (an operator step). */
 const CONNECT_DELEGATE =
   (import.meta.env["VITE_CONNECT_DELEGATE"] as string | undefined) ?? "";
@@ -184,10 +199,7 @@ function isAllowedIssuer(estateId: EstateId, origin: string): boolean {
   try {
     const u = new URL(origin);
     if (u.protocol !== "https:" && u.hostname !== "localhost") return false;
-    const h = u.hostname;
-    return (
-      h === est.homeHost || h === est.homeZone || h.endsWith(`.${est.homeZone}`)
-    );
+    return isHomeHost(est, u.hostname);
   } catch {
     return false;
   }
@@ -560,7 +572,7 @@ export async function silentSignInIfDue(): Promise<boolean> {
     framed: typeof window !== "undefined" && window.top !== window,
   });
   if (!due || !hint) return false;
-  if (!estateById(hint.estate)) {
+  if (!OFFERED_ESTATES.some((e) => e.id === hint.estate)) {
     clearHint(deviceStore());
     return false;
   }

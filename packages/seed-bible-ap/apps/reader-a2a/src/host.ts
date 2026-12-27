@@ -20,7 +20,17 @@ import type {
   Planner,
 } from "@agenticprimitives/orchestration";
 import type { Address } from "@agenticprimitives/types";
-import { TOOLS, HELLO_TOOL, invokers, type SkillDeps } from "./skills";
+import { keccak256, toBytes } from "viem";
+import { estateById } from "../../../estate/faithnet";
+import {
+  OWN_TOOLS,
+  TOOLS,
+  HELLO_TOOL,
+  invokers,
+  type SkillDeps,
+} from "./skills";
+import { envFor, type Reader } from "./session";
+import { WireRefusal } from "./wires";
 import type { VaultEnv } from "./skills/vault";
 import type { PlatformEnv } from "./clients/platform";
 export { HELLO_TOOL };
@@ -58,8 +68,8 @@ export interface ReaderHostDeps {
   origin: string;
   internalHeaders: () => Record<string, string>;
   runs: DurableObjectNamespace;
-  /** A Home session bearer → the reader, or null (session.ts). */
-  bearer: (token: string) => Promise<{ agent: Address; name: string } | null>;
+  /** A Home session bearer → the person, of any estate served here, or null (session.ts `personFromToken`). */
+  bearer: (token: string) => Promise<Reader | null>;
   /** The hello itself — reader-mcp's `hello` tool. */
   hello: (
     name: string | undefined
@@ -81,26 +91,67 @@ export function singleSkillPlanner(): Planner {
   };
 }
 
+/**
+ * WHO THE RUN STORE FILES A RUN UNDER. The host names an asker by an address alone, and it decides who may read a run
+ * back by that address. An address is a person on one chain only, so a person of another chain is filed under a value
+ * derived from their estate AND their address: nobody's account, and never equal to a town person's.
+ */
+export function runPrincipal(p: Pick<Reader, "agent" | "estate">): Address {
+  return estateById(p.estate)?.reach === "all"
+    ? p.agent
+    : (`0x${keccak256(toBytes(`reader-run:${p.estate}:${p.agent.toLowerCase()}`)).slice(-40)}` as Address);
+}
+
+/** The skills' tools for one asker: a town person's, all of them; another estate's person's, their own things only, at
+ *  their own estate's agent, as the account they really are. */
+export function invokersFor(
+  deps: SkillDeps,
+  asker: AdmittedPrincipal,
+  person: Reader | undefined
+): Record<string, ToolInvoker> {
+  if (!person || estateById(person.estate)?.reach === "all")
+    return invokers(deps, asker);
+  const all = invokers(
+    { ...deps, env: envFor(deps.env, person) },
+    { ...asker, agent: person.agent }
+  );
+  return Object.fromEntries(
+    Object.entries(all).map(([id, run]) => [
+      id,
+      OWN_TOOLS.has(id)
+        ? run
+        : async () => {
+            throw new WireRefusal(403, NOT_HERE_YET);
+          },
+    ])
+  );
+}
+export const NOT_HERE_YET =
+  "This is not available yet for people whose Home is in another town. Reading, your own marks and the companion are.";
+
 export function createReaderHost(deps: ReaderHostDeps): ServiceHost {
   const runStore = durableObjectRunStore(deps.runs, deps.internalHeaders);
   // The bearer port answers only an address; the name rides beside it for the greeting.
-  const names = new Map<string, string>();
+  const people = new Map<string, Reader>();
   return createServiceHost({
     agent: deps.agentSa,
     origin: deps.origin,
     card: readerAgentCard(deps.origin),
     playbook: () => null,
     tools: TOOLS,
-    invokers: ({ asker }) =>
-      invokers(
+    invokers: ({ asker }) => {
+      const person = people.get(asker.agent.toLowerCase());
+      return invokersFor(
         {
           env: deps.env,
           hello: deps.hello,
-          askerName: names.get(asker.agent.toLowerCase()),
+          askerName: person?.name,
           ...(deps.waitUntil ? { defer: deps.waitUntil } : {}),
         } satisfies SkillDeps,
-        asker
-      ),
+        asker,
+        person
+      );
+    },
     planner: singleSkillPlanner(),
     runStore,
     admission: {
@@ -108,8 +159,9 @@ export function createReaderHost(deps: ReaderHostDeps): ServiceHost {
       bearer: async (token) => {
         const r = await deps.bearer(token);
         if (!r) return null;
-        names.set(r.agent.toLowerCase(), r.name);
-        return { agent: r.agent };
+        const agent = runPrincipal(r);
+        people.set(agent.toLowerCase(), r);
+        return { agent };
       },
     },
     turn: { say: (result) => defaultSay(result), maxSteps: 1, maxReplans: 0 },

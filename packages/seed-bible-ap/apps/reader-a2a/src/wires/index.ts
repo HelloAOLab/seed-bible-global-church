@@ -6,7 +6,8 @@
 import { checkSessionWireShape } from "@agenticprimitives/a2a";
 import { privateKeyToAccount } from "viem/accounts";
 import type { Hex } from "viem";
-import { TOWN } from "../../../../estate/faithnet";
+import { TOWN, estateById } from "../../../../estate/faithnet";
+import { keyOf, type PersonEnv } from "../session";
 
 export interface DelegationWire {
   delegator: string;
@@ -27,7 +28,7 @@ export interface WireDb {
   prepare(sql: string): WireStatement;
 }
 
-export interface WireEnv {
+export interface WireEnv extends PersonEnv {
   /** SECRET — this Worker's asking key: the `ask_delegate` on the `seed-bible-reader` client at the Home. */
   READER_ASK_PRIVATE_KEY?: string;
   DB?: WireDb;
@@ -56,7 +57,12 @@ export function wireProblem(
   wire: DelegationWire,
   reader: string,
   askKey: string | null,
-  nowSec = Math.floor(Date.now() / 1000)
+  nowSec = Math.floor(Date.now() / 1000),
+  /** The enforcers of the chain the reader's account is on. */
+  enforcers: {
+    timestamp: string;
+    allowedMethods: string;
+  } = TOWN.contracts.enforcers
 ): string | null {
   if (!askKey)
     return "this workspace holds no asking key (READER_ASK_PRIVATE_KEY)";
@@ -73,8 +79,8 @@ export function wireProblem(
   const why = checkSessionWireShape(
     wire as never,
     {
-      timestamp: TOWN.contracts.enforcers.timestamp,
-      allowedMethods: TOWN.contracts.enforcers.allowedMethods,
+      timestamp: enforcers.timestamp,
+      allowedMethods: enforcers.allowedMethods,
     },
     nowSec,
     { skill: "harness.ask" }
@@ -96,7 +102,7 @@ export async function wireFor(
 ): Promise<DelegationWire | null> {
   const row = await db(env)
     .prepare("SELECT wire_json FROM wires WHERE reader = ?")
-    .bind(reader.toLowerCase())
+    .bind(keyOf(env, reader))
     .first<{ wire_json: string }>();
   if (!row) return null;
   try {
@@ -112,7 +118,14 @@ export async function keepWire(
   reader: string,
   wire: DelegationWire
 ): Promise<void> {
-  const problem = wireProblem(wire, reader, askingKeyAddress(env));
+  const estate = env.READER_ESTATE ? estateById(env.READER_ESTATE) : null;
+  const problem = wireProblem(
+    wire,
+    reader,
+    askingKeyAddress(env),
+    undefined,
+    estate?.enforcers
+  );
   if (problem)
     throw new WireRefusal(
       problem.startsWith("this workspace holds") ? 503 : 400,
@@ -122,13 +135,13 @@ export async function keepWire(
     .prepare(
       "INSERT INTO wires (reader, wire_json, connected_at) VALUES (?1, ?2, ?3) ON CONFLICT(reader) DO UPDATE SET wire_json = ?2, connected_at = ?3"
     )
-    .bind(reader.toLowerCase(), JSON.stringify(wire), Date.now())
+    .bind(keyOf(env, reader), JSON.stringify(wire), Date.now())
     .run();
 }
 
 export async function dropWire(env: WireEnv, reader: string): Promise<void> {
   await db(env)
     .prepare("DELETE FROM wires WHERE reader = ?")
-    .bind(reader.toLowerCase())
+    .bind(keyOf(env, reader))
     .run();
 }

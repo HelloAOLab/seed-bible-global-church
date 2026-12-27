@@ -8,6 +8,7 @@
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from "jose";
 import type { Address } from "@agenticprimitives/types";
 import {
+  estateById,
   estateOfIssuer,
   READER_CLIENT_ID,
   type EstateId,
@@ -24,6 +25,8 @@ export interface Reader {
   /** The reader's Smart Agent address (lowercase) — their identity on the chain. */
   agent: Address;
   name: string;
+  /** Their public `.me` name, when their Home put one in the token. */
+  publicName?: string;
   estate: EstateId;
   via: "home" | "dev-stub";
 }
@@ -64,8 +67,20 @@ function devReader(env: SessionEnv, token: string): Reader | null {
   };
 }
 
-/** The reader a session token names, or null. Throws nothing: a bad token is simply nobody. */
+/** The reader a session token names, when they are of the town this reader lives in; null for anyone else. A route that
+ *  addresses people by their town account uses this one, so a person of another chain is nobody to it. */
 export async function readerFromToken(
+  env: SessionEnv,
+  token: string | null | undefined
+): Promise<Reader | null> {
+  const p = await personFromToken(env, token);
+  return p && estateById(p.estate)?.reach === "all" ? p : null;
+}
+
+/** The person a session token names, from ANY estate served here, or null. For the few routes that concern only the
+ *  person themself; those use `envFor(env, person)` to reach that person's own estate and nothing else. Throws nothing:
+ *  a bad token is simply nobody. */
+export async function personFromToken(
   env: SessionEnv,
   token: string | null | undefined
 ): Promise<Reader | null> {
@@ -87,8 +102,22 @@ export async function readerFromToken(
     const sub = String(payload["canonical_agent_id"] ?? payload.sub ?? "");
     const address = /0x[0-9a-fA-F]{40}/.exec(sub)?.[0]?.toLowerCase();
     if (!address) return null;
+    // An address is a person on ONE chain. A Home speaks for its own chain only: without this, one estate's Home could
+    // name an account of another's. Tokens of the town's own Homes may leave the chain out, as they always could.
+    const chain = /eip155:(\d+):/.exec(sub)?.[1];
+    if (chain ? Number(chain) !== estate.chainId : estate.reach !== "all")
+      return null;
     const name = String(payload["name"] ?? payload["agent_name"] ?? address);
-    return { agent: address as Address, name, estate: estate.id, via: "home" };
+    const publicName = String(payload["agent_name"] ?? "").toLowerCase();
+    return {
+      agent: address as Address,
+      name,
+      ...(/^[a-z0-9][a-z0-9-]{0,61}\.me$/.test(publicName)
+        ? { publicName }
+        : {}),
+      estate: estate.id,
+      via: "home",
+    };
   } catch {
     return null;
   }
@@ -99,3 +128,30 @@ export function bearerOf(request: Request): string | null {
   const auth = request.headers.get("authorization") ?? "";
   return /^Bearer\s+(.+)$/i.exec(auth)?.[1]?.trim() ?? null;
 }
+
+/** The estate a request's person belongs to, carried on the env handed to the code that acts for them. */
+export interface PersonEnv {
+  READER_ESTATE?: EstateId;
+}
+
+/**
+ * THE ENV FOR ONE PERSON: their own estate's agent runtime, and their estate's name on everything this workspace keeps
+ * for them. The town's people keep the env as deployed. Always made from the VERIFIED token's estate.
+ */
+export function envFor<E extends object>(
+  env: E,
+  person: Pick<Reader, "estate">
+): E & PersonEnv {
+  const estate = estateById(person.estate);
+  if (!estate) throw new Error("unknown estate");
+  return estate.reach === "all"
+    ? env
+    : { ...env, A2A_URL: estate.a2a, READER_ESTATE: estate.id };
+}
+
+/** Whose row or cache this is: the address for the town's own people (as it always was), and the estate with it for
+ *  anyone else, so equal addresses on two chains never share one. */
+export const keyOf = (env: PersonEnv, reader: string): string =>
+  env.READER_ESTATE
+    ? `${env.READER_ESTATE}:${reader.toLowerCase()}`
+    : reader.toLowerCase();
