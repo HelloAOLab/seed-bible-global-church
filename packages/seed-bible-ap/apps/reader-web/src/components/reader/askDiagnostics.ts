@@ -7,6 +7,9 @@ export const DIAGNOSTICS_SCHEMA = "ask-run-diagnostics/1";
 
 export type WayName =
   | "application-passages"
+  | "remembered-saying"
+  | "requested-evidence"
+  | "nominal-relation"
   | "checkpoint-leads"
   | "memory-agreement"
   | "kb-relation"
@@ -166,7 +169,23 @@ export interface RunDiagnostics {
     };
     spentBySource?: Record<string, string[]>;
     openObligations?: { state: string; requirement: string }[];
-    searches?: { source: string; eligible?: number; retained?: number }[];
+    searches?: {
+      source: string;
+      eligible?: number;
+      retained?: number;
+      occurrences?: {
+        verse: string;
+        status: string;
+        scene: string;
+        place?: string;
+        scenePlaceInference?: "active" | "not-used";
+        proof?: {
+          rule: string;
+          conclusion: string[];
+          premises: { s: string; p: string; o: string; graph: string }[];
+        };
+      }[];
+    }[];
     errors?: string[];
   };
   schema: string;
@@ -205,6 +224,19 @@ export interface RunDiagnostics {
   };
   memory: DiagnosticMemory;
   claims: {
+    optionChecks?: {
+      option: string;
+      from: string[];
+      graph: {
+        status: string;
+        seeds: string[];
+        forward: { verse: string }[];
+        verified: { token: string; standing: string }[];
+      };
+      read: string[];
+      claims: string[];
+      outcome: string;
+    }[];
     withheld?: { id: string }[];
     delivered?: { id: string; text: string; verses: string[] }[];
     answerCheck?: string[] | null;
@@ -429,6 +461,9 @@ export function durationText(ms: number | null | undefined): string {
 export function wayLabel(t: T, way: WayName): string {
   return {
     "application-passages": t("ask-diag-way-application-passages"),
+    "remembered-saying": t("ask-diag-way-remembered-saying"),
+    "requested-evidence": t("ask-diag-way-requested-evidence"),
+    "nominal-relation": t("ask-diag-way-nominal-relation"),
     "checkpoint-leads": t("ask-diag-way-checkpoint-leads"),
     "memory-agreement": t("ask-diag-way-memory-agreement"),
     "kb-relation": t("ask-diag-way-kb-relation"),

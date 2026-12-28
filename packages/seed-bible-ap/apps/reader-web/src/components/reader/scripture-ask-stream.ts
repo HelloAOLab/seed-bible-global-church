@@ -34,12 +34,21 @@ export type WritingExample = {
   url: string | null;
   matched: string[];
 };
+export type VerseEvent = {
+  event: "verse";
+  verse: string;
+  label: string;
+  greek: string;
+  edition: string;
+  stage: "read" | "scan";
+};
 export type AnswerEvent = {
   event: "answer";
   orchestration?: unknown;
   runRef?: string;
   ok: boolean;
   answer: string;
+  greekAnswer?: string;
   reason?: string;
   openAspects?: string[];
   status?: string;
@@ -56,17 +65,27 @@ export type AnswerReadyEvent = {
   event: "answer-ready";
   ok: boolean;
   answer: string;
+  greekAnswer?: string;
   status?: string;
   passages?: string[];
 };
 export type AskEvent =
   | { event: "intent"; intent: Intent }
+  | { event: "greek-question"; question: string }
+  | { event: "greek-rendering" }
+  | VerseEvent
+  | { event: "verse-limit"; stage: VerseEvent["stage"]; limit: number }
   | AnswerReadyEvent
   | AnswerEvent;
 
 /** What one turn of the Ask pane shows; `readyAt`/`startedAt` drive the progress line. */
 export type AskTurn = {
   question: string;
+  greekQuestion?: string;
+  readings?: VerseEvent[];
+  limited?: boolean;
+  rendering?: boolean;
+  greekAnswer?: string;
   startedAt?: number;
   readyAt?: number;
   intent?: Intent;
@@ -86,12 +105,23 @@ export type AskTurn = {
  *  text); the final event always wins: it replaces differing text, and a failed final removes the early text. */
 export function askEventPatch(
   event: AskEvent,
-  now = Date.now()
+  now = Date.now(),
+  previous?: AskTurn
 ): Partial<AskTurn> {
+  if (event.event === "greek-question")
+    return { greekQuestion: event.question };
+  if (event.event === "greek-rendering") return { rendering: true };
+  if (event.event === "verse-limit") return { limited: true };
+  if (event.event === "verse") {
+    const seen = previous?.readings ?? [];
+    const prior = seen.find((v) => v.verse === event.verse);
+    if (prior && (prior.stage === "read" || event.stage === "scan")) return {};
+    return { readings: [...seen.filter((v) => v !== prior), event] };
+  }
   if (event.event === "intent") return { intent: event.intent };
   if (event.event === "answer-ready")
     return event.ok && typeof event.answer === "string" && event.answer.trim()
-      ? { answer: event.answer, readyAt: now }
+      ? { answer: event.answer, greekAnswer: event.greekAnswer, readyAt: now }
       : {};
   // The service sends the signed run reference and the planning/research receipt beside the diagnostic trace.
   // Only these provenance fields belong in the inspectable record. The continuation is a credential.
@@ -108,6 +138,7 @@ export function askEventPatch(
   if (event.ok || event.reason)
     return {
       answer: event.answer,
+      greekAnswer: event.ok ? event.greekAnswer : undefined,
       reason: event.reason,
       openAspects: event.openAspects,
       status: event.status,
@@ -119,6 +150,7 @@ export function askEventPatch(
     };
   return {
     answer: undefined,
+    greekAnswer: undefined,
     error: event.answer,
     diagnostics,
   };
@@ -146,6 +178,10 @@ export async function readAskStream(
     if (answered) throw Error("Unexpected Scripture response.");
     // Events this reader does not know (a newer service's stage events) are skipped, not fatal.
     if (
+      value.event !== "greek-question" &&
+      value.event !== "verse" &&
+      value.event !== "verse-limit" &&
+      value.event !== "greek-rendering" &&
       value.event !== "intent" &&
       value.event !== "answer-ready" &&
       value.event !== "answer"

@@ -21,6 +21,19 @@ function RecordDetail({ label, value }: { label: string; value: unknown }) {
 export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
   const { t } = useI18n();
   const { execution, receipt } = trace;
+  const sceneRows = (receipt?.searches ?? []).flatMap(
+    (s) => s.occurrences ?? []
+  );
+  const activeSettings = new Map<string, (typeof sceneRows)[number]>();
+  for (const row of sceneRows) {
+    const proven = row.proof?.rule === "rule_nt_scene_place";
+    if (row.scenePlaceInference !== "active" && !proven) continue;
+    const place = row.place ?? row.proof?.conclusion[2];
+    if (!place) continue;
+    const key = JSON.stringify([row.verse, row.scene, place]);
+    if (proven || !activeSettings.has(key)) activeSettings.set(key, row);
+  }
+
   const events: {
     at: number;
     seq: number;
@@ -181,6 +194,51 @@ export function AskRunProvenance({ trace }: { trace: RunDiagnostics }) {
           </div>
         ))}
       </dl>
+      {activeSettings.size > 0 && (
+        <section>
+          <h4>{t("ask-prov-scene-places")}</h4>
+          {Array.from(activeSettings, ([key, row]) => {
+            const proof = row.proof;
+            const place = (row.place ?? proof?.conclusion[2])
+              ?.split("#place-")
+              .pop()
+              ?.replace(/_[1-3]?[A-Za-z]+\.\d+.*$/, "")
+              .replaceAll("_", " ");
+            return (
+              <details key={key}>
+                <summary>
+                  {row.verse} → {place} · {t("ask-prov-scene-active")}
+                </summary>
+                <p>
+                  {t("ask-prov-scene-source-review", { status: row.status })}
+                </p>
+                {proof ? (
+                  <>
+                    <p>
+                      {t("ask-prov-scene-rule", {
+                        rule: proof.rule,
+                        count: proof.premises.length,
+                      })}
+                    </p>
+                    <ul>
+                      {proof.premises.map((p) => (
+                        <li key={p.p}>
+                          {p.s.split("#").pop()} →{" "}
+                          <strong>{p.p.split("#").pop()}</strong> →{" "}
+                          {p.o.split("#").pop()}
+                          <small> ({p.graph})</small>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p>{t("ask-prov-scene-without-proof")}</p>
+                )}
+              </details>
+            );
+          })}
+        </section>
+      )}
       {!!receipt?.searches?.length && (
         <details>
           <summary>

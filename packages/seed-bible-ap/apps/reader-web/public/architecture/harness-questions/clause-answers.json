@@ -1,0 +1,3139 @@
+{
+  "sourceRevision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
+  "cohort": "Two development questions from the published paired fifty. Each attempt used the signed Reader endpoint and empty prior turns.",
+  "cases": [
+    {
+      "id": "f105",
+      "question": "To which high priest was Jesus first taken in John 18:13?",
+      "requirements": [
+        {
+          "id": "r1",
+          "description": "Identify Annas."
+        },
+        {
+          "id": "r2",
+          "description": "Mention that Annas was the father-in-law of Caiaphas, the high priest that year."
+        }
+      ],
+      "greek": {
+        "John.18.13": "καὶ ἤγαγον πρὸς Ἅνναν πρῶτον ἦν γὰρ πενθερὸς τοῦ Καϊάφα ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου"
+      },
+      "previous": {
+        "startedAt": "2026-12-07T04:08:01.341Z",
+        "workerVersion": "6f042073-7716-4ab2-b1e2-be1907b51d5f",
+        "run": "run-2e572b92-2d5e-4d1f-8143-85d1c472f3b7",
+        "serviceStatus": "partial",
+        "outcome": {
+          "kind": "partial",
+          "status": "partial",
+          "reason": "c2",
+          "explanation": "Part of the answer could not be verified and was left out (c2).",
+          "needed": "Claims for the missing part that pass the span check and the read-back.",
+          "delivered": ["John.18.13", "John.18.12", "John.18.14"],
+          "locus": null
+        },
+        "answer": "They led Jesus first to Annas. The words \"πρὸς Ἅνναν πρῶτον\" (to Annas first) name the one he was taken to first. (John 18:13)\n\nThe words \"they led him to Annas first\" name Annas as the first high priest Jesus was brought before. The leading comes after the arrest and binding of Jesus described in the earlier verse. (John 18:12, 13)\n\nRead together, the verses show that the arresting group, including the cohort, its commander and the temple attendants, took Jesus to Annas first. The text does not show the sequence beyond this single step. (John 18:12, 13)\n\nCaiaphas is identified here as the man who had advised the Jews that it was better for one man to die for the people. These words describe his earlier counsel and do not by themselves state where Jesus was taken. (John 18:14)\n\nA claim was withheld after checking against the source.",
+        "elapsedMs": 14303,
+        "modelRuntime": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "thinking": "adaptive (model default; a forced submission tool skips it)",
+          "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+        },
+        "route": {
+          "handledBy": "reader:named-verse",
+          "paths": [
+            {
+              "path": "typed-plan",
+              "atMs": 2449,
+              "detail": {}
+            },
+            {
+              "path": "reader:named-verse",
+              "atMs": 2449,
+              "detail": {}
+            }
+          ],
+          "sentence": "The typed Greek plan ran. The question named its verse, so the existing reader read it."
+        },
+        "writer": {
+          "drafted": ["c1", "c2", "c3", "c4", "c5"],
+          "flagged": [
+            {
+              "id": "c2",
+              "finding": "off-question"
+            },
+            {
+              "id": "c3",
+              "finding": "unanchored"
+            }
+          ],
+          "repaired": ["c2", "c3"],
+          "struck": ["c2"],
+          "final": [
+            {
+              "id": "c1",
+              "finding": "supported"
+            },
+            {
+              "id": "c2",
+              "finding": "off-question"
+            },
+            {
+              "id": "c3",
+              "finding": "supported"
+            },
+            {
+              "id": "c4",
+              "finding": "supported"
+            },
+            {
+              "id": "c5",
+              "finding": "supported"
+            }
+          ],
+          "layerChecks": []
+        },
+        "delivered": [
+          {
+            "id": "c1",
+            "text": "They led Jesus first to Annas. The words \"πρὸς Ἅνναν πρῶτον\" (to Annas first) name the one he was taken to first. (John 18:13)",
+            "verses": ["John.18.13"]
+          },
+          {
+            "id": "c3",
+            "text": "The words \"they led him to Annas first\" name Annas as the first high priest Jesus was brought before. The leading comes after the arrest and binding of Jesus described in the earlier verse. (John 18:12, 13)",
+            "verses": ["John.18.13", "John.18.12"]
+          },
+          {
+            "id": "c4",
+            "text": "Read together, the verses show that the arresting group, including the cohort, its commander and the temple attendants, took Jesus to Annas first. The text does not show the sequence beyond this single step. (John 18:12, 13)",
+            "verses": ["John.18.13", "John.18.12"]
+          },
+          {
+            "id": "c5",
+            "text": "Caiaphas is identified here as the man who had advised the Jews that it was better for one man to die for the people. These words describe his earlier counsel and do not by themselves state where Jesus was taken. (John 18:14)",
+            "verses": ["John.18.14"]
+          }
+        ],
+        "decisions": [
+          {
+            "stage": "source-spans-retained",
+            "proposition": 5,
+            "reason": "Reviewed material must retain its epistemic layer",
+            "withheldLinks": ["e2"],
+            "spans": [
+              {
+                "verse": "John.18.14",
+                "start": 1,
+                "end": 15
+              }
+            ]
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c4",
+            "finding": "supported",
+            "verses": ["John.18.12", "John.18.13"],
+            "counterexample": null
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c5",
+            "finding": "supported",
+            "verses": ["John.18.13", "John.18.14"],
+            "counterexample": null
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c2",
+            "finding": "off-question",
+            "verses": ["John.18.13"],
+            "counterexample": null
+          }
+        ],
+        "modelCalls": [
+          {
+            "name": "lift_canonical_question",
+            "seq": 7,
+            "ms": 2449,
+            "toolUses": [
+              {
+                "id": "toolu_01RzBeTzwxZ55zxRXm4RWx5i",
+                "name": "lift_canonical_question",
+                "input": {
+                  "question": "Πρὸς τίνα ἀρχιερέα πρῶτον ἤχθη ὁ Ἰησοῦς ἐν [·];",
+                  "aspects": ["says"],
+                  "useScreen": false,
+                  "lexemes": ["G71"],
+                  "contextGoal": null,
+                  "conversationTurn": 1,
+                  "applicationChoice": 1,
+                  "compareWritings": false,
+                  "exploreWritings": false,
+                  "flow": "flow-scene-event",
+                  "jointPatientTerms": ["G71"],
+                  "mentions": [
+                    {
+                      "kind": "person",
+                      "text": "Jesus"
+                    },
+                    {
+                      "kind": "action",
+                      "text": "taken"
+                    }
+                  ],
+                  "requestedRole": {
+                    "notation": "goal",
+                    "wording": "To which high priest"
+                  },
+                  "spelling": []
+                }
+              }
+            ]
+          },
+          {
+            "name": "select_canonical_propositions",
+            "seq": 18,
+            "ms": 1741,
+            "toolUses": [
+              {
+                "id": "toolu_015N2bwceHqgmG9xCJSmAGXz",
+                "name": "select_canonical_propositions",
+                "input": {
+                  "claims": [
+                    {
+                      "layer": "source",
+                      "spans": [
+                        {
+                          "unit": "v3",
+                          "start": 1,
+                          "end": 6
+                        }
+                      ],
+                      "links": [],
+                      "questions": []
+                    },
+                    {
+                      "layer": "source",
+                      "spans": [
+                        {
+                          "unit": "v3",
+                          "start": 7,
+                          "end": 16
+                        }
+                      ],
+                      "links": [],
+                      "questions": []
+                    },
+                    {
+                      "layer": "review",
+                      "spans": [
+                        {
+                          "unit": "v3",
+                          "start": 2,
+                          "end": 6
+                        },
+                        {
+                          "unit": "v2",
+                          "start": 12,
+                          "end": 17
+                        }
+                      ],
+                      "links": ["e1"],
+                      "questions": []
+                    },
+                    {
+                      "layer": "inference",
+                      "spans": [
+                        {
+                          "unit": "v3",
+                          "start": 3,
+                          "end": 5
+                        },
+                        {
+                          "unit": "v3",
+                          "start": 7,
+                          "end": 16
+                        }
+                      ],
+                      "links": ["e1"],
+                      "questions": []
+                    },
+                    {
+                      "layer": "source",
+                      "spans": [
+                        {
+                          "unit": "v4",
+                          "start": 1,
+                          "end": 15
+                        }
+                      ],
+                      "links": ["e2"],
+                      "questions": []
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_proposition",
+            "seq": 19,
+            "ms": 1078,
+            "toolUses": [
+              {
+                "id": "toolu_01Qxzh1MAAzp3Hfq8A5j8kQJ",
+                "name": "repair_canonical_proposition",
+                "input": {
+                  "layer": "inference",
+                  "spans": [
+                    {
+                      "unit": "v3",
+                      "start": 1,
+                      "end": 16
+                    },
+                    {
+                      "unit": "v2",
+                      "start": 1,
+                      "end": 17
+                    }
+                  ],
+                  "links": ["e1"],
+                  "questions": []
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_proposition",
+            "seq": 20,
+            "ms": 1142,
+            "toolUses": [
+              {
+                "id": "toolu_01GVVhRBXiDUxDmHsrM8xdZH",
+                "name": "repair_canonical_proposition",
+                "input": {
+                  "layer": "source",
+                  "spans": [
+                    {
+                      "unit": "v3",
+                      "start": 1,
+                      "end": 7
+                    },
+                    {
+                      "unit": "v3",
+                      "start": 8,
+                      "end": 16
+                    }
+                  ],
+                  "links": ["e1"],
+                  "questions": []
+                }
+              }
+            ]
+          },
+          {
+            "name": "render_canonical_wording",
+            "seq": 21,
+            "ms": 2494,
+            "toolUses": [
+              {
+                "id": "toolu_01CEC15kmaM8uvuwNMvPNsVR",
+                "name": "render_canonical_wording",
+                "input": {
+                  "c1": "They led Jesus first to Annas. The words \"πρὸς Ἅνναν πρῶτον\" (to Annas first) name the one he was taken to first.",
+                  "c2": "The sentence adds that Annas was the father-in-law of Caiaphas. The words \"ὃς ἦν ἀρχιερεὺς\" (who was high priest) describe Caiaphas as high priest that year.",
+                  "c3": "The verb \"ἤγαγον\" (they led) has the people who arrested Jesus as its subject. Those same people had earlier seized and bound him, so the leading to Annas follows that arrest.",
+                  "c4": "Read together, the verses show that the arresting group, including the cohort, its commander and the temple attendants, took Jesus to Annas first. The text does not show the sequence beyond this single step.",
+                  "c5": "Caiaphas is identified here as the man who had advised the Jews that it was better for one man to die for the people. These words describe his earlier counsel and do not by themselves state where Jesus was taken."
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 22,
+            "ms": 894,
+            "toolUses": [
+              {
+                "id": "toolu_01S7JUoFKHPtzjD6vfAHgbeo",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c1": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 23,
+            "ms": 1579,
+            "toolUses": [
+              {
+                "id": "toolu_0172xuE12p7Jy6yHrnBMvfUK",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c2": "off-question"
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 24,
+            "ms": 996,
+            "toolUses": [
+              {
+                "id": "toolu_01AfmKiB2hBacn4fqXBfDNjD",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c3": "unanchored"
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 25,
+            "ms": 1420,
+            "toolUses": [
+              {
+                "id": "toolu_01H6g25WwdaVSN8FTmb9sQ8f",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c4": {
+                    "finding": "supported",
+                    "counterexample": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 26,
+            "ms": 994,
+            "toolUses": [
+              {
+                "id": "toolu_017GWYS6ovfGdwcGsAkzf3r6",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c5": {
+                    "finding": "supported",
+                    "counterexample": null,
+                    "standaloneSentence": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_wording",
+            "seq": 27,
+            "ms": 1226,
+            "toolUses": [
+              {
+                "id": "toolu_01HpFdySRQmJPkuCFfeE8LdB",
+                "name": "repair_canonical_wording",
+                "input": {
+                  "c2": "The passage says Annas was the father-in-law of Caiaphas, and that Caiaphas was high priest that year. It does not say here that Jesus was taken to Caiaphas first.",
+                  "c3": "The words \"they led him to Annas first\" name Annas as the first high priest Jesus was brought before. The leading comes after the arrest and binding of Jesus described in the earlier verse."
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 28,
+            "ms": 964,
+            "toolUses": [
+              {
+                "id": "toolu_01XvZ3ZpAFcGCXYXRenMt4oV",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c2": {
+                    "finding": "off-question",
+                    "counterexample": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 29,
+            "ms": 842,
+            "toolUses": [
+              {
+                "id": "toolu_01HKXivjtoL4sSYBiDmgHcQ2",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c3": "supported"
+                }
+              }
+            ]
+          }
+        ],
+        "grade": "partial",
+        "reason": "Correctly names Annas. It calls him the high priest on the strength of a clause that names Caiaphas as high priest that year, and omits the father-in-law relationship that explains the distinction."
+      },
+      "attempts": [
+        {
+          "startedAt": "2026-12-07T04:39:02.078Z",
+          "workerVersion": "a39300fa-75f7-46f4-b363-4ad2a7f2d94f",
+          "run": "run-aa5b5977-79a9-4997-a1e4-0de5388a1a26",
+          "serviceStatus": "partial",
+          "outcome": {
+            "kind": "partial",
+            "status": "partial",
+            "reason": "c1, c3",
+            "explanation": "Part of the answer could not be verified and was left out (c1, c3).",
+            "needed": "Claims for the missing part that pass the span check and the read-back.",
+            "delivered": ["John.18.13"],
+            "locus": null
+          },
+          "answer": "The passage says Jesus was first taken to Annas. (John 18:13)\n\nAnnas is identified as the father-in-law of Caiaphas. (John 18:13)\n\nA claim was withheld after checking against the source.",
+          "elapsedMs": 26615,
+          "modelRuntime": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "effort": "low",
+            "thinking": "adaptive (model default; a forced submission tool skips it)",
+            "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+          },
+          "route": {
+            "handledBy": "reader:named-verse",
+            "paths": [
+              {
+                "path": "typed-plan",
+                "atMs": 3899,
+                "detail": {}
+              },
+              {
+                "path": "reader:named-verse",
+                "atMs": 3899,
+                "detail": {}
+              }
+            ],
+            "sentence": "The typed Greek plan ran. The question named its verse, so the existing reader read it."
+          },
+          "writer": {
+            "drafted": ["c1", "c2", "c3"],
+            "flagged": [
+              {
+                "id": "c1",
+                "finding": "unanchored"
+              },
+              {
+                "id": "c2",
+                "finding": "wrong-participant"
+              },
+              {
+                "id": "c3",
+                "finding": "overclaim"
+              }
+            ],
+            "repaired": ["c1", "c2", "c3"],
+            "struck": ["c1", "c3", "c2"],
+            "final": [
+              {
+                "id": "c1",
+                "finding": "wrong-language"
+              },
+              {
+                "id": "c2",
+                "finding": "wrong-participant"
+              },
+              {
+                "id": "c3",
+                "finding": "wrong-language"
+              },
+              {
+                "id": "c4",
+                "finding": "supported"
+              },
+              {
+                "id": "c5",
+                "finding": "supported"
+              }
+            ],
+            "layerChecks": []
+          },
+          "delivered": [
+            {
+              "id": "c4",
+              "text": "The passage says Jesus was first taken to Annas. (John 18:13)",
+              "verses": ["John.18.13"]
+            },
+            {
+              "id": "c5",
+              "text": "Annas is identified as the father-in-law of Caiaphas. (John 18:13)",
+              "verses": ["John.18.13"]
+            }
+          ],
+          "decisions": [
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c3",
+              "finding": "overclaim",
+              "verses": ["John.18.13"],
+              "counterexample": null
+            },
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c3",
+              "finding": "supported",
+              "verses": ["John.18.13"],
+              "counterexample": null
+            },
+            {
+              "stage": "locale-script",
+              "status": "needs wording repair",
+              "row": "c1",
+              "locale": "en"
+            },
+            {
+              "stage": "locale-script",
+              "status": "needs wording repair",
+              "row": "c3",
+              "locale": "en"
+            },
+            {
+              "stage": "locale-script",
+              "status": "withheld",
+              "rows": ["c1", "c2", "c3"],
+              "locale": "en",
+              "findings": [
+                {
+                  "id": "c1",
+                  "measurements": [
+                    {
+                      "nativeLetters": 21,
+                      "latinLetters": 12,
+                      "longestRun": 4
+                    }
+                  ]
+                },
+                {
+                  "id": "c2",
+                  "measurements": [
+                    {
+                      "nativeLetters": 31,
+                      "latinLetters": 71,
+                      "longestRun": 6
+                    }
+                  ]
+                },
+                {
+                  "id": "c3",
+                  "measurements": [
+                    {
+                      "nativeLetters": 21,
+                      "latinLetters": 12,
+                      "longestRun": 4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "clause-answer",
+              "status": "verified clauses selected",
+              "disputed": [
+                {
+                  "id": "c2",
+                  "finding": "wrong-participant"
+                }
+              ],
+              "previous": [],
+              "missing": [],
+              "improvesAnswer": true,
+              "retainsUsefulAnswer": true,
+              "clauses": [
+                {
+                  "id": "s1",
+                  "text": "The passage says Jesus was first taken to Annas.",
+                  "finding": "direct",
+                  "basis": [
+                    {
+                      "verse": "John.18.13",
+                      "unit": "v3",
+                      "start": 1,
+                      "end": 5,
+                      "greek": "καὶ ἤγαγον πρὸς Ἅνναν πρῶτον"
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": "Annas is identified as the father-in-law of Caiaphas.",
+                  "finding": "qualification",
+                  "basis": [
+                    {
+                      "verse": "John.18.13",
+                      "unit": "v3",
+                      "start": 6,
+                      "end": 10,
+                      "greek": "ἦν γὰρ πενθερὸς τοῦ Καϊάφα"
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": "Caiaphas is described as the high priest of that year.",
+                  "finding": "irrelevant",
+                  "basis": [
+                    {
+                      "verse": "John.18.13",
+                      "unit": "v3",
+                      "start": 11,
+                      "end": 16,
+                      "greek": "ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "clause-answer",
+              "status": "delivered replacement",
+              "rows": [
+                {
+                  "id": "c4",
+                  "clause": "s1"
+                },
+                {
+                  "id": "c5",
+                  "clause": "s2"
+                }
+              ],
+              "superseded": ["c1", "c2", "c3"],
+              "missing": []
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "lift_canonical_question",
+              "seq": 7,
+              "ms": 2701,
+              "toolUses": [
+                {
+                  "id": "toolu_01PXwWYjS78NhWmuhPoDQBcF",
+                  "name": "lift_canonical_question",
+                  "input": {
+                    "question": "Τίνι ἀρχιερεῖ πρῶτον ἤχθη Ἰησοῦς ἐν [·];",
+                    "aspects": ["says"],
+                    "useScreen": false,
+                    "lexemes": ["G747"],
+                    "contextGoal": null,
+                    "compareWritings": false,
+                    "exploreWritings": false,
+                    "conversationTurn": 1,
+                    "applicationChoice": 1,
+                    "flow": "flow-scene-event",
+                    "mentions": [
+                      {
+                        "kind": "person",
+                        "text": "Jesus"
+                      },
+                      {
+                        "kind": "place",
+                        "text": "[·]"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "select_canonical_propositions",
+              "seq": 18,
+              "ms": 1339,
+              "toolUses": [
+                {
+                  "id": "toolu_0123WVKX1GezXhoyibX7P1h9",
+                  "name": "select_canonical_propositions",
+                  "input": {
+                    "claims": [
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 6
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 7,
+                            "end": 16
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "review",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 2,
+                            "end": 5
+                          },
+                          {
+                            "unit": "v3",
+                            "start": 7,
+                            "end": 16
+                          }
+                        ],
+                        "links": ["e1"],
+                        "questions": []
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "repair_canonical_proposition",
+              "seq": 19,
+              "ms": 1022,
+              "toolUses": [
+                {
+                  "id": "toolu_01WEwuFSEJUM3r1TXcBwyiem",
+                  "name": "repair_canonical_proposition",
+                  "input": {
+                    "layer": "review",
+                    "spans": [
+                      {
+                        "unit": "v3",
+                        "start": 2,
+                        "end": 6
+                      },
+                      {
+                        "unit": "v3",
+                        "start": 7,
+                        "end": 16
+                      }
+                    ],
+                    "links": ["e1"],
+                    "questions": []
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 20,
+              "ms": 1693,
+              "toolUses": [
+                {
+                  "id": "toolu_0186efetb6qSUYWyCC5e1oaS",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c1": "The words \"ἤγαγον πρὸς Ἅνναν πρῶτον\" say that they led Jesus first to Annas. The phrase \"πρῶτον ἦν\" is the first part of this clause, so the answer is Annas, the high priest in view.",
+                    "c2": "The clause \"ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου\" identifies Caiaphas as high priest that year. It also says Annas was Caiaphas's father-in-law.",
+                    "c3": "The first-stage answer is Annas, since the words say Jesus was led to him first. Caiaphas is named only as the high priest of that year and as Annas's son-in-law."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 21,
+              "ms": 1918,
+              "toolUses": [
+                {
+                  "id": "toolu_01BUsGSx1BxizGmFJcq49Egj",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c1": "The words \"ἤγαγον πρὸς Ἅνναν πρῶτον\" (\"they led ... first to Annas\") say that they led Jesus first to Annas. The question's premise that this happened \"in [the passage]\" is taken as stated, without independent confirmation.",
+                    "c2": "The words \"ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου\" (\"who was high priest that year\") identify Caiaphas as high priest that year. The same clause also places him as Annas's son-in-law.",
+                    "c3": "Answer: Jesus was first led to Annas, not to Caiaphas, according to the words \"ἤγαγον πρὸς Ἅνναν πρῶτον\" (\"they led ... first to Annas\"). Caiaphas is named in the same passage as the high priest that year, and the link between the two steps is marked as a cause relation in the review."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 22,
+              "ms": 744,
+              "toolUses": [
+                {
+                  "id": "toolu_01Q2oqnFyrPdFeYfe4rESMaE",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": "unanchored"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 23,
+              "ms": 823,
+              "toolUses": [
+                {
+                  "id": "toolu_0126mRxMvxLS9SHdFZivWwog",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "wrong-participant"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 24,
+              "ms": 847,
+              "toolUses": [
+                {
+                  "id": "toolu_01UsZ1MMqoP1BpQSR6h93DmR",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": {
+                      "finding": "overclaim",
+                      "counterexample": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "repair_canonical_wording",
+              "seq": 25,
+              "ms": 2047,
+              "toolUses": [
+                {
+                  "id": "toolu_01KWEDghkQBY2hT3Eb2A4fkN",
+                  "name": "repair_canonical_wording",
+                  "input": {
+                    "c1": "The words \"ἤγαγον πρὸς Ἅνναν πρῶτον\" (\"they led ... first to Annas\") say that Jesus was led first to Annas. The question's premise that this happened in the passage is taken as stated, without separate confirmation.",
+                    "c2": "The words \"ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου\" (\"who was high priest that year\") identify Caiaphas as high priest that year. The same clause also describes him as Annas's son-in-law.",
+                    "c3": "Answer: Jesus was first led to Annas, not to Caiaphas, according to \"ἤγαγον πρὸς Ἅνναν πρῶτον\" (\"they led ... first to Annas\"). Caiaphas is named in the same passage as high priest that year."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "repair_canonical_wording",
+              "seq": 26,
+              "ms": 1765,
+              "toolUses": [
+                {
+                  "id": "toolu_01HjCCUs941YjYEM1cd5x7bQ",
+                  "name": "repair_canonical_wording",
+                  "input": {
+                    "c1": "Jesus was first led to Annas, according to the words \"they led ... first to Annas\" (\"ἤγαγον πρὸς Ἅνναν πρῶτον\"). The question's premise that this happened in the passage is taken as stated, without independent confirmation.",
+                    "c2": "The clause \"who was high priest that year\" (\"ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου\") identifies Caiaphas as high priest that year. The same clause also describes him as Annas's son-in-law.",
+                    "c3": "Answer: Jesus was first led to Annas, not to Caiaphas, according to the words \"they led ... first to Annas\" (\"ἤγαγον πρὸς Ἅνναν πρῶτον\"). Caiaphas is named in the same passage as the high priest that year, and the review marks the link between these two steps as a cause relation."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 27,
+              "ms": 777,
+              "toolUses": [
+                {
+                  "id": "toolu_011Yueu2HhVCqg1MhVWaGJiR",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 28,
+              "ms": 1444,
+              "toolUses": [
+                {
+                  "id": "toolu_01JXtf3zyLvwhDpaJ9ukFEgt",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "wrong-participant"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 29,
+              "ms": 789,
+              "toolUses": [
+                {
+                  "id": "toolu_01TtAxrAky8sQ51MjfXKbQ5v",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": {
+                      "finding": "supported",
+                      "counterexample": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "read_answer_clauses",
+              "seq": 30,
+              "ms": 1985,
+              "toolUses": [
+                {
+                  "id": "toolu_01DYoLmvef5utvKKcJZheZnC",
+                  "name": "read_answer_clauses",
+                  "input": {
+                    "clauses": [
+                      {
+                        "text": "The passage says Jesus was first taken to Annas.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "καὶ ἤγαγον πρὸς Ἅνναν πρῶτον"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Annas is identified as the father-in-law of Caiaphas.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "ἦν γὰρ πενθερὸς τοῦ Καϊάφα"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Caiaphas is described as the high priest of that year.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_answer_clauses",
+              "seq": 31,
+              "ms": 1141,
+              "toolUses": [
+                {
+                  "id": "toolu_01MbG8G5rLqVfhyssUk3KH2z",
+                  "name": "check_answer_clauses",
+                  "input": {
+                    "verdicts": {
+                      "s1": "direct",
+                      "s2": "qualification",
+                      "s3": "irrelevant"
+                    },
+                    "retainsUsefulAnswer": true,
+                    "improvesAnswer": true,
+                    "missing": []
+                  }
+                }
+              ]
+            }
+          ],
+          "grade": "partial",
+          "reason": "The clause check recovered Annas as the first destination and his relationship to Caiaphas. It discarded the correctly translated statement about who was high priest that year as irrelevant."
+        },
+        {
+          "startedAt": "2026-12-07T04:43:13.978Z",
+          "workerVersion": "9bf4a09d-6477-4834-8d06-e2c133615f51",
+          "run": "run-3aeb5ead-76e7-4b3b-a162-6b9ba41eee04",
+          "serviceStatus": "error",
+          "outcome": {
+            "kind": "error",
+            "status": null,
+            "reason": "Scripture playbook vault read failed (HTTP 401)",
+            "explanation": "The run stopped with an error: Scripture playbook vault read failed (HTTP 401)",
+            "needed": null,
+            "delivered": [],
+            "locus": null
+          },
+          "answer": "The Scripture Agent could not answer: Scripture playbook vault read failed (HTTP 401)",
+          "elapsedMs": 24290,
+          "modelRuntime": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "effort": "low",
+            "thinking": "adaptive (model default; a forced submission tool skips it)",
+            "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+          },
+          "route": {
+            "handledBy": "reader:named-verse",
+            "paths": [
+              {
+                "path": "reader:named-verse",
+                "atMs": 3568,
+                "detail": {}
+              }
+            ],
+            "sentence": "The question named its verse, so the existing reader read it."
+          },
+          "writer": null,
+          "delivered": [],
+          "decisions": [],
+          "modelCalls": [
+            {
+              "name": "lift_canonical_question",
+              "seq": 7,
+              "ms": 2614,
+              "toolUses": [
+                {
+                  "id": "toolu_01KVYho5Es3hASmk5TYeF7ux",
+                  "name": "lift_canonical_question",
+                  "input": {
+                    "question": "Ποὸς τίνα ἀρχιερέα πρῶτον ἤχθη ὁ Ἰησοῦς ἐν [·];",
+                    "aspects": ["says"],
+                    "useScreen": false,
+                    "lexemes": ["G3195"],
+                    "contextGoal": "phrase-scope",
+                    "mentions": [
+                      {
+                        "kind": "person",
+                        "text": "Jesus"
+                      },
+                      {
+                        "kind": "action",
+                        "text": "taken"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "select_canonical_propositions",
+              "seq": 15,
+              "ms": 1583,
+              "toolUses": [
+                {
+                  "id": "toolu_01S4EgfhuLSLjPzFKcvcK4zL",
+                  "name": "select_canonical_propositions",
+                  "input": {
+                    "claims": [
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 6
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 7,
+                            "end": 16
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v2",
+                            "start": 1,
+                            "end": 17
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "review",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 6
+                          },
+                          {
+                            "unit": "v3",
+                            "start": 7,
+                            "end": 16
+                          }
+                        ],
+                        "links": ["e1"],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v4",
+                            "start": 1,
+                            "end": 15
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 16,
+              "ms": 2846,
+              "toolUses": [
+                {
+                  "id": "toolu_0126ZnH3T5BSaXznVoXjTE7v",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c1": "Jesus was first led to Annas. The words \"they led him to Annas first\" (ἤγαγον πρὸς Ἅνναν πρῶτον) answer the question directly.",
+                    "c2": "Annas is identified as the father-in-law of Caiaphas. The words \"for he was the father-in-law of Caiaphas\" (πενθερὸς τοῦ Καϊάφα) give this family link.",
+                    "c3": "The cohort, the commander, and the Jewish temple officers seized Jesus and bound him. The words \"the cohort and the commander and the officers of the Jews seized Jesus and bound him\" (συνέλαβον… ἔδησαν) name these actors.",
+                    "c4": "The sentence about Annas gives a reason for the next step. The words \"for he was the father-in-law of Caiaphas, who was high priest that year\" (ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου) explain why Annas was the first stop, linked to the leading of Jesus to him.",
+                    "c5": "The next verse identifies Caiaphas as the one who had advised the Jews that it was better for one man to die for the people. The words \"Caiaphas was the one who advised the Jews that it is advantageous for one man to die for the people\" (συμβουλεύσας… ἕνα ἄνθρωπον ἀποθανεῖν ὑπὲρ τοῦ λαοῦ) state this advice."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 17,
+              "ms": 1961,
+              "toolUses": [
+                {
+                  "id": "toolu_01MdhbanakqRNq1j3AoQDjeh",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c1": "The words \"they led him to Annas first\" (ἤγαγον πρὸς Ἅνναν πρῶτον) answer the question directly: Jesus was taken first to Annas.",
+                    "c2": "The phrase that follows says Annas was the father-in-law of Caiaphas, who was high priest that year.",
+                    "c3": "The passage names the cohort, the commander, and the officers of the Jews as the group that seized Jesus and bound him.",
+                    "c4": "The Annas clause and the note about Caiaphas being high priest that year are linked as cause: the family relationship is offered as the reason Annas was the first stop.",
+                    "c5": "The text identifies Caiaphas as the one who advised the Jews that it was advantageous for one man to die for the people."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 18,
+              "ms": 828,
+              "toolUses": [
+                {
+                  "id": "toolu_014ocBE2yfATQ9CTsm9eTNdB",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 19,
+              "ms": 733,
+              "toolUses": [
+                {
+                  "id": "toolu_01MsVJKie4tcnNKPK3j7BREH",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "off-question"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 20,
+              "ms": 817,
+              "toolUses": [
+                {
+                  "id": "toolu_019tE76sWLoEa9m4CGduGYXA",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 21,
+              "ms": 818,
+              "toolUses": [
+                {
+                  "id": "toolu_01Bxhn2AKcwuUqUJDCBBYUDs",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c4": "wrong-direction"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 22,
+              "ms": 1059,
+              "toolUses": [
+                {
+                  "id": "toolu_01UxvyyQsfBm3AtU3kQL1QWA",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c5": "off-question"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "repair_canonical_wording",
+              "seq": 23,
+              "ms": 1410,
+              "toolUses": [
+                {
+                  "id": "toolu_01BGWLK1MZTMm4Mpw3TBfBNb",
+                  "name": "repair_canonical_wording",
+                  "input": {
+                    "c1": "The words \"they led him to Annas first\" answer the question directly: Jesus was taken first to Annas.",
+                    "c2": "The clause that follows describes Annas as the father-in-law of Caiaphas, who was high priest that year.",
+                    "c4": "The text gives the family tie between Annas and Caiaphas as a description, not as the reason Annas was the first stop. The Annas clause and the note about Caiaphas being high priest that year are presented side by side.",
+                    "c5": "The words \"it is advantageous for one man to die for the people\" are attributed to Caiaphas, who gave this counsel to the Jews."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 24,
+              "ms": 897,
+              "toolUses": [
+                {
+                  "id": "toolu_01EnqGbmwUaDitoXvEiAfnCL",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 25,
+              "ms": 972,
+              "toolUses": [
+                {
+                  "id": "toolu_018oeBmSFNTcfDc57vZrj3cv",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "missing-alternative"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 26,
+              "ms": 910,
+              "toolUses": [
+                {
+                  "id": "toolu_01Y94CDzHHJTJ2GJ5Czvuqo6",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c4": {
+                      "finding": "supported",
+                      "counterexample": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 27,
+              "ms": 773,
+              "toolUses": [
+                {
+                  "id": "toolu_011BdfDphigx1FcyyGV5BQrV",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c5": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "read_answer_clauses",
+              "seq": 28,
+              "ms": 1998,
+              "toolUses": [
+                {
+                  "id": "toolu_01L9JiVMXr1uKYqq8p9YtV99",
+                  "name": "read_answer_clauses",
+                  "input": {
+                    "clauses": [
+                      {
+                        "text": "Jesus was first taken to Annas.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "ἤγαγον πρὸς Ἅνναν πρῶτον"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Annas was the father-in-law of Caiaphas.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "πενθερὸς τοῦ Καϊάφα"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Caiaphas was the high priest that year.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_answer_clauses",
+              "seq": 29,
+              "ms": 1207,
+              "toolUses": [
+                {
+                  "id": "toolu_01FVr6JoYSnFnv2ajYXXQjTt",
+                  "name": "check_answer_clauses",
+                  "input": {
+                    "roleReading": {
+                      "row": "s3",
+                      "bearerInWording": "Caiaphas",
+                      "roleInWording": "high priest that year"
+                    },
+                    "verdicts": {
+                      "s1": "direct",
+                      "s2": "qualification",
+                      "s3": "direct"
+                    },
+                    "retainsUsefulAnswer": true,
+                    "improvesAnswer": true,
+                    "missing": []
+                  }
+                }
+              ]
+            }
+          ],
+          "grade": "no",
+          "reason": "The revised checker verified all three Greek-backed statements, including Caiaphas’s title. The service’s final confirmation of its assigned playbook returned HTTP 401. The reader received an error and no Scripture answer."
+        },
+        {
+          "startedAt": "2026-12-07T04:44:25.822Z",
+          "workerVersion": "9bf4a09d-6477-4834-8d06-e2c133615f51",
+          "run": "run-724374ff-7b0e-4bc1-a86f-6d2a3887c3dc",
+          "serviceStatus": "delivered",
+          "outcome": {
+            "kind": "answer",
+            "status": "delivered",
+            "reason": null,
+            "explanation": null,
+            "needed": null,
+            "delivered": ["John.18.13"],
+            "locus": null
+          },
+          "answer": "They first led Jesus to Annas. (John 18:13)\n\nAnnas was the father-in-law of Caiaphas. (John 18:13)\n\nCaiaphas was the high priest that year. (John 18:13)",
+          "elapsedMs": 24608,
+          "modelRuntime": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "effort": "low",
+            "thinking": "adaptive (model default; a forced submission tool skips it)",
+            "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+          },
+          "route": {
+            "handledBy": "reader:named-verse",
+            "paths": [
+              {
+                "path": "typed-plan",
+                "atMs": 6436,
+                "detail": {}
+              },
+              {
+                "path": "reader:named-verse",
+                "atMs": 6436,
+                "detail": {}
+              }
+            ],
+            "sentence": "The typed Greek plan ran. The question named its verse, so the existing reader read it."
+          },
+          "writer": {
+            "drafted": ["c1", "c2", "c3", "c4", "c5"],
+            "flagged": [
+              {
+                "id": "c1",
+                "finding": "overclaim"
+              },
+              {
+                "id": "c2",
+                "finding": "unanchored"
+              },
+              {
+                "id": "c3",
+                "finding": "off-question"
+              },
+              {
+                "id": "c4",
+                "finding": "off-question"
+              },
+              {
+                "id": "c5",
+                "finding": "unanchored"
+              }
+            ],
+            "repaired": ["c2", "c3", "c4", "c5"],
+            "struck": ["c2", "c4"],
+            "final": [
+              {
+                "id": "c1",
+                "finding": "supported"
+              },
+              {
+                "id": "c2",
+                "finding": "unanchored"
+              },
+              {
+                "id": "c3",
+                "finding": "supported"
+              },
+              {
+                "id": "c4",
+                "finding": "off-question"
+              },
+              {
+                "id": "c5",
+                "finding": "supported"
+              },
+              {
+                "id": "c6",
+                "finding": "supported"
+              },
+              {
+                "id": "c7",
+                "finding": "supported"
+              },
+              {
+                "id": "c8",
+                "finding": "supported"
+              }
+            ],
+            "layerChecks": []
+          },
+          "delivered": [
+            {
+              "id": "c6",
+              "text": "They first led Jesus to Annas. (John 18:13)",
+              "verses": ["John.18.13"]
+            },
+            {
+              "id": "c7",
+              "text": "Annas was the father-in-law of Caiaphas. (John 18:13)",
+              "verses": ["John.18.13"]
+            },
+            {
+              "id": "c8",
+              "text": "Caiaphas was the high priest that year. (John 18:13)",
+              "verses": ["John.18.13"]
+            }
+          ],
+          "decisions": [
+            {
+              "stage": "discourse-context",
+              "status": "no matching premises",
+              "goal": "phrase-scope",
+              "chapter": "John.18"
+            },
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c1",
+              "finding": "overclaim",
+              "verses": ["John.18.13"],
+              "counterexample": null
+            },
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c4",
+              "finding": "off-question",
+              "verses": ["John.18.12", "John.18.13"],
+              "counterexample": null
+            },
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c5",
+              "finding": "unanchored",
+              "verses": ["John.18.13", "John.18.14"],
+              "counterexample": null
+            },
+            {
+              "stage": "wording-row",
+              "row": "c1",
+              "status": "standalone sentence checked",
+              "finding": "supported",
+              "text": "The passage says that they led Jesus first to Annas."
+            },
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c5",
+              "finding": "supported",
+              "verses": ["John.18.13", "John.18.14"],
+              "counterexample": null
+            },
+            {
+              "stage": "verse-scope-check",
+              "skill": ["skill:scripture/aspect-says"],
+              "row": "c4",
+              "finding": "off-question",
+              "verses": ["John.18.12", "John.18.13"],
+              "counterexample": null
+            },
+            {
+              "stage": "clause-answer",
+              "status": "verified clauses selected",
+              "disputed": [
+                {
+                  "id": "c2",
+                  "finding": "unanchored"
+                },
+                {
+                  "id": "c4",
+                  "finding": "off-question"
+                }
+              ],
+              "previous": ["c1", "c3", "c5"],
+              "missing": [],
+              "relativeRole": {
+                "unit": "v3",
+                "start": 10,
+                "end": 13,
+                "antecedent": "Καϊάφα",
+                "role": "ἀρχιερεὺς",
+                "lemma": "G749",
+                "greek": "Καϊάφα ὃς ἦν ἀρχιερεὺς"
+              },
+              "roleReading": {
+                "row": "s3",
+                "bearerInWording": "Caiaphas",
+                "roleInWording": "high priest"
+              },
+              "verifiedRoleRow": "s3",
+              "improvesAnswer": true,
+              "retainsUsefulAnswer": true,
+              "clauses": [
+                {
+                  "id": "s1",
+                  "text": "They first led Jesus to Annas.",
+                  "finding": "direct",
+                  "basis": [
+                    {
+                      "verse": "John.18.13",
+                      "unit": "v3",
+                      "start": 1,
+                      "end": 5,
+                      "greek": "καὶ ἤγαγον πρὸς Ἅνναν πρῶτον"
+                    }
+                  ]
+                },
+                {
+                  "id": "s2",
+                  "text": "Annas was the father-in-law of Caiaphas.",
+                  "finding": "qualification",
+                  "basis": [
+                    {
+                      "verse": "John.18.13",
+                      "unit": "v3",
+                      "start": 6,
+                      "end": 10,
+                      "greek": "ἦν γὰρ πενθερὸς τοῦ Καϊάφα"
+                    }
+                  ]
+                },
+                {
+                  "id": "s3",
+                  "text": "Caiaphas was the high priest that year.",
+                  "finding": "verified role qualification",
+                  "wordingVerdict": "direct",
+                  "basis": [
+                    {
+                      "verse": "John.18.13",
+                      "unit": "v3",
+                      "start": 10,
+                      "end": 16,
+                      "greek": "Καϊάφα ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "stage": "clause-answer",
+              "status": "delivered replacement",
+              "rows": [
+                {
+                  "id": "c6",
+                  "clause": "s1"
+                },
+                {
+                  "id": "c7",
+                  "clause": "s2"
+                },
+                {
+                  "id": "c8",
+                  "clause": "s3"
+                }
+              ],
+              "superseded": ["c1", "c2", "c3", "c4", "c5"],
+              "missing": []
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "lift_canonical_question",
+              "seq": 7,
+              "ms": 2515,
+              "toolUses": [
+                {
+                  "id": "toolu_01JWMKQYyhaTtBsHMUJ6358G",
+                  "name": "lift_canonical_question",
+                  "input": {
+                    "question": "Πρὸς τίνα ἀρχιερέα πρῶτον ἤχθη ὁ Ἰησοῦς ἐν [·];",
+                    "aspects": ["says"],
+                    "useScreen": false,
+                    "lexemes": ["G749"],
+                    "contextGoal": null,
+                    "conversationTurn": 1,
+                    "applicationChoice": 1,
+                    "compareWritings": false,
+                    "exploreWritings": false,
+                    "flow": "flow-person-event",
+                    "jointPatientTerms": ["G2400"],
+                    "mentions": [
+                      {
+                        "kind": "person",
+                        "text": "Jesus"
+                      },
+                      {
+                        "kind": "action",
+                        "text": "taken"
+                      }
+                    ],
+                    "flowNote": "placeholder"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "lift_canonical_question",
+              "seq": 8,
+              "ms": 3071,
+              "toolUses": [
+                {
+                  "id": "toolu_019Bwc3qMEZWo7nH8W6q57my",
+                  "name": "lift_canonical_question",
+                  "input": {
+                    "question": "Τίνι ἀρχιερεῖ πρῶτον ἤχθη Ἰησοῦς ἐν [·];",
+                    "aspects": ["says"],
+                    "useScreen": false,
+                    "lexemes": ["G749"],
+                    "contextGoal": "phrase-scope",
+                    "applicationChoice": 1,
+                    "conversationTurn": 1,
+                    "compareWritings": false,
+                    "exploreWritings": false,
+                    "flow": "flow-scene-event",
+                    "mentions": [
+                      {
+                        "kind": "person",
+                        "text": "Jesus"
+                      },
+                      {
+                        "kind": "action",
+                        "text": "taken"
+                      },
+                      {
+                        "kind": "word",
+                        "text": "[·]"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "select_canonical_propositions",
+              "seq": 19,
+              "ms": 1554,
+              "toolUses": [
+                {
+                  "id": "toolu_016VHjRdsSqiufrQafKPEuQR",
+                  "name": "select_canonical_propositions",
+                  "input": {
+                    "claims": [
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 6
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 6,
+                            "end": 16
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "review",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 6
+                          }
+                        ],
+                        "links": ["e1"],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v2",
+                            "start": 12,
+                            "end": 17
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "inference",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 6,
+                            "end": 16
+                          },
+                          {
+                            "unit": "v4",
+                            "start": 1,
+                            "end": 8
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 20,
+              "ms": 2594,
+              "toolUses": [
+                {
+                  "id": "toolu_016Qh2mhekMeNZ8xsyz5AZUa",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c1": "The passage says that they led Jesus first to Annas. The words \"first to Annas\" (πρὸς Ἅνναν πρῶτον) answer the question directly: Jesus was taken first to Annas, and the text does not name the high priest in this clause.",
+                    "c2": "The next clause identifies Annas as the father-in-law of Caiaphas. It says that Caiaphas was high priest that year.",
+                    "c3": "The leading words are \"they led\" (ἤγαγον) and \"to Annas\" (πρὸς Ἅνναν), with \"first\" (πρῶτον) marking the order of the journey. The wording here shows the sequence of the handover.",
+                    "c4": "The verse says that they seized Jesus and bound him. These words describe the arrest and do not name a high priest.",
+                    "c5": "Taken together, the words name Annas as the first person Jesus was led to, and the next clause names Caiaphas as the high priest of that year. The sentence does not say that Annas held the office at that time, so this is a reader's reading of the connection."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 21,
+              "ms": 1084,
+              "toolUses": [
+                {
+                  "id": "toolu_01EFz9DkEyyVyxGieQFuTqHQ",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": {
+                      "finding": "overclaim",
+                      "counterexample": null,
+                      "standaloneSentence": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 22,
+              "ms": 857,
+              "toolUses": [
+                {
+                  "id": "toolu_015wqcnmp5CUDP2wwAFqcvUX",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "unanchored"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 23,
+              "ms": 1030,
+              "toolUses": [
+                {
+                  "id": "toolu_01CTSxNkWq2CBdMorBEdCPVX",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": "off-question"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 24,
+              "ms": 1179,
+              "toolUses": [
+                {
+                  "id": "toolu_01EJ9WAVvAy6dBE68jCz8kN9",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c4": {
+                      "finding": "off-question",
+                      "counterexample": null,
+                      "standaloneSentence": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 25,
+              "ms": 997,
+              "toolUses": [
+                {
+                  "id": "toolu_012z4NuUWjoDD4WnZ8zoZ6A3",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c5": {
+                      "finding": "unanchored",
+                      "counterexample": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 26,
+              "ms": 820,
+              "toolUses": [
+                {
+                  "id": "toolu_01BEwKZcX6GuFD5gHRUcRcP5",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "repair_canonical_wording",
+              "seq": 27,
+              "ms": 2665,
+              "toolUses": [
+                {
+                  "id": "toolu_01NGWWWEdErha1DY4Mz2Jant",
+                  "name": "repair_canonical_wording",
+                  "input": {
+                    "c2": "The clause that follows says Annas was the father-in-law of Caiaphas, who was high priest that year. This gives the family link between the two men.",
+                    "c3": "The words \"they led\" (ἤγαγον) and \"to Annas\" (πρὸς Ἅνναν) name the destination of the journey. The word \"first\" (πρῶτον) marks Annas as the initial stop.",
+                    "c4": "The verse says that they seized Jesus and bound him. These words describe the arrest and do not name a high priest.",
+                    "c5": "The words name Annas as the first person Jesus was led to. The next clause names Caiaphas as high priest that year, but it does not say Annas held that office at the time. Linking the two is a reader's inference."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 28,
+              "ms": 881,
+              "toolUses": [
+                {
+                  "id": "toolu_01Ad46HC96BXqUoyuGsoDauq",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "unanchored"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 29,
+              "ms": 1023,
+              "toolUses": [
+                {
+                  "id": "toolu_01TdgEX5sbtqXVduPb7dF34Q",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 30,
+              "ms": 1482,
+              "toolUses": [
+                {
+                  "id": "toolu_01FA7qaMzjfi2xssJGdHNWnY",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c4": {
+                      "finding": "off-question",
+                      "counterexample": null,
+                      "standaloneSentence": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 31,
+              "ms": 863,
+              "toolUses": [
+                {
+                  "id": "toolu_013C6q6ts7nxBXoJeeahNANp",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c5": {
+                      "finding": "supported",
+                      "counterexample": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "read_answer_clauses",
+              "seq": 32,
+              "ms": 1884,
+              "toolUses": [
+                {
+                  "id": "toolu_01WSGYZzZeXnubigMwdoUKyz",
+                  "name": "read_answer_clauses",
+                  "input": {
+                    "clauses": [
+                      {
+                        "text": "They first led Jesus to Annas.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "καὶ ἤγαγον πρὸς Ἅνναν πρῶτον"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Annas was the father-in-law of Caiaphas.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "ἦν γὰρ πενθερὸς τοῦ Καϊάφα"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Caiaphas was the high priest that year.",
+                        "basis": [
+                          {
+                            "unit": "v3",
+                            "greek": "ὃς ἦν ἀρχιερεὺς τοῦ ἐνιαυτοῦ ἐκείνου"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_answer_clauses",
+              "seq": 33,
+              "ms": 1462,
+              "toolUses": [
+                {
+                  "id": "toolu_018uDEoYZVcpr99MEpxe8Fgw",
+                  "name": "check_answer_clauses",
+                  "input": {
+                    "roleReading": {
+                      "row": "s3",
+                      "bearerInWording": "Caiaphas",
+                      "roleInWording": "high priest"
+                    },
+                    "verdicts": {
+                      "s1": "direct",
+                      "s2": "qualification",
+                      "s3": "direct"
+                    },
+                    "retainsUsefulAnswer": true,
+                    "improvesAnswer": true,
+                    "missing": []
+                  }
+                }
+              ]
+            }
+          ],
+          "grade": "yes",
+          "reason": "The reader received all three statements. Jesus was taken first to Annas. Annas was Caiaphas’s father-in-law. Caiaphas was high priest that year. The trace binds the name and role to the same Greek relative clause."
+        }
+      ]
+    },
+    {
+      "id": "p121",
+      "question": "What does Jesus command in Matthew 28:18–20?",
+      "requirements": [
+        {
+          "id": "r1",
+          "description": "Include his authority, making disciples of all nations, baptizing and teaching."
+        },
+        {
+          "id": "r2",
+          "description": "Include his promise to be with them always."
+        }
+      ],
+      "greek": {
+        "Matt.28.18": "Καὶ προσελθὼν ὁ Ἰησοῦς ἐλάλησεν αὐτοῖς λέγων Ἐδόθη μοι πᾶσα ἐξουσία ἐν οὐρανῷ καὶ ἐπὶ τῆς γῆς",
+        "Matt.28.19": "πορευθέντες οὖν μαθητεύσατε πάντα τὰ ἔθνη βαπτίζοντες αὐτοὺς εἰς τὸ ὄνομα τοῦ Πατρὸς καὶ τοῦ Υἱοῦ καὶ τοῦ Ἁγίου Πνεύματος",
+        "Matt.28.20": "διδάσκοντες αὐτοὺς τηρεῖν πάντα ὅσα ἐνετειλάμην ὑμῖν καὶ ἰδοὺ ἐγὼ μεθ’ ὑμῶν εἰμι πάσας τὰς ἡμέρας ἕως τῆς συντελείας τοῦ αἰῶνος"
+      },
+      "previous": {
+        "startedAt": "2026-12-07T04:08:21.761Z",
+        "workerVersion": "6f042073-7716-4ab2-b1e2-be1907b51d5f",
+        "run": "run-4777aff6-bc50-40cd-85cd-ea9c67a35b51",
+        "serviceStatus": "partial",
+        "outcome": {
+          "kind": "partial",
+          "status": "partial",
+          "reason": "c1, c2",
+          "explanation": "Part of the answer could not be verified and was left out (c1, c2).",
+          "needed": "Claims for the missing part that pass the span check and the read-back.",
+          "delivered": ["Matt.28.20", "Matt.28.19", "Matt.28.18"],
+          "locus": null
+        },
+        "answer": "The selected words say that the disciples are to teach others to keep all that Jesus commanded them. Jesus is the one who gave these commands. (Matthew 28:20)\n\nThe phrase \"going, therefore, make disciples\" (πορευθέντες οὖν μαθητεύσατε) is a command to the disciples, and the words about teaching others to keep all commands are linked to it as its manner. Read this way, making disciples is carried out by teaching. (Matthew 28:19, 20)\n\nTaken together, the selected words direct the disciples to go out, make disciples, and teach converts to observe all that Jesus commanded. A reader may take this as a charge to keep Jesus's teaching in ongoing practice. (Matthew 28:18, 19, 20)\n\nA claim was withheld after checking against the source.",
+        "elapsedMs": 17506,
+        "modelRuntime": {
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "thinking": "adaptive (model default; a forced submission tool skips it)",
+          "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+        },
+        "route": {
+          "handledBy": "reader:named-verse",
+          "paths": [
+            {
+              "path": "reader:named-verse",
+              "atMs": 1457,
+              "detail": {}
+            }
+          ],
+          "sentence": "The question named its verse, so the existing reader read it."
+        },
+        "writer": {
+          "drafted": ["c1", "c2", "c3", "c4", "c5"],
+          "flagged": [
+            {
+              "id": "c1",
+              "finding": "overclaim"
+            },
+            {
+              "id": "c2",
+              "finding": "unanchored"
+            }
+          ],
+          "repaired": ["c1", "c2"],
+          "struck": ["c1", "c2"],
+          "final": [
+            {
+              "id": "c1",
+              "finding": "overclaim"
+            },
+            {
+              "id": "c2",
+              "finding": "off-question"
+            },
+            {
+              "id": "c3",
+              "finding": "supported"
+            },
+            {
+              "id": "c4",
+              "finding": "supported"
+            },
+            {
+              "id": "c5",
+              "finding": "supported"
+            }
+          ],
+          "layerChecks": []
+        },
+        "delivered": [
+          {
+            "id": "c3",
+            "text": "The selected words say that the disciples are to teach others to keep all that Jesus commanded them. Jesus is the one who gave these commands. (Matthew 28:20)",
+            "verses": ["Matt.28.20"]
+          },
+          {
+            "id": "c4",
+            "text": "The phrase \"going, therefore, make disciples\" (πορευθέντες οὖν μαθητεύσατε) is a command to the disciples, and the words about teaching others to keep all commands are linked to it as its manner. Read this way, making disciples is carried out by teaching. (Matthew 28:19, 20)",
+            "verses": ["Matt.28.19", "Matt.28.20"]
+          },
+          {
+            "id": "c5",
+            "text": "Taken together, the selected words direct the disciples to go out, make disciples, and teach converts to observe all that Jesus commanded. A reader may take this as a charge to keep Jesus's teaching in ongoing practice. (Matthew 28:18, 19, 20)",
+            "verses": ["Matt.28.18", "Matt.28.19", "Matt.28.20"]
+          }
+        ],
+        "decisions": [
+          {
+            "stage": "source-spans-retained",
+            "proposition": 2,
+            "reason": "Reviewed material must retain its epistemic layer",
+            "withheldLinks": ["e5"],
+            "spans": [
+              {
+                "verse": "Matt.28.19",
+                "start": 1,
+                "end": 8
+              },
+              {
+                "verse": "Matt.28.19",
+                "start": 9,
+                "end": 20
+              }
+            ]
+          },
+          {
+            "stage": "linked-clauses",
+            "status": "bound",
+            "verses": ["Matt.28.19", "Matt.28.20"],
+            "governor": "v4.3",
+            "relation": "manner",
+            "dependents": ["v4.7", "v5.1"],
+            "records": [
+              "i-51e6165b343227b95b57b2cc4e1c721581a82addab52c83542ce305f69207a78",
+              "i-e60c2032f1b49aa5f34daaa994701b660051ab4ba3bfcdc0571b891651d965cb"
+            ]
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c2",
+            "finding": "unanchored",
+            "verses": ["Matt.28.18", "Matt.28.19", "Matt.28.20"],
+            "counterexample": null
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c1",
+            "finding": "overclaim",
+            "verses": ["Matt.28.18", "Matt.28.19", "Matt.28.20"],
+            "counterexample": null
+          },
+          {
+            "stage": "verse-scope-check",
+            "skill": ["skill:scripture/aspect-says"],
+            "row": "c2",
+            "finding": "off-question",
+            "verses": ["Matt.28.18", "Matt.28.19", "Matt.28.20"],
+            "counterexample": null
+          },
+          {
+            "stage": "passage-coverage",
+            "status": "assessed",
+            "skill": "skill:scripture/aspect-says",
+            "parts": [
+              {
+                "goal": "Τί ἐντέλλεται ὁ Ἰησοῦς ἐν τούτοις;",
+                "row": "c3",
+                "quote": "The selected words say that the disciples are to teach others to keep all that Jesus commanded them.",
+                "read": []
+              },
+              {
+                "goal": "Ποῖον ἔργον ἐστὶν ἡ μαθητεία καὶ πῶς γίνεται;",
+                "row": "c4",
+                "quote": "Read this way, making disciples is carried out by teaching.",
+                "read": []
+              },
+              {
+                "goal": "Τίς ἐστιν ὁ δοὺς τὰς ἐντολὰς καὶ ἐπὶ τίνι ἐξουσίᾳ;",
+                "row": "c3",
+                "quote": "Jesus is the one who gave these commands.",
+                "read": []
+              }
+            ],
+            "held": ["c3", "c4", "c5"],
+            "requested": ["Matt.28.18", "Matt.28.19", "Matt.28.20"]
+          }
+        ],
+        "modelCalls": [
+          {
+            "name": "lift_canonical_question",
+            "seq": 7,
+            "ms": 1457,
+            "toolUses": [
+              {
+                "id": "toolu_01Sstz3tL5bioT5cCskpDw5p",
+                "name": "lift_canonical_question",
+                "input": {
+                  "question": "Τί ἐντέλλεται ὁ Ἰησοῦς ἐν [·];",
+                  "aspects": ["says"],
+                  "useScreen": false,
+                  "lexemes": ["G1781"],
+                  "mentions": [
+                    {
+                      "kind": "person",
+                      "text": "Jesus"
+                    }
+                  ],
+                  "contextGoal": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "select_canonical_propositions",
+            "seq": 15,
+            "ms": 1795,
+            "toolUses": [
+              {
+                "id": "toolu_019VWPqiHYf4SqCxyMjwdb6E",
+                "name": "select_canonical_propositions",
+                "input": {
+                  "claims": [
+                    {
+                      "layer": "source",
+                      "spans": [
+                        {
+                          "unit": "v3",
+                          "start": 1,
+                          "end": 8
+                        },
+                        {
+                          "unit": "v3",
+                          "start": 10,
+                          "end": 17
+                        }
+                      ],
+                      "links": [],
+                      "questions": []
+                    },
+                    {
+                      "layer": "source",
+                      "spans": [
+                        {
+                          "unit": "v4",
+                          "start": 1,
+                          "end": 8
+                        },
+                        {
+                          "unit": "v4",
+                          "start": 9,
+                          "end": 20
+                        }
+                      ],
+                      "links": ["e5"],
+                      "questions": []
+                    },
+                    {
+                      "layer": "source",
+                      "spans": [
+                        {
+                          "unit": "v5",
+                          "start": 1,
+                          "end": 7
+                        },
+                        {
+                          "unit": "v5",
+                          "start": 8,
+                          "end": 21
+                        }
+                      ],
+                      "links": ["e8"],
+                      "questions": []
+                    },
+                    {
+                      "layer": "review",
+                      "spans": [
+                        {
+                          "unit": "v4",
+                          "start": 1,
+                          "end": 3
+                        },
+                        {
+                          "unit": "v5",
+                          "start": 1,
+                          "end": 7
+                        }
+                      ],
+                      "links": ["e7"],
+                      "questions": []
+                    },
+                    {
+                      "layer": "inference",
+                      "spans": [
+                        {
+                          "unit": "v3",
+                          "start": 1,
+                          "end": 8
+                        },
+                        {
+                          "unit": "v4",
+                          "start": 1,
+                          "end": 3
+                        },
+                        {
+                          "unit": "v5",
+                          "start": 1,
+                          "end": 7
+                        }
+                      ],
+                      "links": ["e4"],
+                      "questions": []
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_proposition",
+            "seq": 16,
+            "ms": 1675,
+            "toolUses": [
+              {
+                "id": "toolu_01Rog55b5tftWLFBLvtW592K",
+                "name": "repair_canonical_proposition",
+                "input": {
+                  "layer": "source",
+                  "spans": [
+                    {
+                      "unit": "v4",
+                      "start": 1,
+                      "end": 20
+                    }
+                  ],
+                  "links": ["e5"],
+                  "questions": []
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_proposition",
+            "seq": 17,
+            "ms": 1552,
+            "toolUses": [
+              {
+                "id": "toolu_013jiRuk1kQVFsLhnbQ7ngQk",
+                "name": "repair_canonical_proposition",
+                "input": {
+                  "layer": "review",
+                  "spans": [
+                    {
+                      "unit": "v5",
+                      "start": 1,
+                      "end": 7
+                    },
+                    {
+                      "unit": "v5",
+                      "start": 8,
+                      "end": 21
+                    }
+                  ],
+                  "links": ["e8"],
+                  "questions": []
+                }
+              }
+            ]
+          },
+          {
+            "name": "render_canonical_wording",
+            "seq": 18,
+            "ms": 2281,
+            "toolUses": [
+              {
+                "id": "toolu_01Dj2tytHDhTxqASLmHtbJdR",
+                "name": "render_canonical_wording",
+                "input": {
+                  "c2": "The passage as a whole does not come with a single named speaker or event in these words alone; the selected words show Jesus speaking to the disciples after the statement that all authority has been given to him in heaven and on earth.",
+                  "c3": "The selected words say that the disciples are to teach others to keep all that Jesus commanded them. Jesus is the one who gave these commands.",
+                  "c4": "The phrase \"going, therefore, make disciples\" (πορευθέντες οὖν μαθητεύσατε) is a command to the disciples, and the words about teaching others to keep all commands are linked to it as its manner. Read this way, making disciples is carried out by teaching.",
+                  "c5": "Taken together, the selected words direct the disciples to go out, make disciples, and teach converts to observe all that Jesus commanded. A reader may take this as a charge to keep Jesus's teaching in ongoing practice."
+                }
+              }
+            ]
+          },
+          {
+            "name": "render_canonical_wording",
+            "seq": 19,
+            "ms": 2352,
+            "toolUses": [
+              {
+                "id": "toolu_015qcrAxH8pmfZc6hf4iUJLh",
+                "name": "render_canonical_wording",
+                "input": {
+                  "c1": "Jesus commands his followers to make disciples of all nations. The main command is \"make disciples,\" and the passage gives the means as baptizing people in the name of the Father, the Son, and the Holy Spirit. Teaching them to keep everything he has commanded is also a participle of manner, expressing how the disciples are to carry out the command.\n\nThe words \"baptizing\" and \"teaching\" describe the way the disciples make disciples: by baptizing and by teaching. They are linked to the imperative \"make disciples,\" not presented as separate commands. The passage thus names one main action with two accompanying actions, all directed toward the nations.\n\nA reader may take this as a model for the mission of the church. Today's readers often apply it to the practice of teaching obedience to Jesus's commands alongside baptism."
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 20,
+            "ms": 1612,
+            "toolUses": [
+              {
+                "id": "toolu_01NiMs6C3LFE7GchMmmQ7C8o",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c1": {
+                    "finding": "overclaim",
+                    "counterexample": null,
+                    "standaloneSentence": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 21,
+            "ms": 1582,
+            "toolUses": [
+              {
+                "id": "toolu_01MmzQXhgPjz71sXwwr7bbtZ",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c2": {
+                    "finding": "unanchored",
+                    "counterexample": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 22,
+            "ms": 759,
+            "toolUses": [
+              {
+                "id": "toolu_015EeRRR51q8XdqQrKmfpp3k",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c3": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 23,
+            "ms": 1046,
+            "toolUses": [
+              {
+                "id": "toolu_01LwTSDEZDaipd7byBGL5ASE",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c4": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 24,
+            "ms": 1348,
+            "toolUses": [
+              {
+                "id": "toolu_0119KDZYFKErcoTTU5CmwVdm",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c5": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_wording",
+            "seq": 25,
+            "ms": 1188,
+            "toolUses": [
+              {
+                "id": "toolu_01WGEAs2jm8hiiqjHpY9XJ4Z",
+                "name": "repair_canonical_wording",
+                "input": {
+                  "c2": "The selected words show Jesus approaching and speaking to them, so the passage opens with his address rather than a command in these words. The words given do not state what he instructs; they only say that authority has been given to him in heaven and on earth. The actual charge he gives is therefore not established by this selection alone."
+                }
+              }
+            ]
+          },
+          {
+            "name": "repair_canonical_wording",
+            "seq": 26,
+            "ms": 1677,
+            "toolUses": [
+              {
+                "id": "toolu_013mAJ1KBAAXeYDvn5YuGpq4",
+                "name": "repair_canonical_wording",
+                "input": {
+                  "c1": "Jesus tells his followers to make disciples of all nations. The main command is the verb \"make disciples,\" and the words show two ways of doing it: by baptizing people in the name of the Father, the Son, and the Holy Spirit, and by teaching them to keep everything he has commanded. Both participles are linked to the command, describing how it is carried out rather than standing as separate commands.\n\nRead this way, the passage names one central task with two accompanying actions, all directed toward the nations. Baptizing and teaching are the means by which disciples are made.\n\nMany readers today take this as a pattern for the church's mission, with baptism and teaching in obedience to Jesus's commands as its ongoing practice."
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 27,
+            "ms": 756,
+            "toolUses": [
+              {
+                "id": "toolu_019SF5NJiBGTmrhWWafmDaBs",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c1": "overclaim"
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_canonical_wording",
+            "seq": 28,
+            "ms": 887,
+            "toolUses": [
+              {
+                "id": "toolu_01JwW4c2gotpzn178LxAGEao",
+                "name": "check_canonical_wording",
+                "input": {
+                  "c2": {
+                    "finding": "off-question",
+                    "counterexample": null,
+                    "standaloneSentence": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "check_passage_coverage",
+            "seq": 29,
+            "ms": 1636,
+            "toolUses": [
+              {
+                "id": "toolu_01HXnkJAfi8xKKr4UA5kd9vw",
+                "name": "check_passage_coverage",
+                "input": {
+                  "parts": [
+                    {
+                      "goal": "Τί ἐντέλλεται ὁ Ἰησοῦς ἐν τούτοις;",
+                      "read": ["Matt.28.20"],
+                      "support": "c3.1"
+                    },
+                    {
+                      "goal": "Ποῖον ἔργον ἐστὶν ἡ μαθητεία καὶ πῶς γίνεται;",
+                      "read": ["Matt.28.19"],
+                      "support": "c4.2"
+                    },
+                    {
+                      "goal": "Τίς ἐστιν ὁ δοὺς τὰς ἐντολὰς καὶ ἐπὶ τίνι ἐξουσίᾳ;",
+                      "read": ["Matt.28.18"],
+                      "support": "c3.2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "grade": "partial",
+        "reason": "Recovers making disciples and teaching. Despite citing all three verses, it omits all nations, baptism, Jesus’ authority and the promise of his presence."
+      },
+      "attempts": [
+        {
+          "startedAt": "2026-12-07T04:39:02.079Z",
+          "workerVersion": "a39300fa-75f7-46f4-b363-4ad2a7f2d94f",
+          "run": "run-f1a229b1-b30d-4caa-a18f-4fbd497de592",
+          "serviceStatus": "delivered",
+          "outcome": {
+            "kind": "answer",
+            "status": "delivered",
+            "reason": null,
+            "explanation": null,
+            "needed": null,
+            "delivered": ["Matt.28.19", "Matt.28.20", "Matt.28.18"],
+            "locus": null
+          },
+          "answer": "Jesus commands his followers to make disciples of all nations, baptizing them in the name of the Father, the Son, and the Holy Spirit, and teaching them to keep everything he has commanded. The main command is \"make disciples\"; baptizing and teaching describe how this discipleship is carried out. The passage also gives a promise: Jesus says he is with them always, to the end of the age. (Matthew 28:19, 20)\n\nJesus gives authority as the basis for the commission. He says that all authority in heaven and on earth has been given to him. (Matthew 28:18)\n\nJesus tells his followers to teach the people they reach to keep everything he has commanded them. He adds a promise that he will be with them every day until the end of the age. (Matthew 28:20)\n\nThe disciples are to teach the nations to observe everything Jesus has commanded them. Jesus also promises to be with them always, until the end of the age. (Matthew 28:18, 19)\n\nJesus tells his followers to go and make disciples of all nations, baptizing them in the name of the Father, the Son, and the Holy Spirit. The passage then adds that they are to teach these new disciples to keep all that Jesus commanded. (Matthew 28:19, 20)",
+          "elapsedMs": 19302,
+          "modelRuntime": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "effort": "low",
+            "thinking": "adaptive (model default; a forced submission tool skips it)",
+            "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+          },
+          "route": {
+            "handledBy": "reader:named-verse",
+            "paths": [
+              {
+                "path": "reader:named-verse",
+                "atMs": 2745,
+                "detail": {}
+              }
+            ],
+            "sentence": "The question named its verse, so the existing reader read it."
+          },
+          "writer": {
+            "drafted": ["c1", "c2", "c3", "c4", "c5"],
+            "flagged": [
+              {
+                "id": "c3",
+                "finding": "unanchored"
+              },
+              {
+                "id": "c5",
+                "finding": "unanchored"
+              }
+            ],
+            "repaired": ["c3", "c5"],
+            "struck": [],
+            "final": [
+              {
+                "id": "c1",
+                "finding": "supported"
+              },
+              {
+                "id": "c2",
+                "finding": "supported"
+              },
+              {
+                "id": "c3",
+                "finding": "supported"
+              },
+              {
+                "id": "c4",
+                "finding": "supported"
+              },
+              {
+                "id": "c5",
+                "finding": "supported"
+              }
+            ],
+            "layerChecks": []
+          },
+          "delivered": [
+            {
+              "id": "c1",
+              "text": "Jesus commands his followers to make disciples of all nations, baptizing them in the name of the Father, the Son, and the Holy Spirit, and teaching them to keep everything he has commanded. The main command is \"make disciples\"; baptizing and teaching describe how this discipleshi",
+              "verses": ["Matt.28.19", "Matt.28.20"]
+            },
+            {
+              "id": "c2",
+              "text": "Jesus gives authority as the basis for the commission. He says that all authority in heaven and on earth has been given to him. (Matthew 28:18)",
+              "verses": ["Matt.28.18"]
+            },
+            {
+              "id": "c3",
+              "text": "Jesus tells his followers to teach the people they reach to keep everything he has commanded them. He adds a promise that he will be with them every day until the end of the age. (Matthew 28:20)",
+              "verses": ["Matt.28.20"]
+            },
+            {
+              "id": "c4",
+              "text": "The disciples are to teach the nations to observe everything Jesus has commanded them. Jesus also promises to be with them always, until the end of the age. (Matthew 28:18, 19)",
+              "verses": ["Matt.28.18", "Matt.28.19"]
+            },
+            {
+              "id": "c5",
+              "text": "Jesus tells his followers to go and make disciples of all nations, baptizing them in the name of the Father, the Son, and the Holy Spirit. The passage then adds that they are to teach these new disciples to keep all that Jesus commanded. (Matthew 28:19, 20)",
+              "verses": ["Matt.28.19", "Matt.28.20"]
+            }
+          ],
+          "decisions": [
+            {
+              "stage": "linked-clauses",
+              "status": "bound",
+              "verses": ["Matt.28.19", "Matt.28.20"],
+              "governor": "v4.3",
+              "relation": "manner",
+              "dependents": ["v4.7", "v5.1"],
+              "records": [
+                "i-51e6165b343227b95b57b2cc4e1c721581a82addab52c83542ce305f69207a78",
+                "i-e60c2032f1b49aa5f34daaa994701b660051ab4ba3bfcdc0571b891651d965cb"
+              ]
+            },
+            {
+              "stage": "passage-coverage",
+              "status": "assessed",
+              "skill": "skill:scripture/aspect-says",
+              "parts": [
+                {
+                  "goal": "Τί ἐντέλλεται ὁ Ἰησοῦς;",
+                  "row": "c1",
+                  "quote": "The main command is \"make disciples\"; baptizing and teaching describe how this discipleship is carried out.",
+                  "read": []
+                }
+              ],
+              "held": ["c1", "c2", "c3", "c4", "c5"],
+              "requested": ["Matt.28.18", "Matt.28.19", "Matt.28.20"]
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "lift_canonical_question",
+              "seq": 7,
+              "ms": 1600,
+              "toolUses": [
+                {
+                  "id": "toolu_01HU8NYKv5y8xkAqE31eqzi3",
+                  "name": "lift_canonical_question",
+                  "input": {
+                    "question": "Τί ἐντέλλεται ὁ Ἰησοῦς ἐν [·];",
+                    "aspects": ["says"],
+                    "useScreen": false,
+                    "lexemes": ["G1781"],
+                    "contextGoal": null,
+                    "mentions": [
+                      {
+                        "kind": "person",
+                        "text": "Jesus"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "select_canonical_propositions",
+              "seq": 15,
+              "ms": 1777,
+              "toolUses": [
+                {
+                  "id": "toolu_01Ad4e9FRWfYHB7vfk4TpAEd",
+                  "name": "select_canonical_propositions",
+                  "input": {
+                    "claims": [
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 8
+                          },
+                          {
+                            "unit": "v3",
+                            "start": 10,
+                            "end": 17
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v4",
+                            "start": 1,
+                            "end": 20
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "source",
+                        "spans": [
+                          {
+                            "unit": "v5",
+                            "start": 1,
+                            "end": 21
+                          }
+                        ],
+                        "links": [],
+                        "questions": []
+                      },
+                      {
+                        "layer": "review",
+                        "spans": [
+                          {
+                            "unit": "v3",
+                            "start": 1,
+                            "end": 8
+                          },
+                          {
+                            "unit": "v4",
+                            "start": 1,
+                            "end": 7
+                          }
+                        ],
+                        "links": ["e4", "e5"],
+                        "questions": []
+                      },
+                      {
+                        "layer": "review",
+                        "spans": [
+                          {
+                            "unit": "v4",
+                            "start": 1,
+                            "end": 20
+                          },
+                          {
+                            "unit": "v5",
+                            "start": 1,
+                            "end": 7
+                          }
+                        ],
+                        "links": ["e7", "e8"],
+                        "questions": []
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 16,
+              "ms": 1815,
+              "toolUses": [
+                {
+                  "id": "toolu_011qYkQud2zwT7zGKQL1Voaz",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c2": "Jesus gives authority as the basis for the commission. He says that all authority in heaven and on earth has been given to him.",
+                    "c3": "Jesus commands his followers to make disciples of all nations. The commission is to make disciples by baptizing them in the name of the Father, the Son, and the Holy Spirit.",
+                    "c4": "The disciples are to teach the nations to observe everything Jesus has commanded them. Jesus also promises to be with them always, until the end of the age.",
+                    "c5": "Jesus commands his followers to make disciples, baptize them, and teach them to keep all he commanded. He is speaking to the eleven disciples, who are the ones addressed in this passage."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "render_canonical_wording",
+              "seq": 17,
+              "ms": 1260,
+              "toolUses": [
+                {
+                  "id": "toolu_01HQ2UyQUUJ5jCUtTnuQttFc",
+                  "name": "render_canonical_wording",
+                  "input": {
+                    "c1": "Jesus commands his followers to make disciples of all nations, baptizing them in the name of the Father, the Son, and the Holy Spirit, and teaching them to keep everything he has commanded. The main command is \"make disciples\"; baptizing and teaching describe how this discipleship is carried out. The passage also gives a promise: Jesus says he is with them always, to the end of the age."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 18,
+              "ms": 959,
+              "toolUses": [
+                {
+                  "id": "toolu_01Eu9hS7e9paG6YGAaGLvhKb",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c1": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 19,
+              "ms": 745,
+              "toolUses": [
+                {
+                  "id": "toolu_013YxFay59MJe1pRPXpHFC68",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c2": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 20,
+              "ms": 818,
+              "toolUses": [
+                {
+                  "id": "toolu_01VcBnd7sSUFuK8DKrm6ofyk",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": "unanchored"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 21,
+              "ms": 1059,
+              "toolUses": [
+                {
+                  "id": "toolu_01R78bsM8n4wwWH5AaZBMfvg",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c4": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 22,
+              "ms": 982,
+              "toolUses": [
+                {
+                  "id": "toolu_01TDtByhaMfGJmAPdzPeAWKC",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c5": "unanchored"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "repair_canonical_wording",
+              "seq": 23,
+              "ms": 1213,
+              "toolUses": [
+                {
+                  "id": "toolu_01SRbppC8fGnK4y4stDh8PT1",
+                  "name": "repair_canonical_wording",
+                  "input": {
+                    "c3": "Jesus tells his followers to teach the people they reach to keep everything he has commanded them. He adds a promise that he will be with them every day until the end of the age.",
+                    "c5": "Jesus tells his followers to go and make disciples of all nations, baptizing them in the name of the Father, the Son, and the Holy Spirit. The passage then adds that they are to teach these new disciples to keep all that Jesus commanded."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 24,
+              "ms": 840,
+              "toolUses": [
+                {
+                  "id": "toolu_0143qJ37nPuUEP6Cb33QBJ7m",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c3": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_canonical_wording",
+              "seq": 25,
+              "ms": 841,
+              "toolUses": [
+                {
+                  "id": "toolu_01RdiGn43Qce2nkTgRaEj39p",
+                  "name": "check_canonical_wording",
+                  "input": {
+                    "c5": "supported"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "check_passage_coverage",
+              "seq": 26,
+              "ms": 861,
+              "toolUses": [
+                {
+                  "id": "toolu_013ufCndYbDo24jfbC16y3pq",
+                  "name": "check_passage_coverage",
+                  "input": {
+                    "parts": [
+                      {
+                        "goal": "Τί ἐντέλλεται ὁ Ἰησοῦς;",
+                        "read": ["Matt.28.18", "Matt.28.19", "Matt.28.20"],
+                        "support": "c1.2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "grade": "yes",
+          "reason": "The ordinary passage reader recovered all five expected details. All authority in heaven and on earth is given to Jesus. He commands making disciples of all nations, baptizing and teaching them, and promises his presence. The answer repeats itself. One repeated statement of the promise cites only verses 18–19. Two earlier paragraphs cite verse 20 correctly. The new clause check did not run."
+        }
+      ]
+    }
+  ]
+}

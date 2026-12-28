@@ -57,6 +57,8 @@ export default defineConfig({
         globPatterns: [
           "**/*.{js,css,html,ico,png,svg,webp,woff,woff2,webmanifest}",
         ],
+        // Person dossiers have their own navigation and load individually when opened.
+        globIgnores: ["people/**", "**/node_modules/**"],
         manifestTransforms: [transformPrecacheManifest],
         // Workbox drops files over 2 MiB by default, which would leave the vendor chunk out of the precache.
         maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,

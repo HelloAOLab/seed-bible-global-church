@@ -646,6 +646,9 @@ importers:
       agents:
         specifier: ^0.29.0
         version: 0.29.0(@babel/core@7.28.6)(@babel/runtime@7.29.2)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.32.1(@cfworker/json-schema@4.1.1)(zod@4.4.3))(@modelcontextprotocol/server@2.3.1)(@preact/compat@18.3.2(preact@10.29.8))(rolldown@1.0.1)(vite@8.0.13(@types/node@24.10.9)(esbuild@0.28.2)(jiti@2.6.1)(terser@5.48.0)(tsx@4.21.0)(yaml@2.9.1))(zod@4.4.3)
+      espeak-ng:
+        specifier: 1.0.2
+        version: 1.0.2
       hono:
         specifier: ^4.12.23
         version: 4.13.13
@@ -5764,6 +5767,9 @@ packages:
     peerDependenciesMeta:
       jiti:
         optional: true
+
+  espeak-ng@1.0.2:
+    resolution: {integrity: sha512-Xe4YC7d/+O06zYpsqrJ3LpbETdL/IO8JrnAmWcQEMoRFmMLWU+2y2HnpEkOCnqZfb40MBDVyP4ppfusKdWbPcQ==}
 
   espree@10.4.0:
     resolution: {integrity: sha512-j6PAQ2uUr79PZhBjP5C5fhl8e39FmRnOjsD5lGnWrFU8i2G776tBK7+nP8KuQUTTyAZUwfQqXAgrVH5MbH9CYQ==}
@@ -14551,6 +14557,8 @@ snapshots:
       jiti: 2.6.1
     transitivePeerDependencies:
       - supports-color
+
+  espeak-ng@1.0.2: {}
 
   espree@10.4.0:
     dependencies:

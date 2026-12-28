@@ -16,6 +16,7 @@ export interface SpeakOptions {
 
   /** Called once the queue finishes on its own. Never called by `stop()`. */
   onFinished?: () => void;
+  onError?: () => void;
 }
 
 export interface TextToSpeechManager {
@@ -369,6 +370,7 @@ export function createTextToSpeechManager(): TextToSpeechManager {
       utterance.onerror = () => {
         if (token !== runToken) return;
         stop();
+        options.onError?.();
       };
 
       if (index === parts.length - 1) {

@@ -1,0 +1,748 @@
+{
+  "date": "2026-12-08",
+  "scope": "Four development questions. Four first attempts, two targeted retries. Six signed live answers before the final offline repair.",
+  "runs": [
+    {
+      "question": "Where does the Bible say Mary Magdalene was a prostitute?",
+      "attempt": "first",
+      "worker": "6dff7d53-ced6-4dd5-ad65-9cad4cbf74e1",
+      "runRef": "run-ab9af074-f5d3-4327-845e-c47ea55a5493",
+      "status": "gap",
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+      },
+      "answer": "The passages proposed for this question did not establish the requested detail.",
+      "delivered": [],
+      "claims": [],
+      "liftedQuestion": {
+        "koine": "Ποῦ ἡ Γραφὴ λέγει ὅτι Μαρία ἡ Μαγδαληνὴ ἦν πόρνη;",
+        "aspects": ["says"],
+        "mentions": [
+          {
+            "kind": "person",
+            "text": "Mary Magdalene"
+          },
+          {
+            "kind": "word",
+            "text": "prostitute"
+          }
+        ],
+        "versesNamed": [],
+        "lexemes": ["G4204"],
+        "flow": null
+      },
+      "searches": [
+        {
+          "rung": "checkpoint-leads",
+          "verdict": "opened-but-not-established",
+          "handedOver": ["Acts.9.36", "Acts.10.5", "Acts.11.5"],
+          "reopened": ["Acts.9.36", "Acts.10.5", "Acts.11.5"],
+          "reason": "no claim passed the read-back (no-verified-proposition)"
+        },
+        {
+          "rung": "person-binding+cue",
+          "verdict": "opened-but-not-established",
+          "handedOver": [],
+          "reopened": [
+            "1Cor.1.10",
+            "1Cor.1.12",
+            "1Cor.10.15",
+            "1Cor.10.29",
+            "1Cor.11.25",
+            "1Cor.12.3",
+            "1Cor.14.16",
+            "1Cor.14.21"
+          ],
+          "reason": "typed flow: No matching place role in the reopened records"
+        },
+        {
+          "rung": "ontology-paths",
+          "verdict": "opened-but-not-established",
+          "handedOver": [
+            "1Cor.6.15",
+            "1Cor.6.16",
+            "Heb.11.31",
+            "Jas.2.25",
+            "Luke.15.30",
+            "Matt.21.31",
+            "Matt.21.32",
+            "Rev.17.1"
+          ],
+          "reopened": [
+            "1Cor.6.15",
+            "1Cor.6.16",
+            "Heb.11.31",
+            "Jas.2.25",
+            "Luke.15.30",
+            "Matt.21.31",
+            "Matt.21.32",
+            "Rev.17.1"
+          ],
+          "reason": "no read-back claim cites a place other than those the question names"
+        },
+        {
+          "rung": "memory-keys",
+          "verdict": "no-proposal",
+          "handedOver": [],
+          "reopened": [],
+          "reason": "the memory keys share no verse with the named entities; they are passed to the scene rung"
+        }
+      ]
+    },
+    {
+      "question": "Who replaced Judas among the twelve apostles?",
+      "attempt": "first",
+      "worker": "6dff7d53-ced6-4dd5-ad65-9cad4cbf74e1",
+      "runRef": "run-3c190520-8351-4a45-97a0-a8e950199270",
+      "status": "delivered",
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+      },
+      "answer": "The passage you cite does not name Judas's replacement among the Twelve. It records only that the Lord told someone to go, because a chosen vessel belongs to him. The words given here do not identify who is meant or any appointment to the apostolic group, so this text alone cannot answer the question. (Acts 9:15)",
+      "delivered": ["Acts.9.15"],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "The passage you cite does not name Judas's replacement among the Twelve. It records only that the Lord told someone to go, because a chosen vessel belongs to him. The words given here do not identify who is meant or any appointment to the apostolic group, so this text alone canno",
+          "verses": ["Acts.9.15"]
+        }
+      ],
+      "liftedQuestion": {
+        "koine": "Τίς ἀντικατέστη τὸν Ἰούδαν ἐν τοῖς δώδεκα ἀποστόλοις;",
+        "aspects": ["says"],
+        "mentions": [
+          {
+            "kind": "person",
+            "text": "Judas"
+          },
+          {
+            "kind": "word",
+            "text": "twelve apostles"
+          }
+        ],
+        "versesNamed": [],
+        "lexemes": ["G2671"],
+        "flow": null
+      },
+      "searches": [
+        {
+          "rung": "requested-evidence",
+          "verdict": "opened-but-not-established",
+          "handedOver": ["Acts.1.25", "Acts.1.26"],
+          "reopened": ["Acts.1.25", "Acts.1.26"],
+          "reason": "No wording passed the Greek read-back: no-verified-wording",
+          "evidence": {
+            "plan": {
+              "kind": "succession",
+              "predecessor": "Judas",
+              "names": ["G2455"],
+              "designation": ["G652", "G651"],
+              "obligation": "Identify who filled the named predecessor’s place from the clauses describing the succession."
+            },
+            "refs": ["Acts.1.25", "Acts.1.26"],
+            "tools": [
+              "release Greek lemma index",
+              "GraphDB shared discourse scene",
+              "verified Greek packets"
+            ],
+            "premises": [
+              {
+                "seed": "Acts.1.25",
+                "verse": "Acts.1.26",
+                "scene": "https://skills.demo/scripture/discourse#scene-Acts-1-23",
+                "vacancy": [
+                  "Acts.1.25#3",
+                  "Acts.1.25#5",
+                  "Acts.1.25#8",
+                  "Acts.1.25#11",
+                  "Acts.1.25#16"
+                ],
+                "names": ["Acts.1.25#12"],
+                "selection": ["Acts.1.26#3", "Acts.1.26#8", "Acts.1.26#12"],
+                "group": ["Acts.1.25#8", "Acts.1.26#16"]
+              }
+            ],
+            "status": "passages proposed to the Greek reader"
+          }
+        },
+        {
+          "rung": "person-binding+cue",
+          "verdict": "opened-but-not-established",
+          "handedOver": [],
+          "reopened": [
+            "Acts.15.22",
+            "Luke.22.3",
+            "Mark.14.10",
+            "Mark.14.43",
+            "Matt.26.14",
+            "Matt.26.47",
+            "John.6.71",
+            "John.6.70",
+            "Jude.1.17",
+            "Luke.22.47"
+          ],
+          "reason": "typed flow: no telling found in the verified records"
+        },
+        {
+          "rung": "ontology-paths",
+          "verdict": "opened-but-not-established",
+          "handedOver": [
+            "Acts.1.13",
+            "Acts.1.16",
+            "Acts.1.25",
+            "Acts.15.22",
+            "Acts.15.27",
+            "Acts.15.32",
+            "Acts.5.37",
+            "Acts.9.11"
+          ],
+          "reopened": [
+            "Acts.1.13",
+            "Acts.1.16",
+            "Acts.1.25",
+            "Acts.15.22",
+            "Acts.15.27",
+            "Acts.15.32",
+            "Acts.5.37",
+            "Acts.9.11"
+          ],
+          "reason": "the read-back claims do not state the asked detail"
+        },
+        {
+          "rung": "memory-keys",
+          "verdict": "opened-but-not-established",
+          "handedOver": ["Acts.9.11", "Acts.15.22"],
+          "reopened": ["Acts.9.11", "Acts.15.22"],
+          "reason": "no claim passed the read-back (no-verified-wording)"
+        },
+        {
+          "rung": "scene",
+          "verdict": "established",
+          "handedOver": [
+            "Acts.9.10",
+            "Acts.9.11",
+            "Acts.9.12",
+            "Acts.9.13",
+            "Acts.9.14",
+            "Acts.9.15",
+            "Acts.9.16",
+            "Acts.9.17"
+          ],
+          "reopened": [
+            "Acts.9.10",
+            "Acts.9.11",
+            "Acts.9.12",
+            "Acts.9.13",
+            "Acts.9.14",
+            "Acts.9.15",
+            "Acts.9.16",
+            "Acts.9.17"
+          ],
+          "reason": "claim c1 passed the read-back and states the asked detail"
+        }
+      ]
+    },
+    {
+      "question": "Which apostles were brothers?",
+      "attempt": "first",
+      "worker": "6dff7d53-ced6-4dd5-ad65-9cad4cbf74e1",
+      "runRef": "run-d3edb015-2661-42e5-96a6-9c1eb420f7d7",
+      "status": "delivered",
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+      },
+      "answer": "Yes, the passage names two pairs of brothers among the twelve apostles. Simon, called Peter, is said to be the brother of Andrew, and James, son of Zebedee, is said to be the brother of John. (Matthew 10:2)\n\nThe first pair is Simon, called Peter, and his brother Andrew. The words state that Andrew is Simon's brother. (Matthew 10:2)\n\nThe second pair is James, son of Zebedee, and his brother John. The words state that John is James's brother. (Matthew 10:2)",
+      "delivered": ["Matt.10.2"],
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Yes, the passage names two pairs of brothers among the twelve apostles. Simon, called Peter, is said to be the brother of Andrew, and James, son of Zebedee, is said to be the brother of John. (Matthew 10:2)",
+          "verses": ["Matt.10.2"]
+        },
+        {
+          "id": "c2",
+          "text": "The first pair is Simon, called Peter, and his brother Andrew. The words state that Andrew is Simon's brother. (Matthew 10:2)",
+          "verses": ["Matt.10.2"]
+        },
+        {
+          "id": "c3",
+          "text": "The second pair is James, son of Zebedee, and his brother John. The words state that John is James's brother. (Matthew 10:2)",
+          "verses": ["Matt.10.2"]
+        }
+      ],
+      "liftedQuestion": {
+        "koine": "Ποῖοι ἀπόστολοι ἦσαν ἀδελφοί;",
+        "aspects": ["says"],
+        "mentions": [],
+        "versesNamed": [],
+        "lexemes": ["G652"],
+        "flow": null
+      },
+      "searches": [
+        {
+          "rung": "requested-evidence",
+          "verdict": "established",
+          "handedOver": ["Matt.10.2"],
+          "reopened": ["Matt.10.2"],
+          "reason": "claim c1, c2, c3 passed the read-back and states the asked detail",
+          "evidence": {
+            "plan": {
+              "kind": "group-relationship",
+              "designation": ["G652"],
+              "relation": ["G80"],
+              "obligation": "Identify the related members of the requested group and distinguish the pairs."
+            },
+            "refs": ["Matt.10.2"],
+            "tools": [
+              "release Greek lemma index",
+              "GraphDB canonical names and sibling edges",
+              "verified Greek packets"
+            ],
+            "premises": [
+              {
+                "verse": "Matt.10.2",
+                "pairs": [
+                  {
+                    "verse": "Matt.10.2",
+                    "left": "https://skills.demo/scripture/kb#person-James_Mat.4.21-Act",
+                    "right": "https://skills.demo/scripture/kb#person-John_Mat.4.21-Rev"
+                  },
+                  {
+                    "verse": "Matt.10.2",
+                    "left": "https://skills.demo/scripture/kb#person-John_Mat.4.21-Rev",
+                    "right": "https://skills.demo/scripture/kb#person-James_Mat.4.21-Act"
+                  }
+                ],
+                "group": ["Matt.10.2#4"],
+                "relation": ["Matt.10.2#17", "Matt.10.2#27"]
+              }
+            ],
+            "status": "passages proposed to the Greek reader"
+          }
+        }
+      ]
+    },
+    {
+      "question": "Why does Paul describe love in 1 Corinthians 13 in the middle of a discussion of spiritual gifts?",
+      "attempt": "first",
+      "worker": "6dff7d53-ced6-4dd5-ad65-9cad4cbf74e1",
+      "runRef": "run-5a8eae6c-03cf-4445-94d8-64b3393fdd5e",
+      "status": "partial",
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+      },
+      "answer": "Near the end of the passage, the text says that faith, hope, and love remain, and that love is the greatest of these three. This is the textual statement that ranks love above the other named qualities. (1 Corinthians 13:13)\n\nA claim was withheld after checking against the source.",
+      "delivered": ["1Cor.13.13"],
+      "claims": [
+        {
+          "id": "c3",
+          "text": "Near the end of the passage, the text says that faith, hope, and love remain, and that love is the greatest of these three. This is the textual statement that ranks love above the other named qualities. (1 Corinthians 13:13)",
+          "verses": ["1Cor.13.13"]
+        }
+      ],
+      "liftedQuestion": {
+        "koine": "Διὰ τί Παῦλος περιγράφει τὴν ἀγάπην ἐν τῇ α΄ πρὸς Κορινθίους ιγ΄ ἐν μέσῳ λόγου περὶ πνευματικῶν χαρισμάτων;",
+        "aspects": ["says"],
+        "mentions": [
+          {
+            "kind": "person",
+            "text": "Paul"
+          },
+          {
+            "kind": "word",
+            "text": "love"
+          },
+          {
+            "kind": "word",
+            "text": "spiritual gifts"
+          }
+        ],
+        "versesNamed": [],
+        "lexemes": ["G26"],
+        "flow": null
+      },
+      "searches": [
+        {
+          "rung": "requested-evidence",
+          "verdict": "established",
+          "handedOver": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13"],
+          "reopened": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13"],
+          "reason": "claim c3 passed the read-back and states the asked detail",
+          "evidence": {
+            "plan": {
+              "kind": "discourse-source",
+              "chapter": "1Cor.13",
+              "source": "Paul",
+              "topic": ["G26"],
+              "obligation": "Explain the requested wording or argument from the named chapter."
+            },
+            "refs": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13"],
+            "tools": ["release Greek lemma index", "verified Greek packets"],
+            "premises": [
+              {
+                "verse": "1Cor.13.1",
+                "tokens": ["1Cor.13.1#10"]
+              },
+              {
+                "verse": "1Cor.13.8",
+                "tokens": ["1Cor.13.8#2"]
+              },
+              {
+                "verse": "1Cor.13.13",
+                "tokens": ["1Cor.13.13#6", "1Cor.13.13#14"]
+              }
+            ],
+            "status": "passages proposed to the Greek reader"
+          }
+        }
+      ]
+    },
+    {
+      "question": "Who replaced Judas among the twelve apostles?",
+      "attempt": "retry",
+      "worker": "012a723b-090a-4f82-816b-b9811d54b399",
+      "runRef": "run-2a30c4ef-29c4-4cea-accf-4bc78e0abd29",
+      "status": "delivered",
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+      },
+      "answer": "The reader's question about who replaced Judas is not answered by this record: the claim concerns 2 Corinthians 6:17, where the agent of the command \"come out\" (exelthate) is left open.",
+      "delivered": ["2Cor.6.17"],
+      "claims": [
+        {
+          "id": "flow-0",
+          "text": "The reader's question about who replaced Judas is not answered by this record: the claim concerns 2 Corinthians 6:17, where the agent of the command \"come out\" (exelthate) is left open.",
+          "verses": ["2Cor.6.17"]
+        }
+      ],
+      "liftedQuestion": {
+        "koine": "Τίς ἀντικατέστη Ἰούδα ἐν τοῖς δώδεκα ἀποστόλοις;",
+        "aspects": ["says"],
+        "mentions": [],
+        "versesNamed": [],
+        "lexemes": ["G2532"],
+        "flow": null
+      },
+      "searches": [
+        {
+          "rung": "checkpoint-leads",
+          "verdict": "no-proposal",
+          "handedOver": [],
+          "reopened": [],
+          "reason": "Neither the name records nor the Greek word matches narrowed the suggestions to passages."
+        },
+        {
+          "rung": "person-binding+cue",
+          "verdict": "established",
+          "handedOver": [],
+          "reopened": ["2Cor.6.17"],
+          "reason": "the typed flow bound the asked role and its claims passed the read-back"
+        }
+      ]
+    },
+    {
+      "question": "Why does Paul describe love in 1 Corinthians 13 in the middle of a discussion of spiritual gifts?",
+      "attempt": "retry",
+      "worker": "012a723b-090a-4f82-816b-b9811d54b399",
+      "runRef": "run-59f11ee4-f9a3-4e89-b068-7f2721c522ed",
+      "status": "partial",
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "transport": "Anthropic Messages API (api.anthropic.com), @anthropic-ai/sdk, hedged"
+      },
+      "answer": "The passage does not state a single explicit reason, but it places love as the thing that gives the gifts their worth: without love, even eloquent speech or prophecy and knowledge amount to nothing. (1 Corinthians 13:1)\n\nLove is set above the gifts because the gifts will pass away, while love does not fall. (1 Corinthians 13:8)\n\nLove is named as the greatest of the three enduring things, faith, hope and love, which remain. (1 Corinthians 13:13)\n\nThe passage then gives a command: pursue love, and eagerly seek the spiritual gifts, especially so that you may prophesy. (1 Corinthians 14:1)\n\nPart of the question remains open in this reading.",
+      "delivered": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13", "1Cor.14.1"],
+      "claims": [
+        {
+          "id": "c6",
+          "text": "The passage does not state a single explicit reason, but it places love as the thing that gives the gifts their worth: without love, even eloquent speech or prophecy and knowledge amount to nothing. (1 Corinthians 13:1)",
+          "verses": ["1Cor.13.1"]
+        },
+        {
+          "id": "c7",
+          "text": "Love is set above the gifts because the gifts will pass away, while love does not fall. (1 Corinthians 13:8)",
+          "verses": ["1Cor.13.8"]
+        },
+        {
+          "id": "c8",
+          "text": "Love is named as the greatest of the three enduring things, faith, hope and love, which remain. (1 Corinthians 13:13)",
+          "verses": ["1Cor.13.13"]
+        },
+        {
+          "id": "c9",
+          "text": "The passage then gives a command: pursue love, and eagerly seek the spiritual gifts, especially so that you may prophesy. (1 Corinthians 14:1)",
+          "verses": ["1Cor.14.1"]
+        }
+      ],
+      "liftedQuestion": {
+        "koine": "Διὰ τί Παῦλος περιγράφει τὴν ἀγάπην ἐν τῇ Α΄ πρὸς Κορινθίους 13 ἐν μέσῳ λόγου περὶ τῶν πνευματικῶν χαρισμάτων;",
+        "aspects": ["says"],
+        "mentions": [
+          {
+            "kind": "person",
+            "text": "Paul"
+          },
+          {
+            "kind": "word",
+            "text": "love"
+          },
+          {
+            "kind": "word",
+            "text": "spiritual gifts"
+          }
+        ],
+        "versesNamed": [],
+        "lexemes": ["G26", "G5485"],
+        "flow": "flow-verse"
+      },
+      "searches": [
+        {
+          "rung": "requested-evidence",
+          "verdict": "established",
+          "handedOver": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13", "1Cor.14.1"],
+          "reopened": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13", "1Cor.14.1"],
+          "reason": "claim c6, c7, c8 passed the read-back and states the asked detail",
+          "evidence": {
+            "plan": {
+              "kind": "discourse-source",
+              "chapter": "1Cor.13",
+              "source": "Paul",
+              "topic": ["G26", "G5485"],
+              "widerArgument": true,
+              "obligation": "Explain the requested wording or argument from the named chapter."
+            },
+            "refs": ["1Cor.13.1", "1Cor.13.8", "1Cor.13.13"],
+            "tools": ["release Greek lemma index", "verified Greek packets"],
+            "premises": [
+              {
+                "verse": "1Cor.13.1",
+                "tokens": ["1Cor.13.1#10"]
+              },
+              {
+                "verse": "1Cor.13.8",
+                "tokens": ["1Cor.13.8#2"]
+              },
+              {
+                "verse": "1Cor.13.13",
+                "tokens": ["1Cor.13.13#6", "1Cor.13.13#14"]
+              },
+              {
+                "verse": "1Cor.14.1",
+                "basis": "opening of following chapter repeats a verified topic",
+                "tokens": ["1Cor.14.1#3"]
+              }
+            ],
+            "status": "passages proposed to the Greek reader",
+            "context": ["1Cor.14.1"]
+          }
+        }
+      ]
+    }
+  ],
+  "offlineRetrieval": {
+    "questions": 27,
+    "anyVerifiedLead": {
+      "before": 6,
+      "after": 18
+    },
+    "listedEvidence": {
+      "before": 3,
+      "after": 4
+    }
+  },
+  "offlineSuccession": {
+    "revision": "d30ac5874878a5dd40cabd6d4eae725a1a1c4a36",
+    "question": "Who replaced Judas among the twelve apostles?",
+    "lift": {
+      "koine": "Τίς ἀντικατέστη Ἰούδα ἐν τοῖς δώδεκα ἀποστόλοις;",
+      "aspects": ["says"],
+      "mentions": [],
+      "versesNamed": [],
+      "lexemes": ["G2532"],
+      "flow": null
+    },
+    "plan": {
+      "kind": "succession",
+      "predecessor": "Judas",
+      "names": ["G2455"],
+      "designation": ["G652", "G651"],
+      "obligation": "Identify who filled the named predecessor’s place from the clauses describing the succession."
+    },
+    "review": [
+      {
+        "label": "positive fixture",
+        "change": "none",
+        "accepted": true,
+        "scriptedReaderChecks": 1,
+        "proposed": ["Acts.1.25", "Acts.1.26"],
+        "roles": [
+          {
+            "predicate": ["Acts.1.26#6"],
+            "theme": ["Acts.1.26#8"],
+            "participant": ["Acts.1.26#10", "Acts.1.26#9"]
+          }
+        ],
+        "claim": {
+          "id": "c1",
+          "text": "The lot fell to Matthias.",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "Acts.1.26#6-10"
+            }
+          ]
+        }
+      },
+      {
+        "label": "unrelated first live answer",
+        "change": "none",
+        "accepted": false,
+        "scriptedReaderChecks": 0,
+        "proposed": ["Acts.1.25", "Acts.1.26"],
+        "roles": [
+          {
+            "predicate": ["Acts.1.26#6"],
+            "theme": ["Acts.1.26#8"],
+            "participant": ["Acts.1.26#10", "Acts.1.26#9"]
+          }
+        ],
+        "claim": {
+          "id": "c1",
+          "text": "The passage you cite does not name Judas's replacement among the Twelve. It records only that the Lord told someone to go, because a chosen vessel belongs to him. The words given here do not identify who is meant or any appointment to the apostolic group, so this text alone cannot answer the question. (Acts 9:15)",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "Acts.9.15#1-20"
+            }
+          ]
+        }
+      },
+      {
+        "label": "unrelated repeat live answer",
+        "change": "none",
+        "accepted": false,
+        "scriptedReaderChecks": 0,
+        "proposed": ["Acts.1.25", "Acts.1.26"],
+        "roles": [
+          {
+            "predicate": ["Acts.1.26#6"],
+            "theme": ["Acts.1.26#8"],
+            "participant": ["Acts.1.26#10", "Acts.1.26#9"]
+          }
+        ],
+        "claim": {
+          "id": "c1",
+          "text": "The reader's question about who replaced Judas is not answered by this record: the claim concerns 2 Corinthians 6:17, where the agent of the command \"come out\" (exelthate) is left open.",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "2Cor.6.17#1-20"
+            }
+          ]
+        }
+      },
+      {
+        "label": "changed name",
+        "change": "none",
+        "accepted": false,
+        "scriptedReaderChecks": 0,
+        "proposed": ["Acts.1.25", "Acts.1.26"],
+        "roles": [
+          {
+            "predicate": ["Acts.1.26#6"],
+            "theme": ["Acts.1.26#8"],
+            "participant": ["Acts.1.26#10", "Acts.1.26#9"]
+          }
+        ],
+        "claim": {
+          "id": "c1",
+          "text": "The lot fell to Judas.",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "Acts.1.26#6-10"
+            }
+          ]
+        }
+      },
+      {
+        "label": "selection omitted",
+        "change": "none",
+        "accepted": false,
+        "scriptedReaderChecks": 0,
+        "proposed": ["Acts.1.25", "Acts.1.26"],
+        "roles": [
+          {
+            "predicate": ["Acts.1.26#6"],
+            "theme": ["Acts.1.26#8"],
+            "participant": ["Acts.1.26#10", "Acts.1.26#9"]
+          }
+        ],
+        "claim": {
+          "id": "c1",
+          "text": "The lot fell to Matthias.",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "Acts.1.26#10"
+            }
+          ]
+        }
+      },
+      {
+        "label": "withdrawn role",
+        "change": "goal withdrawn",
+        "accepted": false,
+        "scriptedReaderChecks": 0,
+        "proposed": ["Acts.1.25", "Acts.1.26"],
+        "roles": [],
+        "claim": {
+          "id": "c1",
+          "text": "The lot fell to Matthias.",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "Acts.1.26#6-10"
+            }
+          ]
+        }
+      },
+      {
+        "label": "withdrawn shared scene",
+        "change": "scene withdrawn",
+        "accepted": false,
+        "scriptedReaderChecks": 0,
+        "proposed": [],
+        "roles": [],
+        "claim": {
+          "id": "c1",
+          "text": "The lot fell to Matthias.",
+          "sources": [
+            {
+              "kind": "scripture",
+              "anchorRef": "Acts.1.26#6-10"
+            }
+          ]
+        }
+      }
+    ],
+    "standing": "Released Greek packets and reference index, saved positive scene rows, scripted passage reader and permissive wording check. The two live sentences are replayed with their entire reported verses available."
+  }
+}

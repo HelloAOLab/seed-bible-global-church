@@ -514,13 +514,45 @@
           to look. The assigned skill defines what that evidence must establish
           before a claim can reach the reader.
         </p>
+        <details id="greek-reader">
+          <summary>What appears while you ask in the reader</summary>
+          <p>
+            Speak or type a question. Dictation uses your browser’s speech
+            service. Review the transcript and press Ask to send the text. The
+            first Greek line is the question the harness uses. As the archive
+            verifies passages, the reader shows words from Nestle 1904. A
+            candidate is a search lead. Opening its text does not make it a
+            citation. The live list shows up to eight candidates and 48 full
+            readings and marks a longer search.
+          </p>
+          <p>
+            The Koine answer is a generated reading. Its writer receives the
+            Greek question and Greek words bound to the claims. For ordinary
+            source observations the reader can translate the proposed Koine
+            wording. Other flows render the Greek from the surviving source
+            spans. A separate check compares each sentence with those words and
+            the reader-language wording. A failed check withholds the Greek
+            reading. Gaps and clarification requests can appear without a Greek
+            answer. Audio waits for the completed run and uses a Greek voice
+            installed on the device, which may use modern pronunciation.
+          </p>
+        </details>
         <nav class="jumps" aria-label="On this page">
           <a href="#ask-flow">Overview diagram</a>
+          <a href="#clause-answer">Checking disputed clauses</a>
           <a href="#greek-lift">English → Greek</a>
           <a href="#skill-routing">Skill routing</a>
           <a href="#model-tools">Model turns &amp; tools</a>
           <a href="#event-participant">Who did it?</a>
+          <a href="#scene-place-rule">Verse → scene → place</a>
           <a href="#application-dialogue">Practical follow-ups</a>
+          <a href="#discourse-context">How a phrase gets its meaning</a>
+          <a href="#clause-coverage"
+            >How Ask handles missing or disputed details</a
+          >
+          <a href="#remembered-sayings">Checking a remembered saying</a>
+          <a href="#reply-participant">Who does a reply describe?</a>
+          <a href="#option-checks">Comparing possible answers</a>
           <a href="#orchestration">How decisions are made</a
           ><a href="#artifacts">Skill artifacts</a
           ><a href="/architecture/harness-questions/"
@@ -530,9 +562,10 @@
           ><a href="#answer-checks">Other live results</a>
         </nav>
         <p>
-          On December 5, 2026, the live Reader answered 27 of 50 documented
-          questions successfully. Seven answers were partial and 16 were
-          unsuccessful.
+          In the December 6 rerun, the live Reader answered 28 of the 50
+          questions completely, seven partially and 15 unsuccessfully. The
+          December 5 run had 26 complete answers. Nine questions improved, eight
+          declined and 33 held their grade.
           <a href="/architecture/harness-questions/"
             >See each question, answer, success rating and search path</a
           >.
@@ -1675,6 +1708,50 @@
               withhold advice addressed to a different person even when the
               passage supports the action.
             </p>
+            <section id="practical-premises">
+              <h3>What can Ask keep when the practical advice fails?</h3>
+              <ol>
+                <li>
+                  The application skill keeps its ordinary Greek passage
+                  searches, selection, writing and independent review. If those
+                  yield no accepted application, the host can make one
+                  additional reading of up to four already anchored claims.
+                </li>
+                <li>
+                  <code>draft_practical_reading</code> chooses one claim and
+                  writes two separate statements. The first says what happened
+                  or was taught in the passage, preserving the original
+                  participants. The second offers an action or perspective for
+                  the reader. The writer can leave the second statement open.
+                </li>
+                <li>
+                  <code>check_practical_reading</code> checks the source
+                  statement for relevance and support. It checks the application
+                  separately for a warrant, its audience and any missing
+                  premise. For each accepted finding, the checker identifies the
+                  decisive word and quotes the supporting Greek phrase. Code
+                  matches the word, position, and continuous quotation to the
+                  selected span and checks that the phrase includes a content
+                  word. A rejected application warrant can leave the observation
+                  available.
+                </li>
+                <li>
+                  If both pass, the reader can see the observation and its
+                  application with citations. If only the observation passes,
+                  Ask keeps it and continues the available search paths. The
+                  final answer can show the observation and mark the application
+                  open. Where the existing clarification skill has identified
+                  two materially different reader concerns, it can ask its
+                  follow-up after the grounded text.
+                </li>
+              </ol>
+              <p>
+                <a
+                  href="/architecture/harness-questions/additional-50/#controls"
+                  >Read the prayer, making amends and disagreement checks.</a
+                >
+              </p>
+            </section>
             <div class="trial">
               <p class="trial-label">Application with no verse supplied</p>
               <p class="try-question">
@@ -1792,6 +1869,1071 @@
             inside the turn.
           </p>
         </section>
+        <section id="discourse-context" aria-labelledby="discourse-heading">
+          <h2 id="discourse-heading">
+            How does Ask work out what a phrase means in context?
+          </h2>
+          <p>
+            A reader asks what Paul means by “all things” in Philippians 4:13.
+            Quoting verse 13 gives the phrase back to the reader. Verse 12 names
+            the circumstances that give it meaning.
+          </p>
+          <figure
+            class="map-frame"
+            aria-label="From a question about a phrase to a checked answer"
+          >
+            <div class="map-node fork-hub">
+              <span class="actor">Greek lift · model</span
+              ><strong>What connection does the question ask for?</strong>
+              <p>
+                <code>lift_canonical_question</code> identifies a phrase’s
+                scope, a reason, a consequence, a qualification, or a contrast.
+                The passage skill opens the cited Greek and nearby verses.
+              </p>
+            </div>
+            <div class="route-fork">
+              <div class="route-lane">
+                <div class="map-node evidence">
+                  <span class="actor">GraphDB · forward inference</span
+                  ><strong>Which verses belong to one unit?</strong>
+                  <p>
+                    The ontology makes a reviewed discourse unit discoverable as
+                    a collection. A SPARQL query with inference enabled asks
+                    which of the opened verses that unit contains. Its named
+                    source graph supplies the membership and the first and last
+                    Greek word addresses.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node evidence">
+                  <span class="actor">Passage skill · backward check</span
+                  ><strong>What connects the two clauses?</strong>
+                  <p>
+                    Code reopens the matching unit in the pinned Greek edition.
+                    It looks for a directed clause link or for a Greek word
+                    named in the question that occurs in both spans. The rule
+                    checks the governing and dependent words against the same
+                    pinned unit, including whether the review labels their link
+                    marked or inferred. Crossing a marked change of voice or an
+                    aside disqualifies the pair.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="map-node gate">
+              <span class="actor"
+                >Passage skill → writer → independent check</span
+              ><strong>Do both spans support the proposed wording?</strong>
+              <p>
+                When both checks pass, the host submits the pair for its own
+                reading. <code>select_canonical_propositions</code> can select
+                other evidence alongside it. The writer sees both Greek spans.
+                <code>check_canonical_wording</code> checks the specific
+                connection and the scope of the answer. Other evidence paths can
+                still contribute. Copy diagnostics and look for
+                <code>discourse-context</code> to see the verses, unit, and
+                grounds for selection.
+              </p>
+            </div>
+          </figure>
+          <h3>What happened in the live Reader</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Question to try</th>
+                <th scope="col">What connected the passages</th>
+                <th scope="col">Latest targeted result · 6 December</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  In Philippians 4:13, what is the “all things” Paul can do
+                  through Christ?
+                </td>
+                <td>
+                  Verse 12 uses παντί and πᾶσιν. Verse 13 uses πάντα. All three
+                  forms belong to the same Greek word.
+                </td>
+                <td>
+                  <strong>Partial.</strong> The answer cited both verses and
+                  connected abundance and want to the statement about strength.
+                  It also named Christ, following the question. The released
+                  wording of verse 13 calls him “the one who strengthens me.”
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  What does Romans 8:28 promise, and how does Romans 8:29 help
+                  explain “good”?
+                </td>
+                <td>
+                  The review links the clause in verse 28 to the reason in verse
+                  29. It labels the relationship inferred.
+                </td>
+                <td>
+                  <strong>Unsuccessful.</strong> Ask found the link and read
+                  both verses. The independent check judged both drafts to claim
+                  more than the evidence established. The reader received an
+                  evidence gap.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  In James 1:2–3, why are readers told to count trials as joy?
+                </td>
+                <td>
+                  The review links the instruction in verse 2 with the “knowing”
+                  clause in verse 3.
+                </td>
+                <td>
+                  <strong>Partial.</strong> The answer gave the requested
+                  reason, that testing faith produces endurance, and cited both
+                  verses. It repeated the reason and withheld another claim.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            These were three targeted questions. An offline inventory of the 27
+            books found 1,570 nearby cross-verse links marked or inferred and
+            nine left open. Each answer still depends on the particular Greek
+            words the skill can reopen.
+          </p>
+        </section>
+        <section
+          id="passage-coverage"
+          aria-labelledby="passage-coverage-heading"
+        >
+          <h2 id="passage-coverage-heading">
+            Did the answer cover the whole question?
+          </h2>
+          <p>
+            A reader can ask what an episode reveals and receive three accurate
+            sentences about how it began. For a named range of three to eight
+            consecutive verses in one chapter, the passage-meaning skill can
+            check what the answer still owes the reader. It starts after at
+            least one sentence has passed the Greek wording check.
+          </p>
+          <ol>
+            <li>
+              <strong>Compare the question with the accepted sentences.</strong>
+              The <code>check_passage_coverage</code> model turn sees the
+              question in Koine, the Greek of the requested verses and the
+              accepted sentences. When the reader asks two to four separately
+              punctuated questions and the Greek lift preserves that count, the
+              host calls <code>check_question_translation</code> for an
+              independent translation. The model sees only the reader’s
+              questions. It copies the focus from the reader’s words and from
+              its own Koine rendering. Code checks that both phrases exist and
+              compares the result with the first translation. The initial
+              translation stays in its required field. A validated alternative
+              travels beside it. If one reading asks about an attitude toward an
+              experience and another asks about an attitude during it, a
+              sentence that answers only the alternative leaves the original
+              question open. Otherwise the model identifies the material parts.
+              For each part it considers answered, it selects a numbered
+              sentence. The host retrieves that exact sentence and its row ID
+              for the receipt.
+            </li>
+            <li>
+              <strong>Reopen a missing part.</strong> The model can identify up
+              to three of those verses for one open question. The host binds
+              their Greek words to a new claim. The check can return an empty
+              list. If the reader named exactly three consecutive verses, the
+              host can give the writer the whole requested passage to check the
+              open point. This uses the same three-verse allowance. The
+              independent reader can still withhold the result.
+            </li>
+            <li>
+              <strong>Write and verify the addition.</strong> The writer
+              receives the open question, the Greek and what the reader already
+              has. An independent checker compares the new wording to the source
+              and the earlier answer, and identifies the phrase that supplies
+              the missing point. Code checks that the phrase occurs in the
+              proposed sentence. The usual source, language and formatting
+              checks also apply.
+            </li>
+            <li>
+              <strong>Keep what passed.</strong> An accepted addition gets its
+              own citation. If it is withheld, the original checked sentences
+              can still reach the reader. Diagnostics record the proposed parts,
+              accepted row IDs, selected verses, wording decision and any points
+              still open.
+            </li>
+          </ol>
+          <p>
+            Both the ordinary passage reader and a nominated verse flow can
+            reach this check. The verse flow can pass along the sentences that
+            survived its own Greek read-back. The host preserves their source
+            links and gives any addition a separate citation. Dedicated lookups
+            retain their own traces. The model proposes the parts, so the
+            published evaluation also checks the final answer against the
+            question a person actually asked.
+            <a href="/architecture/harness-questions/#regression-review"
+              >Read the eight before-and-after comparisons and the live passage
+              checks.</a
+            >
+          </p>
+        </section>
+        <section
+          id="requested-evidence"
+          aria-labelledby="requested-evidence-heading"
+        >
+          <h2 id="requested-evidence-heading">
+            How the requested fact changes the passage search
+          </h2>
+          <p>
+            The Koine question and the assigned passage skill guide an early
+            search in the passage finder. Each lead goes through the same
+            reader, writer and independent Greek check. If the proposed passage
+            leaves the question open, the finder can try its other searches.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Tool and decision</th>
+                <th>Evidence the reader must check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Why does Paul describe love in 1 Corinthians 13?</td>
+                <td>
+                  The lift can mark Paul as the source of the argument. Code
+                  searches the named chapter for the topic lemmas and reopens
+                  the matching words. When the reader asks about the surrounding
+                  discussion, the following chapter’s opening can also be read
+                  if it repeats a verified theme.
+                </td>
+                <td>
+                  The Greek clauses must explain how love relates to the gifts
+                  discussed. An author's name in the question does not require
+                  that name in each verse.
+                </td>
+              </tr>
+              <tr>
+                <td>Which apostles were brothers?</td>
+                <td>
+                  The Greek index proposes group and kinship word matches.
+                  GraphDB checks whether named people in a candidate verse have
+                  a sibling edge.
+                </td>
+                <td>
+                  The verse must identify the related people. An edge selects
+                  the reading. The names and specific pairs come from its Greek.
+                </td>
+              </tr>
+              <tr>
+                <td>Who replaced Judas among the apostles?</td>
+                <td>
+                  Code looks up the predecessor named in the question even when
+                  the lift omits the person chip. GraphDB checks that the
+                  vacancy and selection share a discourse scene.
+                </td>
+                <td>
+                  A positive answer names a person bound to the marked selection
+                  role. The sentence must cite the predicate and participant. In
+                  a lot narrative it must also cite the lot that fell.
+                  <a href="/architecture/harness-questions/#role-evidence"
+                    >See the two failed live answers and the offline
+                    correction.</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The reader can reopen disputed wording from the focused passages
+            clause by clause. A second reading checks each clause against its
+            exact Greek quotation. For a broader lookup, the finder checks up to
+            eight distinct verse addresses. A named chapter and narrow provider
+            results have priority. The diagnostic records which provider
+            suggested a verse, which Greek words matched and when the limit
+            excluded candidates. In a signed answer, open “How this was
+            answered” and expand the passage-finder step to see the requested
+            fact, tools, passages and outcome.
+          </p>
+        </section>
+        <section id="clause-answer" aria-labelledby="clause-answer-heading">
+          <h2 id="clause-answer-heading">
+            What happens when only part of a paragraph is supported?
+          </h2>
+          <p>
+            On a question about what a named passage says, a writer may put a
+            command and an application in one paragraph. The first check can
+            flag the whole paragraph. When an ordinary wording repair still
+            leaves a disputed claim, the passage skill can reopen up to eight
+            reader-named verses. A single-verse question can also trigger this
+            check when a Greek relative clause assigns a role named in the
+            question.
+          </p>
+          <figure>
+            <div class="translation">
+              <div class="map-node model">
+                <span class="actor">Writer tool · read_answer_clauses</span>
+                Translate short clauses. Attach the Greek words for each
+                assertion.
+              </div>
+              <span class="map-arrow" aria-hidden="true">→</span>
+              <div class="map-node evidence">
+                <span class="actor">Host code</span>
+                Locate each quotation at a unique position in its verse.
+                Withhold unbound wording.
+              </div>
+            </div>
+            <div class="translation">
+              <div class="map-node model">
+                <span class="actor">Checker tool · check_answer_clauses</span>
+                Check each clause against its words. Read the surviving clauses
+                together against the original question.
+              </div>
+              <span class="map-arrow" aria-hidden="true">→</span>
+              <div class="map-node evidence">
+                <span class="actor">Reader delivery</span>
+                Cite verified clauses, keep the previous answer, or show which
+                part remains open.
+              </div>
+            </div>
+          </figure>
+          <p>
+            A qualification can matter even when it cannot answer the question
+            on its own. In John 18:13, “to Annas first” answers where Jesus was
+            taken. The following clause identifies Caiaphas as high priest that
+            year. Code can match the requested title in the Greek lexicon and
+            locate a named person followed by “who was” and that noun. The
+            checker sees both the name and the predicate, then verifies the name
+            and title in the proposed answer.
+          </p>
+          <p>
+            The host requires a direct answer and an independent finding that
+            the replacement improves the answer and preserves the useful details
+            already accepted. The <code>clause-answer</code> decisions in the
+            diagnostics identify the disputed rows, the exact Greek, the
+            inclusion decision, the replacement claim IDs and any remaining
+            question.
+            <a href="/architecture/harness-questions/#clause-answer-checks"
+              >See the two live checks.</a
+            >
+          </p>
+        </section>
+        <section
+          id="premise-and-role"
+          aria-labelledby="premise-and-role-heading"
+        >
+          <h2 id="premise-and-role-heading">
+            Does the passage establish what the question assumes?
+          </h2>
+          <p>
+            A question can introduce a person, an event, or a promise before it
+            asks for a detail. For example, asking what someone said assumes the
+            speaker appears in the passage. Asking whose official someone was
+            calls for a relationship. A baptism can help locate the official
+            without identifying the person he served.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>What the reader asks</th>
+                <th>What the harness checks</th>
+                <th>What can reach the answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  What does this verse say about an assumed person or claim?
+                </th>
+                <td>
+                  The passage and speaker skills reopen the entire named verse.
+                  The writer answers from that Greek. An independent reader
+                  inspects the premise, the wording of the answer, and the Greek
+                  word supporting its account. The checker sees the verbs from
+                  the lifted question alongside the verbs in the verse.
+                </td>
+                <td>
+                  The answer can identify what the verse establishes,
+                  contradicts, or leaves unstated. A claim of silence is limited
+                  to the examined verse. Wording that assumes a missing speaker
+                  can go back for repair.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Whose official, servant, or other named role was this?
+                </th>
+                <td>
+                  The finder searches for the role noun with clues identifying
+                  the person. It reopens candidate verses and looks for a noun
+                  in the genitive attached to that role. In the passage reader,
+                  the independent check identifies both word positions, copies
+                  the dependent Greek word, and selects the sentence in the
+                  proposed answer that identifies the related person. A sentence
+                  that answers the question on its own can be delivered
+                  directly. If it depends on an earlier qualification or an
+                  unclear pronoun, Ask keeps the complete checked paragraph.
+                </td>
+                <td>
+                  A verified relationship can answer. A typed event answer or an
+                  alternative reading is checked against the original question
+                  before it can supply the relationship. Other searches remain
+                  available.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            In the diagnostics, <code>question-premise</code> records the verse,
+            the word the reader checked, and how the proposed answer treated the
+            premise. <code>requested-relationship</code> records the role check.
+            <a
+              href="/architecture/harness-questions/additional-50/#premise-replay"
+              >Read the live answers and inspect their decisions.</a
+            >
+          </p>
+        </section>
+        <section
+          id="remembered-sayings"
+          aria-labelledby="remembered-sayings-heading"
+        >
+          <h2 id="remembered-sayings-heading">
+            Did this person say those words?
+          </h2>
+          <p>
+            An English question such as “Did Jesus say …?” can contain both a
+            proposed speaker and a remembered phrase. Ask keeps the exact phrase
+            the reader typed alongside its Koine translation. Two searches can
+            propose a passage.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Search</th>
+                <th scope="col">What can put a passage on the list</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Follow the speaker</th>
+                <td>
+                  Resolve the proposed name to its possible canonical people.
+                  Look up passages linked to those people and compare words from
+                  the saying. One distinctive word can nominate a passage
+                  through this route.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Follow the wording</th>
+                <td>
+                  Search the released lemma index for two or more wording clues,
+                  even across books where the proposed speaker is absent. Either
+                  MeMo checkpoint can suggest an alternate Greek word that fits
+                  the reader’s vocabulary.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ol>
+            <li>
+              <strong>Choose what to open.</strong> Rank matches by the number
+              and rarity of their clues. When several passages match the same
+              clues, a continuous sequence of matching Greek words can
+              distinguish a saying from other speeches on the same topic.
+            </li>
+            <li>
+              <strong>Check the voice.</strong> Match the quoted words to a
+              speech or writing span in the chapter review. Reopen the Greek
+              words on which that attribution rests. A named speaker also needs
+              a Greek name tied to the same participant. The trace retains the
+              review’s attribution status. For a written statement, the harness
+              can reopen the beginning of the letter to check whom it names as
+              sender.
+            </li>
+            <li>
+              <strong>Check the reader’s phrase.</strong> The writer receives
+              the reopened saying and any attached explanation in Greek and
+              renders them into English. The independent reader checks that
+              rendering, then compares the proposition with the reader’s exact
+              phrase. Code attaches the attributed voice or the named letter and
+              its verified sender. A verse sharing a topic can fail this check.
+              For the Greek construction “did not … A but B,” code identifies
+              the two objects. The checker identifies the object denied and the
+              object affirmed in the English rendering. For an explicit English
+              negative with two matching lexical glosses on opposite sides of
+              “but,” code can check their order directly. The whole rendering
+              also has to pass an independent reading of the Greek. If the
+              strongest reopened witness fails its reading check, a verse that
+              matches only a subset of its clues cannot establish the saying
+              through this search.
+            </li>
+          </ol>
+          <p>
+            For a cited conversation, a different problem arises when the
+            opening question and closing reply are several verses apart. The
+            passage skill can check a consecutive dialogue of up to sixteen
+            verses for a missing reply, verify an addition against the Greek,
+            and connect an opening question to a closing question on the same
+            subject and its spoken reply. When the story names the example in a
+            separate verse, the reader can reopen that verse too.
+          </p>
+          <p>
+            <a
+              href="/architecture/harness-questions/additional-50/#sayings-dialogue"
+              >Read the four questions, answers and run results.</a
+            >
+          </p>
+        </section>
+        <section id="reply-participant" aria-labelledby="reply-heading">
+          <h2 id="reply-heading">Who does a reply describe?</h2>
+          <p>
+            In Luke 10:37 the questioner answers “the one who showed mercy.” How
+            can Ask tell that he means the Samaritan? The chapter review assigns
+            the Greek word for Samaritan in 10:33 and the participle in the
+            reply to the same figure in the story. It assigns the speaker of
+            that reply to a different person.
+          </p>
+          <figure class="clause-proof">
+            <figcaption>
+              <strong>Follow the two Greek clauses into one answer</strong>
+            </figcaption>
+            <svg
+              viewBox="0 0 600 150"
+              role="img"
+              aria-labelledby="reply-svg-title reply-svg-desc"
+            >
+              <title id="reply-svg-title">
+                Joining the description to its earlier name
+              </title>
+              <desc id="reply-svg-desc">
+                The earlier noun and the description in direct speech must point
+                to one participant in the same chapter review. The writer
+                renders the joined reading and an independent reader checks the
+                answer.
+              </desc>
+              <g
+                fill="none"
+                stroke="currentColor"
+                marker-end="url(#clause-arrow)"
+              >
+                <path d="M160 35L213 66" />
+                <path d="M160 108L213 78" />
+                <path d="M357 72H418" />
+              </g>
+              <g fill="currentColor" font-size="17">
+                <text x="8" y="29">Earlier noun</text>
+                <text x="8" y="52">Σαμαρίτης · 10:33</text>
+                <text x="8" y="101">Person described</text>
+                <text x="8" y="124">Ὁ ποιήσας · 10:37</text>
+                <text x="220" y="66">Same person in</text>
+                <text x="220" y="89">the chapter review</text>
+                <text x="428" y="66">Write and check</text>
+                <text x="428" y="89">the cited answer</text>
+              </g>
+            </svg>
+          </figure>
+          <ol>
+            <li>
+              <strong>Choose the clauses.</strong> The passage and speaker
+              skills can follow the closing reply to a repeated question in a
+              cited dialogue. A reader can also ask whom a quoted description
+              refers to. For that question Ask looks for a matching content word
+              in the description.
+            </li>
+            <li>
+              <strong>Check the link in code.</strong> Ask reopens the Greek
+              article, participle and earlier identifying noun. It checks the
+              words against the same released chapter review, the boundaries of
+              direct speech, and the participant assigned to the participle.
+              Sharing a group mention gives insufficient evidence. A conflicting
+              identity or changed source leaves the ordinary passage reader
+              available.
+            </li>
+            <li>
+              <strong>Write and check the answer.</strong> The writer receives
+              the named figure, the description and the Greek clauses. For a
+              direct question about whom a description means, code supplies an
+              opening sentence naming that person and asks the writer for the
+              explanation. When the reader asks a second question, the writer
+              translates the descriptive phrase and answers the follow-up
+              separately. The independent reader checks the combined wording
+              against the Greek, including the action and who spoke. The checker
+              selects the numbered sentence that describes the action. When the
+              chapter links an opening question to a cause, the checker also
+              selects the sentence that gives the questioner’s reason. Code
+              verifies the name in the answer and that both selections exist
+              when required. A named audience can add a citation when the Greek
+              words and the speech record identify the recipient.
+            </li>
+          </ol>
+          <p>
+            John 5:13 gives Ask a second check. The healed man is the subject of
+            “did not know who it was.” The explanation in the same verse names
+            Jesus. Ask can state what the speaker knew when the reopened words
+            identify that speaker, the negated verb, the identity question and
+            the person in the explanation. The independent model checks the
+            translation of the quoted description. With an unresolved subject or
+            missing negation, the rule leaves the knowledge claim open.
+          </p>
+          <p>
+            The run records the source graph, review status, participant ID,
+            Greek word positions and speech span under
+            <code>reply-participant</code>. The association is a reading of
+            those words. A local figure in a parable keeps its identity within
+            that story. This step uses the existing chapter review and runs in
+            the Ask service.
+          </p>
+          <p>
+            <a
+              href="/architecture/harness-questions/additional-50/#reply-participant"
+              >Read the signed Luke and John answers and inspect their
+              evidence</a
+            >
+          </p>
+        </section>
+        <section id="verse-citation" aria-labelledby="verse-citation-heading">
+          <h2 id="verse-citation-heading">
+            How does Ask know which verse contains an action?
+          </h2>
+          <p>
+            A verse packet can carry a neighboring clause to explain who took
+            part or how two clauses connect. When the typed reader makes a claim
+            about an action in a verse, it looks up the Greek words that express
+            the action. The predicate matcher makes the same check before
+            offering a match.
+          </p>
+          <p>
+            In James 1:2, ἡγήσασθε is the instruction to “consider” or “regard.”
+            The packet for verse 3 also includes that command because the
+            clauses connect. Its word address still points to verse 2. Ask cites
+            the command once at verse 2. Verse 3 supplies its own statement that
+            the testing of faith produces endurance. Both clauses can support
+            the answer, each with its own address.
+          </p>
+        </section>
+        <section
+          id="wording-objections"
+          aria-labelledby="wording-objections-heading"
+        >
+          <h2 id="wording-objections-heading">
+            What does the writer get when a sentence fails?
+          </h2>
+          <ol>
+            <li>
+              <strong>The checker locates the problem.</strong> When checking an
+              addition to a passage answer,
+              <code>check_canonical_wording</code> must identify the words at
+              issue in the draft. For an assertion that exceeds or contradicts
+              the source, it also selects the Greek word whose clause sets the
+              limit. If it claims a conflict or repetition with an accepted
+              sentence, it quotes that sentence’s relevant words.
+            </li>
+            <li>
+              <strong>The host checks those references.</strong> It finds the
+              phrase in the draft, reopens the Greek address in the claim’s own
+              evidence, and looks up the quotation in the accepted answer. Those
+              checks establish where the objection comes from. The independent
+              reader still judges what the words mean.
+            </li>
+            <li>
+              <strong>The writer gets one wording repair.</strong> The repair
+              receives the located phrase, its source and any cited earlier
+              wording. The independent reader checks the revision against the
+              same Greek before it can reach the answer. The receipt records the
+              model’s original finding, its located objection and the host’s
+              final decision.
+            </li>
+          </ol>
+          <p>
+            For a source paragraph with several sentences and a denial, the
+            checker can select one sentence that still answers the question. Ask
+            checks those exact words again on their own before keeping them. For
+            linked actions, the writer and checker can see each governing and
+            dependent verb’s Greek form, parsing and recorded mood.
+            <a href="/architecture/harness-questions/#wording-replay"
+              >See the live James, Matthew and Mark checks.</a
+            >
+          </p>
+        </section>
+        <section
+          id="requested-expression"
+          aria-labelledby="requested-expression-heading"
+        >
+          <h2 id="requested-expression-heading">
+            How Ask checks the meaning of a word or phrase
+          </h2>
+          <ol>
+            <li>
+              The Koine lift identifies the question and the assigned skill. For
+              a word study, the skill looks for the named word in the requested
+              Greek verse. An exact form, headword or recorded transliteration
+              can locate it. An English dictionary lookup also needs a matching
+              Greek form in the lift. For a quoted phrase, the passage skill
+              looks for the whole Greek sequence in the verses the reader named.
+            </li>
+            <li>
+              A unique match reserves one claim for that expression. The writer
+              sees the target with its complete verse and retained readings.
+              Other claim slots remain available for qualifications or related
+              passages.
+            </li>
+            <li>
+              An independent check locates the expression in the numbered Greek
+              and quotes the words in the proposed answer that explain it. Code
+              checks the position and that the explanation actually occurs in
+              the answer. If repair fails, the expression claim is withheld.
+              Other checked claims can still reach the reader.
+            </li>
+          </ol>
+          <p>
+            When the verse flow returns only part of a named range, the passage
+            reader can examine its quoted phrase separately. Its reading can
+            supply the answer once the claim that explains the phrase passes
+            checking. The run diagnostics record the Greek token, lookup method,
+            check and wording decision. If a supported sentence contains too
+            much Greek for the reader’s language, the writer gets its usual
+            repair opportunity. The revised sentence goes through both checks.
+          </p>
+        </section>
+        <section id="clause-coverage" aria-labelledby="clause-coverage-heading">
+          <h2 id="clause-coverage-heading">
+            How does Ask handle a missing or disputed detail?
+          </h2>
+          <p>
+            A passage can be relevant and its answer still incomplete. In the
+            50-question run, Ask cited Matthew 28:20 and reported the command to
+            teach. It missed making disciples and baptizing them in the same
+            requested passage. Where that happens in the flow determines which
+            tool can help.
+            <a href="/architecture/harness-questions/#q-p121"
+              >Read the Matthew 28 run</a
+            >.
+          </p>
+          <figure class="map-frame">
+            <div class="map-node fork-hub">
+              <span class="actor">Haiku → host</span>
+              <strong
+                >Lift the question into Greek and select the assigned
+                skill</strong
+              >
+            </div>
+            <div class="route-fork">
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>Where in this chapter?</h3>
+                  <p>
+                    The reader names a chapter and gives clues about an event,
+                    but no exact verse.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">GraphDB and Greek word index</span>
+                  <strong>Match two of the clues</strong>
+                  <p>
+                    Look for two distinct Greek headwords together in a verse of
+                    the named chapter. The graph searches the explicit word
+                    records. The released word index can also propose a match.
+                  </p>
+                </div>
+                <div class="map-node gate">
+                  <span class="actor">Host → passage reader</span>
+                  <strong>Reopen the matched words</strong>
+                  <p>
+                    Each word needs a verified address in the Greek verse. The
+                    skill must still establish the participant, action or other
+                    detail the reader asked for.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>What does this passage say?</h3>
+                  <p>
+                    The reader cites a verse or range. Haiku selects evidence
+                    for the passage-reading skill.
+                  </p>
+                </div>
+                <div class="map-node evidence">
+                  <span class="actor">Host · clause records</span>
+                  <strong>Read the related clauses together</strong>
+                  <p>
+                    Follow a selected clause back to its governing verb and
+                    forward to other clauses with the same purpose, result or
+                    manner relation. The reader sees the words together when the
+                    links fall inside the requested passage.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor">Writer → independent checker</span>
+                  <strong>Check each requested action</strong>
+                  <p>
+                    The writer and checker both receive the governing word and
+                    its linked actions. An omitted action can trigger a rewrite.
+                    For example, the Greek records in 1 John 1:9 link both
+                    forgiving and cleansing to the same governing verb.
+                  </p>
+                </div>
+              </div>
+              <div class="route-lane">
+                <div class="map-node">
+                  <h3>How does this apply to me?</h3>
+                  <p>
+                    The reader asks for guidance. A draft may combine a useful
+                    instruction with a conclusion the text cannot support.
+                  </p>
+                </div>
+                <div class="map-node model">
+                  <span class="actor">Independent checker</span>
+                  <strong>Identify a sentence that can stand alone</strong>
+                  <p>
+                    If the paragraph overstates the source, the checker may
+                    select a whole sentence that addresses the reader and
+                    preserves the passage’s conditions.
+                  </p>
+                </div>
+                <div class="map-node gate">
+                  <span class="actor">Host → independent checker</span>
+                  <strong>Read that sentence against the Greek again</strong>
+                  <p>
+                    Ask keeps it only if it passes on its own. Otherwise the
+                    ordinary wording repair can run. The coverage check then
+                    decides whether the reader still needs a follow-up.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              Read down each column. Other eligible searches, including MeMo
+              suggestions, OntologyRAG and the forward-chained scene lookup, can
+              contribute passages to the same reader. The chapter word lookup
+              uses explicit records with inference off.
+            </figcaption>
+          </figure>
+          <h3>What if two skills disagree after reading the same verse?</h3>
+          <p>
+            <code>compare_checked_skill_claims</code> compares their already
+            checked statements. Compatible details can both appear. To settle a
+            contradiction, the comparison model must quote the decisive Greek
+            words from one claim and identify its source span. Code checks that
+            the words occur together in that span and that both claims draw on
+            the same verse. An unresolved contradiction withholds both claims.
+            Other supported claims can still reach the answer.
+          </p>
+          <p>
+            In the copied diagnostics, look for
+            <code>chapter-graphdb-cues</code> or
+            <code>chapter-lemma-index-cues</code> for matched words,
+            <code>linked-clauses</code> for the governing word and its related
+            clauses, and <code>application-check</code>
+            for the result of checking a standalone sentence.
+          </p>
+          <h3>Six signed-in questions after this change</h3>
+          <p>
+            Five previously difficult questions and one previously successful
+            question were submitted with empty conversation history. Three were
+            repeated after fixes to Greek numeral handling and how linked
+            clauses reach the writer. Each entry shows the latest result for
+            that question. The review compares the visible answer with the
+            requested details in the released Greek. Expand a question to read
+            the actual answer. The earlier 50-question results remain available
+            in the
+            <a href="/architecture/harness-questions/">question library</a>.
+          </p>
+          <details>
+            <summary>
+              <strong>Successful</strong> · What does 2 Timothy 3:16–17 say
+              Scripture is and what it is profitable for?
+            </summary>
+            <p>
+              Previous 50-question run · Successful. Gives God-breathed
+              Scripture, all four named uses and the purpose of equipping the
+              person of God for every good work. This was the previously
+              successful control.
+            </p>
+            <p>
+              Read together, the two clauses connect the usefulness of Scripture
+              to the goal of the person of God being equipped for every good
+              work. The link is one of purpose, as the wording itself indicates.
+              (2 Timothy 3:16, 17)
+            </p>
+            <p>
+              Paul says that every Scripture is God-breathed and useful. The
+              words name four purposes: teaching, reproof, correction, and
+              training in righteousness. Scripture is useful for these ends,
+              which are set out in the passage itself. (2 Timothy 3:15, 16, 17)
+            </p>
+            <p>A claim was withheld after checking against the source.</p>
+            <p>
+              Service status <code>partial</code> · 19.7 seconds · 12 model
+              calls · Run <code>run-8cc8c0ff-03d8-4742-99aa-a17534e7847a</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · What does Jesus command in Matthew
+              28:18–20?
+            </summary>
+            <p>
+              Previous 50-question run · Partial. Gives making disciples of all
+              nations, baptizing and teaching obedience. The manner links from
+              Matthew 28:19 to the clauses in verses 19–20 appear in the
+              receipt. The answer repeats several points.
+            </p>
+            <p>
+              In [·], Jesus commands his followers to make disciples of all the
+              nations, baptizing them in the name of the Father, the Son, and
+              the Holy Spirit. They are also to teach the nations to keep
+              everything he has commanded them. The command to make disciples is
+              given as the main charge, with baptizing and teaching describing
+              how it is carried out. Jesus then assures them that he is with
+              them always, to the end of the age. (Matthew 28:19, 20)
+            </p>
+            <p>
+              Jesus commands his followers to teach the people they reach to
+              keep everything he has commanded them. The teaching is aimed at
+              obedience to all of his instructions. (Matthew 28:20)
+            </p>
+            <p>
+              The passage tells the disciples, as they go, to make all the
+              nations into disciples. They are to do this by baptizing people
+              into the name of the Father, the Son, and the Holy Spirit.
+              (Matthew 28:19)
+            </p>
+            <p>
+              Jesus comes forward and speaks to them. He says that all authority
+              in heaven and on earth has been given to him. (Matthew 28:18)
+            </p>
+            <p>
+              Jesus commands his followers to teach people to keep all that he
+              commanded them. The command is that the teaching itself should
+              lead people to obey his instructions. (Matthew 28:20)
+            </p>
+            <p>
+              Service status <code>delivered</code> · 12.2 seconds · 11 model
+              calls · Run <code>run-6135405b-869f-40b8-b170-fd13c3c51c57</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · In 1 John 1:9, what does confessing
+              our sins accomplish?
+            </summary>
+            <p>
+              Previous 50-question run · Partial. Includes forgiveness and
+              cleansing from all unrighteousness in the same sentence. The
+              receipt traces both purpose clauses to the same governor. The
+              service withheld a different claim.
+            </p>
+            <p>
+              In [·], confessing our sins is said to have two results: God, who
+              is faithful and just, forgives us our sins, and he cleanses us
+              from all unrighteousness. The verse presents these as the purpose
+              of the confession, so the forgiveness and cleansing follow from
+              it. The wording does not say how the confession is made, only that
+              it is what leads to these outcomes. (1 John 1:9)
+            </p>
+            <p>A claim was withheld after checking against the source.</p>
+            <p>
+              Service status <code>partial</code> · 12.2 seconds · 10 model
+              calls · Run <code>run-1bc70560-f104-411d-8394-adcfdc5a82f1</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · In Acts 2:38, what does Peter call
+              the crowd to do?
+            </summary>
+            <p>
+              Previous 50-question run · Partial. Gives repentance and baptism,
+              identifies the name of Jesus Christ, forgiveness and the gift of
+              the Holy Spirit. The answer repeats the instruction. The
+              comparison treated the surviving rows as compatible or equivalent
+              and used no one-sided ruling.
+            </p>
+            <p>
+              Peter speaks to them and says, &quot;Repent,&quot; in a direct
+              command. (Acts 2:38)
+            </p>
+            <p>The command is that each one of you be baptized. (Acts 2:38)</p>
+            <p>
+              The baptism is in the name of Jesus Christ, and the stated purpose
+              is forgiveness of your sins; the words also promise that you will
+              receive. (Acts 2:38)
+            </p>
+            <p>
+              Having heard this, they were pierced in the heart, and they said
+              to Peter and the other apostles, &quot;What shall we do,
+              brothers?&quot; (Acts 2:37)
+            </p>
+            <p>
+              Peter calls the crowd to repent and to be baptized, each one of
+              them, in the name of Jesus Christ for the forgiveness of sins; the
+              words also promise that they will receive the gift of the Holy
+              Spirit. (Acts 2:38)
+            </p>
+            <p>
+              Service status <code>partial</code> · 14.1 seconds · 17 model
+              calls · Run <code>run-27a4e228-a983-4cbb-9f68-2c1abd0a80e1</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Successful</strong> · How many loaves and fish did the
+              disciples have before the feeding of the five thousand in Mark 6?
+            </summary>
+            <p>
+              Previous 50-question run · Unsuccessful. Gives five loaves and two
+              fish with Mark 6:38 and 6:41. Both chapter searches verified the
+              words for bread and fish at those addresses. Other searches also
+              offered candidates in this run.
+            </p>
+            <p>
+              The disciples answer that they have five loaves and two fish.
+              Jesus first asks how many loaves they have and tells them to go
+              and see. Their reply, &quot;Five and two fish,&quot; gives the
+              number they had before the feeding. (Mark 6:38)
+            </p>
+            <p>
+              Jesus takes the five loaves and the two fish, looks up to heaven,
+              and blesses them. The passage names the loaves and fish as what he
+              took before the blessing. (Mark 6:41)
+            </p>
+            <p>
+              Service status <code>delivered</code> · 34.2 seconds · 8 model
+              calls · Run <code>run-16f48ccd-ed99-4cee-9ffd-2be93bdeca72</code>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <strong>Unsuccessful · clarification only</strong> · Does
+              forgiving someone mean I must immediately trust them and remove
+              every boundary?
+            </summary>
+            <p>
+              Previous 50-question run · Unsuccessful. The checked wording based
+              on Matthew 6:14 overextended what the passage says about
+              forgiveness. No checked answer resolved the question about
+              immediate trust and boundaries.
+            </p>
+            <p>Which concern would you like help with?</p>
+            <ul>
+              <li>
+                I want to know what forgiveness requires of me toward someone
+                who has hurt me.
+              </li>
+              <li>
+                I want to know how trust and safety are handled after someone
+                has wronged me.
+              </li>
+            </ul>
+            <p>
+              Service status <code>clarification</code> · 15.5 seconds · 12
+              model calls · Run
+              <code>run-56a911af-ef79-4db8-8718-86d034b0284e</code>
+            </p>
+          </details>
+        </section>
         <section id="orchestration">
           <h2>How the harness makes decisions</h2>
           <dl class="logic">
@@ -1846,12 +2988,21 @@
                   search.
                 </li>
                 <li>
-                  The application skill reads the selected passages with both
-                  possibilities in mind. A separate check looks for a verified
-                  application that answers each concern. The same piece of
-                  guidance can cover both. If the visible answer also resolves
-                  the original request without assuming a choice, Ask sends it
-                  immediately.
+                  The application skill reads the passages against the original
+                  Greek question. A request for perspective stays a request for
+                  perspective. For passages where the first reading found no
+                  application, the skill can select a teaching and the nearby
+                  request, condition or event that gives it meaning. If a
+                  passage ends with a request marked in the Greek records, Ask
+                  opens the next verse when available and reads it for a
+                  possible reply. It sends the selected verses to the writer
+                  together. An independent reader checks the words against those
+                  same verses. A final model call reads the original question
+                  and checked guidance. It must point to a claim and quote the
+                  words that answer the reader. Code checks that the quote
+                  occurs in that claim. When the guidance answers the original
+                  question, Ask delivers it even if a suggested follow-up is
+                  still open.
                 </li>
                 <li>
                   If the distinction still matters, Ask gives any checked
@@ -1878,10 +3029,222 @@
               to ask the reader for more information. The diagnostic records
               <code>application-preview</code> and
               <code>application-coverage</code>
-              show the two searches and whether the checked answer covered both.
+              show both searches, the finding on the original question, its
+              supporting excerpt and the result for each suggested goal.
+              <code>application-teaching</code> shows which verses the second
+              reading selected and the kind of help they could support.
               <code>application-clarification</code> and
               <code>application-memory</code>
               show the choice and the searches on the next turn.
+            </dd>
+            <dt id="practical-recheck">
+              What happened on the six practical questions?
+            </dt>
+            <dd>
+              <p>
+                Each question received a fresh first turn in the signed-in
+                Reader. After correcting how the skill handles competing
+                passages, we repeated the illness and forgiveness questions. We
+                checked the passage window on the illness question and repeated
+                both questions after changing how Ask judges the original
+                request. Each row shows the latest observed answer for that
+                question. The success label is a review of how well the visible
+                reply addressed the question. The service status records whether
+                it withheld any claims. Open a question for its answer and run
+                receipt.
+              </p>
+              <details>
+                <summary>
+                  How should I think about a chronic illness that has not been
+                  healed?
+                </summary>
+                <p>
+                  <strong>Partially successful</strong> · Gives a first-turn
+                  perspective on continuing weakness from 2 Corinthians 12:9,
+                  then offers two follow-ups. The answer could distinguish
+                  Paul’s own weakness from the reader’s illness more clearly.
+                </p>
+                <p>
+                  Paul&#x27;s answer to a long-lasting illness that is not
+                  healed comes from his own experience of a reply he received.
+                  The words he quotes say that the grace of the Lord is enough
+                  for him, because power is made complete in weakness. He
+                  therefore says he will gladly boast all the more in his
+                  weaknesses, so that the power of Christ may rest upon him. The
+                  reader can take from this that a suffering which is not
+                  removed may still be a place where God&#x27;s grace is
+                  sufficient and his power is shown. This is a reading of the
+                  passage, not a promise that the illness will end. (2
+                  Corinthians 12:9)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>Which concern would you like help with?</p>
+                <ul>
+                  <li>
+                    I want to understand how faith relates to ongoing suffering.
+                  </li>
+                  <li>
+                    I want to know how to respond to God while my illness
+                    continues.
+                  </li>
+                </ul>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-2099c2b0-2d04-428f-9326-f062069d07ed</code>
+                </p>
+              </details>
+              <details>
+                <summary>How can I pray when I don’t know what to say?</summary>
+                <p>
+                  <strong>Successful</strong> · Connects not knowing what to
+                  pray for with the Spirit’s help in Romans 8:26. The answer
+                  repeats its point.
+                </p>
+                <p>
+                  The Spirit helps with our weakness. We do not know what we
+                  ought to pray for, but the Spirit himself intercedes for us
+                  with wordless groanings. So the reader who does not know what
+                  to say can still pray, because the passage places the
+                  Spirit&#x27;s intercession alongside human uncertainty. The
+                  text does not describe the content of those groanings. What
+                  the reader can take from it is that not knowing the right
+                  words does not stop prayer from being made. (Romans 8:26)
+                </p>
+                <p>
+                  The passage answers the question by saying that the Spirit
+                  helps with our weakness. We do not know what we ought to pray
+                  for as we should, but the Spirit himself intercedes for us
+                  with groanings too deep for words. The text does not say that
+                  the Spirit speaks in words; it describes wordless groaning.
+                  Read this way, it offers comfort to someone who lacks the
+                  right words, since prayer is supported by the Spirit&#x27;s
+                  help rather than depending only on our own knowledge. (Romans
+                  8:26)
+                </p>
+                <p>
+                  Service status <code>delivered</code>. Run receipt
+                  <code>run-6a40d54d-a867-474e-9501-0e42b40737e7</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  How should I respond when I have wronged a friend and an
+                  apology alone seems insufficient?
+                </summary>
+                <p>
+                  <strong>Partially successful</strong> · Gives reconciliation
+                  as a first step in Matthew 5:23–24. The wording stays close to
+                  the altar scene and offers little help on making amends beyond
+                  an apology.
+                </p>
+                <p>
+                  When you are bringing your gift to the altar and there
+                  remember that your brother has something against you, the
+                  passage places that moment at the altar itself. The words say
+                  the worshipper remembers a grievance held by a brother.
+                  (Matthew 5:23)
+                </p>
+                <p>
+                  If you remember, while bringing your gift to the altar, that
+                  your brother has something against you, first go and be
+                  reconciled to him. Only then come back and offer your gift.
+                  (Matthew 5:23, 24)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-bb473128-51be-403d-90ba-580ebd7f03d0</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  If I still feel anxious after praying, does Philippians 4:6–7
+                  mean I have failed God?
+                </summary>
+                <p>
+                  <strong>Successful</strong> · Directly addresses the fear of
+                  having failed God and cites the prayer and promise together in
+                  Philippians 4:6–7.
+                </p>
+                <p>
+                  The same passage says that requests are to be made known to
+                  God with thanksgiving. The wording names the requests as the
+                  thing brought to God and gives thanksgiving as the manner in
+                  which this is done. (Philippians 4:6)
+                </p>
+                <p>
+                  The passage tells believers to bring their requests to God in
+                  every situation through prayer and petition, with
+                  thanksgiving, and to let those requests be known to him. The
+                  command is set against worry, and it describes prayer as the
+                  way to bring anxious concerns before God. These words frame
+                  prayer as the ordinary response to worry rather than a measure
+                  of success. (Philippians 4:6, 7)
+                </p>
+                <p>
+                  Worry that persists even after you have prayed does not mean
+                  you have failed God. The passage tells you not to be anxious
+                  about anything, but to make your requests known to God in
+                  every situation, through prayer and petition, with
+                  thanksgiving. Its promise is that God&#x27;s peace, which
+                  surpasses all understanding, will guard your hearts and your
+                  minds in Christ Jesus. (Philippians 4:6, 7)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-e8e363bb-450e-4454-b5af-82d03e955333</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Does forgiving someone mean I must immediately trust them and
+                  remove every boundary?
+                </summary>
+                <p>
+                  <strong>Clarification only</strong> · The two goals concerned
+                  forgiveness and rebuilding trust. The coverage check found the
+                  proposed guidance did not address either goal, so the Reader
+                  showed just the focused question.
+                </p>
+                <p>Which concern would you like help with?</p>
+                <ul>
+                  <li>
+                    I want to know what forgiveness requires of me toward
+                    someone who hurt me.
+                  </li>
+                  <li>
+                    I want to know how trust and wise limits relate to restoring
+                    a relationship.
+                  </li>
+                </ul>
+                <p>
+                  Service status <code>clarification</code>. Run receipt
+                  <code>run-7320d112-2af3-4bdd-b28c-a1f58816e4fb</code>
+                </p>
+              </details>
+              <details>
+                <summary>
+                  How can I disagree with another Christian without becoming
+                  hostile?
+                </summary>
+                <p>
+                  <strong>Successful</strong> · Offers speaking the truth in
+                  love as a practical response to disagreement, with Ephesians
+                  4:15.
+                </p>
+                <p>
+                  You can disagree with a fellow Christian without becoming
+                  hostile by speaking the truth in love. Speaking the truth in
+                  love is the way to grow up in every respect toward Christ, who
+                  is the head. (Ephesians 4:15)
+                </p>
+                <p>A claim was withheld after checking against the source.</p>
+                <p>
+                  Service status <code>partial</code>. Run receipt
+                  <code>run-219d8391-8212-4733-a887-7cff9aae4e73</code>
+                </p>
+              </details>
             </dd>
             <dt id="independent-memo">
               Can either MeMo model suggest a name on its own?
@@ -1944,11 +3307,46 @@
               What does forward chaining contribute before the question arrives?
             </dt>
             <dd>
-              When Scripture data is loaded, GraphDB applies ontology rules to
-              the stored facts. For example, an event’s membership in a
-              Scripture scene implies a more general scene relationship. A later
-              search can use that relationship immediately. The derived link
-              retains the source’s review status.
+              GraphDB runs a named rule that gives a verse the place recorded
+              for its scene. An explicit verse-level place takes precedence. Ask
+              can use the derived place to find a passage and retrieve the proof
+              showing how GraphDB reached it.
+              <a href="#scene-place-rule"
+                >Follow Acts 16:24 through the rule.</a
+              >
+            </dd>
+            <dt id="option-checks">How does Ask compare possible answers?</dt>
+            <dd>
+              Suppose MeMo suggests two people, or the reader’s question could
+              mean either repaying a loss or rebuilding trust. Each possibility
+              keeps its own Greek word and starting passages.
+              <ol>
+                <li>
+                  <strong>Find related words.</strong> GraphDB searches each
+                  starting verse and its immediate neighbors for the option’s
+                  Greek word. The verses must share a scene through the
+                  materialized scene relation.
+                </li>
+                <li>
+                  <strong>Check the premises.</strong> Ask retrieves the
+                  explicit Scripture scene memberships with inference off and
+                  reopens the exact word in the Greek archive. The scene’s
+                  review status travels with the match.
+                </li>
+                <li>
+                  <strong>Check the answer.</strong> For a name, a checked claim
+                  must identify that person in the role asked about. For advice,
+                  a checked application must address that particular concern.
+                  Several options can have support. A shared word or a shared
+                  scene alone leaves the question open.
+                </li>
+              </ol>
+              A missing scene link leaves the other passage searches available.
+              Open
+              <em>How this was answered</em> and then
+              <em>Which possibilities did Ask check?</em>
+              to inspect each option’s source, passages, verified words and
+              outcome.
             </dd>
             <dt id="backward-chaining">
               <span id="canonical-request"
@@ -2336,6 +3734,79 @@
               “unreviewed.”
             </p>
           </div>
+        </section>
+        <section id="scene-place-rule" aria-labelledby="scene-place-title">
+          <h2 id="scene-place-title">
+            How does Ask find Philippi when Acts 16:24 says “the inner prison”?
+          </h2>
+          <figure class="map-frame">
+            <div class="stack">
+              <div class="map-node evidence">
+                <strong>Source records</strong>
+                <p>
+                  Acts 16:24 belongs to the scene beginning at Acts 16:22. That
+                  scene carries the canonical place ID for Philippi. The source
+                  records human review separately.
+                </p>
+              </div>
+              <div class="map-node">
+                <strong>Ingest checks each premise</strong>
+                <p>
+                  The verse has one scene and no explicit place of its own. The
+                  scene has one setting that resolves to a place in the
+                  knowledge base. Ingest records each check separately.
+                </p>
+              </div>
+              <div class="map-node gate">
+                <strong>GraphDB runs <code>nt_scene_place</code></strong>
+                <p>
+                  From those four facts the engine derives
+                  <code>Acts.16.24 → placeNow → Philippi</code>. The conclusion
+                  is available before anyone asks a question.
+                </p>
+              </div>
+              <div class="map-node">
+                <strong>Ask looks for the people put in the prison</strong>
+                <p>
+                  The scene skill searches for the Greek prison word at
+                  Philippi. It can ask the Proof plugin which rule fired and
+                  which source graphs supplied its premises. The place locates a
+                  candidate passage. To name Paul and Silas the reader still has
+                  to check whom the jailer put inside in Acts 16:24 and the
+                  names in Acts 16:25.
+                </p>
+              </div>
+            </div>
+            <figcaption>
+              Forward deduction supplies a place. Looking up its proof explains
+              the deduction. Working backward from “who?” to the required Greek
+              action, patient and names is a decision by the Ask skill.
+            </figcaption>
+          </figure>
+          <p>
+            All <strong>538 scenes are active for place reasoning</strong>.
+            GraphDB uses them to supply 2,367 verse settings across 73 places.
+            New scenes become active automatically when the source and place
+            checks pass and a verse inherits the setting. Human review is
+            optional. In the source record, “unreviewed” means no human review
+            is recorded. An explicit place on a verse takes precedence, as
+            Galilee does in John 4:3.
+          </p>
+          <p>
+            Try “Who was put in the inner prison at Philippi?” or “Who was laid
+            in the upper room at Joppa?” Both live answers returned four proof
+            premises for the verse they read. In
+            <strong>How this was answered</strong>, open
+            <strong>Why GraphDB placed the passage here</strong> to inspect
+            them. The copied JSON carries the same facts under
+            <code>receipt.searches[].occurrences[].proof</code>.
+          </p>
+          <p>
+            <a href="/architecture/harness/scene-place-proof.json"
+              >Inspect the live proof snapshot and copy the three queries</a
+            >. Run the same place query with inference off and on, then ask for
+            the four premises and their graph names.
+          </p>
         </section>
         <section id="event-participant" aria-labelledby="participant-heading">
           <h2 id="participant-heading">How Ask checks who did something</h2>

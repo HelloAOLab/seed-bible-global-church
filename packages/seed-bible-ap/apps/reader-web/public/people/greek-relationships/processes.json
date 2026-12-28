@@ -1,0 +1,385 @@
+{
+  "schema": "nt-person-history-process-registry/1",
+  "scope": "New Testament person-history ingest and the upstream releases it consumes",
+  "processes": [
+    {
+      "id": "canonical-greek",
+      "mode": "upstream",
+      "producer": "scripts/nt-intake.py",
+      "inputs": ["pinned Greek edition, parsing and syntax"],
+      "outputs": ["Greek verse packets and active chapter discourse reviews"],
+      "basis": "Greek witness plus versioned interpretation"
+    },
+    {
+      "id": "ontology-index",
+      "mode": "upstream",
+      "producer": "scripts/situation_history/build.py",
+      "after": ["canonical-greek"],
+      "inputs": ["released RDF, entity bindings, scenes and active reviews"],
+      "outputs": [
+        "index.sqlite",
+        "situation-history/manifest.json",
+        "situation-history/history.nq.gz"
+      ],
+      "basis": "frozen ontology and source bindings"
+    },
+    {
+      "id": "cohort",
+      "producer": "scripts/situation_history/rank_people.py",
+      "after": ["ontology-index"],
+      "inputs": ["index.sqlite", "Greek chapter name bindings"],
+      "outputs": ["cohort.json", "cohort.tsv"]
+    },
+    {
+      "id": "verse-ledger",
+      "producer": "scripts/situation_history/verse_ledger.py",
+      "after": ["cohort"],
+      "inputs": ["index.sqlite", "history.nq.gz"],
+      "outputs": ["person-verses.jsonl", "ledger-report.json"]
+    },
+    {
+      "id": "name-and-role-discovery",
+      "producer": "scripts/situation_history/discover_roles.py",
+      "after": ["verse-ledger", "canonical-greek"],
+      "inputs": ["pinned Greek names and local participants"],
+      "outputs": [
+        "role-discovery.json",
+        "name-and-role-leads.jsonl",
+        "named-role-states.jsonl"
+      ]
+    },
+    {
+      "id": "direct-role-graph",
+      "producer": "scripts/situation_history/named_role_rdf.py",
+      "after": ["name-and-role-discovery"],
+      "outputs": ["named-role-states.trig"]
+    },
+    {
+      "id": "person-dossiers",
+      "producer": "scripts/situation_history/person_dossiers.py",
+      "after": ["verse-ledger", "name-and-role-discovery"],
+      "outputs": ["dossiers/README.md", "dossiers/*/README.md"]
+    },
+    {
+      "id": "shared-intervals",
+      "producer": "scripts/situation_history/shared_interval/episode_rdf.py",
+      "after": ["person-dossiers"],
+      "mode": "editorial",
+      "inputs": ["shared_interval mappings and relative order examples"],
+      "outputs": ["examples/*/episode.trig", "examples/*/readback.json"]
+    },
+    {
+      "id": "alias-readings",
+      "producer": "scripts/situation_history/name_cases.py",
+      "after": ["person-dossiers"],
+      "mode": "editorial",
+      "inputs": ["name-cases.json rules and Greek naming clauses"],
+      "outputs": ["name-cases.json"]
+    },
+    {
+      "id": "account-readings",
+      "producer": "scripts/situation_history/person_accounts.py",
+      "after": ["person-dossiers"],
+      "mode": "editorial",
+      "inputs": ["person_accounts readings and Greek packets"],
+      "outputs": ["dossiers/*/history-evidence.json"]
+    },
+    {
+      "id": "episode-assembly",
+      "producer": "scripts/situation_history/person_sequence.py",
+      "after": ["person-dossiers", "shared-intervals", "account-readings"],
+      "inputs": ["Greek packets; episode and before mappings when enabled"],
+      "outputs": [
+        "person-sequences.json",
+        "dossiers/*/sequence.json",
+        "dossiers/*/sequence.nq.gz"
+      ]
+    },
+    {
+      "id": "personal-time-order",
+      "producer": "scripts/situation_history/person_chains.py",
+      "after": ["episode-assembly", "direct-role-graph"],
+      "inputs": ["role, presence and group mappings when enabled"],
+      "outputs": ["personal-time-chains.nq.gz", "dossiers/*/time-chain.json"]
+    },
+    {
+      "id": "clause-witnesses",
+      "producer": "scripts/situation_history/event_history.py",
+      "after": ["canonical-greek", "personal-time-order"],
+      "inputs": ["clause predicates, scope, participants and identity index"],
+      "outputs": [
+        "event-states.nq.gz",
+        "event-witnesses.jsonl.gz",
+        "greek-passages.json.gz",
+        "people-index.json",
+        "dossiers/*/witness-history.json"
+      ]
+    },
+    {
+      "id": "source-subject-recovery",
+      "producer": "scripts/situation_history/greek_subjects.py",
+      "after": ["clause-witnesses", "ontology-index"],
+      "inputs": [
+        "Greek words, number and case, explicit subject syntax, indexed identities and earlier personal roles"
+      ],
+      "outputs": [
+        "greek-source-subjects.jsonl.gz",
+        "greek-source-subjects.nq.gz"
+      ],
+      "basis": "Named grammatical subject in a specific textual witness"
+    },
+    {
+      "id": "source-episode-discovery",
+      "producer": "scripts/situation_history/source_episode_candidates.py",
+      "after": ["clause-witnesses", "source-subject-recovery"],
+      "inputs": [
+        "pinned Greek clauses, cited discourse units, chapter participant continuity, named testimony, open alternative references and continued speakers, canonical verse-specific personal name forms, epithets, explicit group rosters, relative pronouns, coordinated subjects, scoped speakers and audiences, indexed name evidence and grammatical subjects"
+      ],
+      "outputs": [
+        "source-episode-candidates.jsonl.gz",
+        "source-episode-coverage.json",
+        "qualified-person-mentions.jsonl.gz"
+      ],
+      "basis": "Witness-scoped, provisional passage candidates for every selected identity"
+    },
+    {
+      "id": "witness-evidence-rdf",
+      "producer": "scripts/situation_history/witness_evidence_rdf.py",
+      "mode": "downstream",
+      "after": ["source-episode-discovery"],
+      "inputs": ["frozen candidates, qualified mentions and release manifest"],
+      "outputs": ["proposed-witness-links.nq.gz", "witness-graph.json"]
+    },
+    {
+      "id": "person-witness-audit",
+      "producer": "scripts/situation_history/audit_magdalene_witnesses.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery", "episode-assembly"],
+      "inputs": [
+        "frozen current and previous histories, canonical Greek, comparison workbook"
+      ],
+      "outputs": ["person-witness-audit.json"]
+    },
+    {
+      "id": "source-episode-comparison",
+      "producer": "scripts/situation_history/score_source_candidates.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery"],
+      "inputs": [
+        "frozen discovery output, person-passage checks, submitted Jesus episode comparison"
+      ],
+      "outputs": ["comparison.json"]
+    },
+    {
+      "id": "relationship-discovery",
+      "producer": "scripts/situation_history/greek_relation_gate.py",
+      "after": ["canonical-greek", "cohort"],
+      "inputs": [
+        "Greek finite-verb subjects, chapter roles and marked temporal clauses"
+      ],
+      "outputs": ["greek-relation-queue.jsonl.gz"]
+    },
+    {
+      "id": "semantic-review",
+      "producer": "scripts/situation_history/greek_relation_gate.py review",
+      "mode": "recorded-model-turns",
+      "after": ["relationship-discovery"],
+      "inputs": ["opaque local Greek windows and candidate relations"],
+      "outputs": [
+        "content-addressed review bundles in the release receipt directory"
+      ],
+      "basis": "two independent sessions, same model family, source reading and challenge"
+    },
+    {
+      "id": "relationship-admission",
+      "producer": "scripts/situation_history/greek_relation_gate.py replay",
+      "after": ["semantic-review", "relationship-discovery"],
+      "inputs": ["current candidates and pinned review receipts"],
+      "outputs": [
+        "greek-verified-relations.nq.gz",
+        "greek-relation-verification.json"
+      ],
+      "basis": "only scoped assertions passing both semantic reviews and source checks"
+    },
+    {
+      "id": "coverage-check",
+      "producer": "scripts/situation_history/audit_event_histories.py",
+      "after": ["clause-witnesses", "episode-assembly"],
+      "mode": "full-editorial-cohort",
+      "inputs": ["released Greek and supplied review checklist"],
+      "outputs": ["coverage-audit.json"]
+    },
+    {
+      "id": "origin-control",
+      "producer": "scripts/situation_history/verify_history_origin.py",
+      "mode": "separate-comparison",
+      "after": ["coverage-check", "clause-witnesses"],
+      "inputs": [
+        "source-only run, editorial run, historical baseline and Greek syntax"
+      ],
+      "outputs": ["jesus-origin-d30ac587.json"]
+    },
+    {
+      "id": "person-review-baseline",
+      "producer": "scripts/situation_history/review_baseline.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery", "personal-time-order"],
+      "inputs": [
+        "frozen person dossier, candidate release, Greek text and alias record"
+      ],
+      "outputs": ["paul-baseline.json"],
+      "basis": "State of the published dossier before either independent audit"
+    },
+    {
+      "id": "whole-nt-person-review",
+      "producer": "scripts/situation_history/person_history_review.py",
+      "mode": "separate-comparison",
+      "after": ["canonical-greek", "cohort"],
+      "inputs": [
+        "all 260 chapters of pinned Greek, canonical subject list, rubric and schema"
+      ],
+      "outputs": ["corpus-turn.json"],
+      "basis": "Included GPT-6.2 Astra xhigh. Corpus-wide hypothesis generation; no timeline or outside audit"
+    },
+    {
+      "id": "independent-person-audit",
+      "producer": "scripts/situation_history/individual_history_audit.py",
+      "mode": "separate-comparison",
+      "after": ["cohort"],
+      "inputs": ["one directory identity, 27-book scope, rubric and schema"],
+      "outputs": ["individual-discovery/*.json"],
+      "basis": "Broad independent nominations including parallel witnesses, chronology and negative controls"
+    },
+    {
+      "id": "person-audit-source-reconciliation",
+      "producer": "scripts/situation_history/verify_person_history_review.py",
+      "mode": "separate-comparison",
+      "after": [
+        "independent-person-audit",
+        "canonical-greek",
+        "source-episode-discovery"
+      ],
+      "inputs": [
+        "review proposals, Greek windows, candidate and timeline readback"
+      ],
+      "outputs": ["reconciled/*.json"],
+      "basis": "Separate included review with cited tokens checked by code. Provisional audit evidence"
+    },
+    {
+      "id": "corpus-review-comparison",
+      "producer": "scripts/situation_history/reconcile_person_history.py",
+      "mode": "separate-comparison",
+      "after": ["whole-nt-person-review", "source-episode-discovery"],
+      "inputs": [
+        "frozen whole-NT turn, packets, candidate and timeline archives"
+      ],
+      "outputs": ["corpus-comparison.json"],
+      "basis": "Code checks citation, predicate, role and passage overlap independently of prose"
+    },
+    {
+      "id": "letter-speaker-coverage",
+      "producer": "scripts/situation_history/audit_speaker_coverage.py",
+      "mode": "separate-comparison",
+      "after": ["source-episode-discovery"],
+      "inputs": [
+        "Greek letter clauses, named speaker, singular first-person morphology and established candidate roles"
+      ],
+      "outputs": ["letter-speaker-coverage.json"]
+    },
+    {
+      "id": "external-witness-register",
+      "producer": "scripts/situation_history/review_witness_register.py",
+      "mode": "separate-comparison",
+      "after": ["person-review-baseline", "canonical-greek"],
+      "inputs": [
+        "submitted titles, accounts and relative-order proposals",
+        "allowlisted NT packets"
+      ],
+      "outputs": ["external-register-review.json"],
+      "basis": "Hypotheses reviewed against verse-local Greek. No graph publication or promotion."
+    },
+    {
+      "id": "external-witness-collation",
+      "producer": "scripts/situation_history/compare_witness_register.py",
+      "mode": "separate-comparison",
+      "after": [
+        "external-witness-register",
+        "corpus-review-comparison",
+        "independent-person-audit"
+      ],
+      "inputs": [
+        "frozen reviews, exact baseline, edition register, submitted files and pinned Nestle transcription"
+      ],
+      "outputs": ["paul-register-comparison.json"],
+      "basis": "Edition-specific strings, name concordance, review overlap and provisional decision receipts."
+    },
+    {
+      "id": "contextual-person-ingest-audit",
+      "producer": "scripts/situation_history/diagnose_person_ingest.py",
+      "mode": "separate-comparison",
+      "after": ["clause-timeline-assembly", "independent-person-audit"],
+      "inputs": [
+        "frozen Greek passages, personal stage readback and previous audit proposals"
+      ],
+      "outputs": ["person-audits/*/turn.json"],
+      "basis": "One isolated GPT-6.2 Astra xhigh audit per selected person. Diagnostic feedback only."
+    },
+    {
+      "id": "contextual-person-evidence-readback",
+      "producer": "scripts/situation_history/readback_person_audit.py",
+      "mode": "separate-comparison",
+      "after": ["contextual-person-ingest-audit"],
+      "inputs": ["exact diagnostic request, reply and chapter tokens"],
+      "outputs": ["person-audits/*/readback.json"]
+    },
+    {
+      "id": "detailed-person-witness-register",
+      "producer": "scripts/situation_history/person_witness_register.py",
+      "mode": "separate-comparison",
+      "after": [
+        "contextual-person-evidence-readback",
+        "independent-person-audit"
+      ],
+      "inputs": [
+        "person-specific review, source text, earlier verification when available, baseline and revised stages"
+      ],
+      "outputs": [
+        "person-audits/*/register.json",
+        "person-audits/*/witness-register.csv",
+        "person-audits/*/ingest-findings.csv",
+        "person-audits/person-history-audits.xlsx"
+      ]
+    },
+    {
+      "id": "clause-timeline-assembly",
+      "producer": "scripts/situation_history/clause_timelines.py",
+      "after": ["source-episode-discovery", "source-subject-recovery"],
+      "inputs": [
+        "cohort, verse-specific Greek NameForms, scoped participant candidates, reopened words and named grammatical subjects"
+      ],
+      "outputs": ["clause-timelines.json", "clause-timelines.nq.gz"],
+      "basis": "Per-person event and role readings, separately scoped instructions and reports, name attestations, and unresolved identities. Greek time evidence remains separate from passage order."
+    },
+    {
+      "id": "reader-publication",
+      "producer": "seed-bible-ap/scripts/render-person-histories.py",
+      "mode": "downstream",
+      "after": [
+        "coverage-check",
+        "origin-control",
+        "relationship-admission",
+        "source-episode-discovery"
+      ],
+      "inputs": ["versioned snapshot and optional English reading text"],
+      "outputs": ["Seed Reader /people/ pages"]
+    },
+    {
+      "id": "graphdb-publication",
+      "producer": "scripts/publish_scripture_domain.py",
+      "mode": "downstream",
+      "after": ["relationship-admission", "source-subject-recovery"],
+      "inputs": ["explicit RDF, registered graph names and release checksums"],
+      "outputs": ["GraphDB readback receipts for released named graphs"]
+    }
+  ]
+}
