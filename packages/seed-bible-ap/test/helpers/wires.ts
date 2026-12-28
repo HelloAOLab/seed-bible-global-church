@@ -13,13 +13,13 @@ import { privateKeyToAccount } from "viem/accounts";
 import type { Hex } from "viem";
 import type { DelegationWire, WireDb } from "../../apps/reader-a2a/src/wires";
 
-// The Home's published Faithchain deployment (@agenticprimitives/contracts@1.0.0-alpha.50).
+// The Home's Faithchain deployment, generation 5 (ap-home deployments/json/faithchain-5.json).
 // Keep issuer fixtures independent of the reader's configuration so a stale deployment fails the test.
 const HOME = {
-  timestamp: "0x5A11D8ff4E5Ef341c66C98dFD2441b5858d8e293",
-  allowedMethods: "0x2d1C7730D29Ba8aEE1D02f59eF0BBE88b439560e",
-  allowedTargets: "0x8421F81d4F5f7f64F2e518d8b2a12ef4C1d11088",
-  delegationManager: "0x3BBeCcC7a52E1CE04a3BF7E7404D3BCBF566C490",
+  timestamp: "0x76dF0b72503277A1e3569D99Dd0087DCA54729BD",
+  allowedMethods: "0xd37fb3E8C74e2D3bed57fef089CF5DA676c5d596",
+  allowedTargets: "0xc06d148E6E993C229F6Ae9e979d07A988dF26fA4",
+  delegationManager: "0xce989BAc7A99F33d4101768F2B09AeA2a1358345",
 } as const;
 
 export const TEST_READER_KEY =
