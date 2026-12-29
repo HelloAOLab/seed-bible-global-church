@@ -2,6 +2,8 @@
 // sidebar turns the sidebar into the Settings list — Account settings, Display & Theme, Toolbar, Extensions, Install
 // App, Launch tutorial, Customize, About Seed Bible, then Language and the version — and each row opens its page in
 // the sidebar, with ← back to the list. The pages hold the same cards as the Account settings pane.
+import { isTownsPerson } from "../../session";
+import { ScriptureMembersCard } from "../library/ScriptureMembersCard";
 import { useState } from "preact/hooks";
 import { ExtensionsIcon, InstallAppsIcon, ThemeIcon } from "./seedIcons";
 import { HighlightColorsCard } from "./HighlightColorsCard";
@@ -116,8 +118,13 @@ export function SettingsView({ state }: { state: ReaderState }) {
               <AccountCard state={state} />
             </div>
             {state.session.value && <ProfileCard state={state} />}
-            {state.session.value && <PublishAsCard state={state} />}
-            <PresenceCard state={state} />
+            <ScriptureMembersCard state={state} />
+            {state.session.value && isTownsPerson(state.session.value) && (
+              <PublishAsCard state={state} />
+            )}
+            {(!state.session.value || isTownsPerson(state.session.value)) && (
+              <PresenceCard state={state} />
+            )}
           </>
         );
       case "display":
@@ -140,7 +147,9 @@ export function SettingsView({ state }: { state: ReaderState }) {
         return (
           <>
             <ExtensionsCard state={state} />
-            {state.session.value && <ConnectorsCard state={state} />}
+            {state.session.value && isTownsPerson(state.session.value) && (
+              <ConnectorsCard state={state} />
+            )}
           </>
         );
       case "install":

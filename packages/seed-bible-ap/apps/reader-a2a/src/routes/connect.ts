@@ -1,7 +1,7 @@
 // /api/connect — the reader hands this workspace their ask-as-me wire after sign-in (kept per person), or takes it
 // back. Authenticated by the reader's Home id_token; the wire itself must be theirs and name this workspace's key.
 import { Hono } from "hono";
-import { bearerOf, readerFromToken, type SessionEnv } from "../session";
+import { bearerOf, envFor, personFromToken, type SessionEnv } from "../session";
 import {
   dropWire,
   keepWire,
@@ -16,7 +16,7 @@ export type ConnectEnv = SessionEnv & WireEnv;
 export const connectRoutes = new Hono<{ Bindings: ConnectEnv }>();
 
 connectRoutes.post("/api/connect", async (c) => {
-  const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+  const reader = await personFromToken(c.env, bearerOf(c.req.raw));
   if (!reader) return c.json({ ok: false, error: "no reader session" }, 401);
   if (reader.via === "dev-stub")
     return c.json(
@@ -29,7 +29,7 @@ connectRoutes.post("/api/connect", async (c) => {
   if (!body.delegation)
     return c.json({ ok: false, error: "delegation required" }, 400);
   try {
-    await keepWire(c.env, reader.agent, body.delegation);
+    await keepWire(envFor(c.env, reader), reader.agent, body.delegation);
   } catch (e) {
     if (e instanceof WireRefusal)
       return c.json({ ok: false, error: e.message }, e.status as 400);
@@ -39,9 +39,9 @@ connectRoutes.post("/api/connect", async (c) => {
 });
 
 connectRoutes.delete("/api/connect", async (c) => {
-  const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+  const reader = await personFromToken(c.env, bearerOf(c.req.raw));
   if (!reader) return c.json({ ok: false, error: "no reader session" }, 401);
-  await dropWire(c.env, reader.agent);
+  await dropWire(envFor(c.env, reader), reader.agent);
   return c.json({ ok: true, wire: false });
 });
 

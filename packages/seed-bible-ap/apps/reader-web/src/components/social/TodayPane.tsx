@@ -10,8 +10,7 @@ import { CommunityFeed } from "./CommunityFeed";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
 import { AccountCard, HomeSignInButton } from "../chrome/AccountPane";
-import { DEFAULT_ESTATE } from "../../session";
-import { estateById } from "../../../../../estate/faithnet";
+import { homeOf, isTownsPerson } from "../../session";
 import { parseRoute } from "../../state/reading/route";
 import { friendLink } from "../../state/social/friendship";
 import { isEmail } from "../../state/social/invites";
@@ -27,12 +26,13 @@ function label(state: ReaderState, chapter: string) {
 export function TodayPane({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const { today, bookmarks, saves, reading } = state;
-  const signedIn = !!state.session.value;
-  const home = estateById(DEFAULT_ESTATE)!.home;
+  const session = state.session.value;
+  const signedIn = !!session;
+  const townFeatures = !session || isTownsPerson(session);
 
   useEffect(() => {
-    if (signedIn && !today.loadedFor.value) void today.refresh();
-  }, [signedIn]);
+    if (session && townFeatures && !today.loadedFor.value) void today.refresh();
+  }, [session, townFeatures]);
   const [recent, setRecent] = useState<RecentReading[]>([]);
   const [recentRead, setRecentRead] = useState(false);
   const changed = state.buckets.changed.value;
@@ -71,7 +71,9 @@ export function TodayPane({ state }: { state: ReaderState }) {
           {recentRead && <TodayWelcome state={state} hasReading={hasReading} />}
           {/* As on seedbible.org, the verse of the day is for a signed-in reader. */}
           {signedIn && <VerseOfTheDay state={state} onOpen={open} />}
-          {signedIn && <SharedWithMe state={state} onOpen={(c) => open(c)} />}
+          {signedIn && townFeatures && (
+            <SharedWithMe state={state} onOpen={(c) => open(c)} />
+          )}
           <div className="sb-content-section">
             <div className="sb-content-section-head">
               <h3 className="sb-content-section-title">
@@ -197,16 +199,20 @@ export function TodayPane({ state }: { state: ReaderState }) {
             ))}
           </div>
 
-          <FriendsSection state={state} />
+          {townFeatures && (
+            <>
+              <FriendsSection state={state} />
 
-          <CommunityFeed state={state} />
-          <p className="sb-small sb-muted">
-            {t("today-how", {
-              defaultValue:
-                "Friends see only what you publish. Your private marks never leave your Library.",
-            })}{" "}
-            {parseRoute(location.pathname) ? "" : ""}
-          </p>
+              <CommunityFeed state={state} />
+              <p className="sb-small sb-muted">
+                {t("today-how", {
+                  defaultValue:
+                    "Friends see only what you publish. Your private marks never leave your Library.",
+                })}{" "}
+                {parseRoute(location.pathname) ? "" : ""}
+              </p>
+            </>
+          )}
         </div>
       )}
     </section>
@@ -224,7 +230,7 @@ export function FriendsReadNotice({ state }: { state: ReaderState }) {
   if (!error) return null;
   const reconnect = state.today.contactsStatus.value === "reconnect";
   const session = state.session.value;
-  const home = estateById(session?.estate ?? DEFAULT_ESTATE)!.home;
+  const home = homeOf(session).home;
   return (
     <div className="sb-pane-notice sb-friends-notice">
       <p role="status">

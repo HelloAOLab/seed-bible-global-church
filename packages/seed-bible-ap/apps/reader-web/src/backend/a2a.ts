@@ -9,7 +9,7 @@ import type {
 } from "@seed/library-client";
 import type { BucketItem } from "@seed/seed-schema";
 import { A2A_BASE } from "../api";
-import type { ReaderSession } from "../session";
+import { isTownsPerson, type ReaderSession } from "../session";
 import {
   BackendError,
   type PublishReceipt,
@@ -249,7 +249,7 @@ export function createA2aBackend(
     },
     async presenceBeat(beat) {
       const s = getSession();
-      if (!s) return;
+      if (!s || !isTownsPerson(s)) return;
       await fetchImpl(`${A2A_BASE}/api/presence/beat`, {
         method: "POST",
         headers: {
@@ -262,7 +262,7 @@ export function createA2aBackend(
     },
     async presenceFriends() {
       const s = getSession();
-      if (!s) return [];
+      if (!s || !isTownsPerson(s)) return [];
       const res = await fetchImpl(`${A2A_BASE}/api/presence/friends`, {
         headers: { authorization: `Bearer ${s.token}` },
       });

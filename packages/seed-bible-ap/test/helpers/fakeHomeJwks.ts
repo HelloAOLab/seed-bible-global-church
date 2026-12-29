@@ -28,6 +28,10 @@ function homeKeys(): Promise<Keys> {
 export interface IdTokenClaims {
   /** The reader's agent address (lowercase 0x…). */
   sub: string;
+  /** The chain the Home says that address is on; the town's by default, null for a token naming none. */
+  chainId?: number | null;
+  /** Their `.me` name (`agent_name`). */
+  agentName?: string;
   name?: string;
   iss?: string;
   aud?: string;
@@ -60,7 +64,11 @@ export function fakeHomeJwks(issuer = HOME_ISSUER): FakeHomeJwks {
       const now = Math.floor(Date.now() / 1000);
       return new SignJWT({
         ...(claims.name ? { name: claims.name } : {}),
-        canonical_agent_id: `eip155:34348:${claims.sub.toLowerCase()}`,
+        ...(claims.agentName ? { agent_name: claims.agentName } : {}),
+        canonical_agent_id:
+          claims.chainId === null
+            ? claims.sub.toLowerCase()
+            : `eip155:${claims.chainId ?? 34348}:${claims.sub.toLowerCase()}`,
       })
         .setProtectedHeader({ alg: "ES256", kid: jwk.kid! })
         .setIssuer(claims.iss ?? issuer)
