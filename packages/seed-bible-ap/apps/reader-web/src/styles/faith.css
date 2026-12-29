@@ -42,12 +42,6 @@
   line-height: 1.45;
 }
 
-.sb-faith-message {
-  margin: 8px 16px 0;
-  color: var(--sb-primary-color);
-  font-size: 0.9375rem;
-}
-
 .sb-faith-form {
   display: flex;
   flex-direction: column;
@@ -208,6 +202,7 @@
 
 .sb-faith-stage {
   display: flex;
+  min-height: 44px;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
@@ -227,6 +222,10 @@
 }
 
 .sb-faith-stage-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   font-weight: 600;
 }
 
@@ -308,17 +307,6 @@
   margin-top: 6px;
 }
 
-.sb-faith-stage {
-  min-height: 44px;
-}
-
-.sb-faith-stage-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 .sb-faith-stage-badge {
   background: var(--sb-primary-color);
   color: var(--sb-primary-font-color);
@@ -332,6 +320,8 @@
 
 .sb-faith-message {
   margin: 0;
+  color: var(--sb-primary-color);
+  font-size: 0.9375rem;
 }
 
 .sb-faith-path {

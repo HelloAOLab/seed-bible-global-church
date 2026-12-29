@@ -791,44 +791,9 @@
   color: currentColor;
 }
 
-.sb-collapsed-tab-presence {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.125rem;
-  pointer-events: none;
-}
-
-.sb-collapsed-tab-presence-dot {
-  width: 0.3125rem;
-  height: 0.3125rem;
-  border-radius: 62.4375rem;
-  box-sizing: border-box;
-}
-
-/* Host / co-host dots get a colored ring so roles read at a glance. */
-.sb-collapsed-tab-presence-dot-host {
-  box-shadow: 0 0 0 1px #f59e0b;
-}
-
-.sb-collapsed-tab-presence-dot-cohost {
-  box-shadow: 0 0 0 1px #6366f1;
-}
-
-.sb-collapsed-tab-presence-more {
-  font-size: 0.4375rem;
-  font-weight: 700;
-  line-height: 1;
-  color: color-mix(in srgb, currentColor, transparent 30%);
-}
-
 .sb-collapsed-tab-tile .sb-collapsed-tab-audio-icon {
   font-size: 0.75rem;
   color: var(--sb-primary-color);
-}
-
-.sb-collapsed-tab-tile-selected .sb-collapsed-tab-audio-icon {
-  color: currentColor;
 }
 
 /* The tab lists hide their scrollbars, so an edge with tabs scrolled past it

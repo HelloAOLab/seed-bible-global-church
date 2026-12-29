@@ -111,7 +111,7 @@
   stroke-dasharray: 5 3;
 }
 .sb-onto-edge-label {
-  font-size: 10px;
+  font-size: 10px !important;
   fill: var(--sb-font-color);
   paint-order: stroke;
   stroke: var(--sb-reader-background, #fff);
@@ -355,9 +355,6 @@
 }
 .sb-onto-graph svg text {
   font-size: 12px;
-}
-.sb-onto-edge-label {
-  font-size: 10px !important;
 }
 .sb-onto-back {
   white-space: nowrap;

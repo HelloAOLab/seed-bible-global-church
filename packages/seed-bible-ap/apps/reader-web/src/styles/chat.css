@@ -3,20 +3,14 @@
 .sb-floating-chat-panel {
   position: fixed;
   left: 50%;
-  transform: translateX(-50%);
   /* Above the mobile reader toolbar wrap (z-index 101) so Ask AI / Chat are
      not trapped under the bottom chrome after the verse sheet dismisses. */
   z-index: 102;
   background: var(--sb-reader-toolbar-background);
   border: 1px solid var(--sb-divider-color);
-  border-radius: 0.875rem;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
   color: var(--sb-font-color);
   font-family: var(--sb-font-family);
-  animation: sb-floating-panel-rise 0.18s ease-out;
-}
-
-.sb-floating-chat-panel {
   inset-inline-start: auto;
   inset-inline-end: 1rem;
   transform: none;

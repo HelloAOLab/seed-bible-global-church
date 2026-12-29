@@ -15,6 +15,7 @@
 }
 .sb-ask-content form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
 }
 .sb-ask-content form label,
@@ -50,6 +51,7 @@
 }
 .sb-ask-content article {
   margin: 0 0 1.6rem;
+  scroll-margin-block: 1rem;
 }
 .sb-ask-question {
   font-size: 1.2rem;
@@ -459,9 +461,6 @@
 .sb-ask-pill + small {
   margin-top: 0.4rem;
 }
-.sb-ask-content article {
-  scroll-margin-block: 1rem;
-}
 .sb-ask-koine {
   margin-block: 1rem;
 }
@@ -531,7 +530,4 @@
 .sb-ask-preview p[lang="grc"] {
   max-height: min(22vh, 10rem);
   overflow: auto;
-}
-.sb-ask-content form {
-  grid-template-columns: minmax(0, 1fr);
 }

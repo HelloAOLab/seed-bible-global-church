@@ -9,22 +9,6 @@ body {
   font-family: var(--sb-font-family);
 }
 
-.sb-app {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-height: 100dvh;
-}
-
-.sb-app-with-pane {
-  grid-template-columns: minmax(0, 1fr) min(26rem, 40vw);
-}
-
-.sb-app-main {
-  min-width: 0;
-  background: var(--sb-reader-background);
-  color: var(--sb-reader-font-color);
-}
-
 .sb-app-pane {
   border-inline-start: 1px solid var(--sb-divider-color, #00000024);
   background: var(--sb-sidebar-background, var(--sb-background));
@@ -84,11 +68,6 @@ body {
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
     border-radius: 0.875rem 0.875rem 0 0;
   }
-}
-
-/* The ribbon layer sits behind the text of this column. */
-.sb-chapter-content {
-  position: relative;
 }
 
 .sb-reader-from-device {
@@ -406,12 +385,16 @@ body {
   z-index: 60;
 }
 .sb-app {
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100dvh;
 }
 .sb-app-with-pane {
   grid-template-columns: auto minmax(0, 1fr) min(26rem, 40vw);
 }
 .sb-app-main {
+  min-width: 0;
+  color: var(--sb-reader-font-color);
   height: 100dvh;
   overflow: hidden;
   box-sizing: border-box;
@@ -841,9 +824,6 @@ body {
 .sb-app-embed {
   grid-template-columns: minmax(0, 1fr);
 }
-.sb-app-embed .sb-bible-reader-content {
-  padding: 0;
-}
 .sb-sidebar-logo-button {
   border: none;
   background: transparent;
@@ -874,6 +854,7 @@ body {
   gap: 2px;
 }
 .sb-map-chapter {
+  position: relative;
   width: 0.55rem;
   height: 0.55rem;
   padding: 0;
@@ -902,9 +883,6 @@ body {
 }
 
 /* The map: a dot for a chapter with a mark; the shade is the reads. */
-.sb-map-chapter {
-  position: relative;
-}
 .sb-map-chapter-marked::after {
   content: "";
   position: absolute;
@@ -968,9 +946,6 @@ body {
 /* Today: friend requests and the add / invite actions */
 .sb-friend-requests {
   margin: 0 0 0.75rem;
-}
-.sb-friend-actions {
-  margin-top: 0.5rem;
 }
 
 /* Presence: a friend here now, and where */
@@ -1152,7 +1127,9 @@ html[data-sb-scale="xl"] {
 .sb-bible-reader {
   line-height: var(--sb-reader-line-height, inherit);
 }
+/* The ribbon layer sits behind the text of this column. */
 .sb-chapter-content {
+  position: relative;
   max-width: var(--sb-reader-max-width, none);
   margin-inline: auto;
 }
@@ -2368,7 +2345,7 @@ html[data-sb-line="loose"] .sb-bible-reader {
   --sb-reader-floating-nav-play-glyph: #fff;
 }
 .sb-app-embed .sb-bible-reader-content {
-  padding-bottom: 4.5rem;
+  padding: 0 0 4.5rem;
 }
 /* The note an emailed invitation carried, in the inviter's words. */
 .sb-friend-invite-note {
