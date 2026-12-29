@@ -6,15 +6,28 @@
 // offered in Discover for the verses on screen; each has a pane with the full record. Nothing here is a judgement: the records
 // list documented interpretations and writings within a declared corpus, never all that exist, and say so.
 import { h } from "preact";
+import {
+  philippiansChapter,
+  studyVerseCount,
+} from "@seed/scripture/translationStudy";
 import { signal } from "@preact/signals";
 import type { DiscoverItem, ExtensionRegistration } from "../host";
 import { BIBLE_API_ENDPOINT } from "../../backend/bible";
 import { CANON_66 } from "@seed/locus/canon";
-import { chapterReviewsMatch, type OntologyReview } from "@seed/scripture/ontologyReviews";
-import { chapterResearchMatches, type SourceResearch } from "@seed/scripture/sourceResearch";
+import {
+  chapterReviewsMatch,
+  type OntologyReview,
+} from "@seed/scripture/ontologyReviews";
+import {
+  chapterResearchMatches,
+  type SourceResearch,
+} from "@seed/scripture/sourceResearch";
 import { isRollingEdition } from "@seed/scripture/rollingEdition";
 import type { TranslationVerification } from "@seed/scripture/verify";
-import { checkScriptureAttestation, SCRIPTURE_AGENT_SA } from "../../state/reading/scriptureCheck";
+import {
+  checkScriptureAttestation,
+  SCRIPTURE_AGENT_SA,
+} from "../../state/reading/scriptureCheck";
 import type { ReaderState } from "../../state";
 import { InterpretationsPane, interpVerse } from "./InterpretationsPane";
 import { WritingsPane } from "./WritingsPane";
@@ -107,9 +120,29 @@ export interface InterpretationPath {
 export interface GreekUsage {
   stage: "before-drafting" | "after-text-freeze";
   request: string;
-  coverage: {wordCount: number};
-  targets: {greek:string; kind:string; slots:number[]; case?:string; counts:Record<string,number>; examples:string[]}[];
-  examples: Record<string,{scope:string;locator:string;quote:string;period:string;genre:string;attribution:string;licence:string;url:string|null;possibleVerbalDependence:boolean}>;
+  coverage: { wordCount: number };
+  targets: {
+    greek: string;
+    kind: string;
+    slots: number[];
+    case?: string;
+    counts: Record<string, number>;
+    examples: string[];
+  }[];
+  examples: Record<
+    string,
+    {
+      scope: string;
+      locator: string;
+      quote: string;
+      period: string;
+      genre: string;
+      attribution: string;
+      licence: string;
+      url: string | null;
+      possibleVerbalDependence: boolean;
+    }
+  >;
 }
 export interface InterpretedVerse {
   osis: string;
@@ -122,9 +155,18 @@ export interface InterpretedVerse {
   sourceResearchVerified?: boolean;
   interpretation: {
     questions: InterpretationQuestion[];
-    sourceProposal?: { textDigest: string; ontologyReviews?: OntologyReview[]; sourceResearch?: SourceResearch };
+    sourceProposal?: {
+      textDigest: string;
+      ontologyReviews?: OntologyReview[];
+      sourceResearch?: SourceResearch;
+    };
     contextUsage?: GreekUsage;
-    revision?: { previousText: string; greek: string; reason: string; reviewedAt: string };
+    revision?: {
+      previousText: string;
+      greek: string;
+      reason: string;
+      reviewedAt: string;
+    };
     paths: InterpretationPath[];
     note?: string;
   };
@@ -290,26 +332,61 @@ export function normalizeChapter(
 }
 
 async function checkedRecords(
-  data: ChapterInterpretations, translationId: string, bookId: string, chapterNumber: number, fetchImpl: typeof fetch, query = "", expectedRoot?: string
+  data: ChapterInterpretations,
+  translationId: string,
+  bookId: string,
+  chapterNumber: number,
+  fetchImpl: typeof fetch,
+  query = "",
+  expectedRoot?: string
 ): Promise<ChapterInterpretations> {
   const normalized = normalizeChapter(data);
-  const reviewed = normalized.verses.filter((v) => v.interpretation.sourceProposal?.ontologyReviews?.length);
-  const researched = normalized.verses.filter((v) => v.interpretation.sourceProposal?.sourceResearch);
+  const reviewed = normalized.verses.filter(
+    (v) => v.interpretation.sourceProposal?.ontologyReviews?.length
+  );
+  const researched = normalized.verses.filter(
+    (v) => v.interpretation.sourceProposal?.sourceResearch
+  );
   if (!reviewed.length && !researched.length) return normalized;
   const osis = CANON_66.find(([usfm]) => usfm === bookId)?.[1];
   const chapter = `${osis}.${chapterNumber}`;
   let verified = false;
   let researchVerified = false;
   try {
-    if (osis && data.edition === translationId && data.book === bookId && data.chapter === chapterNumber) {
-      const res = await fetchImpl(`${INTERPRETATIONS_BASE_URL}/${encodeURIComponent(translationId)}/verification.json${query}`);
+    if (
+      osis &&
+      data.edition === translationId &&
+      data.book === bookId &&
+      data.chapter === chapterNumber
+    ) {
+      const res = await fetchImpl(
+        `${INTERPRETATIONS_BASE_URL}/${encodeURIComponent(translationId)}/verification.json${query}`
+      );
       if (res.ok) {
-        const document = await res.json() as TranslationVerification;
-        const attestation = await checkScriptureAttestation(document, translationId, document.corpus.root, SCRIPTURE_AGENT_SA);
-        if (attestation.ok && (!expectedRoot || document.corpus.root === expectedRoot)) {
+        const document = (await res.json()) as TranslationVerification;
+        const attestation = await checkScriptureAttestation(
+          document,
+          translationId,
+          document.corpus.root,
+          SCRIPTURE_AGENT_SA
+        );
+        if (
+          attestation.ok &&
+          (!expectedRoot || document.corpus.root === expectedRoot)
+        ) {
           const signed = document.attestation.credentialSubject?.receivedSha256;
-          if (reviewed.length) verified = await chapterReviewsMatch(normalized.verses, chapter, signed?.[`ontologyReviews/${chapter}.json`]);
-          if (researched.length) researchVerified = await chapterResearchMatches(normalized.verses, chapter, signed?.[`sourceResearch/${chapter}.json`]);
+          if (reviewed.length)
+            verified = await chapterReviewsMatch(
+              normalized.verses,
+              chapter,
+              signed?.[`ontologyReviews/${chapter}.json`]
+            );
+          if (researched.length)
+            researchVerified = await chapterResearchMatches(
+              normalized.verses,
+              chapter,
+              signed?.[`sourceResearch/${chapter}.json`]
+            );
         }
       }
     }
@@ -317,7 +394,8 @@ async function checkedRecords(
     // Readers can still open the verse and its translation notes when the receipt cannot be checked.
   }
   for (const verse of reviewed) verse.ontologyReviewsVerified = verified;
-  for (const verse of researched) verse.sourceResearchVerified = researchVerified;
+  for (const verse of researched)
+    verse.sourceResearchVerified = researchVerified;
   return normalized;
 }
 
@@ -336,8 +414,20 @@ export async function loadChapterInterpretations(
   const hit = (fresh ? undefined : await cache.get(key)) as
     | { at: number; data: ChapterInterpretations }
     | undefined;
-  if (hit?.data && Date.now() - hit.at < KEEP_MS && (hit.data.verses.length || !isRollingEdition(translationId)))
-    return checkedRecords(hit.data, translationId, bookId, chapter, fetchImpl, "", expectedRoot);
+  if (
+    hit?.data &&
+    Date.now() - hit.at < KEEP_MS &&
+    (hit.data.verses.length || !isRollingEdition(translationId))
+  )
+    return checkedRecords(
+      hit.data,
+      translationId,
+      bookId,
+      chapter,
+      fetchImpl,
+      "",
+      expectedRoot
+    );
   const query = fresh ? `?fresh=${Date.now()}` : "";
   const res = await fetchImpl(
     `${INTERPRETATIONS_BASE_URL}/${translationId}/${bookId}/${chapter}/interpretations.json${query}`
@@ -347,7 +437,15 @@ export async function loadChapterInterpretations(
   if (!Array.isArray(data.verses)) return null;
   // A full chapter can exceed the remaining device quota. Its live signature can still be checked.
   await cache.set(key, { at: Date.now(), data }).catch(() => undefined);
-  return checkedRecords(data, translationId, bookId, chapter, fetchImpl, query, expectedRoot);
+  return checkedRecords(
+    data,
+    translationId,
+    bookId,
+    chapter,
+    fetchImpl,
+    query,
+    expectedRoot
+  );
 }
 
 /** The edition that carries interpretation records today (the Scripture Agent's RBS pilot). */
@@ -591,12 +689,17 @@ const interpretations: ExtensionRegistration = {
       icon: "forum",
       priority: 45,
       isVisible: (v) => {
+        const chapter = philippiansChapter(v.chapterRef);
+        if (chapter)
+          return v.verses.some((n) => n >= 1 && n <= studyVerseCount(chapter));
         const at = recordsAt(v.chapterRef);
         return v.verses.some((n) => at.has(n));
       },
       onSelect: (v) => {
         // Just this verse: the one tapped (the first of a selection that carries a record).
-        const n = v.verses.find((x) => withRecords.value.verses.has(x))!;
+        const n = philippiansChapter(v.chapterRef)
+          ? v.verses[0]!
+          : v.verses.find((x) => withRecords.value.verses.has(x))!;
         interpVerse.value = { chapterRef: v.chapterRef, verse: n };
         ctx.panes.open("interpretations");
       },
@@ -606,6 +709,29 @@ const interpretations: ExtensionRegistration = {
       label: "Writings",
       icon: "history_edu",
       onSelect: () => ctx.panes.open("writings"),
+    });
+    yield ctx.discover.registerProvider({
+      id: "philippians-english-study",
+      label: "English translation study",
+      discover: async (d) => {
+        const chapter = philippiansChapter(d.chapterRef);
+        if (!chapter) return [];
+        const featured = [21, 5, 20, 13][chapter - 1]!;
+        const verse = d.selectedVerses[0] ?? featured;
+        return [
+          {
+            id: "english-study-" + chapter + "-" + verse,
+            title: "Why these words? · Philippians " + chapter + ":" + verse,
+            description:
+              "English study edition · Greek, translation choices and wording evidence",
+            icon: "menu_book",
+            onOpen: () => {
+              interpVerse.value = { chapterRef: d.chapterRef, verse };
+              ctx.panes.open("interpretations");
+            },
+          },
+        ];
+      },
     });
     yield ctx.discover.registerProvider({
       id: "interpretations",

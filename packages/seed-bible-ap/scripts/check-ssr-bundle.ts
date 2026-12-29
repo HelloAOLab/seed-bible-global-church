@@ -14,7 +14,7 @@ import { unstable_dev } from "wrangler";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const CONFIG = join(here, "..", "apps", "reader-web", "wrangler.toml");
 const SCRIPT = join(here, "..", "apps", "reader-web", "worker", "index.ts");
-const PAGE = "/read/BSB/JHN/3";
+const PAGE = "/en/BSB/john/3";
 
 let failures = 0;
 const check = (label: string, ok: boolean, detail?: string) => {
@@ -32,6 +32,16 @@ async function pageChecks() {
     experimental: { disableExperimentalWarning: true },
   });
   try {
+    const legacy = await worker.fetch("/read/BSB/JHN/3", {
+      headers: { accept: "text/html" },
+      redirect: "manual",
+    });
+    check(
+      "the legacy chapter URL redirects to the reader",
+      legacy.status === 302 &&
+        new URL(legacy.headers.get("location") ?? "/", "http://localhost")
+          .pathname === PAGE
+    );
     const res = await worker.fetch(PAGE, { headers: { accept: "text/html" } });
     const html = await res.text();
     check(
@@ -52,7 +62,7 @@ async function pageChecks() {
     );
     check(
       "carries a canonical link",
-      /<link rel="canonical" href="[^"]+\/read\/BSB\/JHN\/3"/.test(html)
+      /<link rel="canonical" href="[^"]+\/en\/BSB\/john\/3"/.test(html)
     );
     check(
       "carries the seed the client reuses (window.__SB_SEED__)",
@@ -60,7 +70,7 @@ async function pageChecks() {
     );
     check(
       "the root is not empty and names this build",
-      /<div id="root"><div class="sb-app sb-app-ssr" data-sb-route="\/read\/BSB\/JHN\/3" data-sb-build="[^"]+">/.test(
+      /<div id="root"><div class="sb-app sb-app-ssr" data-sb-route="\/en\/BSB\/john\/3" data-sb-build="[^"]+">/.test(
         html
       )
     );
