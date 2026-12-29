@@ -90,13 +90,17 @@ export function createReaderHost(deps: ReaderHostDeps): ServiceHost {
     origin: deps.origin,
     card: readerAgentCard(deps.origin),
     playbook: () => null,
+    // Every act here is this host's own code with an invoker beside it: one without an adapter is a mistake, so refuse.
+    missingAdapter: "refuse",
     tools: TOOLS,
     invokers: ({ asker }) =>
       invokers(
         {
           env: deps.env,
           hello: deps.hello,
-          askerName: names.get(asker.agent.toLowerCase()),
+          askerName: asker.agent
+            ? names.get(asker.agent.toLowerCase())
+            : undefined,
           ...(deps.waitUntil ? { defer: deps.waitUntil } : {}),
         } satisfies SkillDeps,
         asker

@@ -94,6 +94,7 @@ export function fakeWorkspace(opts: FakeWorkspaceOptions = {}): FakeWorkspace {
     if (!step)
       return c.json({ ok: false, error: "a supplied plan is required" }, 400);
     const asker: AdmittedPrincipal = {
+      principal: { kind: "party", agent: reader.agent as Address },
       agent: reader.agent as Address,
       credential: { kind: "home-session", token: body.session ?? "" },
     };

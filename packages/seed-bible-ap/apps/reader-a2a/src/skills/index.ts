@@ -347,7 +347,8 @@ export interface SkillDeps {
 
 /** Every act needs a signed-in reader; a stranger is refused in words, never served someone else's Library. */
 function readerOf(asker: AdmittedPrincipal): string {
-  if (asker.credential.kind === "public")
+  // No authenticated address (a pairwise subject, or nobody) has no Library to keep marks in.
+  if (asker.credential.kind === "public" || !asker.agent)
     throw new WireRefusal(
       401,
       "sign in with your Home to keep marks in your Library"
