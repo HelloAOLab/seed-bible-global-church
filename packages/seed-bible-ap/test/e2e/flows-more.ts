@@ -5025,7 +5025,7 @@ export const MORE_FLOWS: Flow[] = [
     title: "Today in the side pane; friends that need a new sign-in",
     rows: ["Today pane"],
     checks:
-      "Signed in, with the workspace refusing the friends read for want of permission: Today's sections stack in one column inside the pane; Friends says what is wrong in words with Sign in again, which opens Account — never the raw refusal",
+      "Signed in, with the workspace refusing the friends read for want of permission: Today's sections stack in one column inside the pane; Friends explains how to reconnect, and Sign in again opens Faithnet to renew permission",
     run: async (c) => {
       await c.page.route("**/harness/ask", async (route) => {
         const body = route.request().postData() ?? "";
@@ -5061,11 +5061,14 @@ export const MORE_FLOWS: Flow[] = [
           );
       if (tops.some((r) => r.right > pane!.x + pane!.width + 1))
         throw new Error("a section runs past the pane");
-      await notice.getByRole("button", { name: /sign in again/i }).click();
-      await c.page
-        .locator(".sb-app-pane", { hasText: /church theme/i })
-        .waitFor({ timeout: 10000 });
-      return `${tops.length} sections in one column; the notice asked to sign in again, and its button opened Account`;
+      const [home] = await Promise.all([
+        c.context.waitForEvent("page", { timeout: 15000 }),
+        notice.getByRole("button", { name: /sign in again/i }).click(),
+      ]);
+      await home.waitForURL((url) => url.hostname.endsWith(".faithnet.me"));
+      await home.close();
+      await notice.getByRole("button", { name: /cancel/i }).click();
+      return `${tops.length} sections in one column; Sign in again opened Faithnet`;
     },
   },
   {

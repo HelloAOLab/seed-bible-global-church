@@ -52,6 +52,14 @@ describe("the authorize URL for each way of signing in", () => {
     expect(p.get("delegation_template")).toBe("ask-as-me");
   });
 
+  it("renews permission with explicit consent for the signed-in account", () => {
+    const loginHint = "eip155:34348:0x" + "ab".repeat(20);
+    const p = params(authorizeUrlFor(BASE, { kind: "renew", loginHint }));
+    expect(p.get("prompt")).toBe("consent");
+    expect(p.get("delegation_template")).toBe("ask-as-me");
+    expect(p.get("login_hint")).toBe(loginHint);
+  });
+
   it("asks for the Home's account chooser on Use a different account", () => {
     const p = params(authorizeUrlFor(BASE, { kind: "choose" }));
     expect(p.get("prompt")).toBe("select_account");

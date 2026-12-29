@@ -3,10 +3,11 @@
 // hard-problems §4 layer 1; fan-in by owner, never a read of their Libraries). Friends are the Home's friends —
 // mutual contacts (`person.friend.list`) — with the plain contacts as the stand-in where the agent lacks that read.
 import { computed, signal } from "@preact/signals";
-import type {
-  Friend,
-  FriendsView,
-  ReaderBackend,
+import {
+  BackendError,
+  type Friend,
+  type FriendsView,
+  type ReaderBackend,
 } from "../../backend/ReaderBackend";
 import type { FriendProfile } from "./profile";
 import type { ReaderStores } from "../../backend/offline/db";
@@ -35,7 +36,10 @@ const toContact = (f: Friend): Contact => ({
 export function createToday(backend: ReaderBackend, stores: ReaderStores) {
   const contacts = signal<Contact[]>([]);
   const contactsError = signal<string | null>(null);
-  const contactsLoading = signal(false);
+  const contactsStatus = signal<
+    "idle" | "loading" | "ready" | "reconnect" | "error"
+  >("idle");
+  const contactsLoading = computed(() => contactsStatus.value === "loading");
   /** The Home's friends view; null until read (or when the agent has no friends read — contacts stand in). */
   const friendsView = signal<FriendsView | null>(null);
   const feed = signal<Offering[]>([]);
@@ -44,10 +48,16 @@ export function createToday(backend: ReaderBackend, stores: ReaderStores) {
   const loadedFor = signal<string | null>(null);
 
   void stores.prefs.get(KEY).then((v) => {
-    if (Array.isArray(v)) contacts.value = v as Contact[];
+    if (contactsStatus.peek() !== "ready" && Array.isArray(v))
+      contacts.value = v as Contact[];
   });
   void stores.prefs.get(FRIENDS_KEY).then((v) => {
-    if (v && typeof v === "object" && Array.isArray((v as FriendsView).friends))
+    if (
+      !friendsView.peek() &&
+      v &&
+      typeof v === "object" &&
+      Array.isArray((v as FriendsView).friends)
+    )
       friendsView.value = v as FriendsView;
   });
 
@@ -102,44 +112,62 @@ export function createToday(backend: ReaderBackend, stores: ReaderStores) {
 
   /** The read in flight: a read takes 10–20 s and a watch asks every few seconds, so asks share one read instead of
    *  piling up behind each other (seen live: a pile that never let the list show). */
-  let inFlight: Promise<void> | null = null;
-  function refreshContacts(): Promise<void> {
+  let inFlight: Promise<FriendsView | null> | null = null;
+  function refreshContacts(): Promise<FriendsView | null> {
     if (!inFlight)
       inFlight = readContacts().finally(() => {
         inFlight = null;
       });
     return inFlight;
   }
-  async function readContacts() {
+  async function readContacts(): Promise<FriendsView | null> {
     if (!backend.identity()) {
       contacts.value = [];
+      contactsStatus.value = "idle";
+      contactsError.value = null;
       friendsView.value = null; // signed out: nobody's friends stay on the device's screen
-      return;
+      return null;
     }
-    contactsLoading.value = true;
+    contactsStatus.value = "loading";
     contactsError.value = null;
     try {
       // The friends read first. The contacts read is only the stand-in for an agent without it (an older playbook):
       // a Home that has friends has no contacts read any more (2026-10-26: person.contact.list now answers as the
       // friends read, with no contacts in it), so it is not asked when the friends read answered.
+      let roster: FriendsView | null = null;
       try {
-        friendsView.value = await backend.friends();
-        await stores.prefs.set(FRIENDS_KEY, friendsView.value);
-        return;
+        roster = await backend.friends();
+        friendsView.value = roster;
       } catch (e) {
-        // A read that fails after one that answered keeps what was shown, and says so; only an agent that never
-        // answered the friends read falls back to its contacts.
-        if (friendsView.value) {
-          contactsError.value = e instanceof Error ? e.message : String(e);
-          return;
-        }
+        // Only an agent missing the friends tool needs the older contacts read.
+        const message = e instanceof Error ? e.message : String(e);
+        if (
+          friendsView.value ||
+          !/\b(person\.friend\.list|seed\.workspace\.friends)\b/.test(
+            message
+          ) ||
+          !/unknown[_ ]tool|not exposed by this agent|does not offer/i.test(
+            message
+          )
+        )
+          throw e;
+        contacts.value = await backend.contacts();
       }
-      contacts.value = await backend.contacts();
-      await stores.prefs.set(KEY, contacts.value);
+      contactsStatus.value = "ready";
+      if (roster) await stores.prefs.set(FRIENDS_KEY, roster).catch(() => {});
+      else await stores.prefs.set(KEY, contacts.value).catch(() => {});
+      return roster;
     } catch (e) {
-      contactsError.value = e instanceof Error ? e.message : String(e);
-    } finally {
-      contactsLoading.value = false;
+      const message = e instanceof Error ? e.message : String(e);
+      contactsError.value = message;
+      contactsStatus.value =
+        (e instanceof BackendError && e.code === "signed-out") ||
+        /no permission to ask your agent|sign in again|no longer accepts|no wire/i.test(
+          message
+        )
+          ? "reconnect"
+          : "error";
+      return null;
     }
   }
 
@@ -177,6 +205,7 @@ export function createToday(backend: ReaderBackend, stores: ReaderStores) {
     releases,
     contactsError,
     contactsLoading,
+    contactsStatus,
     feed,
     feedError,
     feedLoading,

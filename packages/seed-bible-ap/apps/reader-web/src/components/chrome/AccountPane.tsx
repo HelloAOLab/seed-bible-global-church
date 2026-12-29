@@ -42,9 +42,6 @@ import type {
   SelectionEffects,
 } from "../../state/chrome/settings";
 
-const progress = signal("");
-/** Stops a sign-in that is waiting on the Home's window (one closed, or given up on). */
-let stopSignIn: AbortController | null = null;
 const samplePeople = signal<QuickConnectIdentity[]>([]);
 const devReaders = signal<DevReader[]>([]);
 const error = signal("");
@@ -686,6 +683,98 @@ export function ToolbarCard({ state }: { state: ReaderState }) {
   );
 }
 
+const homeSignInProgress = signal("");
+let activeSignIn: AbortController | null = null;
+
+/** Start or renew a Home sign-in from the pane that needs it. */
+export function HomeSignInButton({
+  state,
+  needAgreement,
+}: {
+  state: ReaderState;
+  needAgreement?: () => boolean;
+}) {
+  const { t } = useI18n();
+  const session = state.session.value;
+  const estate = estateById(session?.estate ?? DEFAULT_ESTATE)!;
+  const progress = homeSignInProgress.value;
+  const [failure, setFailure] = useState("");
+  const start = async (differentAccount = false) => {
+    if (activeSignIn || needAgreement?.()) return;
+    const stop = new AbortController();
+    activeSignIn = stop;
+    setFailure("");
+    try {
+      const out = await connectViaHome(
+        estate.id,
+        (message) => (homeSignInProgress.value = message),
+        {
+          signal: stop.signal,
+          ...(differentAccount ? { differentAccount: true } : {}),
+          ...(session && session.via !== "dev-stub"
+            ? { renewFor: session.sub }
+            : {}),
+        }
+      );
+      if (out) await state.signIn(out, { announce: true });
+    } catch (e) {
+      setFailure(e instanceof Error ? e.message : String(e));
+    } finally {
+      activeSignIn = null;
+      homeSignInProgress.value = "";
+    }
+  };
+  return (
+    <>
+      <button
+        type="button"
+        className={`sb-note-button sb-note-button-primary${session ? "" : " sb-signin-button"}`}
+        disabled={!HOME_SIGNIN_AVAILABLE || !!progress}
+        onClick={() => void start()}
+      >
+        {session
+          ? t("connect-again", { defaultValue: "Sign in again" })
+          : t("sign-in-with", {
+              name: estate.label,
+              defaultValue: `Sign in with ${estate.label}`,
+            })}
+      </button>
+      {!session && (
+        <p className="sb-small">
+          <button
+            type="button"
+            className="sb-discover-create-link"
+            disabled={!HOME_SIGNIN_AVAILABLE || !!progress}
+            onClick={() => void start(true)}
+          >
+            {t("use-different-account", {
+              defaultValue: "Use a different account",
+            })}
+          </button>
+        </p>
+      )}
+      {progress && (
+        <span role="status" className="sb-small sb-muted">
+          {" "}
+          {progress}{" "}
+          <button
+            type="button"
+            className="sb-discover-create-link"
+            onClick={() => activeSignIn?.abort()}
+          >
+            {t("cancel", { defaultValue: "Cancel" })}
+          </button>
+        </span>
+      )}
+      {failure && (
+        <span role="alert" className="sb-pane-error">
+          {failure}
+        </span>
+      )}
+    </>
+  );
+}
+
 /** Account settings: signing in (the Home, the sample people), or who is signed in, where the marks stand, sync and sign out. */
 export function AccountCard({ state }: { state: ReaderState }) {
   const { t } = useI18n();
@@ -704,7 +793,10 @@ export function AccountCard({ state }: { state: ReaderState }) {
   // The old reader's sign-in asks for the terms first; a lapsed sign-in being renewed already agreed.
   const [agreed, setAgreed] = useState(false);
   const needAgreement = () => {
-    if (s || agreed) return false;
+    if (s || agreed) {
+      error.value = "";
+      return false;
+    }
     error.value = t("login-error-terms-required", {
       defaultValue: "Please agree to the terms of service to continue.",
     });
@@ -716,25 +808,6 @@ export function AccountCard({ state }: { state: ReaderState }) {
     state.ui.policy.value = p;
     state.ui.pane.value = "about";
   };
-  const onHome = async (differentAccount = false) => {
-    if (needAgreement()) return;
-    error.value = "";
-    try {
-      stopSignIn?.abort();
-      stopSignIn = new AbortController();
-      const out = await connectViaHome(
-        DEFAULT_ESTATE,
-        (m) => (progress.value = m),
-        { signal: stopSignIn.signal, differentAccount }
-      );
-      if (out) await state.signIn(out, { announce: true });
-    } catch (e) {
-      report(e);
-    } finally {
-      progress.value = "";
-    }
-  };
-
   const pending = state.outbox.pending.value;
   return (
     <>
@@ -794,13 +867,7 @@ export function AccountCard({ state }: { state: ReaderState }) {
                     defaultValue:
                       "Your agent no longer accepts the reader's permission. Sign in again to grant it; nothing on this device is lost.",
                   })}{" "}
-              <button
-                className="sb-note-button sb-note-button-primary"
-                onClick={() => void onHome()}
-                disabled={!HOME_SIGNIN_AVAILABLE}
-              >
-                {t("connect-again", { defaultValue: "Sign in again" })}
-              </button>
+              <HomeSignInButton state={state} />
             </p>
           )}
           <p className="sb-small sb-muted">
@@ -875,28 +942,7 @@ export function AccountCard({ state }: { state: ReaderState }) {
               </a>
             </span>
           </label>
-          <button
-            className="sb-note-button sb-note-button-primary sb-signin-button"
-            onClick={() => void onHome()}
-            disabled={!HOME_SIGNIN_AVAILABLE}
-          >
-            {t("sign-in-with", {
-              name: estate.label,
-              defaultValue: `Sign in with ${estate.label}`,
-            })}
-          </button>
-          <p className="sb-small">
-            <button
-              type="button"
-              className="sb-discover-create-link"
-              onClick={() => void onHome(true)}
-              disabled={!HOME_SIGNIN_AVAILABLE}
-            >
-              {t("use-different-account", {
-                defaultValue: "Use a different account",
-              })}
-            </button>
-          </p>
+          <HomeSignInButton state={state} needAgreement={needAgreement} />
           <p className="sb-small sb-muted sb-signin-estate">
             {TOWN.label} · {estate.label} ·{" "}
             <a href={estate.home}>{estate.homeHost}</a>
@@ -938,21 +984,6 @@ export function AccountCard({ state }: { state: ReaderState }) {
               Not registered yet: the Home needs the client{" "}
               <code>{CLIENT_ID}</code> with this origin (set{" "}
               <code>VITE_CONNECT_DELEGATE</code>).
-            </p>
-          )}
-          {progress.value && (
-            <p className="sb-small sb-muted">
-              {progress.value}{" "}
-              <button
-                type="button"
-                className="sb-discover-create-link"
-                onClick={() => {
-                  stopSignIn?.abort();
-                  progress.value = "";
-                }}
-              >
-                {t("cancel", { defaultValue: "Cancel" })}
-              </button>
             </p>
           )}
           {samplePeople.value.length > 0 && (
