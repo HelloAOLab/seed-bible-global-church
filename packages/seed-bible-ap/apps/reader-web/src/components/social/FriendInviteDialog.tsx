@@ -13,7 +13,9 @@ import {
   connectViaHome,
   DEFAULT_ESTATE,
   HOME_SIGNIN_AVAILABLE,
+  isTownsPerson,
 } from "../../session";
+import { TOWN } from "../../../../../estate/faithnet";
 
 function Frame(props: {
   title: ComponentChildren;
@@ -95,6 +97,23 @@ export function FriendInviteDialog({ state }: { state: ReaderState }) {
     ? inv.name
     : t("invite-a-friend", { defaultValue: "A friend" });
   const s = state.session.value;
+  if (s && !isTownsPerson(s))
+    return (
+      <Frame
+        title={t("friend-invite-unavailable", {
+          defaultValue: "This invitation can't be opened",
+        })}
+        onClose={close}
+      >
+        <p className="sb-small">
+          {t("friends-other-town", {
+            town: TOWN.label,
+            defaultValue:
+              "Friends here are people whose Home is on {{town}}. Yours is in another town, so this is not available to you yet.",
+          })}
+        </p>
+      </Frame>
+    );
   const me = s?.sub.match(/0x[0-9a-fA-F]{40}$/)?.[0];
   const self = !!me && me.toLowerCase() === inv.agent;
   const standing = standingOf(state.today.friendsView.value, inv.agent);

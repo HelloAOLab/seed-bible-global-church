@@ -1,0 +1,724 @@
+{
+  "skb:form-person-Ira_2Sa.20.26-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Ira_2Sa.20.26-0",
+    "type": ["scr:NameForm"],
+    "label": "עִירָא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עִירָא"],
+      "scr:strongsNumber": ["H5896G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Ira"],
+      "scr:editionRendering": ["ESV=Ira"],
+      "scr:formRefs": ["2Sam.20.26"]
+    },
+    "links": { "scr:formOf": ["skb:person-Ira_2Sa.20.26"] }
+  },
+  "skb:place-Bered_Gen.16.14": {
+    "iri": "https://skills.demo/scripture/kb#place-Bered_Gen.16.14",
+    "type": ["scr:Settlement"],
+    "label": "Bered",
+    "brief": "Place near where Hagar encountered the Angel of the Lord.",
+    "wkt": "POINT(34.652000 31.097000)",
+    "facts": {
+      "scr:tipnrId": ["Bered@Gen.16.14=H1260G"],
+      "scr:unifiedName": ["Bered"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Gen.16.14"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Haluza"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Bered_Gen.16.14-openbible"] }
+  },
+  "skb:person-Jeriah_1Ch.23.19-": {
+    "iri": "https://skills.demo/scripture/kb#person-Jeriah_1Ch.23.19-",
+    "type": ["at:Person"],
+    "label": "Jeriah",
+    "brief": "A Levite, the firstborn son of Hebron.",
+    "facts": {
+      "scr:tipnrId": ["Jeriah@1Ch.23.19-=H3404G"],
+      "scr:unifiedName": ["Jeriah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.23.19"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Hebron_Exo.6.18-1Ch"],
+      "scr:hasSibling": [
+        "skb:person-Amariah_1Ch.23.19-",
+        "skb:person-Jahaziel_1Ch.23.19-",
+        "skb:person-Jekameam_1Ch.23.19-"
+      ],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:place-Adithaim_Jos.15.36": {
+    "iri": "https://skills.demo/scripture/kb#place-Adithaim_Jos.15.36",
+    "type": ["scr:Settlement"],
+    "label": "Adithaim",
+    "brief": "A town in the Shephelah region of Judah.",
+    "wkt": "POINT(34.951764 31.963319)",
+    "facts": {
+      "scr:tipnrId": ["Adithaim@Jos.15.36=H5723"],
+      "scr:unifiedName": ["Adithaim"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.15.36"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Al Haditha"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Adithaim_Jos.15.36-openbible"]
+    }
+  },
+  "skb:form-person-Jozacar_2Ki.12.21-2Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jozacar_2Ki.12.21-2Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "יוֹזָכָר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יוֹזָכָר"],
+      "scr:strongsNumber": ["H3108"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jozacar"],
+      "scr:editionRendering": ["ESV=Jozacar", "KJV=Jozachar", "MT=Jozacar"],
+      "scr:formRefs": ["2Kgs.12.21"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jozacar_2Ki.12.21-2Ch"] }
+  },
+  "skb:form-person-Jubal_Gen.4.21-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jubal_Gen.4.21-0",
+    "type": ["scr:NameForm"],
+    "label": "יוּבָ֑ל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יוּבָ֑ל"],
+      "scr:strongsNumber": ["H3106"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jubal"],
+      "scr:editionRendering": ["ESV=Jubal"],
+      "scr:formRefs": ["Gen.4.21"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jubal_Gen.4.21"] }
+  },
+  "skb:person-Eliel_2Ch.31.13": {
+    "iri": "https://skills.demo/scripture/kb#person-Eliel_2Ch.31.13",
+    "type": ["at:Person"],
+    "label": "Eliel",
+    "brief": "Levite who served as an overseer during Hezekiah's reign",
+    "facts": {
+      "scr:tipnrId": ["Eliel@2Ch.31.13=H0447N"],
+      "scr:unifiedName": ["Eliel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Chr.31.13"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:place-Rhegium_Act.28.13": {
+    "iri": "https://skills.demo/scripture/kb#place-Rhegium_Act.28.13",
+    "type": ["scr:Settlement"],
+    "label": "Rhegium",
+    "brief": "Italian city visited by Paul",
+    "wkt": "POINT(15.644120 38.108800)",
+    "facts": {
+      "scr:tipnrId": ["Rhegium@Act.28.13=G4484"],
+      "scr:unifiedName": ["Rhegium"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Acts.28.13"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Reggio Calabria"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Rhegium_Act.28.13-openbible",
+        "skb:xref-Rhegium_Act.28.13-wikidata"
+      ]
+    }
+  },
+  "skb:person-Adonijah_Neh.10.16": {
+    "iri": "https://skills.demo/scripture/kb#person-Adonijah_Neh.10.16",
+    "type": ["at:Person"],
+    "label": "Adonijah",
+    "brief": "Levite who sealed the covenant with Nehemiah",
+    "facts": {
+      "scr:tipnrId": ["Adonijah@Neh.10.16=H0138I"],
+      "scr:unifiedName": ["Adonijah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.10.16"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:place-Abronah_Num.33.34-": {
+    "iri": "https://skills.demo/scripture/kb#place-Abronah_Num.33.34-",
+    "type": ["at:Location"],
+    "label": "Abronah",
+    "brief": "A desert campsite during Israel's wilderness wanderings.",
+    "wkt": "POINT(34.999999 29.530676)",
+    "facts": {
+      "scr:tipnrId": ["Abronah@Num.33.34-=H5684"],
+      "scr:unifiedName": ["Abronah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Num.33.34"],
+      "scr:occurrenceCount": ["2"],
+      "scr:modernName": ["Ein Evrona"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Abronah_Num.33.34--openbible",
+        "skb:xref-Abronah_Num.33.34--wikidata"
+      ]
+    }
+  },
+  "skb:person-Mattenai_Ezr.10.37": {
+    "iri": "https://skills.demo/scripture/kb#person-Mattenai_Ezr.10.37",
+    "type": ["at:Person"],
+    "label": "Mattenai",
+    "brief": "Descendant of Bani, who divorced his foreign wife.",
+    "facts": {
+      "scr:tipnrId": ["Mattenai@Ezr.10.37=H4982H"],
+      "scr:unifiedName": ["Mattenai"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.10.37"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:group-Israel": {
+    "iri": "https://skills.demo/scripture/kb#group-Israel",
+    "type": ["scr:Tribe"],
+    "label": "Israel",
+    "brief": null,
+    "facts": { "scr:nameKind": ["people-group"] }
+  },
+  "skb:form-person-Tabeal_Isa.7.6-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Tabeal_Isa.7.6-0",
+    "type": ["scr:NameForm"],
+    "label": "טָֽבְאַ֑ל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["טָֽבְאַ֑ל"],
+      "scr:strongsNumber": ["H2870B"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Tabeal"],
+      "scr:editionRendering": ["ESV=Tabeel", "KJV=Tabeal", "NIV=Tabeel"],
+      "scr:formRefs": ["Isa.7.6"]
+    },
+    "links": { "scr:formOf": ["skb:person-Tabeal_Isa.7.6"] }
+  },
+  "skb:form-person-Nethaniah_2Ki.25.23-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Nethaniah_2Ki.25.23-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "נְתַנְיָ֫הוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["נְתַנְיָ֫הוּ"],
+      "scr:strongsNumber": ["H5418G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Nethaniah"],
+      "scr:editionRendering": ["ESV=Nethaniah"],
+      "scr:formRefs": [
+        "2Kgs.25.23;2Kgs.25.25;Jer.40.8;Jer.40.14;Jer.40.15;Jer.41.1;Jer.41.2;Jer.41.6;Jer.41.7;Jer.41.9;Jer.41.10;Jer.41.11;Jer.41.12;Jer.41.15;Jer.41.16;Jer.41.18"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Nethaniah_2Ki.25.23-Jer"] }
+  },
+  "skb:form-person-Darda_1Ki.4.31-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Darda_1Ki.4.31-0",
+    "type": ["scr:NameForm"],
+    "label": "דַּרְדַּע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["דַּרְדַּע"],
+      "scr:strongsNumber": ["H1862"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Darda"],
+      "scr:editionRendering": ["ESV=Darda"],
+      "scr:formRefs": ["1Kgs.4.31"]
+    },
+    "links": { "scr:formOf": ["skb:person-Darda_1Ki.4.31"] }
+  },
+  "skb:place-Arabah_Deu.1.1-Zec": {
+    "iri": "https://skills.demo/scripture/kb#place-Arabah_Deu.1.1-Zec",
+    "type": ["at:Location"],
+    "label": "Arabah",
+    "brief": "A desert region in the Jordan Valley and southward.",
+    "facts": {
+      "scr:tipnrId": ["Arabah@Deu.1.1-Zec=H6160G"],
+      "scr:unifiedName": ["Arabah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Deut.1.1"],
+      "scr:occurrenceCount": ["22"],
+      "scr:modernName": ["Arabah"]
+    },
+    "nameForms": 1
+  },
+  "skb:place-Sharuhen_Jos.15.32-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#place-Sharuhen_Jos.15.32-1Ch",
+    "type": ["at:Location"],
+    "label": "Sharuhen",
+    "brief": "Town allotted to Simeon within Judah's territory",
+    "facts": {
+      "scr:tipnrId": ["Sharuhen@Jos.15.32-1Ch=H8287"],
+      "scr:unifiedName": ["Sharuhen"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.15.32"],
+      "scr:occurrenceCount": ["3"],
+      "scr:modernName": ["Sharuhen"]
+    },
+    "nameForms": 3
+  },
+  "skb:form-person-Maacah_1Ch.11.43-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Maacah_1Ch.11.43-0",
+    "type": ["scr:NameForm"],
+    "label": "מַעֲכָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מַעֲכָה"],
+      "scr:strongsNumber": ["H4601O"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Maacah"],
+      "scr:editionRendering": ["ESV=Maacah", "KJV=Maachah", "NIV=Maakah"],
+      "scr:formRefs": ["1Chr.11.43"]
+    },
+    "links": { "scr:formOf": ["skb:person-Maacah_1Ch.11.43"] }
+  },
+  "skb:person-Amon_2Ki.21.18-Mat": {
+    "iri": "https://skills.demo/scripture/kb#person-Amon_2Ki.21.18-Mat",
+    "type": ["at:Person"],
+    "label": "Amon",
+    "brief": "King of Judah, son of Manasseh",
+    "facts": {
+      "scr:tipnrId": ["Amon@2Ki.21.18-Mat=H0526H"],
+      "scr:unifiedName": ["Amon"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Kgs.21.18"],
+      "scr:occurrenceCount": ["17"]
+    },
+    "nameForms": 3,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Manasseh_2Ki.20.21-Mat",
+        "skb:person-Meshullemeth_2Ki.21.19"
+      ],
+      "scr:hasPartner": ["skb:person-Jedidah_2Ki.22.1"],
+      "scr:hasChild": ["skb:person-Josiah_1Ki.13.2-Mat"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:person-Darius_Dan.5.31-": {
+    "iri": "https://skills.demo/scripture/kb#person-Darius_Dan.5.31-",
+    "type": ["at:Person"],
+    "label": "Darius",
+    "brief": "Mede who became Emperor over Babylon",
+    "facts": {
+      "scr:tipnrId": ["Darius@Dan.5.31-=H1867I"],
+      "scr:unifiedName": ["Darius"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Dan.5.31"],
+      "scr:occurrenceCount": ["9"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Ahasuerus_Ezr.4.6-Dan",
+        "skb:person-Vashti_Est.1.9-"
+      ],
+      "scr:hasSibling": ["skb:person-Artaxerxes_Ezr.4.7-Neh"],
+      "scr:ofTribe": ["skb:group-Persia"]
+    }
+  },
+  "skb:place-Hormah_Num.14.45-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#place-Hormah_Num.14.45-1Ch",
+    "type": ["at:Location"],
+    "label": "Hormah",
+    "brief": "A Canaanite city captured by Judah and Simeon",
+    "facts": {
+      "scr:tipnrId": ["Hormah@Num.14.45-1Ch=H2767"],
+      "scr:unifiedName": ["Hormah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Num.14.45"],
+      "scr:occurrenceCount": ["9"],
+      "scr:modernName": ["Hormah"]
+    },
+    "nameForms": 2
+  },
+  "skb:form-place-Giah_2Sa.2.24-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Giah_2Sa.2.24-0",
+    "type": ["scr:NameForm"],
+    "label": "גִּיחַ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["גִּיחַ"],
+      "scr:strongsNumber": ["H1520"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Giah"],
+      "scr:editionRendering": ["ESV=Giah"],
+      "scr:formRefs": ["2Sam.2.24"]
+    },
+    "links": { "scr:formOf": ["skb:place-Giah_2Sa.2.24"] }
+  },
+  "skb:person-Lot_Gen.11.27-2Pe": {
+    "iri": "https://skills.demo/scripture/kb#person-Lot_Gen.11.27-2Pe",
+    "type": ["at:Person"],
+    "label": "Lot",
+    "brief": "Abraham's nephew; rescued from Sodom's destruction",
+    "facts": {
+      "scr:tipnrId": ["Lot@Gen.11.27-2Pe=H3876G"],
+      "scr:unifiedName": ["Lot"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Patriarchs"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.11.27"],
+      "scr:occurrenceCount": ["15"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Haran_Gen.11.26-"],
+      "scr:hasSibling": [
+        "skb:person-Iscah_Gen.11.29",
+        "skb:person-Milcah_Gen.11.29-"
+      ],
+      "scr:hasPartner": [
+        "skb:person-a_wife_of_Lot_Gen.19.15-",
+        "skb:person-daughter1_of_Lot_Gen.19.37",
+        "skb:person-daughter2_of_Lot_Gen.19.38"
+      ],
+      "scr:hasChild": [
+        "skb:person-Ben-ammi_Gen.19.38",
+        "skb:person-Moab_Gen.19.37a",
+        "skb:person-daughter1_of_Lot_Gen.19.37",
+        "skb:person-daughter2_of_Lot_Gen.19.38"
+      ],
+      "scr:ofTribe": ["skb:group-Early_Patriarch"]
+    }
+  },
+  "skb:form-place-Bethlehem_Gen.35.16-Jhn-2": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Bethlehem_Gen.35.16-Jhn-2",
+    "type": ["scr:NameForm"],
+    "label": "יָשֻׁ֫בִי לָ֑חֶם",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יָשֻׁ֫בִי לָ֑חֶם"],
+      "scr:strongsNumber": ["H3433"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Lehem|Bethlehem"],
+      "scr:editionRendering": ["ESV=Lehem", "KJV=Jashubi-lehem", "NIV=Lehem"],
+      "scr:formRefs": ["1Chr.4.22"]
+    },
+    "links": { "scr:formOf": ["skb:place-Bethlehem_Gen.35.16-Jhn"] }
+  },
+  "skb:person-Hananiah_Neh.12.12": {
+    "iri": "https://skills.demo/scripture/kb#person-Hananiah_Neh.12.12",
+    "type": ["at:Person"],
+    "label": "Hananiah",
+    "brief": "A priest during the high priesthood of Joiakim.",
+    "facts": {
+      "scr:tipnrId": ["Hananiah@Neh.12.12=H2608J"],
+      "scr:unifiedName": ["Hananiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Neh.12.12"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Azariah_2Ch.21.2": {
+    "iri": "https://skills.demo/scripture/kb#person-Azariah_2Ch.21.2",
+    "type": ["at:Person"],
+    "label": "Azariah",
+    "brief": "Son of King Jehoshaphat of Judah",
+    "facts": {
+      "scr:tipnrId": ["Azariah@2Ch.21.2=H5838Q"],
+      "scr:unifiedName": ["Azariah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Chr.21.2"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Jehoshaphat_1Ki.15.24-Mat"],
+      "scr:hasSibling": [
+        "skb:person-Azariahu_2Ch.21.2",
+        "skb:person-Jehiel_2Ch.21.2",
+        "skb:person-Jehoram_1Ki.22.50-Mat",
+        "skb:person-Michael_2Ch.21.2",
+        "skb:person-Shephatiah_2Ch.21.2",
+        "skb:person-Zechariah_2Ch.21.2"
+      ],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:form-person-Hanun_Neh.3.13-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Hanun_Neh.3.13-0",
+    "type": ["scr:NameForm"],
+    "label": "חָנוּן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חָנוּן"],
+      "scr:strongsNumber": ["H2586H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hanun"],
+      "scr:editionRendering": ["ESV=Hanun"],
+      "scr:formRefs": ["Neh.3.13"]
+    },
+    "links": { "scr:formOf": ["skb:person-Hanun_Neh.3.13"] }
+  },
+  "skb:group-Judah___": {
+    "iri": "https://skills.demo/scripture/kb#group-Judah___",
+    "type": ["scr:Tribe"],
+    "label": "Judah(?)",
+    "brief": null,
+    "facts": { "scr:nameKind": ["people-group"] }
+  },
+  "skb:person-Jerusha_2Ki.15.33-2Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Jerusha_2Ki.15.33-2Ch",
+    "type": ["at:Person"],
+    "label": "Jerusha",
+    "brief": "Mother of King Jotham of Judah.",
+    "facts": {
+      "scr:tipnrId": ["Jerusha@2Ki.15.33-2Ch=H3388"],
+      "scr:unifiedName": ["Jerusha"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Female"],
+      "scr:firstMentionedAt": ["2Kgs.15.33"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Zadok_2Ki.15.33-2Ch"],
+      "scr:hasPartner": ["skb:person-Uzziah_2Ki.14.21-Mat"],
+      "scr:hasChild": ["skb:person-Jotham_2Ki.15.5-Mat"]
+    }
+  },
+  "skb:person-Amal_1Ch.7.35": {
+    "iri": "https://skills.demo/scripture/kb#person-Amal_1Ch.7.35",
+    "type": ["at:Person"],
+    "label": "Amal",
+    "brief": "Son of Helem, an Asherite",
+    "facts": {
+      "scr:tipnrId": ["Amal@1Ch.7.35=H6000"],
+      "scr:unifiedName": ["Amal"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.7.35"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Hotham_1Ch.7.32-"],
+      "scr:hasSibling": [
+        "skb:person-Imna_1Ch.7.35",
+        "skb:person-Shelesh_1Ch.7.35",
+        "skb:person-Zophah_1Ch.7.35-"
+      ],
+      "scr:ofTribe": ["skb:group-Asher"]
+    }
+  },
+  "skb:form-person-Jonathan_2Sa.23.32-1Ch-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jonathan_2Sa.23.32-1Ch-1",
+    "type": ["scr:NameForm"],
+    "label": "יְהוֹנָתָן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְהוֹנָתָן"],
+      "scr:strongsNumber": ["H3083J"],
+      "scr:formSignificance": ["Spelled"],
+      "scr:unifiedName": ["Jehonathan|Jonathan"],
+      "scr:editionRendering": ["ESV=Jonathan", "KJV=Jonathan", "NIV=Jonathan"],
+      "scr:formRefs": ["2Sam.23.32"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jonathan_2Sa.23.32-1Ch"] }
+  },
+  "skb:person-Sibbecai_2Sa.21.18-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Sibbecai_2Sa.21.18-1Ch",
+    "type": ["at:Person"],
+    "label": "Sibbecai",
+    "brief": "One of David's mighty men, a Hushathite.",
+    "facts": {
+      "scr:tipnrId": ["Sibbecai@2Sa.21.18-1Ch=H5444"],
+      "scr:unifiedName": ["Sibbecai"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Sam.21.18"],
+      "scr:occurrenceCount": ["5"]
+    },
+    "nameForms": 2
+  },
+  "skb:form-other-Succoth-benoth_2Ki.17.30-0": {
+    "iri": "https://skills.demo/scripture/kb#form-other-Succoth-benoth_2Ki.17.30-0",
+    "type": ["scr:NameForm"],
+    "label": "סֻכּוֹת בְּנוֹת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["סֻכּוֹת בְּנוֹת"],
+      "scr:strongsNumber": ["H5524"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Succoth-benoth"],
+      "scr:editionRendering": [
+        "ESV=Succoth-benoth",
+        "KJV=Succoth-benoth",
+        "NIV=Sukkoth Benoth"
+      ],
+      "scr:formRefs": ["2Kgs.17.30"]
+    },
+    "links": { "scr:formOf": ["skb:other-Succoth-benoth_2Ki.17.30"] }
+  },
+  "skb:place-Athach_1Sa.30.30": {
+    "iri": "https://skills.demo/scripture/kb#place-Athach_1Sa.30.30",
+    "type": ["scr:Settlement"],
+    "label": "Athach",
+    "brief": "A town that received spoils from David's victory.",
+    "wkt": "POINT(34.878300 31.615930)",
+    "facts": {
+      "scr:tipnrId": ["Athach@1Sa.30.30=H6269"],
+      "scr:unifiedName": ["Athach"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["1Sam.30.30"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Khirbet el Ater"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Athach_1Sa.30.30-openbible"] }
+  },
+  "skb:form-person-Dodavahu_2Ch.20.37-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Dodavahu_2Ch.20.37-0",
+    "type": ["scr:NameForm"],
+    "label": "דּוֹדָוָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["דּוֹדָוָהוּ"],
+      "scr:strongsNumber": ["H1735"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Dodavahu"],
+      "scr:editionRendering": ["ESV=Dodavahu", "KJV=Dodavah", "NIV=Dodavahu"],
+      "scr:formRefs": ["2Chr.20.37"]
+    },
+    "links": { "scr:formOf": ["skb:person-Dodavahu_2Ch.20.37"] }
+  },
+  "skb:form-person-Hanan_1Ch.11.43-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Hanan_1Ch.11.43-0",
+    "type": ["scr:NameForm"],
+    "label": "חָנָן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חָנָן"],
+      "scr:strongsNumber": ["H2605I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hanan"],
+      "scr:editionRendering": ["ESV=Hanan"],
+      "scr:formRefs": ["1Chr.11.43"]
+    },
+    "links": { "scr:formOf": ["skb:person-Hanan_1Ch.11.43"] }
+  },
+  "skb:person-Jehoiada_2Ki.11.4-Mat": {
+    "iri": "https://skills.demo/scripture/kb#person-Jehoiada_2Ki.11.4-Mat",
+    "type": ["at:Person"],
+    "label": "Jehoiada",
+    "brief": "High priest who overthrew Athaliah and crowned Joash",
+    "facts": {
+      "scr:tipnrId": ["Jehoiada@2Ki.11.4-Mat=H3077H"],
+      "scr:unifiedName": ["Jehoiada"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Kgs.11.4"],
+      "scr:occurrenceCount": ["19"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasPartner": ["skb:person-Jehosheba_2Ki.11.2-2Ch"],
+      "scr:hasChild": ["skb:person-Zechariah_2Ch.24.20-Luk"],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:form-place-Beth-arabah_Jos.15.6-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Beth-arabah_Jos.15.6-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "בֵּית הָֽעֲרָבָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["בֵּית הָֽעֲרָבָה"],
+      "scr:strongsNumber": ["H1026"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Beth-arabah"],
+      "scr:editionRendering": [
+        "ESV=Beth-arabah",
+        "KJV=Beth-arabah",
+        "NIV=Beth Arabah"
+      ],
+      "scr:formRefs": ["Josh.15.6;Josh.15.61;Josh.18.22"]
+    },
+    "links": { "scr:formOf": ["skb:place-Beth-arabah_Jos.15.6-1Ch"] }
+  },
+  "skb:person-Abijah_1Ki.14.31-Mat": {
+    "iri": "https://skills.demo/scripture/kb#person-Abijah_1Ki.14.31-Mat",
+    "type": ["at:Person"],
+    "label": "Abijah",
+    "brief": "King of Judah, son of Rehoboam",
+    "facts": {
+      "scr:tipnrId": ["Abijah@1Ki.14.31-Mat=H0029I"],
+      "scr:unifiedName": ["Abijah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Kgs.14.31"],
+      "scr:occurrenceCount": ["22"]
+    },
+    "nameForms": 4,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Maacah_1Ki.15.2-2Ch",
+        "skb:person-Rehoboam_1Ki.11.43-Mat"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Attai_2Ch.11.20",
+        "skb:person-Jeush_2Ch.11.19",
+        "skb:person-Shelomith_2Ch.11.20",
+        "skb:person-Shemariah_2Ch.11.19",
+        "skb:person-Zaham_2Ch.11.19",
+        "skb:person-Ziza_2Ch.11.20"
+      ],
+      "scr:hasChild": ["skb:person-Asa_1Ki.15.8-Mat"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  }
+}

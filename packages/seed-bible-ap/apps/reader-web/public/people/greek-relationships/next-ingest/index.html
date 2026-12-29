@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next NT ingest repairs · Seed Reader</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/people/histories.css" />
+    <script src="/people/histories.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Breadcrumb">
+        <a href="/">Seed Reader</a><span aria-hidden="true">/</span
+        ><a href="/people/">People histories</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Repair list for the next NT person-history ingest</h1>
+      <p>
+        Prepare one combined release. Use the stored Greek packets, existing
+        clause records, discourse units and published history before
+        commissioning additional model readings. The broad subject–verb repair
+        is already live. The following list concerns what still needs work.
+      </p>
+      <h2>What the saved data establishes</h2>
+      <div class="case-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Measure</th>
+              <th>Finding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Source-driven episode assembly</td>
+              <td>
+                The control with editorial episode mappings withheld recovered
+                7,718 Jesus roles across 2,649 verses and produced zero named
+                episodes and zero personal timeline links. Of the 169 published
+                Jesus episodes, 106 originated as suggestions in the supplied
+                review.
+              </td>
+            </tr>
+            <tr>
+              <td>Coverage of Jesus readings</td>
+              <td>
+                There are 347 Gospel discourse units in which a recorded Jesus
+                role occurs at a verse outside the named readings. These are
+                units to inspect. Several may describe one episode, and a
+                speaker role can concern another person’s action.
+              </td>
+            </tr>
+            <tr>
+              <td>Force of evidence</td>
+              <td>
+                Of 252 editorial Jesus state records, 112 match a personal role
+                on a predicate selected for the claim. For 71 the overlap is
+                elsewhere in the focal verse, for 53 elsewhere in the passage,
+                and for 16 no automatic Jesus role appears anywhere in the
+                witness passage. Eighty-eight state records use a whole-verse
+                digest as the focal anchor.
+              </td>
+            </tr>
+            <tr>
+              <td>Unassigned personal roles</td>
+              <td>
+                Of 29,113 recorded predicates, 16,967 were deferred for lack of
+                a unique supported personal argument or speaker. Some predicates
+                have no identifiable person. The existing reason combines
+                several possible causes and cannot measure pronoun errors on its
+                own.
+              </td>
+            </tr>
+            <tr>
+              <td>Source mismatch</td>
+              <td>
+                The saved discovery files list eight packet-only verses and two
+                discourse-only verses. Eleven packet verses have no
+                independently reviewed predicate. Some are lists or
+                continuations spanning a verse boundary. These counts measure
+                different conditions.
+              </td>
+            </tr>
+            <tr>
+              <td>Grammatical recovery</td>
+              <td>
+                The new rule found 866 subject–verb links. The earlier clause
+                index had omitted the verb in 343. Thirteen candidates had
+                conflicting identity bindings. This rule covers singular nouns
+                explicitly attached to finite verbs in 20 books. The other seven
+                were also scanned.
+              </td>
+            </tr>
+            <tr>
+              <td>Existing verification workload</td>
+              <td>
+                Of 5,869 candidate relationships, 5,862 await semantic review.
+                The nine previously tested proposals included two controls
+                outside the queue. This batch is a check of the mechanism, not
+                an estimate of accuracy across the NT.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        These counts come from the
+        <a href="/people/jesus/coverage/origin.json"
+          >historical source-only control</a
+        >,
+        <a href="/people/jesus/coverage/"
+          >archived dossier and coverage files</a
+        >
+        and
+        <a href="/people/greek-relationships/evidence.json"
+          >subject repair release</a
+        >.
+      </p>
+      <h2>Fixes and proof passages</h2>
+      <div class="case-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Priority and repair</th>
+              <th>Evidence or uncertainty</th>
+              <th>What must work before the combined run</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Reconcile Greek predicate coverage</td>
+              <td>
+                Confirmed missing verbs and source-layer differences. The first
+                repair handled a narrow nominative construction. Passive verbs,
+                participles, infinitives, coordinated verbs and omitted subjects
+                need their own checks.
+              </td>
+              <td>
+                Inspect the 11 unreviewed verses with their preceding and
+                following clauses. Give each a disposition such as continuation,
+                nonverbal list, missing predicate or unresolved. John 1:48 must
+                retain both the narrated reply and the comparison inside it. A
+                passive grammatical subject must keep its patient or theme role
+                where the text supports it.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                2. Follow people across clauses and resolve competing names
+              </td>
+              <td>
+                In Acts 16:24 the recorded Greek verb for putting them into the
+                inner prison has a goal phrase and no personal roles. Jude 5
+                exposes disagreement in coverage between two identity sources.
+              </td>
+              <td>
+                For Acts 16:22–25, recover the evidence chain from “them” to
+                Paul and Silas and distinguish the jailer as actor. Preserve
+                source confidence and alternatives when antecedents compete.
+                Acts 13:9 must preserve Saul and Paul as names for one person
+                without inventing a dated name change. Review ambiguous Marys,
+                Johns and the 13 conflicting bindings separately.
+              </td>
+            </tr>
+            <tr>
+              <td>3. Connect people, places and time to the correct verb</td>
+              <td>
+                Acts 11:26 already contains both Greek Antioch phrases, the
+                year, and distinct clauses for bringing, gathering, teaching and
+                being called. The automatic clause output lacks named personal
+                roles on the gathering and teaching clauses. An editorial
+                shared-interval example already exists for comparison.
+              </td>
+              <td>
+                Recover Barnabas and Saul’s supported shared activity and
+                duration from the local context. Preserve travel destination,
+                meeting setting, and the place where the disciples were called
+                Christians as separate relations. Test that the named group
+                receives the designation and that the year does not
+                automatically qualify every clause.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                4. Preserve speech, negation, visions, expectations and group
+                membership
+              </td>
+              <td>
+                Individual controls already handle a speaker, a negation and
+                reported order. Their coverage across genres and group
+                expressions is unmeasured.
+              </td>
+              <td>
+                In Luke 10:30–35 distinguish Jesus telling the parable from the
+                Samaritan acting. In John 20:24–26 retain Thomas’s stated
+                absence from one appearance. In Acts 9:10 record the vision as
+                reported. In 1 Corinthians 15:5 preserve the collective and the
+                witness’s testimony. Expand to individuals only when the event
+                supplies a supported roster.
+              </td>
+            </tr>
+            <tr>
+              <td>5. Build events and personal states from the Greek</td>
+              <td>
+                The control’s zero named episodes is a measured reconstruction
+                gap. Some existing states have only broad passage anchors.
+              </td>
+              <td>
+                In a blind sample produce candidate events with predicate,
+                participants, voice and source unit before opening the submitted
+                review. Keep nested speech/events traceable. Account for each
+                candidate as accepted, part of another event, deferred or
+                rejected with its reason. Recheck the 88 broad anchors. A person
+                elsewhere in a passage cannot establish the actor of a
+                particular claim.
+              </td>
+            </tr>
+            <tr>
+              <td>6. Build a partial chronology from explicit cues</td>
+              <td>
+                Existing Jesus timeline order is editorial. The new
+                witness-level graph verifies one local before relation. Duration
+                and narrative placement already exist in some sources.
+              </td>
+              <td>
+                Test the direction of John 1:48, the “eight days” in John 20:26,
+                and the forty-day interval in Acts 1:3. Keep speech time,
+                reported event time, narrative sequence and duration
+                distinguishable. Preserve independent branches and unresolved
+                order. Every derived before-edge must reopen its premises and
+                any cycle must be surfaced.
+              </td>
+            </tr>
+            <tr>
+              <td>7. Align witnesses and distinguish repeated events</td>
+              <td>
+                Five Jesus witness comparisons remain open in the saved coverage
+                report. General accuracy across parallel accounts has not been
+                established.
+              </td>
+              <td>
+                In Mark 8:19–20 keep the two feedings distinct. Compare the
+                narrated Damascus encounter with Paul’s later retellings while
+                preserving all testimony. Keep the temple-cleansing accounts
+                available as separate witnesses with a recorded alignment
+                status. No global merge follows from similar words alone.
+              </td>
+            </tr>
+            <tr>
+              <td>8. Test publication and retrieval end to end</td>
+              <td>
+                In Acts 20:9 the saved graph already identifies Eutychus on
+                “fell,” Paul on “speaking,” and the third story as the source of
+                the fall. The reported live Ask response missed the passage. The
+                current failure point needs measurement.
+              </td>
+              <td>
+                Query the source graph, published graph, dossier and Ask
+                separately. Trace Eutychus, the Philippian prisoners and Antioch
+                through lookup, candidate retrieval and Greek verification.
+                Record the first layer that loses the evidence and fix that
+                layer. Provide paths from each returned state to its exact
+                words, process and release.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>A low-cost way to do this once</h2>
+      <ol>
+        <li>
+          Freeze the old outputs and a small passage set covering the rows
+          above. Record which answers are already in the graph, which need new
+          relationships and which must remain unresolved. Reserve unseen
+          passages from a Gospel, Acts and an epistle or vision as checks on
+          generalization.
+        </li>
+        <li>
+          Develop the rules against those small saved passages. Reuse the
+          indexed Greek, prior review receipts and RDF queries. Count false
+          attributions as well as recovered links. Include tempting wrong
+          answers such as Paul falling at Troas or Jesus performing the action
+          in his parable.
+        </li>
+        <li>
+          Keep model review opt-in. Deduplicate candidates by Greek anchors,
+          relation, scope and source revision. Use the existing two-session
+          method only on a small selected batch where Greek ambiguity would
+          change a published claim. Log input and output usage and reuse the
+          receipts. Leave the remaining queue visible.
+        </li>
+        <li>
+          Once the passage checks pass, run the combined deterministic producer
+          once across all 27 books. Compare per-book results with the frozen
+          release, including recovered relationships, conflicting identities,
+          scope changes, unsupported states and timeline cycles. Verify the new
+          named graphs by explicit RDF readback and test the Reader and Ask on
+          the same passages.
+        </li>
+      </ol>
+      <p>
+        The first implementation batch should combine items 1–3. They share the
+        same underlying question of who participates in each Greek predicate.
+        Develop items 4–8 against the same fixtures before scheduling the next
+        corpus-wide release. The current baseline provides no defensible
+        percentage for how many historical episodes are still missing.
+      </p>
+    </main>
+    <footer>
+      <details>
+        <summary>Source and attribution</summary>
+        <p>
+          Person identifiers: STEPBible TIPNR, Tyndale House Cambridge (CC BY
+          4.0). Derived Scripture situation-history projection: CC BY-SA 4.0;
+          upstream release also credits OpenBible.info (CC BY 4.0) and
+          Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0).
+        </p>
+        <p>
+          Source revision <code>d30ac5874878a5dd40cabd6d4eae725a1a1c4a36</code>
+        </p>
+      </details>
+    </footer>
+  </body>
+</html>

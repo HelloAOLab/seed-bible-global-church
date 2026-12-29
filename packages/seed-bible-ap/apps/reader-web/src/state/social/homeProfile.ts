@@ -52,7 +52,7 @@ const openBlank = (url: string) =>
 export function createHomeProfile(deps: {
   base: string;
   bearer: () => string | null;
-  homeOrigin: string;
+  homeOrigin: () => string;
   fetchImpl?: typeof fetch;
   /** Opens the Home's window (blank at first) and returns it; null when the browser blocked it. */
   openWindow?: (
@@ -136,7 +136,7 @@ export function createHomeProfile(deps: {
         error:
           "Your browser blocked your Home's window. Allow pop-ups for this site, then Save again.",
       };
-    win.location.href = `${deps.homeOrigin}/profile-update?p=${encodeURIComponent(out.token)}&from=seed-reader`;
+    win.location.href = `${deps.homeOrigin()}/profile-update?p=${encodeURIComponent(out.token)}&from=seed-reader`;
     change.value = { state: "waiting" };
     clearInterval(watch);
     const start = (deps.now ?? Date.now)();

@@ -23,6 +23,43 @@ describe("ask-as-me wire admission", () => {
     expect(wireProblem(wire, READER, ASK)).toBeNull();
   });
 
+  it("requires the Home's permission to name the reader's own agent as a target", async () => {
+    const wire = await syntheticAskAsMeWire({
+      reader: READER,
+      askKey: ASK,
+      target: ASK,
+    });
+    expect(wireProblem(wire, READER, ASK)).toMatch(/another target/);
+    const withoutTarget = { ...wire, caveats: wire.caveats.slice(0, 2) };
+    expect(wireProblem(withoutTarget, READER, ASK)).toMatch(/allowedTargets/);
+  });
+
+  it("requires reconnection for a stored permission from the previous contract deployment", async () => {
+    const env = { DB: fakeWireDb(), READER_ASK_PRIVATE_KEY: TEST_ASK_KEY };
+    const current = await syntheticAskAsMeWire({ reader: READER, askKey: ASK });
+    const stale = {
+      ...current,
+      caveats: [
+        {
+          ...current.caveats[0],
+          enforcer: "0x73A7B878168b7DE48677617179A8bE894f0Dfe96",
+        },
+        {
+          ...current.caveats[1],
+          enforcer: "0xdBb2E47793393C499efB0f3fcbf6Ca8669791a41",
+        },
+      ],
+    };
+    await env.DB.prepare(
+      "INSERT INTO wires (reader, wire_json, connected_at) VALUES (?, ?, ?)"
+    )
+      .bind(READER, JSON.stringify(stale), Date.now())
+      .run();
+    expect(await wireFor(env, READER)).toBeNull();
+    await keepWire(env, READER, current);
+    expect(await wireFor(env, READER)).toEqual(current);
+  });
+
   it("refuses a wire for another reader, to another key, expired, or for another skill", async () => {
     const other = privateKeyToAccount(TEST_READER_KEY).address;
     expect(

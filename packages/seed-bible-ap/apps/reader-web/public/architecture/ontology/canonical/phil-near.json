@@ -1,0 +1,599 @@
+{
+  "canonical_version": "seed-canonical-answer/1",
+  "edition_key": "wlc-ne1904",
+  "evidence": {
+    "discourse": {
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c4",
+      "sha256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2"
+    },
+    "readings": {
+      "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil.c4:a61d166602bd92b5ec00",
+      "sha256": "6ecd13004f1dbee89294597c53d7e03851130446202c62d5e17cbbc1987726ed"
+    },
+    "source": {
+      "graph": "urn:skills:context:scripture:originals:nt-index:v1:7e9a5de1b65119041f7be8448eceba7c81bd57495fb7855f44bfcc62aba8e17d:Phil.4",
+      "sha256": "bd744d93983873ed7d91124511d45903a63ad6c5a56e58c55401f1ee7a619214"
+    }
+  },
+  "gaps": [
+    "semantic-coverage-unassessed"
+  ],
+  "locus": "Phil.4.5#7-9",
+  "packet": "6db08bdcca5b91ebab24fe1e4323de3fbdfb90cbca3d2f669be40bd9521c10df",
+  "parallels": [
+    {
+      "dependence_flag": false,
+      "edition": "i-e361a95c9197c2b328c935121e6907cb1896df35e0d0ddb9ad5f8e8de69c2e49",
+      "id": "i-75a81a8ca512c15b8d91fd4afdd5116bc392e8a7404a2972e50f4e878368988d",
+      "matched": [
+        "ἐγγὺς"
+      ],
+      "positions": [
+        26
+      ],
+      "scope": "lxx",
+      "source_slots": [
+        9
+      ],
+      "stage": "after-text-freeze",
+      "work": "i-7a5155125d40a0a49a8c4b16e32f086180c96fd8b9430eebf7a1007e89ba3a45"
+    },
+    {
+      "dependence_flag": false,
+      "edition": "i-a7502fb2f1aa05408087f34c7ccb2bc99c68116c0bdc8910a72efb1189537f3f",
+      "id": "i-90a23a91c9127867b7532e4ef5e03450c2329bd81131f7fcccc96666767a7622",
+      "matched": [
+        "Ἐγγύς"
+      ],
+      "positions": [
+        4
+      ],
+      "scope": "nt",
+      "source_slots": [
+        9
+      ],
+      "stage": "after-text-freeze",
+      "work": "i-a59e9d42fb9ae624aaa5ef9ca0f2600b50c8462597fe90a2b89a166a3f97664c"
+    },
+    {
+      "dependence_flag": false,
+      "edition": "i-2375430cd187fe2b5df442cbf15c33a14c40e2cfc2afdc2201e1c05829aee01f",
+      "id": "i-faf9b204cc766e3b02bf8a5ab4fbac2c06041141b35ea9eec169f9cc0ef4d975",
+      "matched": [
+        "ἐγγὺς"
+      ],
+      "positions": [
+        164
+      ],
+      "scope": "period",
+      "source_slots": [
+        9
+      ],
+      "stage": "after-text-freeze",
+      "work": "i-ebb93eff9efa099a7c48975335284fb8a627fb64cb599090a933e2a28bb96b2e"
+    }
+  ],
+  "questions": [
+    {
+      "cardinality": "none-required",
+      "id": "i-14aba2c780af6508f63bd5f87ea74706cfa0d8ebd52523d7b865019fbc090cd0",
+      "options": [
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.4#2",
+              "Phil.4.4#3",
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.4#1",
+              "Phil.4.4#2",
+              "Phil.4.4#3",
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ]
+          },
+          "concept": "c-991d7659b34812c12e8fcd4e0043da80a1d1f90c3ed256d698b3fad562204dd2",
+          "id": "i-1c94f13fc0e30f0c6fe7b7eb30cabe0dd8d753550ee9c793c226adb9ca3aec6c",
+          "option": "19.1",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        }
+      ],
+      "status": "open",
+      "targets": [
+        [
+          "Phil.4.5#8",
+          "Phil.4.5#8"
+        ]
+      ]
+    },
+    {
+      "cardinality": "none-required",
+      "id": "i-44f53632889a06094a7204d7f824ab3993c1c1f92091ab2f39fe67d8e301167a",
+      "options": [
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ]
+          },
+          "concept": "c-aae3bbc84ae778fa39e2791ab747f158f6007a08e77609f1df97d526f2e4b24c",
+          "id": "i-902019de4999f8388ea3657f04d0ac9ef9eff4f94eee40d8199c5e9fdb24d9d7",
+          "option": "20.1",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        },
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ]
+          },
+          "concept": "c-d196133de4e5d0e9d9cf43124bac39759ae6d3d86250c450760c0d6182398580",
+          "id": "i-689ebb0c1b8b21fa573fc61ef5746f7ef5456363fb1b243560a89610d8b5fd94",
+          "option": "20.2",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        }
+      ],
+      "status": "open",
+      "targets": [
+        [
+          "Phil.4.5#9",
+          "Phil.4.5#9"
+        ]
+      ]
+    },
+    {
+      "cardinality": "none-required",
+      "id": "i-708a2aed108b4c31b40719f4e04f2fd4626c430ada252259ee53b86e81476104",
+      "options": [
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ]
+          },
+          "concept": "c-8b2aab9cd02d7630437893ab3ecaac0d89b6349eaeb3f1f62ae5551da0185623",
+          "id": "i-67fb683f45ccfb80e7c741ab62413e54e78b20d841e380136ff4a8071188238e",
+          "option": "21.1",
+          "screening": "recorded-activity",
+          "verdict": "supported"
+        }
+      ],
+      "status": "open",
+      "targets": [
+        [
+          "Phil.4.5#9",
+          "Phil.4.5#9"
+        ]
+      ]
+    },
+    {
+      "cardinality": "none-required",
+      "id": "i-7c46c0332b72795cd01fa52d49f7e0b51e03ef406efb9104f15ba76bfec43103",
+      "options": [
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#2",
+              "Phil.4.5#4",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#1",
+              "Phil.4.5#2",
+              "Phil.4.5#3",
+              "Phil.4.5#4",
+              "Phil.4.5#5",
+              "Phil.4.5#6",
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9"
+            ]
+          },
+          "concept": "c-ab20fc9ce04223eb90d4b1c527beee09104b86cff64a705450f45d5b201ec1dd",
+          "id": "i-85ae120e10e312a9d1690920cbf25ad3c4353fa01b58532bc7f1cda7062849f8",
+          "option": "22.1",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        },
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#8",
+              "Phil.4.5#9",
+              "Phil.4.6#1",
+              "Phil.4.6#16",
+              "Phil.4.6#19",
+              "Phil.4.6#2",
+              "Phil.4.6#3"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9",
+              "Phil.4.6#1",
+              "Phil.4.6#10",
+              "Phil.4.6#14",
+              "Phil.4.6#16",
+              "Phil.4.6#17",
+              "Phil.4.6#18",
+              "Phil.4.6#19",
+              "Phil.4.6#2",
+              "Phil.4.6#3",
+              "Phil.4.6#7"
+            ]
+          },
+          "concept": "c-2f6a448b1a6117209b2d89afe821172fdc2cb62335662464f965909d52404214",
+          "id": "i-60a31eed072570a6e8c7af639429ed1d781f5e43ad7d48271ebc9b1f149f1d67",
+          "option": "22.2",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        },
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#4",
+              "Phil.4.5#8",
+              "Phil.4.5#9",
+              "Phil.4.6#16",
+              "Phil.4.6#2"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#2",
+              "Phil.4.5#4",
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9",
+              "Phil.4.6#1",
+              "Phil.4.6#14",
+              "Phil.4.6#16",
+              "Phil.4.6#19",
+              "Phil.4.6#2",
+              "Phil.4.6#3"
+            ]
+          },
+          "concept": "c-4ed2360264029e59a711564645adf9b32c982c3d14b3ccde1ae3b2c7920115a2",
+          "id": "i-4107f40f32d71506d594e291b9b5556883d81ecec1691c912fdc1b287164716f",
+          "option": "22.3",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        },
+        {
+          "activity": "i-254e87ef5f1d1b9e4c4b82af707a4d38f5ca44bf088ddd9eb76233b8871bce25",
+          "basis": {
+            "scr:challengedBy": [],
+            "scr:supportedBy": [
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9",
+              "Phil.4.6#1"
+            ],
+            "srv:screenedAgainst": [
+              "Phil.4.5#4",
+              "Phil.4.5#7",
+              "Phil.4.5#8",
+              "Phil.4.5#9",
+              "Phil.4.6#1",
+              "Phil.4.6#2"
+            ]
+          },
+          "concept": "c-1ece602d661c2edc924965482af73b6921f272c9f93ce3565a6d3d48ba0ce8c0",
+          "id": "i-194a6d3f93062eb6fd9a71e290bcc83bdbb10e0786d2461f65cc01d6fa403de8",
+          "option": "22.4",
+          "screening": "recorded-activity",
+          "verdict": "plausible"
+        }
+      ],
+      "status": "open",
+      "targets": [
+        [
+          "Phil.4.5#9",
+          "Phil.4.5#9"
+        ]
+      ]
+    }
+  ],
+  "statements": [
+    [
+      "i-1a63e9ad6c3512f57ffd979350c758a233914372c1bf398d8a617cf6b95a194a",
+      "scr:occurrenceStatus",
+      "c-4ca1ce0917a864f99d288a21dfede0bb48f19c71b61241f304c006e0a9344389",
+      "discourse"
+    ],
+    [
+      "i-1a63e9ad6c3512f57ffd979350c758a233914372c1bf398d8a617cf6b95a194a",
+      "srv:layer",
+      "i-dfea1bcdb940ae775926c25e9331940859b7fa0d44a9fd74b87fbb66547bc6fd",
+      "discourse"
+    ],
+    [
+      "i-6e9234afd3af5415654f595b5d12d150078296186983386ccabe5fe29e1fd025",
+      "scr:syntacticRole",
+      "c-e0c76c099b1675ac9d30681219b5d679fed9bf3b4fbce016679527c6a1606f31",
+      "source"
+    ],
+    [
+      "i-6e9234afd3af5415654f595b5d12d150078296186983386ccabe5fe29e1fd025",
+      "scr:tokenClass",
+      "c-bb193162cca3091113a5523a1956b368f57536a9555b03afe763e087a1873829",
+      "source"
+    ],
+    [
+      "i-6e9234afd3af5415654f595b5d12d150078296186983386ccabe5fe29e1fd025",
+      "srv:treebankClause",
+      "i-8e3969b7c50846d583d91bb1f7c6ca34b8d83c59932913ffcccaaafc1b99ba9d",
+      "source"
+    ],
+    [
+      "i-8e3969b7c50846d583d91bb1f7c6ca34b8d83c59932913ffcccaaafc1b99ba9d",
+      "scr:treeRule",
+      "c-c20dd25ff45bf98cf89886df5112ccb6fc5c84bc9d02be66f882ddf305486180",
+      "source"
+    ],
+    [
+      "i-b5e00f34556449f403c6e6261239b9c4ce66c348ae6ae3296a9955f55c42ffb2",
+      "scr:syntacticRole",
+      "c-6ac1cdc671878c1db6c756a611a2b9d24ec0f647b831381c4b5a947b46ed56c0",
+      "source"
+    ],
+    [
+      "i-b5e00f34556449f403c6e6261239b9c4ce66c348ae6ae3296a9955f55c42ffb2",
+      "scr:tokenClass",
+      "c-4f3dfc826e864c58a984b67077b252e1fbfc87f58f758fe279764e8610673e73",
+      "source"
+    ],
+    [
+      "i-b5e00f34556449f403c6e6261239b9c4ce66c348ae6ae3296a9955f55c42ffb2",
+      "scr:tokenType",
+      "c-4eef20b55dcf924e7e1266563e48515aa40ce7aac5ca8711da052ec709e46ede",
+      "source"
+    ],
+    [
+      "i-b5e00f34556449f403c6e6261239b9c4ce66c348ae6ae3296a9955f55c42ffb2",
+      "srv:treebankClause",
+      "i-8e3969b7c50846d583d91bb1f7c6ca34b8d83c59932913ffcccaaafc1b99ba9d",
+      "source"
+    ],
+    [
+      "i-cbd0a8251157435a77a92df4404cc875e93022dd1c79e69559bdc45e21805604",
+      "scr:syntacticRole",
+      "c-6ac1cdc671878c1db6c756a611a2b9d24ec0f647b831381c4b5a947b46ed56c0",
+      "source"
+    ],
+    [
+      "i-cbd0a8251157435a77a92df4404cc875e93022dd1c79e69559bdc45e21805604",
+      "scr:tokenClass",
+      "c-b3a2d6874ce75166096bfdd7aaabe2911dd80faaa6226356c8e6664e8010e94e",
+      "source"
+    ],
+    [
+      "i-cbd0a8251157435a77a92df4404cc875e93022dd1c79e69559bdc45e21805604",
+      "srv:treebankClause",
+      "i-8e3969b7c50846d583d91bb1f7c6ca34b8d83c59932913ffcccaaafc1b99ba9d",
+      "source"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "rdf:type",
+      "i-f5089cb1f733493bef4866e61df68a93716cb03d742a0ffc984b11972f5ab848",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "scr:assignedTo",
+      "i-4c418cd2f1ee47474b7513bf271d1971bba1179ca5334ef58f7f4de329334e62",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "scr:inPredication",
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "scr:realizedByToken",
+      "Phil.4.5#7",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "scr:realizedByToken",
+      "Phil.4.5#8",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "scr:semanticRole",
+      "c-863ac701726a0692dfa91c5818d3d6e2f5a9f8872ecff0235858a1a0ba9fde58",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "srv:layer",
+      "i-dfea1bcdb940ae775926c25e9331940859b7fa0d44a9fd74b87fbb66547bc6fd",
+      "discourse"
+    ],
+    [
+      "i-f34c1aa11ed2083c0ea9d4c674008c8b94c08897db62cf5460b66804a0a49071",
+      "srv:status",
+      "i-13366e4c67f9a4ba03e6c249f573691c30904d965dac17321644ed6ec5a05e14",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "rdf:type",
+      "i-d8e2ccb88fa08eca214e59711e9c65825a949ce1de40aa0add0063ce94d1ea17",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:clauseType",
+      "c-198bab0b3e3a36bbe39a8e8e37fb5df898bfde45e22cef9bde76259ed7cfcf1a",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:inAssertionContext",
+      "i-1a63e9ad6c3512f57ffd979350c758a233914372c1bf398d8a617cf6b95a194a",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:inClause",
+      "i-9382729ce874e209ecf51f9de543f196904d9bb6e75139441789fe06608425da",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:morphMood",
+      "c-629807f84225e76ec67310516c9118ab32f30a1a412488328a07038c8d388dae",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:polarity",
+      "c-b59577a2d3a3cbecae8dfce48365652e31ca40c77cb131b0e8170377aa16a8a5",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:predicateToken",
+      "Phil.4.5#9",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:semanticModality",
+      "c-c0813a518c9bb1a4d308b1b3c6634d7cef38cbbe5ff9096618ec938a7af83785",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "scr:speechActForce",
+      "c-b430bc3b1951e1a5ec87544b8e471989c26eb05dd8c23b94b21553699cffe04a",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:basisToken",
+      "Phil.4.5#7",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:basisToken",
+      "Phil.4.5#8",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:basisToken",
+      "Phil.4.5#9",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:layer",
+      "i-dfea1bcdb940ae775926c25e9331940859b7fa0d44a9fd74b87fbb66547bc6fd",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:modalityBasis",
+      "Phil.4.5#9",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:modalityStatus",
+      "i-494938ccb5344c74c6a8ee74370a131ee39e834de1d5d912ebaaa4d774d9d611",
+      "discourse"
+    ],
+    [
+      "i-f7f18e4e5f273edb990db2a99fbedb3122af6018419f8865a29ba3af55a2a433",
+      "srv:status",
+      "i-13366e4c67f9a4ba03e6c249f573691c30904d965dac17321644ed6ec5a05e14",
+      "discourse"
+    ]
+  ],
+  "syntax_coverage": "complete",
+  "tokens": [
+    {
+      "form": "ὁ",
+      "morph": "Art-NMS",
+      "pos": 7,
+      "strongs": "G3588"
+    },
+    {
+      "form": "Κύριος",
+      "morph": "N-NMS",
+      "pos": 8,
+      "strongs": "G2962"
+    },
+    {
+      "form": "ἐγγύς",
+      "morph": "Adv",
+      "pos": 9,
+      "strongs": "G1451"
+    }
+  ],
+  "usage_receipt": {
+    "corpus": "0e5bcec1115395391c60c6991854773f1d4e5bd9181ab673ddc540b6a3210aec",
+    "counts": {
+      "greekOT": 47,
+      "otherNT": 29,
+      "period": 424,
+      "sameBook": 0
+    },
+    "document_sha256": "a207d3a2b6053b94ea0a09edff894f002b282e36f463ec9187f29a33971553f6",
+    "frozen_at": "2026-11-20T21:22:06.162Z",
+    "frozen_text": "0x001bba98bc1382913165bcc3ec46c87dfb37c364503708ca307db3159908f5e5",
+    "observed_at": "2026-11-21T15:58:32.939208+00:00",
+    "request": "27efcf377779284d91bca87387f414d7b374a053e6387e759454bd86083f0142",
+    "snapshot_sha256": "9750d2b99ac48c0d3d76b29cf115a714bfe4c86baf57ac0acce2396f607ee448"
+  },
+  "variants": []
+}

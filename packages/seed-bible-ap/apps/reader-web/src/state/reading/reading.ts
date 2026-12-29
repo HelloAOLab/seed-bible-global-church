@@ -2,6 +2,8 @@
 // translation, book and chapter is open, the chapter's content, the catalogue of translations and books, and
 // next/previous. Text comes from the Bible API straight into the browser (the one permitted third party) and every
 // chapter read is kept on the device, so a chapter read once reads again offline.
+import { isRollingEdition } from "../../../../../lib/scripture/rollingEdition";
+import { bookHasChapter } from "../../../../../lib/scripture/verseReferenceBounds";
 import { batch, computed, signal } from "@preact/signals";
 import type {
   FreeUseBibleAPI,
@@ -99,7 +101,21 @@ export function createReading(deps: ReadingDeps) {
     }
   }
 
-  async function goTo(t: string, b: string, c: number) {
+  async function refreshBooks() {
+    const t = translationId.value;
+    if (!isRollingEdition(t)) return;
+    const request = generation;
+    const list = await loadBooks(t).catch(() => undefined);
+    if (list && request === generation && translationId.value === t)
+      books.value = list;
+  }
+
+  async function goTo(
+    t: string,
+    b: string,
+    c: number,
+    availableBooks?: TranslationBook[]
+  ) {
     const gen = ++generation;
     // One change for whoever watches the position: a chapter opens at its top (a linked verse is asked for after
     // this returns), and the pane must never see the new chapter with the old offset.
@@ -114,7 +130,9 @@ export function createReading(deps: ReadingDeps) {
     });
     deps.onChange?.({ translationId: t, bookId: b, chapterNumber: c });
     try {
-      if (
+      if (availableBooks) {
+        books.value = availableBooks;
+      } else if (
         !books.value.length ||
         books.value[0]?.id === undefined ||
         translation.value?.id !== t
@@ -206,6 +224,21 @@ export function createReading(deps: ReadingDeps) {
   const hasPrev = computed(() => !!chapterData.value?.previousChapterApiLink);
 
   async function setTranslation(t: string) {
+    const selected = translations.value.find((item) => item.id === t);
+    if (selected && selected.numberOfBooks < 66 && t !== translationId.value) {
+      const request = ++generation;
+      const list = await loadBooks(t).catch(() => undefined);
+      if (request !== generation) return;
+      const sameBook = list?.find((entry) => entry.id === bookId.value);
+      const target = sameBook ?? list?.[0];
+      if (target) {
+        const first = target.firstChapterNumber ?? 1;
+        const chapter = chapterNumber.value;
+        const inRange = sameBook && bookHasChapter(target, chapter);
+        await goTo(t, target.id, inRange ? chapter : first, list);
+        return;
+      }
+    }
     await goTo(t, bookId.value, chapterNumber.value);
   }
 
@@ -233,6 +266,7 @@ export function createReading(deps: ReadingDeps) {
     prev,
     setTranslation,
     loadTranslations,
+    refreshBooks,
     retry: () => goTo(translationId.value, bookId.value, chapterNumber.value),
   };
 }

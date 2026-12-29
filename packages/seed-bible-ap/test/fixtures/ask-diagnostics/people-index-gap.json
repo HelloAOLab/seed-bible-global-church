@@ -1,0 +1,343 @@
+{
+  "recorded": "2026-12-03T14:23:15.945Z",
+  "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the people-index (knowledge-graph) reply is scripted; the memory endpoint is scripted.",
+  "answer": "The Scripture people index records no spouse or partner for Jesus. That leaves the historical question open.",
+  "ok": false,
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "Did Jesus have a wife?",
+    "orchestration": "plan+tools",
+    "totalMs": 16,
+    "outcome": {
+      "kind": "gap",
+      "status": "gap",
+      "reason": "relation-unattested",
+      "explanation": "The people index identified the person and records no relative of the kind asked. That search reads the people index only: no passage was searched or read, so it does not show whether a passage mentions one.",
+      "needed": "A passage search on the person and the relationship word, with the verses read in the Greek. The passage finder does not run after this lookup (see the plan choice).",
+      "delivered": [],
+      "locus": null
+    },
+    "route": {
+      "handledBy": "people-index",
+      "paths": [
+        {
+          "path": "people-index",
+          "atMs": 16,
+          "detail": {
+            "person": "Jesus",
+            "relation": "hasPartner",
+            "resolved": true
+          }
+        }
+      ],
+      "sentence": "The question asks about a family relationship, so the people index (knowledge graph) was searched, and its record ended the run; no passage was searched or read."
+    },
+    "steps": [
+      {
+        "step": "skills-registry",
+        "text": "Read the Scripture skill registry",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "greek-source",
+        "text": "Open the released Greek record source",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "people-index",
+        "text": "Look up the person and the asked relationship in the people index (knowledge graph)",
+        "startMs": 14,
+        "ms": 1,
+        "ok": true,
+        "found": {
+          "person": "Jesus",
+          "relation": "hasPartner",
+          "found": true,
+          "label": "Jesus",
+          "canonicalId": "Jesus@Isa.7.14-Rev",
+          "relatives": 0
+        }
+      }
+    ],
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1",
+          "digest": "0x6b710199db46b8f5562c2059b8005451634d94c0ee9835259e3849f30216adde"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 5,
+        "ms": 9,
+        "modelCalls": [7],
+        "detail": {
+          "koine": "Εἶχεν ὁ Ἰησοῦς γυναῖκα;",
+          "aspects": ["says"],
+          "mentions": [
+            {
+              "kind": "person",
+              "text": "Jesus"
+            }
+          ],
+          "versesNamed": [],
+          "lexemes": [],
+          "flow": null,
+          "steps": [
+            {
+              "step": "skills-registry",
+              "text": "Read the Scripture skill registry",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            },
+            {
+              "step": "greek-source",
+              "text": "Open the released Greek record source",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            }
+          ],
+          "modelMs": 0
+        }
+      },
+      {
+        "id": "lookups",
+        "actor": "code",
+        "status": "done",
+        "startMs": 14,
+        "ms": 1,
+        "modelCalls": [],
+        "detail": {
+          "steps": [
+            {
+              "step": "people-index",
+              "text": "Look up the person and the asked relationship in the people index (knowledge graph)",
+              "startMs": 14,
+              "ms": 1,
+              "ok": true,
+              "found": {
+                "person": "Jesus",
+                "relation": "hasPartner",
+                "found": true,
+                "label": "Jesus",
+                "canonicalId": "Jesus@Isa.7.14-Rev",
+                "relatives": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 16,
+        "ms": 0,
+        "reason": "the question asks about a family relationship, so the people index was searched first; the passage finder was eligible: the question names no verse and no rule excludes it; the typed plan was not eligible: the people index identified Jesus, so its relationship record answers; the typed plan takes over only when the people index cannot identify the person",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan+tools",
+          "greekSource": true,
+          "namesVerse": false,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "peopleIndexLookup": true,
+          "finder": true,
+          "finderBlocked": [],
+          "typedPlanEligible": false,
+          "typedBlocked": [
+            "the people index identified Jesus, so its relationship record answers; the typed plan takes over only when the people index cannot identify the person"
+          ],
+          "typedPlanReason": "the people index identified Jesus, so its relationship record answers; the typed plan takes over only when the people index cannot identify the person"
+        }
+      },
+      {
+        "id": "dedicated",
+        "actor": "code",
+        "status": "done",
+        "startMs": 16,
+        "ms": 0,
+        "reason": "The question asks about a family relationship, so the people index (knowledge graph) was searched, and its record ended the run; no passage was searched or read.",
+        "modelCalls": [],
+        "detail": {
+          "path": "people-index",
+          "did": "The question asks about a family relationship, so the people index (knowledge graph) was searched, and its record ended the run; no passage was searched or read.",
+          "person": "Jesus",
+          "relation": "hasPartner",
+          "resolved": true,
+          "steps": []
+        }
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not eligible: the people index identified Jesus, so its relationship record answers; the typed plan takes over only when the people index cannot identify the person",
+        "modelCalls": [],
+        "detail": {
+          "type": null,
+          "decision": null
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "eligible, but not reached: the people-index lookup ended the run first (relation-unattested)",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": null,
+          "used": 0,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the people-index lookup produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {
+          "reads": [],
+          "evidence": null,
+          "search": []
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the people-index lookup produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {
+          "from": null,
+          "selected": null,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the people-index lookup produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the people-index lookup produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 16,
+        "ms": 0,
+        "reason": "The people index identified the person and records no relative of the kind asked. That search reads the people index only: no passage was searched or read, so it does not show whether a passage mentions one. Needed: A passage search on the person and the relationship word, with the verses read in the Greek. The passage finder does not run after this lookup (see the plan choice).",
+        "modelCalls": [],
+        "detail": {
+          "kind": "gap",
+          "status": "gap",
+          "reason": "relation-unattested",
+          "explanation": "The people index identified the person and records no relative of the kind asked. That search reads the people index only: no passage was searched or read, so it does not show whether a passage mentions one.",
+          "needed": "A passage search on the person and the relationship word, with the verses read in the Greek. The passage finder does not run after this lookup (see the plan choice).",
+          "delivered": [],
+          "locus": null
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": false,
+      "reason": "eligible, but not reached: the people-index lookup ended the run first (relation-unattested)",
+      "cap": 4,
+      "used": 0,
+      "foundBy": null,
+      "ways": []
+    },
+    "memory": {
+      "status": "not-configured",
+      "reason": "no memory model endpoint is configured for this deployment",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "prompt": null,
+      "reply": null,
+      "keys": [],
+      "entities": [],
+      "dropped": [],
+      "omitted": 0,
+      "calls": []
+    },
+    "claims": {
+      "from": null,
+      "selected": null,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [],
+      "answerCheck": null
+    },
+    "writer": null,
+    "modelCalls": [
+      {
+        "seq": 7,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 14,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      }
+    ],
+    "notes": []
+  }
+}

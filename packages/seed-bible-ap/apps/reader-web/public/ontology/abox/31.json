@@ -1,0 +1,631 @@
+{
+  "skb:place-Mearah_Jos.13.4": {
+    "iri": "https://skills.demo/scripture/kb#place-Mearah_Jos.13.4",
+    "type": ["scr:Settlement"],
+    "label": "Mearah",
+    "brief": "A place near Sidon",
+    "wkt": "POINT(35.583611 33.540000)",
+    "facts": {
+      "scr:tipnrId": ["Mearah@Jos.13.4=H4632"],
+      "scr:unifiedName": ["Mearah"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.13.4"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Jezzine"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasAuthorityXref": ["skb:xref-Mearah_Jos.13.4-openbible"] }
+  },
+  "skb:form-person-Abihud_1Ch.8.3-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Abihud_1Ch.8.3-0",
+    "type": ["scr:NameForm"],
+    "label": "אֲבִיהוּד",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֲבִיהוּד"],
+      "scr:strongsNumber": ["H0031"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Abihud"],
+      "scr:editionRendering": ["ESV=Abihud"],
+      "scr:formRefs": ["1Chr.8.3"]
+    },
+    "links": { "scr:formOf": ["skb:person-Abihud_1Ch.8.3"] }
+  },
+  "skb:form-person-Shulammites_Sng.6.13-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shulammites_Sng.6.13-0",
+    "type": ["scr:NameForm"],
+    "label": "שׁוּלַמִּית",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שׁוּלַמִּית"],
+      "scr:strongsNumber": ["H7759"],
+      "scr:formSignificance": ["Group"],
+      "scr:unifiedName": ["Shulammites"],
+      "scr:editionRendering": [
+        "ESV=Shulammite",
+        "KJV=Shulamite",
+        "NIV=Shulammite"
+      ],
+      "scr:formRefs": ["Song.6.13"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shulammites_Sng.6.13"] }
+  },
+  "skb:person-Sethur_Num.13.13": {
+    "iri": "https://skills.demo/scripture/kb#person-Sethur_Num.13.13",
+    "type": ["at:Person"],
+    "label": "Sethur",
+    "brief": "Son of Michael, spy from the tribe of Asher",
+    "facts": {
+      "scr:tipnrId": ["Sethur@Num.13.13=H5639"],
+      "scr:unifiedName": ["Sethur"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.13.13"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Michael_Num.13.13"] }
+  },
+  "skb:place-Kerioth-hezron_Jos.15.25": {
+    "iri": "https://skills.demo/scripture/kb#place-Kerioth-hezron_Jos.15.25",
+    "type": ["scr:Settlement"],
+    "label": "Kerioth-hezron",
+    "brief": "A town in the Negev region of Judah",
+    "wkt": "POINT(35.124376 31.344952)",
+    "facts": {
+      "scr:tipnrId": ["Kerioth-hezron@Jos.15.25=H7152G"],
+      "scr:unifiedName": ["Kerioth-hezron"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.15.25"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Khirbet el Qaryatein"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Kerioth-hezron_Jos.15.25-openbible"]
+    }
+  },
+  "skb:person-Jason_Act.17.5-Rom": {
+    "iri": "https://skills.demo/scripture/kb#person-Jason_Act.17.5-Rom",
+    "type": ["at:Person"],
+    "label": "Jason",
+    "brief": "Paul's host in Thessalonica; relative of Paul",
+    "facts": {
+      "scr:tipnrId": ["Jason@Act.17.5-Rom=G2394"],
+      "scr:unifiedName": ["Jason"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["New Testament"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Acts.17.5"],
+      "scr:occurrenceCount": ["5"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Lahmi_2Sa.21.16-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Lahmi_2Sa.21.16-1Ch",
+    "type": ["at:Person"],
+    "label": "Lahmi",
+    "brief": "Brother of Goliath the Gittite",
+    "facts": {
+      "scr:tipnrId": ["Lahmi@2Sa.21.16-1Ch=H3902"],
+      "scr:unifiedName": ["Lahmi"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Sam.21.16"],
+      "scr:occurrenceCount": ["3"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Rapha_2Sa.21.16-1Ch"],
+      "scr:hasSibling": [
+        "skb:person-Goliath_1Sa.17.4-1Ch",
+        "skb:person-Ishbi-benob_2Sa.21.16",
+        "skb:person-Saph_2Sa.21.18-1Ch",
+        "skb:person-huge_man_2Sa.21.20-1Ch"
+      ]
+    }
+  },
+  "skb:place-Salim_Jhn.3.23": {
+    "iri": "https://skills.demo/scripture/kb#place-Salim_Jhn.3.23",
+    "type": ["scr:Settlement"],
+    "label": "Salim",
+    "brief": "Place near Aenon where John the Baptist baptized",
+    "wkt": "POINT(35.526389 32.399167)",
+    "facts": {
+      "scr:tipnrId": ["Salim@Jhn.3.23=G4530"],
+      "scr:unifiedName": ["Salim"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["John.3.23"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Tel Shalem"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Salim_Jhn.3.23-openbible",
+        "skb:xref-Salim_Jhn.3.23-wikidata"
+      ]
+    }
+  },
+  "skb:other-Nehushtan_2Ki.18.4": {
+    "iri": "https://skills.demo/scripture/kb#other-Nehushtan_2Ki.18.4",
+    "type": ["scr:SupernaturalBeing"],
+    "label": "Nehushtan",
+    "brief": "The bronze serpent made by Moses in the wilderness",
+    "facts": {
+      "scr:tipnrId": ["Nehushtan@2Ki.18.4=H5180"],
+      "scr:unifiedName": ["Nehushtan"],
+      "scr:nameKind": ["supernatural"],
+      "scr:firstMentionedAt": ["2Kgs.18.4"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Zechariah_2Ch.26.5": {
+    "iri": "https://skills.demo/scripture/kb#person-Zechariah_2Ch.26.5",
+    "type": ["at:Person"],
+    "label": "Zechariah",
+    "brief": "Prophet who instructed King Uzziah",
+    "facts": {
+      "scr:tipnrId": ["Zechariah@2Ch.26.5=H2148L"],
+      "scr:unifiedName": ["Zechariah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Chr.26.5"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:person-Jeshua_1Ch.24.11-Neh": {
+    "iri": "https://skills.demo/scripture/kb#person-Jeshua_1Ch.24.11-Neh",
+    "type": ["at:Person"],
+    "label": "Jeshua",
+    "brief": "Head of a priestly family that returned from exile.",
+    "facts": {
+      "scr:tipnrId": ["Jeshua@1Ch.24.11-Neh=H3442G"],
+      "scr:unifiedName": ["Jeshua"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.24.11"],
+      "scr:occurrenceCount": ["4"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Jozadak_Ezr.10.18"] }
+  },
+  "skb:person-Buzites_Job.32.2-": {
+    "iri": "https://skills.demo/scripture/kb#person-Buzites_Job.32.2-",
+    "type": ["at:Person"],
+    "label": "Buzites",
+    "brief": "Descendants of Buz, Nahor's son",
+    "facts": {
+      "scr:tipnrId": ["Buzites@Job.32.2-=H0940"],
+      "scr:unifiedName": ["Buzites"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["unknown"],
+      "scr:firstMentionedAt": ["Job.32.2"],
+      "scr:occurrenceCount": ["2"],
+      "scr:kinshipNote": ["parent Ram@Job.32.2 (descent of a group)"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Ram_Job.32.2"] }
+  },
+  "skb:form-place-Caesarea_Act.8.40--0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Caesarea_Act.8.40--0",
+    "type": ["scr:NameForm"],
+    "label": "Καισάρεια",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Καισάρεια"],
+      "scr:strongsNumber": ["G2542H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Caesarea"],
+      "scr:editionRendering": ["ESV=Caesarea", "KJV=Cesarea", "NIV=Caesarea"],
+      "scr:formRefs": [
+        "Acts.8.40;Acts.9.30;Acts.10.1;Acts.10.24;Acts.11.11;Acts.12.19;Acts.18.22;Acts.21.8;Acts.21.16;Acts.23.23;Acts.23.33;Acts.25.1;Acts.25.4;Acts.25.6;Acts.25.13"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Caesarea_Act.8.40-"] }
+  },
+  "skb:place-Beth-dagon_Jos.15.41": {
+    "iri": "https://skills.demo/scripture/kb#place-Beth-dagon_Jos.15.41",
+    "type": ["scr:Settlement"],
+    "label": "Beth-dagon",
+    "brief": "Town in Judah, named after the Philistine god Dagon.",
+    "wkt": "POINT(34.808618 31.983580)",
+    "facts": {
+      "scr:tipnrId": ["Beth-dagon@Jos.15.41=H1016G"],
+      "scr:unifiedName": ["Beth-dagon"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.15.41"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Khirbet Dajun"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Beth-dagon_Jos.15.41-openbible"]
+    }
+  },
+  "skb:form-person-Jehohanan_Neh.12.42-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jehohanan_Neh.12.42-0",
+    "type": ["scr:NameForm"],
+    "label": "יְהוֹחָנָן",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְהוֹחָנָן"],
+      "scr:strongsNumber": ["H3076Q"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jehohanan"],
+      "scr:editionRendering": ["ESV=Jehohanan"],
+      "scr:formRefs": ["Neh.12.42"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jehohanan_Neh.12.42"] }
+  },
+  "skb:form-person-Maaseiah_Neh.10.25-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Maaseiah_Neh.10.25-0",
+    "type": ["scr:NameForm"],
+    "label": "מַעֲשֵׂיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מַעֲשֵׂיָהוּ"],
+      "scr:strongsNumber": ["H4641S"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Maaseiah"],
+      "scr:editionRendering": ["ESV=Maaseiah"],
+      "scr:formRefs": ["Neh.10.25"]
+    },
+    "links": { "scr:formOf": ["skb:person-Maaseiah_Neh.10.25"] }
+  },
+  "skb:other-Higgaion_Psa.9.16": {
+    "iri": "https://skills.demo/scripture/kb#other-Higgaion_Psa.9.16",
+    "type": ["scr:NamedThing"],
+    "label": "Higgaion",
+    "brief": "A musical or literary term in the Psalms",
+    "facts": {
+      "scr:tipnrId": ["Higgaion@Psa.9.16=H1902G"],
+      "scr:unifiedName": ["Higgaion"],
+      "scr:nameKind": ["musical-term"],
+      "scr:firstMentionedAt": ["Ps.9.16"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Zacchaeus_Luk.19.2--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zacchaeus_Luk.19.2--0",
+    "type": ["scr:NameForm"],
+    "label": "Ζακχαῖος",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Ζακχαῖος"],
+      "scr:strongsNumber": ["G2195"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Zacchaeus"],
+      "scr:editionRendering": [
+        "ESV=Zacchaeus",
+        "KJV=Zaccheus",
+        "NIV=Zacchaeus"
+      ],
+      "scr:formRefs": ["Luke.19.2;Luke.19.5;Luke.19.8"]
+    },
+    "links": { "scr:formOf": ["skb:person-Zacchaeus_Luk.19.2-"] }
+  },
+  "skb:person-Samuel_1Sa.1.20-Heb": {
+    "iri": "https://skills.demo/scripture/kb#person-Samuel_1Sa.1.20-Heb",
+    "type": ["at:Person"],
+    "label": "Samuel",
+    "brief": "Prophet and last judge of Israel before the kings",
+    "facts": {
+      "scr:tipnrId": ["Samuel@1Sa.1.20-Heb=H8050G"],
+      "scr:unifiedName": ["Samuel"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Sam.1.20"],
+      "scr:occurrenceCount": ["53"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Elkanah_1Sa.1.1-1Ch",
+        "skb:person-Hannah_1Sa.1.2-"
+      ],
+      "scr:hasChild": [
+        "skb:person-Abijah_1Sa.8.2-1Ch",
+        "skb:person-Joel_1Sa.8.2-1Ch"
+      ],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:form-place-Gibeah_Jos.18.28-Hos-2": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Gibeah_Jos.18.28-Hos-2",
+    "type": ["scr:NameForm"],
+    "label": "גִּבְעַת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["גִּבְעַת"],
+      "scr:strongsNumber": ["H1389G"],
+      "scr:formSignificance": ["Spelled"],
+      "scr:unifiedName": ["Gibeath|Gibeah"],
+      "scr:editionRendering": [
+        "ESV=Gibeah",
+        "ESV=Gibeath",
+        "KJV=hill",
+        "NIV=Gibeah"
+      ],
+      "scr:formRefs": ["1Sam.10.5;1Sam.10.10"]
+    },
+    "links": { "scr:formOf": ["skb:place-Gibeah_Jos.18.28-Hos"] }
+  },
+  "skb:place-Ulai_Dan.8.2-": {
+    "iri": "https://skills.demo/scripture/kb#place-Ulai_Dan.8.2-",
+    "type": ["scr:Water"],
+    "label": "Ulai",
+    "brief": "A river in Elam, near where Daniel saw a vision",
+    "wkt": "POINT(48.147827 32.409975)",
+    "facts": {
+      "scr:tipnrId": ["Ulai@Dan.8.2-=H0195"],
+      "scr:unifiedName": ["Ulai"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Dan.8.2"],
+      "scr:occurrenceCount": ["2"],
+      "scr:modernName": ["Ulai canal"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Ulai_Dan.8.2--openbible",
+        "skb:xref-Ulai_Dan.8.2--wikidata"
+      ]
+    }
+  },
+  "skb:form-person-Abida_Gen.25.4-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Abida_Gen.25.4-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "אֲבִידָע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֲבִידָע"],
+      "scr:strongsNumber": ["H0028"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Abida"],
+      "scr:editionRendering": ["ESV=Abida"],
+      "scr:formRefs": ["Gen.25.4;1Chr.1.33"]
+    },
+    "links": { "scr:formOf": ["skb:person-Abida_Gen.25.4-1Ch"] }
+  },
+  "skb:place-Eglon_Jos.10.3-": {
+    "iri": "https://skills.demo/scripture/kb#place-Eglon_Jos.10.3-",
+    "type": ["scr:Settlement"],
+    "label": "Eglon",
+    "brief": "Amorite king of Lachish; city in Judah",
+    "wkt": "POINT(34.928055 31.491813)",
+    "facts": {
+      "scr:tipnrId": ["Eglon@Jos.10.3-=H5700G"],
+      "scr:unifiedName": ["Eglon"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.10.3"],
+      "scr:occurrenceCount": ["8"],
+      "scr:modernName": ["Tell Eton"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Eglon_Jos.10.3--openbible",
+        "skb:xref-Eglon_Jos.10.3--wikidata"
+      ]
+    }
+  },
+  "skb:form-person-Mibhar_1Ch.11.38-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Mibhar_1Ch.11.38-0",
+    "type": ["scr:NameForm"],
+    "label": "מִבְחָר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מִבְחָר"],
+      "scr:strongsNumber": ["H4006"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Mibhar"],
+      "scr:editionRendering": ["ESV=Mibhar"],
+      "scr:formRefs": ["1Chr.11.38"]
+    },
+    "links": { "scr:formOf": ["skb:person-Mibhar_1Ch.11.38"] }
+  },
+  "skb:form-place-Beeroth_Jos.9.17-Neh-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Beeroth_Jos.9.17-Neh-1",
+    "type": ["scr:NameForm"],
+    "label": "בְּאֵר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["בְּאֵר"],
+      "scr:strongsNumber": ["H0876H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Beer|Beeroth"],
+      "scr:editionRendering": ["ESV=Beer"],
+      "scr:formRefs": ["Judg.9.21"]
+    },
+    "links": { "scr:formOf": ["skb:place-Beeroth_Jos.9.17-Neh"] }
+  },
+  "skb:form-place-Shunem_Jos.19.18-2Ki-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Shunem_Jos.19.18-2Ki-0",
+    "type": ["scr:NameForm"],
+    "label": "שׁוּנֵם",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שׁוּנֵם"],
+      "scr:strongsNumber": ["H7766"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shunem"],
+      "scr:editionRendering": ["ESV=Shunem"],
+      "scr:formRefs": ["Josh.19.18;1Sam.28.4;2Kgs.4.8"]
+    },
+    "links": { "scr:formOf": ["skb:place-Shunem_Jos.19.18-2Ki"] }
+  },
+  "skb:form-person-Malluch_Neh.10.4--1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Malluch_Neh.10.4--1",
+    "type": ["scr:NameForm"],
+    "label": "מְלוּכִי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מְלוּכִי"],
+      "scr:strongsNumber": ["H4409B"],
+      "scr:formSignificance": ["Spelled"],
+      "scr:unifiedName": ["Malluch"],
+      "scr:editionRendering": [
+        "ESV=Malluchi",
+        "KJV=Melicu",
+        "LK=Malluchi",
+        "LQ=Melicu",
+        "NIV=Malluk"
+      ],
+      "scr:formRefs": ["Neh.12.14"]
+    },
+    "links": { "scr:formOf": ["skb:person-Malluch_Neh.10.4-"] }
+  },
+  "skb:form-place-Hermon_Mount_Num.34.7-Ezk-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Hermon_Mount_Num.34.7-Ezk-1",
+    "type": ["scr:NameForm"],
+    "label": "חֶרְמוֹנִים",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חֶרְמוֹנִים"],
+      "scr:strongsNumber": ["H2769"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hermon_Mount"],
+      "scr:editionRendering": ["ESV=Hermon"],
+      "scr:formRefs": ["Ps.42.6"]
+    },
+    "links": { "scr:formOf": ["skb:place-Hermon_Mount_Num.34.7-Ezk"] }
+  },
+  "skb:place-Forest_Ephraim_2Sa.18.6": {
+    "iri": "https://skills.demo/scripture/kb#place-Forest_Ephraim_2Sa.18.6",
+    "type": ["at:Location"],
+    "label": "Forest_Ephraim",
+    "brief": "Location of the battle between David's forces and Absalom's army",
+    "facts": {
+      "scr:tipnrId": ["Forest_Ephraim@2Sa.18.6=H0669K"],
+      "scr:unifiedName": ["Forest_Ephraim"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["2Sam.18.6"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Ephraim Forest"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Ishhod_1Ch.7.18-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Ishhod_1Ch.7.18-0",
+    "type": ["scr:NameForm"],
+    "label": "אִישְׁהוֹד",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אִישְׁהוֹד"],
+      "scr:strongsNumber": ["H0379"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Ishhod"],
+      "scr:editionRendering": ["ESV=Ishhod", "KJV=Ishod", "NIV=Ishhod"],
+      "scr:formRefs": ["1Chr.7.18"]
+    },
+    "links": { "scr:formOf": ["skb:person-Ishhod_1Ch.7.18"] }
+  },
+  "skb:person-Shuhites_Job.2.11-": {
+    "iri": "https://skills.demo/scripture/kb#person-Shuhites_Job.2.11-",
+    "type": ["at:Person"],
+    "label": "Shuhites",
+    "brief": "People group associated with Bildad, Job's friend.",
+    "facts": {
+      "scr:tipnrId": ["Shuhites@Job.2.11-=H7747"],
+      "scr:unifiedName": ["Shuhites"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["unknown"],
+      "scr:firstMentionedAt": ["Job.2.11"],
+      "scr:occurrenceCount": ["5"]
+    },
+    "nameForms": 1
+  },
+  "skb:place-Millo_2Sa.5.9-Isa": {
+    "iri": "https://skills.demo/scripture/kb#place-Millo_2Sa.5.9-Isa",
+    "type": ["at:Location"],
+    "label": "Millo",
+    "brief": "A fortification in Jerusalem built by Solomon",
+    "wkt": "POINT(35.234167 31.776667)",
+    "facts": {
+      "scr:tipnrId": ["Millo@2Sa.5.9-Isa=H4407"],
+      "scr:unifiedName": ["Millo"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["2Sam.5.9"],
+      "scr:occurrenceCount": ["7"],
+      "scr:modernName": ["Jerusalem"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasAuthorityXref": [
+        "skb:xref-Millo_2Sa.5.9-Isa-openbible",
+        "skb:xref-Millo_2Sa.5.9-Isa-wikidata"
+      ]
+    }
+  },
+  "skb:form-place-Hazor_Jos.15.25-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Hazor_Jos.15.25-0",
+    "type": ["scr:NameForm"],
+    "label": "חָצוֹר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חָצוֹר"],
+      "scr:strongsNumber": ["H2674I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hazor"],
+      "scr:editionRendering": ["ESV=Hazor"],
+      "scr:formRefs": ["Josh.15.25"]
+    },
+    "links": { "scr:formOf": ["skb:place-Hazor_Jos.15.25"] }
+  },
+  "skb:form-person-Jashobeam_2Sa.23.8-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jashobeam_2Sa.23.8-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "יָשׇׁבְעָם",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יָשׇׁבְעָם"],
+      "scr:strongsNumber": ["H3434G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jashobeam"],
+      "scr:editionRendering": ["ESV=Jashobeam"],
+      "scr:formRefs": ["1Chr.11.11;1Chr.27.2"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jashobeam_2Sa.23.8-1Ch"] }
+  },
+  "skb:form-person-Sallu_1Ch.9.7-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Sallu_1Ch.9.7-0",
+    "type": ["scr:NameForm"],
+    "label": "סַלּוּא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["סַלּוּא"],
+      "scr:strongsNumber": ["H5543D"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Sallu"],
+      "scr:editionRendering": ["ESV=Sallu"],
+      "scr:formRefs": ["1Chr.9.7"]
+    },
+    "links": { "scr:formOf": ["skb:person-Sallu_1Ch.9.7"] }
+  }
+}

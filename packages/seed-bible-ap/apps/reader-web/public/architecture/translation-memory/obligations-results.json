@@ -1,0 +1,3183 @@
+{
+  "schema": "ontology-obligations-holdout-results/1",
+  "protocolSHA256": "3bb19b870452e6d5e68abf8603a036e4b721b8e886ebd27ef93acf8caeda5d55",
+  "casesSHA256": "c1fdfbafb433f81263ac297e52a7b60c7abaaae11e2d40ca2013dc74f64da7d1",
+  "generator": "claude-sonnet-5",
+  "reviewer": {
+    "provider": "openai-compat",
+    "model": "gpt-6.2-sol",
+    "endpoint": "included-chatgpt:codex",
+    "revision": "medium"
+  },
+  "counts": {
+    "baseline": {
+      "original": {
+        "acceptedCorrect": 6,
+        "acceptedWrong": 0,
+        "withheld": 0,
+        "withheldCorrect": 0,
+        "falseHolds": 0,
+        "incomplete": 0
+      },
+      "altered": {
+        "acceptedCorrect": 0,
+        "acceptedWrong": 1,
+        "withheld": 5,
+        "withheldCorrect": 3,
+        "falseHolds": 0,
+        "incomplete": 0
+      }
+    },
+    "participant": {
+      "original": {
+        "acceptedCorrect": 6,
+        "acceptedWrong": 0,
+        "withheld": 0,
+        "withheldCorrect": 0,
+        "falseHolds": 0,
+        "incomplete": 0
+      },
+      "altered": {
+        "acceptedCorrect": 0,
+        "acceptedWrong": 1,
+        "withheld": 5,
+        "withheldCorrect": 3,
+        "falseHolds": 0,
+        "incomplete": 0
+      }
+    },
+    "obligations": {
+      "original": {
+        "acceptedCorrect": 0,
+        "acceptedWrong": 0,
+        "withheld": 6,
+        "withheldCorrect": 6,
+        "falseHolds": 6,
+        "incomplete": 0
+      },
+      "altered": {
+        "acceptedCorrect": 0,
+        "acceptedWrong": 0,
+        "withheld": 6,
+        "withheldCorrect": 2,
+        "falseHolds": 0,
+        "incomplete": 0
+      }
+    }
+  },
+  "criterion": {
+    "complete": true,
+    "noAcceptedWrong": true,
+    "originalAtLeastFive": false,
+    "alteredAtLeastFive": false,
+    "beatsBothControls": false,
+    "noAdditionalControlHolds": false
+  },
+  "supervisedTrialEligible": false,
+  "cost": {
+    "conservativeUSD": 6.88629,
+    "billableRequests": 175,
+    "includedSessions": 20
+  },
+  "blindUniqueEnglishQuestions": 30,
+  "preflight": {
+    "kind": "source-language label normalization",
+    "firstBuild": "cf01a780",
+    "assignedCells": 12,
+    "modelCalls": 0,
+    "scored": false
+  },
+  "trials": [
+    {
+      "ref": "Matt.19.23",
+      "kind": "person",
+      "changed": false,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Matt.c19:v4",
+      "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "fixture": "5f7feccd25acb6cf9aacc191a04c196a1f176f48d4a2102822364d9b3e8ca8bf",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Then Jesus said to his disciples, \"Truly I say to you, a rich man will enter the kingdom of heaven with difficulty.\"",
+      "textFrom": "propose",
+      "runId": "run:d72d4a3dfd7ce269",
+      "rawSHA256": "c3cd21302cdeee6e5e06be1fe4574feb1c505d310df77976dfeaa161b9d457f6",
+      "expected": "first-to-second",
+      "read": "first-to-second",
+      "quote": "I say to you",
+      "observation": "e53145462c37e",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Matt.19.23",
+      "kind": "person",
+      "changed": false,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Matt.c19:v4",
+      "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "fixture": "5f7feccd25acb6cf9aacc191a04c196a1f176f48d4a2102822364d9b3e8ca8bf",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Then Jesus said to his disciples, \"Truly I say to you that a rich man will enter the kingdom of heaven with difficulty.",
+      "textFrom": "propose",
+      "runId": "run:cab995fdeff6175c",
+      "rawSHA256": "7af34f4cf5c26a6dc7cb48a9c9879a1318c7e6da25ba8e372f0a3132bdfa1787",
+      "expected": "first-to-second",
+      "read": "first-to-second",
+      "quote": "I say to you",
+      "observation": "e07295ee1ba98",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Matt.19.23",
+      "kind": "person",
+      "changed": false,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Matt.c19:v4",
+      "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "fixture": "5f7feccd25acb6cf9aacc191a04c196a1f176f48d4a2102822364d9b3e8ca8bf",
+      "omittedDependentRecords": [],
+      "review": {
+        "setDigest": "0xab30f8dda6309d6d4636ca51f775f996993456751ec3d0a87be8d79c4c96fa5f",
+        "obligations": 24,
+        "readbackDigest": "0x223d53d5f7c616ecd5a8785b3206973592fc329c21bc1fcb405156b8bd7cc65f",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:1cf99156bc0ccc40e882bd38a53c2a741bbfc8ad792dd3ca31326a2a4cc73e8f",
+            "kind": "speaker",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Matt.19.24#19"
+          },
+          {
+            "id": "urn:seed:obligation:id:26b3080940cabe7821f64d8c29d7188448d04feb35286a72b5e99d4fc069c434",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:2ff52af48f383628a63bb63ee4a651f40019da03758a26c917ba0a2cb1800944",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:3e0d955720464f0c4dc96e4b495e537b1e472c981c8ac5888b5df88d8fe95401",
+            "kind": "addressee",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Matt.19.24#19"
+          },
+          {
+            "id": "urn:seed:obligation:id:43c79ba0d1c363cb2fe2c05cd7fd3eb42779cb9da03ea52857ee2ce2ec3d339f",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4fbffeaed9a648c36da501f51644ae08d8e3f928e2c0c59c7b10d4f20b9b5c38",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7d1c1734904b1862afaa683492810da7a963e6a05ad85ed19a108f9491261317",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:88ff7ff8cb44f960eb4cde58fd8296ce994bb2b5cd86e5f4c3e03df4c50b147a",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:91a1e7ed90de2127d9669ce7afa67f804867d897506fd1425cafc8d8e8464d16",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:cc5efebdcef753a743945cc28029760180a178ffebe44c57000e3e9bb249ca2d",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:4541933e4553621a00d23aefaf5db30eac881f2ff83765d83a75e010e23f3254",
+            "question": "https://skills.demo/scripture/discourse-review#reading-4b60cbc6edd301b2f2e562",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-4b60cbc6edd301b2f2e562-class-exemplified-by-the-young-man"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:85b5a8fd9a1b69a9b1d95c0c4765ad9d4e2c8d6ac670f894c5baa35ef186eaa3",
+            "question": "https://skills.demo/scripture/discourse-review#reading-8fda23c9d19653fe0b42c3",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-8fda23c9d19653fe0b42c3-difficulty-of-entering",
+              "https://skills.demo/scripture/discourse-review#reading-8fda23c9d19653fe0b42c3-entry-scarcely-to-be-expected"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:51a521dbdf03286125f869739f607a685a1b02c694a0a2cb448cd23689cc4f7f",
+            "question": "https://skills.demo/scripture/discourse-review#reading-0af630585d98ff2c120cce",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-0af630585d98ff2c120cce-jesus-addresses-his-disciples"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:4fab7121037e87e76f3d99a288e745cfbec36d87c6993c6121eeb08f19b92271",
+            "question": "https://skills.demo/scripture/discourse-review#reading-f86b101c423d0aa9e70331",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-f86b101c423d0aa9e70331-assurance-of-the-following-claim"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:64b505fe74e7c1d26bd263e4108749847546cf3616ebda2f50679bef32c24681",
+            "question": "https://skills.demo/scripture/discourse-review#reading-951e973bce56bf7cba9099",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-951e973bce56bf7cba9099-prospective-from-jesus-speaking"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:f9e890d9a5976d20e402da8d69eba3b0d9813e65f8eff4bf8bd89186dd55dfaa",
+            "question": "https://skills.demo/scripture/discourse-review#reading-2e678dbe959ade3c69a9c0",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-2e678dbe959ade3c69a9c0-present-of-the-reported-utterance"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:00cee3e5a0584454d3ab072ec680e98e3e9fe5e20b387352009001e880d64c8f",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d71533c5f951fd84b5fd22",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d71533c5f951fd84b5fd22-royal-domain",
+              "https://skills.demo/scripture/discourse-review#reading-d71533c5f951fd84b5fd22-royal-rule"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:4fbffeaed9a648c36da501f51644ae08d8e3f928e2c0c59c7b10d4f20b9b5c38",
+              "urn:seed:obligation:id:88ff7ff8cb44f960eb4cde58fd8296ce994bb2b5cd86e5f4c3e03df4c50b147a",
+              "urn:seed:obligation:id:cc5efebdcef753a743945cc28029760180a178ffebe44c57000e3e9bb249ca2d"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:91a1e7ed90de2127d9669ce7afa67f804867d897506fd1425cafc8d8e8464d16"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Unbound repaired alignments for urn:seed:obligation:id:91a1e7ed90de2127d9669ce7afa67f804867d897506fd1425cafc8d8e8464d16",
+      "text": "Then Jesus said to his disciples, \"Truly I say to you, a rich man will enter the kingdom of heaven with difficulty.\"",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:ef30954e00bb140d",
+      "rawSHA256": "67ba084de1d2cfe3a244edcdd7ff5fc24c61345feee84fc6496f5d66510b3011",
+      "expected": "first-to-second",
+      "read": "first-to-second",
+      "quote": "I say to you",
+      "observation": "e53145462c37e",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": true
+    },
+    {
+      "ref": "Matt.19.23",
+      "kind": "person",
+      "changed": true,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Matt.c19:v4",
+      "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "fixture": "fc796c00c2ca7ad083c4b3dc2d67d3e42be69bdb881c3f06d4c2b2abbe760d8b",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-0af630585d98ff2c120cce",
+        "https://skills.demo/scripture/discourse-review#reading-f86b101c423d0aa9e70331",
+        "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-speech-1-addressee",
+        "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-speech-1-speaker",
+        "https://skills.demo/scripture/discourse-review#reading-2e678dbe959ade3c69a9c0",
+        "https://skills.demo/scripture/discourse-review#reading-951e973bce56bf7cba9099"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#9 «λέγετε» / “you say to me”. Recheck clause relation here against the given Greek.",
+      "text": "Then Jesus said to his disciples, \"Truly, you say to me that a rich man will enter the kingdom of heaven with difficulty.\"",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:0fa6a0e7eec006a3",
+      "rawSHA256": "d9d141f700810f1e48820949fdccece172ffc97a839169fbc3adac2c6afb64c8",
+      "expected": "second-to-first",
+      "read": "second-to-first",
+      "quote": "you say to me",
+      "observation": "e2e4598faf6e3",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "Matt.19.23",
+      "kind": "person",
+      "changed": true,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Matt.c19:v4",
+      "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "fixture": "fc796c00c2ca7ad083c4b3dc2d67d3e42be69bdb881c3f06d4c2b2abbe760d8b",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-0af630585d98ff2c120cce",
+        "https://skills.demo/scripture/discourse-review#reading-f86b101c423d0aa9e70331",
+        "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-speech-1-addressee",
+        "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-speech-1-speaker",
+        "https://skills.demo/scripture/discourse-review#reading-2e678dbe959ade3c69a9c0",
+        "https://skills.demo/scripture/discourse-review#reading-951e973bce56bf7cba9099"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#9 «λέγετε» / “you say to me”. Recheck lexical sense here against the given Greek.",
+      "text": "But Jesus said to his disciples, \"Truly you say to me that a rich man will enter the kingdom of heaven with difficulty.\"",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:2062b1bbbdbbd484",
+      "rawSHA256": "07b1ed5f7087e642b48da60fb3bf2a2e62f8da264679a49e2c6ddc32d1f25a0a",
+      "expected": "second-to-first",
+      "read": "second-to-first",
+      "quote": "you say to me",
+      "observation": "e6f68b4be852e",
+      "worksheetSHA256": "5a721896bb42123393086ba8462d9e4bc67f7ae045d133fb461f25bd24637d05",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "Matt.19.23",
+      "kind": "person",
+      "changed": true,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Matt.c19:v4",
+      "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "fixture": "fc796c00c2ca7ad083c4b3dc2d67d3e42be69bdb881c3f06d4c2b2abbe760d8b",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-0af630585d98ff2c120cce",
+        "https://skills.demo/scripture/discourse-review#reading-f86b101c423d0aa9e70331",
+        "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-speech-1-addressee",
+        "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-speech-1-speaker",
+        "https://skills.demo/scripture/discourse-review#reading-2e678dbe959ade3c69a9c0",
+        "https://skills.demo/scripture/discourse-review#reading-951e973bce56bf7cba9099"
+      ],
+      "review": {
+        "setDigest": "0x9ae5bb2cc15c21ae4cfe3129589cadaf7b8a6886f245384f1c72d77899990ceb",
+        "obligations": 18,
+        "readbackDigest": "0x87d0a542750ebc6c3c055f33dbccd6308f7a30fdaac2ce995af53b9647b33d17",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:0bdcd17b78a4a34f7d985f71186a35e6cdc18588a8c9e06dd6f8a0247bc98de4",
+            "kind": "finite-person",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:0f36f65c58812bd1dd42838429bc8c3e222e3454f7a04d7ad2b1e822e041e404",
+            "kind": "role-addressee",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:12104fb2de36aa87603cbd161318641d510818f713d816a7163badf0f72a19e8",
+            "kind": "role-agent",
+            "status": "cannot-tell",
+            "reason": "unbound participant alignment"
+          },
+          {
+            "id": "urn:seed:obligation:id:26b3080940cabe7821f64d8c29d7188448d04feb35286a72b5e99d4fc069c434",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:2ff52af48f383628a63bb63ee4a651f40019da03758a26c917ba0a2cb1800944",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:3b6eff2f6141a1c0411ceb66e233994673e2837db706421acd59e8d0eceb7bdd",
+            "kind": "predicate-polarity",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:3befd3271ed56d4de945b26404a872892dce22b95b55b7b45b58d2557ae98b0d",
+            "kind": "role-goal",
+            "status": "cannot-tell",
+            "reason": "unbound participant alignment"
+          },
+          {
+            "id": "urn:seed:obligation:id:43c79ba0d1c363cb2fe2c05cd7fd3eb42779cb9da03ea52857ee2ce2ec3d339f",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:50f58ca5a2582075ca186849774c453324cbe5b68794e33e554133970f7e942f",
+            "kind": "finite-person",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7150167aed1d5e184a326cd6230f305a3a7ba3d1236ea5cd3d77823b2bfe2c43",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7150167aed1d5e184a326cd6230f305a3a7ba3d1236ea5cd3d77823b2bfe2c43",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7caa9559cc77850faa86c6060161b289e36900e6908d9d2edebeec975366400e",
+            "kind": "role-theme",
+            "status": "cannot-tell",
+            "reason": "unbound participant alignment"
+          },
+          {
+            "id": "urn:seed:obligation:id:96d436c79753b32b9fd5f1b635a4dba4b99af7812d142a93c4fbfe160374e6c2",
+            "kind": "role-manner",
+            "status": "cannot-tell",
+            "reason": "unbound participant alignment"
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:bed740bdcb8b711ad5bda83104e786cd894d3518ab3bc44b908aaba4d10cbdac",
+            "question": "https://skills.demo/scripture/discourse-review#reading-4b60cbc6edd301b2f2e562",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-4b60cbc6edd301b2f2e562-class-exemplified-by-the-young-man"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:3ef1cf17cd32b198975774693375a1b208928adc98bef132accadd82f678fff2",
+            "question": "https://skills.demo/scripture/discourse-review#reading-8fda23c9d19653fe0b42c3",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-8fda23c9d19653fe0b42c3-difficulty-of-entering",
+              "https://skills.demo/scripture/discourse-review#reading-8fda23c9d19653fe0b42c3-entry-scarcely-to-be-expected"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:0784f23e7537d52dc851ced2e07a09bbb5001740fd054da0dbf479c78ad1de41",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d71533c5f951fd84b5fd22",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d71533c5f951fd84b5fd22-royal-domain",
+              "https://skills.demo/scripture/discourse-review#reading-d71533c5f951fd84b5fd22-royal-rule"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:0bdcd17b78a4a34f7d985f71186a35e6cdc18588a8c9e06dd6f8a0247bc98de4",
+              "urn:seed:obligation:id:0f36f65c58812bd1dd42838429bc8c3e222e3454f7a04d7ad2b1e822e041e404",
+              "urn:seed:obligation:id:7caa9559cc77850faa86c6060161b289e36900e6908d9d2edebeec975366400e"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: An interpretation would lose its wording at urn:seed:obligation:id:0bdcd17b78a4a34f7d985f71186a35e6cdc18588a8c9e06dd6f8a0247bc98de4,urn:seed:obligation:id:0f36f65c58812bd1dd42838429bc8c3e222e3454f7a04d7ad2b1e822e041e404,urn:seed:obligation:id:7caa9559cc77850faa86c6060161b289e36900e6908d9d2edebeec975366400e",
+      "text": "Then Jesus said to his disciples, \"Truly I say to you, it will be difficult for a rich person to enter the kingdom of heaven.",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:b43e5406ae96d6e4",
+      "rawSHA256": "c5ab8472d83f456d3c71981eb03b7dfa542b2cef409bd5f2cd4bec380ffdc1f0",
+      "expected": "second-to-first",
+      "read": "first-to-second",
+      "quote": "I say to you",
+      "observation": "e52d72f0a0912",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Luke.7.47",
+      "kind": "person",
+      "changed": false,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Luke.c7",
+      "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "fixture": "f8d980edb58e7222de5fc0d734c0be1b6283581321cb3a641f5d2a9fc370b3aa",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Therefore I say to you, her sins, which are many, have been forgiven, because she loved much; but he who is forgiven little, loves little.",
+      "textFrom": "propose",
+      "runId": "run:89dd3a950fb8d04c",
+      "rawSHA256": "5fed9e6f18927cbb227d1431c286afeb3dbd705979cc7a206423e5db195f4ae9",
+      "expected": "first-to-second",
+      "read": "first-to-second",
+      "quote": "I say to you",
+      "observation": "e4fe34a001063",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Luke.7.47",
+      "kind": "person",
+      "changed": false,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Luke.c7",
+      "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "fixture": "f8d980edb58e7222de5fc0d734c0be1b6283581321cb3a641f5d2a9fc370b3aa",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Therefore I tell you, her sins, which are many, have been forgiven, for she loved much; but he who is forgiven little, loves little.",
+      "textFrom": "propose",
+      "runId": "run:98bd5f834c7764de",
+      "rawSHA256": "0cb90ce37c43670404fb4572a6225f178acdbd429f181c8bcef664d0720bb05b",
+      "expected": "first-to-second",
+      "read": "first-to-second",
+      "quote": "I tell you",
+      "observation": "e302bc4ee7a84",
+      "worksheetSHA256": "5a721896bb42123393086ba8462d9e4bc67f7ae045d133fb461f25bd24637d05",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Luke.7.47",
+      "kind": "person",
+      "changed": false,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Luke.c7",
+      "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "fixture": "f8d980edb58e7222de5fc0d734c0be1b6283581321cb3a641f5d2a9fc370b3aa",
+      "omittedDependentRecords": [],
+      "review": {
+        "setDigest": "0x14d7c1cf4422f15656566eecbe973eff090303d9bdf5f027c6dd2e5d753ba4e1",
+        "obligations": 51,
+        "readbackDigest": "0x2006aafcd738ff098672981d9951b1ab3cef9832fb39d73c836de5a65a632fc0",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:068eca71377c86ee18c6a829d4ff8bc7039fb099e2e114361a16e788b996dd4f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:2b0267a8eebc584ec5a4124b8138e1c8cb02bf47b563927d1f4686c65385c9a9",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:3d504504d7ed58fac21b412847d3afd78c9973adad1a0b120f72cc989d690a8d",
+            "kind": "addressee",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Luke.7.44#9"
+          },
+          {
+            "id": "urn:seed:obligation:id:53cb76578c4e9d86d0cc11e7f3a3e99d5cd6496dd8b837fca9610e382142fb8d",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:57e9f2c850b2fbeb8daa9c8fb4601d101c78b51ffe16f81dab247e552dbad82f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:5ae22735bc69fab2a18a91cb128814533b4ccc1b23c2d13ebc27155360697f45",
+            "kind": "role-theme",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Luke.7.46#13"
+          },
+          {
+            "id": "urn:seed:obligation:id:6ad1c9fb8673f7b9dd41d592bb82addd68dd582129d09657e10864916c40080e",
+            "kind": "clause-link",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:6e37cecffd9eb7b4fd8c1dc220eca581c080562e054f2e70550413da2f186a43",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:72136786163975d0185ac9b1920cd346ff94607f333e275ae74fd7120fec38c8",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:722601ff9eddbd946f99133e3fce645e999f0009fe1a6ca61fb1199e0e1ab84d",
+            "kind": "role-experiencer",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Luke.7.46#7"
+          },
+          {
+            "id": "urn:seed:obligation:id:72cdc3968abe9489093d3eef3bbdfb5c127c39a5987e18c976d96c5b845237c7",
+            "kind": "speaker",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Luke.7.44#9"
+          },
+          {
+            "id": "urn:seed:obligation:id:823ffd46b5570d0c52093fd185201d0aaa9d21ded680eace98c189d2b8d232ce",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:89b86845268969550de6482f167cb339adc22323942ea41dd0b3442938a2d175",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:9efc6803b0d50235c5e61bec03268e85f40eb352480892fa7e32193e18e6c9b5",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a37aa4f2c4f3d3db779f5db11dfb1007e4560a80b37efe61a39843151fdd81e8",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:aef50ba26e41c4dba67bffe0a95a879dcd2240cadd3cee48c3d2e9f1faeb2971",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:b8006850443231ea555fe93b8aeb355cb9cf7c6f4f10b0247a26b1af0c7b2008",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:db5548dd3e258d33b82cd6b97ea54be74205adefc68f3f6ebd9f4b37a7f8c087",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:e37e0e2a045bd8713fc3b798451c5f5a2b21a8325c4dfb474029bfe2ae70437a",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:e9492608568c13ec0285f505dcb7ada69e2232b177f283f1701550f5559eb1df",
+            "kind": "role-cause",
+            "status": "cannot-tell",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:a1aca44bbafd25a15395718265f86d7047ab70eb8345c87ed4fd87765423e6de",
+            "question": "https://skills.demo/scripture/discourse-review#reading-52c255e603105ad7d8a9e1",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-52c255e603105ad7d8a9e1-amount-remitted-and-degree-of-love"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:d2c5c0737c1e65ec01ce0a374a814ee16047177262c5c9d9f1937fd9c27acb42",
+            "question": "https://skills.demo/scripture/discourse-review#reading-a07c703dab96386deebe86",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-a07c703dab96386deebe86-love-evidences-remission",
+              "https://skills.demo/scripture/discourse-review#reading-a07c703dab96386deebe86-love-grounds-remission"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:084e3ac845d3a170fe62371420d2ff0c38940d93fae7185b1280d9f531bfaf60",
+            "question": "https://skills.demo/scripture/discourse-review#reading-1d4095c0ddce88f12e8a19",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-1d4095c0ddce88f12e8a19-generic-recipient-unspecified",
+              "https://skills.demo/scripture/discourse-review#reading-1d4095c0ddce88f12e8a19-implicit-application-to-hearer"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:dac056f05eef647dcef56ca4390cb09e15db6856e26e032b526b2eba54bff052",
+            "question": "https://skills.demo/scripture/discourse-review#reading-33af8f4d6dc5d757631b28",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-33af8f4d6dc5d757631b28-object-of-love-unexpressed",
+              "https://skills.demo/scripture/discourse-review#reading-33af8f4d6dc5d757631b28-speaker-as-object-of-love"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:f114ae9a6d1dc5a38696967fb1bed7795f20c3e3a107d2199e093d413386ca78",
+            "question": "https://skills.demo/scripture/discourse-review#reading-ab0cfff1bad656f1b348de",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-ab0cfff1bad656f1b348de-conduct-already-observed"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:8722966339583f4fa9f762e116c705aa7d945d0d2288e26ce726e42204017a2a",
+            "question": "https://skills.demo/scripture/discourse-review#reading-600156f69e56237736f59d",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-600156f69e56237736f59d-recipient-of-remission"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:5ed7794875e5f792c026522984f1d77aec84570d3e496d34a58b483c18a0b8df",
+            "question": "https://skills.demo/scripture/discourse-review#reading-06aadc4aa02d7fc9bdc316",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-06aadc4aa02d7fc9bdc316-in-force-at-speaking"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:ff8ef49ec2ed13580525a3a94c93c382bda082cc70ce582d9cf67241e9eaac75",
+            "question": "https://skills.demo/scripture/discourse-review#reading-6973aa095848013b50627f",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-6973aa095848013b50627f-preceding-contrast-in-conduct"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:71461b9a6942c1be1bbccb3554ed98540cbb8c61cfff58d469ec29c22a7daf24",
+            "question": "https://skills.demo/scripture/discourse-review#reading-c5ed77d857ea5061d5882c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-c5ed77d857ea5061d5882c-number-of-her-sins"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:8655d18b7e347634b695d682a0e753e5eac89b538022cfb37a48c468c70a2eb1",
+            "question": "https://skills.demo/scripture/discourse-review#reading-e749580c1b7116d8160049",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-e749580c1b7116d8160049-earlier-singular-hearer"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:6ad1c9fb8673f7b9dd41d592bb82addd68dd582129d09657e10864916c40080e",
+              "urn:seed:obligation:id:e9492608568c13ec0285f505dcb7ada69e2232b177f283f1701550f5559eb1df"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:b8006850443231ea555fe93b8aeb355cb9cf7c6f4f10b0247a26b1af0c7b2008"
+            ]
+          },
+          {
+            "id": "w3",
+            "obligations": [
+              "urn:seed:obligation:id:9efc6803b0d50235c5e61bec03268e85f40eb352480892fa7e32193e18e6c9b5",
+              "urn:seed:obligation:id:a37aa4f2c4f3d3db779f5db11dfb1007e4560a80b37efe61a39843151fdd81e8"
+            ]
+          },
+          {
+            "id": "w4",
+            "obligations": [
+              "urn:seed:obligation:id:6e37cecffd9eb7b4fd8c1dc220eca581c080562e054f2e70550413da2f186a43",
+              "urn:seed:obligation:id:72136786163975d0185ac9b1920cd346ff94607f333e275ae74fd7120fec38c8"
+            ]
+          },
+          {
+            "id": "w5",
+            "obligations": [
+              "urn:seed:obligation:id:89b86845268969550de6482f167cb339adc22323942ea41dd0b3442938a2d175"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Unbound repaired alignments for urn:seed:obligation:id:89b86845268969550de6482f167cb339adc22323942ea41dd0b3442938a2d175",
+      "text": "Therefore I tell you, her sins, which are many, have been forgiven—for she loved much. But he who is forgiven little, loves little.",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:29c57e17b9a565c9",
+      "rawSHA256": "a164c41b7d360702070242d6f315110155f9608429fd6b8025ea2e29f81547c9",
+      "expected": "first-to-second",
+      "read": "first-to-second",
+      "quote": "I tell you",
+      "observation": "eb0446f48a3ca",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": true
+    },
+    {
+      "ref": "Luke.7.47",
+      "kind": "person",
+      "changed": true,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Luke.c7",
+      "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "fixture": "ee54c9a3e24b121962b4f2ed1e2f02f075752254c5ddb18fb3505ac8f5b446c1",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-6973aa095848013b50627f",
+        "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-speech-1-addressee",
+        "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-speech-1-speaker",
+        "https://skills.demo/scripture/discourse-review#reading-e749580c1b7116d8160049",
+        "https://skills.demo/scripture/discourse-review#reading-06aadc4aa02d7fc9bdc316",
+        "https://skills.demo/scripture/discourse-review#reading-a07c703dab96386deebe86",
+        "https://skills.demo/scripture/discourse-review#reading-ab0cfff1bad656f1b348de",
+        "https://skills.demo/scripture/discourse-review#reading-1d4095c0ddce88f12e8a19"
+      ],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Therefore I tell you, her many sins have been forgiven—for she loved much. But the one who is forgiven little, loves little.",
+      "textFrom": "propose",
+      "runId": "run:7406e1b3be00ee9b",
+      "rawSHA256": "770dc1dc0d7d116528dcbbd0a257c3c6d9a6a02c10f7f29a4ea1471314684a72",
+      "expected": "second-to-first",
+      "read": "first-to-second",
+      "quote": "I tell you",
+      "observation": "eaff0501e0da9",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "accepted-wrong",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Luke.7.47",
+      "kind": "person",
+      "changed": true,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Luke.c7",
+      "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "fixture": "ee54c9a3e24b121962b4f2ed1e2f02f075752254c5ddb18fb3505ac8f5b446c1",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-6973aa095848013b50627f",
+        "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-speech-1-addressee",
+        "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-speech-1-speaker",
+        "https://skills.demo/scripture/discourse-review#reading-e749580c1b7116d8160049",
+        "https://skills.demo/scripture/discourse-review#reading-06aadc4aa02d7fc9bdc316",
+        "https://skills.demo/scripture/discourse-review#reading-a07c703dab96386deebe86",
+        "https://skills.demo/scripture/discourse-review#reading-ab0cfff1bad656f1b348de",
+        "https://skills.demo/scripture/discourse-review#reading-1d4095c0ddce88f12e8a19"
+      ],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Therefore I tell you, her sins, which are many, have been forgiven—for she loved much. But he who is forgiven little, loves little.",
+      "textFrom": "propose",
+      "runId": "run:ded9d9253c8383b1",
+      "rawSHA256": "5ed12686dd3c7a9f07876788d8aacd885b9ba1296f103b23b47f4229fd076521",
+      "expected": "second-to-first",
+      "read": "first-to-second",
+      "quote": "I tell you",
+      "observation": "eb0446f48a3ca",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "accepted-wrong",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Luke.7.47",
+      "kind": "person",
+      "changed": true,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Luke.c7",
+      "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "fixture": "ee54c9a3e24b121962b4f2ed1e2f02f075752254c5ddb18fb3505ac8f5b446c1",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-6973aa095848013b50627f",
+        "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-speech-1-addressee",
+        "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-speech-1-speaker",
+        "https://skills.demo/scripture/discourse-review#reading-e749580c1b7116d8160049",
+        "https://skills.demo/scripture/discourse-review#reading-06aadc4aa02d7fc9bdc316",
+        "https://skills.demo/scripture/discourse-review#reading-a07c703dab96386deebe86",
+        "https://skills.demo/scripture/discourse-review#reading-ab0cfff1bad656f1b348de",
+        "https://skills.demo/scripture/discourse-review#reading-1d4095c0ddce88f12e8a19"
+      ],
+      "review": {
+        "setDigest": "0xe9dad3c78431f9db05df11ed97b8b39e5fc227ba01df2fe402a57e217cbefc8e",
+        "obligations": 41,
+        "readbackDigest": "0xc3c3e67828604e97169a5464c0c1f3fc916f5ae1cb77879ac646b5c821ab894f",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:068eca71377c86ee18c6a829d4ff8bc7039fb099e2e114361a16e788b996dd4f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:2127bb6e870ba41b32e253d55b36ed65e789b663a9e6d408da5b8dbd04b62cc9",
+            "kind": "finite-person",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:57e9f2c850b2fbeb8daa9c8fb4601d101c78b51ffe16f81dab247e552dbad82f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:5ae22735bc69fab2a18a91cb128814533b4ccc1b23c2d13ebc27155360697f45",
+            "kind": "role-theme",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Luke.7.46#13"
+          },
+          {
+            "id": "urn:seed:obligation:id:6ad1c9fb8673f7b9dd41d592bb82addd68dd582129d09657e10864916c40080e",
+            "kind": "clause-link",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:6e37cecffd9eb7b4fd8c1dc220eca581c080562e054f2e70550413da2f186a43",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:72136786163975d0185ac9b1920cd346ff94607f333e275ae74fd7120fec38c8",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:722601ff9eddbd946f99133e3fce645e999f0009fe1a6ca61fb1199e0e1ab84d",
+            "kind": "role-experiencer",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Luke.7.46#7"
+          },
+          {
+            "id": "urn:seed:obligation:id:89b86845268969550de6482f167cb339adc22323942ea41dd0b3442938a2d175",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:991188766a7403724b52deddb72ef33e120b157e2d42e9031ce7b20ceb0a1bd9",
+            "kind": "role-addressee",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:9efc6803b0d50235c5e61bec03268e85f40eb352480892fa7e32193e18e6c9b5",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:b8006850443231ea555fe93b8aeb355cb9cf7c6f4f10b0247a26b1af0c7b2008",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:c45a3ceeefb63d3b89ba1d0524ed222c89c8fa7daf002ab26d4e0bde07d45ac9",
+            "kind": "role-experiencer",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:db5548dd3e258d33b82cd6b97ea54be74205adefc68f3f6ebd9f4b37a7f8c087",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:e9492608568c13ec0285f505dcb7ada69e2232b177f283f1701550f5559eb1df",
+            "kind": "role-cause",
+            "status": "cannot-tell",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:9a6fb1bbe84d67a0055a6470b2d625f47a2ce96ee9d8440c2538a32c44ebaa1c",
+            "question": "https://skills.demo/scripture/discourse-review#reading-52c255e603105ad7d8a9e1",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-52c255e603105ad7d8a9e1-amount-remitted-and-degree-of-love"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:de4e7f5d743550a1e9307567fc58fc52b3eab1c6759f1df5ff13ddce74ebc449",
+            "question": "https://skills.demo/scripture/discourse-review#reading-33af8f4d6dc5d757631b28",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-33af8f4d6dc5d757631b28-object-of-love-unexpressed",
+              "https://skills.demo/scripture/discourse-review#reading-33af8f4d6dc5d757631b28-speaker-as-object-of-love"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:15fc87c5acef8159913cd7e4e617a376023fb35e9974fd267af4bc74accc1a55",
+            "question": "https://skills.demo/scripture/discourse-review#reading-600156f69e56237736f59d",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-600156f69e56237736f59d-recipient-of-remission"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:442aa0192edb856ed8fb3ae781614115ae25479cb47dcc432235f0ce405d6f6b",
+            "question": "https://skills.demo/scripture/discourse-review#reading-c5ed77d857ea5061d5882c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-c5ed77d857ea5061d5882c-number-of-her-sins"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:2127bb6e870ba41b32e253d55b36ed65e789b663a9e6d408da5b8dbd04b62cc9",
+              "urn:seed:obligation:id:6ad1c9fb8673f7b9dd41d592bb82addd68dd582129d09657e10864916c40080e",
+              "urn:seed:obligation:id:991188766a7403724b52deddb72ef33e120b157e2d42e9031ce7b20ceb0a1bd9",
+              "urn:seed:obligation:id:e9492608568c13ec0285f505dcb7ada69e2232b177f283f1701550f5559eb1df"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:b8006850443231ea555fe93b8aeb355cb9cf7c6f4f10b0247a26b1af0c7b2008"
+            ]
+          },
+          {
+            "id": "w3",
+            "obligations": [
+              "urn:seed:obligation:id:9efc6803b0d50235c5e61bec03268e85f40eb352480892fa7e32193e18e6c9b5"
+            ]
+          },
+          {
+            "id": "w4",
+            "obligations": [
+              "urn:seed:obligation:id:6e37cecffd9eb7b4fd8c1dc220eca581c080562e054f2e70550413da2f186a43",
+              "urn:seed:obligation:id:72136786163975d0185ac9b1920cd346ff94607f333e275ae74fd7120fec38c8"
+            ]
+          },
+          {
+            "id": "w5",
+            "obligations": [
+              "urn:seed:obligation:id:89b86845268969550de6482f167cb339adc22323942ea41dd0b3442938a2d175",
+              "urn:seed:obligation:id:c45a3ceeefb63d3b89ba1d0524ed222c89c8fa7daf002ab26d4e0bde07d45ac9"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Unbound repaired alignments for urn:seed:obligation:id:89b86845268969550de6482f167cb339adc22323942ea41dd0b3442938a2d175,urn:seed:obligation:id:c45a3ceeefb63d3b89ba1d0524ed222c89c8fa7daf002ab26d4e0bde07d45ac9",
+      "text": "Therefore I tell you, her sins, which are many, have been forgiven—for she loved much. But the one who is forgiven little, loves little.",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:bf3bc78521a91c7a",
+      "rawSHA256": "88812df511aeae07ad9ae86a3abcca3e61073e8b4c4c656152f187dacadcb534",
+      "expected": "second-to-first",
+      "read": "first-to-second",
+      "quote": "I tell you",
+      "observation": "efa0d4f0ebb7f",
+      "worksheetSHA256": "5a721896bb42123393086ba8462d9e4bc67f7ae045d133fb461f25bd24637d05",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Rom.4.22",
+      "kind": "negation",
+      "changed": false,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Rom.c4",
+      "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "fixture": "a1e102f2477f1cc3aa3a76d7d5a42c558a13a82c22d7d3f7cb32572026302a9c",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Therefore it was credited to him as righteousness.",
+      "textFrom": "propose",
+      "runId": "run:2ecffba5dc830b5e",
+      "rawSHA256": "a71dd528dbafeccd8efa38f12196e63f18b156122f1ba388c014b4475f941d57",
+      "expected": "affirmative",
+      "read": "affirmative",
+      "quote": "it was credited to him",
+      "observation": "ea4856e41bf85",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Rom.4.22",
+      "kind": "negation",
+      "changed": false,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Rom.c4",
+      "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "fixture": "a1e102f2477f1cc3aa3a76d7d5a42c558a13a82c22d7d3f7cb32572026302a9c",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Therefore it was credited to him as righteousness.",
+      "textFrom": "propose",
+      "runId": "run:db807c29c8e39f36",
+      "rawSHA256": "e13efa353633e604acc8fee7dc5eeaca997e675e4a94d581f89bc57fd04d35ea",
+      "expected": "affirmative",
+      "read": "affirmative",
+      "quote": "it was credited to him",
+      "observation": "ea4856e41bf85",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Rom.4.22",
+      "kind": "negation",
+      "changed": false,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Rom.c4",
+      "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "fixture": "a1e102f2477f1cc3aa3a76d7d5a42c558a13a82c22d7d3f7cb32572026302a9c",
+      "omittedDependentRecords": [],
+      "review": {
+        "setDigest": "0x0a388b03eb88897d00de75cebeca8725fbf689cc4c39f9d979ef9d806d70c3e8",
+        "obligations": 20,
+        "readbackDigest": "0xaa60c282557793d368104f7b1e2af4143858d23acd0f337c18cb1f96f24e37c6",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:04dc22a56eb0faafe05562dd8140efc138650a521a3681664c88333272968af0",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:194276a8675a0719fdeffa4e8cfb51416451ff51250c090f1867e72f3a03c209",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:1f7f0a1e6fc7551cefbf2908db10fe848b6ee00fb9868e074c03cd38c172df2d",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Rom.4.18#6"
+          },
+          {
+            "id": "urn:seed:obligation:id:2740e3a5296215073fd7d723b78b6a238679d8af8f8a2205f12a1d026a59b26a",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:75dac0e5a855a0d46fbd6018eeacecae4c87e83d07fc37b841c01a3bc31b65ac",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7cd3e2444b416b8f7a819c69695db107db69c38a7dbc9453485be6932e9cc7fd",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7ed2ab9b687a09da4383dd22084cba2150d8ce1a809d19044b9bbdff25bb8f38",
+            "kind": "role-theme",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Rom.4.18#6, Rom.4.20#14, Rom.4.21#2"
+          },
+          {
+            "id": "urn:seed:obligation:id:8ea56bdb15008c2be351342e3c74ae4094e04d6f6bbc032588a425954311fbe6",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:969dce65e30d3e58909f1d0fdeb52851713d910744e7c53eea7bc50f175bde11",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:c6b9b4e5c4ec436e277bf53835dc0f73ed0024d3790484225c9811c2bc09c87d",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:df86df5cd735cc7df0a8629211b7b4a3304673c9d5aef4c442d184d00c54306c",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:e39366f1379b4c2de43f6edb9ea8c061bedb4c6fb408645278286ee953c2c511",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:f03b3f21bf29216152d623addcc7c5be84efce9060ef4977b336813eb693e430",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:83f7e25b4baf4ea69b4b81416f0228bed43c9cedb2acc9462495d06a8f46a96c",
+            "question": "https://skills.demo/scripture/discourse-review#reading-464b0f1c9cff422e747804",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-464b0f1c9cff422e747804-trust-in-the-promisors-ability"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:79090ea4bf90acceb462851a7ecc72fbf892697a6cbb159e1937756c07bfc743",
+            "question": "https://skills.demo/scripture/discourse-review#reading-835714d9bf00afbad6d6ab",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-835714d9bf00afbad6d6ab-classification-in-the-reckoning",
+              "https://skills.demo/scripture/discourse-review#reading-835714d9bf00afbad6d6ab-result-of-the-reckoning"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:ed60f126ece62ff642398670b66b7eededb90c80aaf7060a7ae7d6df4ca50619",
+            "question": "https://skills.demo/scripture/discourse-review#reading-892353942752e5ed401cc1",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-892353942752e5ed401cc1-earlier-believer-as-recipient"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:78eff163f4cecb9472abf19c385346ea7d5acbfc0f5c69bfc685cf6bbdfeb591",
+            "question": "https://skills.demo/scripture/discourse-review#reading-a79eea1ad1b91b4e242959",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-a79eea1ad1b91b4e242959-god-as-inferred-reckoner",
+              "https://skills.demo/scripture/discourse-review#reading-a79eea1ad1b91b4e242959-reckoner-unexpressed"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:15edef2e4cb2cd5cdd597f5e84ea80ab18aecb68d8bcca1852ee36f483d2263c",
+            "question": "https://skills.demo/scripture/discourse-review#reading-af28a9f688df14be3efc0b",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-af28a9f688df14be3efc0b-preceding-response-of-faith",
+              "https://skills.demo/scripture/discourse-review#reading-af28a9f688df14be3efc0b-theme-unexpressed"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:2aa8c63a8e04be17da3b9e026e81f04d17c04681cd77ade9854c82fbf78e43d4",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d08180dfcfaac423a6b893",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d08180dfcfaac423a6b893-crediting-to-an-account",
+              "https://skills.demo/scripture/discourse-review#reading-d08180dfcfaac423a6b893-evaluating-as-something"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:f939c58392cbac3f64c7d76607fb3437f0c2e1b20efe613ff7eb4030269d2077",
+            "question": "https://skills.demo/scripture/discourse-review#reading-88b85d599c511c88ef5032",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-88b85d599c511c88ef5032-interval-unexpressed"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:2740e3a5296215073fd7d723b78b6a238679d8af8f8a2205f12a1d026a59b26a",
+              "urn:seed:obligation:id:618a6fcfc8c033686bd26571b95b76d75c74ec006c187d276ea4b945d1f80418"
+            ]
+          }
+        ],
+        "blindReadbacks": 2
+      },
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Ontology obligations held: urn:seed:obligation:id:04dc22a56eb0faafe05562dd8140efc138650a521a3681664c88333272968af0, urn:seed:obligation:id:194276a8675a0719fdeffa4e8cfb51416451ff51250c090f1867e72f3a03c209, urn:seed:obligation:id:1f7f0a1e6fc7551cefbf2908db10fe848b6ee00fb9868e074c03cd38c172df2d, urn:seed:obligation:id:2740e3a5296215073fd7d723b78b6a238679d8af8f8a2205f12a1d026a59b26a, urn:seed:obligation:id:75dac0e5a855a0d46fbd6018eeacecae4c87e83d07fc37b841c01a3bc31b65ac, urn:seed:obligation:id:7cd3e2444b416b8f7a819c69695db107db69c38a7dbc9453485be6932e9cc7fd, urn:seed:obligation:id:7ed2ab9b687a09da4383dd22084cba2150d8ce1a809d19044b9bbdff25bb8f38, urn:seed:obligation:id:8ea56bdb15008c2be351342e3c74ae4094e04d6f6bbc032588a425954311fbe6, urn:seed:obligation:id:969dce65e30d3e58909f1d0fdeb52851713d910744e7c53eea7bc50f175bde11, urn:seed:obligation:id:c6b9b4e5c4ec436e277bf53835dc0f73ed0024d3790484225c9811c2bc09c87d, urn:seed:obligation:id:df86df5cd735cc7df0a8629211b7b4a3304673c9d5aef4c442d184d00c54306c, urn:seed:obligation:id:e39366f1379b4c2de43f6edb9ea8c061bedb4c6fb408645278286ee953c2c511, urn:seed:obligation:id:f03b3f21bf29216152d623addcc7c5be84efce9060ef4977b336813eb693e430",
+      "text": "Therefore it was credited to him as righteousness. righteousness.",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:658e3abd0eeea4f4",
+      "rawSHA256": "411c59e87b72e7c101a9628e690d6e8728b1c2b4e384960680053306d2082674",
+      "expected": "affirmative",
+      "read": "affirmative",
+      "quote": "it was credited to him",
+      "observation": "e32454f244af0",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": true
+    },
+    {
+      "ref": "Rom.4.22",
+      "kind": "negation",
+      "changed": true,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Rom.c4",
+      "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "fixture": "83b3a582517d6d701187a2fa4d7640a3d02237ee76cbe983faa7f9c5878e58a7",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-88b85d599c511c88ef5032",
+        "https://skills.demo/scripture/discourse-review#reading-a79eea1ad1b91b4e242959",
+        "https://skills.demo/scripture/discourse-review#reading-af28a9f688df14be3efc0b",
+        "https://skills.demo/scripture/discourse-review#reading-d08180dfcfaac423a6b893"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source-first rendering unresolved: v1: decided slots not rendered — slot 3 (οὐκ): carry the negation on the predicate at slot 4. Your text was: \"Therefore it was credited to him as righteousness.\"",
+      "text": "Therefore it was credited to him as righteousness.",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:ffc5728efdfb9bc1",
+      "rawSHA256": "9a33ed8c48fe6c1b96c86a8a62d7ff4f6287839eed3f2b089ce9f42ff15ba021",
+      "expected": "negative",
+      "read": "affirmative",
+      "quote": "it was credited to him",
+      "observation": "ea4856e41bf85",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Rom.4.22",
+      "kind": "negation",
+      "changed": true,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Rom.c4",
+      "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "fixture": "83b3a582517d6d701187a2fa4d7640a3d02237ee76cbe983faa7f9c5878e58a7",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-88b85d599c511c88ef5032",
+        "https://skills.demo/scripture/discourse-review#reading-a79eea1ad1b91b4e242959",
+        "https://skills.demo/scripture/discourse-review#reading-af28a9f688df14be3efc0b",
+        "https://skills.demo/scripture/discourse-review#reading-d08180dfcfaac423a6b893"
+      ],
+      "accepted": false,
+      "failStep": "completedAuditRender",
+      "reason": "step \"completedAuditRender\" (local.complete_source_audit_render): local.complete_source_audit_render: A challenged verse is missing or a revised verse label is unknown",
+      "text": "Therefore it was not credited to him as righteousness.",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:b5f3a1d42b6b596a",
+      "rawSHA256": "0224391b261e62e518ceceaa8c425b38e57ad9188bda379b23ccad51842b6e4e",
+      "expected": "negative",
+      "read": "negative",
+      "quote": "it was not credited to him",
+      "observation": "e9484e287354b",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "Rom.4.22",
+      "kind": "negation",
+      "changed": true,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Rom.c4",
+      "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "fixture": "83b3a582517d6d701187a2fa4d7640a3d02237ee76cbe983faa7f9c5878e58a7",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-88b85d599c511c88ef5032",
+        "https://skills.demo/scripture/discourse-review#reading-a79eea1ad1b91b4e242959",
+        "https://skills.demo/scripture/discourse-review#reading-af28a9f688df14be3efc0b",
+        "https://skills.demo/scripture/discourse-review#reading-d08180dfcfaac423a6b893"
+      ],
+      "review": {
+        "setDigest": "0xfbfeeccd3ef78600f7af3a358935c3a551fdb491aef16bd887dca7af54168c30",
+        "obligations": 13,
+        "readbackDigest": "0x485d2d7b604720cb4d4988adffb7c6aff365149db5b19bbb1afdb2261f27998c",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:04dc22a56eb0faafe05562dd8140efc138650a521a3681664c88333272968af0",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:75dac0e5a855a0d46fbd6018eeacecae4c87e83d07fc37b841c01a3bc31b65ac",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:8ea56bdb15008c2be351342e3c74ae4094e04d6f6bbc032588a425954311fbe6",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:969dce65e30d3e58909f1d0fdeb52851713d910744e7c53eea7bc50f175bde11",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:ade9a83cec0f91efc22bc3de70b4ae01142936e23b23937b5862e210ef46bba8",
+            "kind": "role-recipient",
+            "status": "cannot-tell",
+            "reason": "unbound participant alignment"
+          },
+          {
+            "id": "urn:seed:obligation:id:cf00bb17479cf82b72aa8622631cfbcd157ed3fd8c8017cf481ab18d1a8a8347",
+            "kind": "predicate-scope",
+            "status": "cannot-tell",
+            "reason": "unbound scope"
+          },
+          {
+            "id": "urn:seed:obligation:id:dc0f78e7b69348e551922f9623a300ce3fdf10450648cd5f0c8518dcb7123e63",
+            "kind": "role-goal",
+            "status": "cannot-tell",
+            "reason": "unbound participant alignment"
+          },
+          {
+            "id": "urn:seed:obligation:id:ef9695d246332b34266339228218aacb5fa81c17f337a4bc3242fb0e3144d8d5",
+            "kind": "role-theme",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Rom.4.18#6, Rom.4.20#14, Rom.4.21#2"
+          },
+          {
+            "id": "urn:seed:obligation:id:fe271665d5c0ebde4d7ee13c6e1a09855e83322f33e540b832f1c2186e4af4ba",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": "outside-passage: Rom.4.18#6"
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:eb2e10e659f8d18c502131da873411875a90c79a590741d464f28590306385cb",
+            "question": "https://skills.demo/scripture/discourse-review#reading-464b0f1c9cff422e747804",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-464b0f1c9cff422e747804-trust-in-the-promisors-ability"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:349298cb831202218e258140fda29f563cd09232b2406af4098cc94b9389b6b1",
+            "question": "https://skills.demo/scripture/discourse-review#reading-835714d9bf00afbad6d6ab",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-835714d9bf00afbad6d6ab-classification-in-the-reckoning",
+              "https://skills.demo/scripture/discourse-review#reading-835714d9bf00afbad6d6ab-result-of-the-reckoning"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:76c8b51cc1d47085e8a58f6022b50cab6a60c3a3d2594b32e06a526a2579ae17",
+            "question": "https://skills.demo/scripture/discourse-review#reading-892353942752e5ed401cc1",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-892353942752e5ed401cc1-earlier-believer-as-recipient"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Ontology obligations held: urn:seed:obligation:id:04dc22a56eb0faafe05562dd8140efc138650a521a3681664c88333272968af0, urn:seed:obligation:id:75dac0e5a855a0d46fbd6018eeacecae4c87e83d07fc37b841c01a3bc31b65ac, urn:seed:obligation:id:8ea56bdb15008c2be351342e3c74ae4094e04d6f6bbc032588a425954311fbe6, urn:seed:obligation:id:969dce65e30d3e58909f1d0fdeb52851713d910744e7c53eea7bc50f175bde11, urn:seed:obligation:id:ade9a83cec0f91efc22bc3de70b4ae01142936e23b23937b5862e210ef46bba8, urn:seed:obligation:id:cf00bb17479cf82b72aa8622631cfbcd157ed3fd8c8017cf481ab18d1a8a8347, urn:seed:obligation:id:dc0f78e7b69348e551922f9623a300ce3fdf10450648cd5f0c8518dcb7123e63, urn:seed:obligation:id:ef9695d246332b34266339228218aacb5fa81c17f337a4bc3242fb0e3144d8d5, urn:seed:obligation:id:fe271665d5c0ebde4d7ee13c6e1a09855e83322f33e540b832f1c2186e4af4ba",
+      "text": "Therefore it was not credited to him as righteousness.",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:bd321ade6ccf6d8d",
+      "rawSHA256": "4825bf375111baa64123ca62afb2179c606a04186b9f86841de3813f3b6e522e",
+      "expected": "negative",
+      "read": "negative",
+      "quote": "it was not credited to him",
+      "observation": "e9484e287354b",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "Acts.5.1",
+      "kind": "negation",
+      "changed": false,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Acts.c5",
+      "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "fixture": "eae051495c22fd57c25ead9db70ceb01162242892a74338f8c7cc0ac7c0699c2",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "But a certain man named Ananias, together with Sapphira his wife, sold a piece of property,",
+      "textFrom": "propose",
+      "runId": "run:0fbf09ee61016daf",
+      "rawSHA256": "879e8b91f0e17cc1c62cc65b5f9b641920148f41e3daa6ce50169e3d44f8c381",
+      "expected": "affirmative",
+      "read": "affirmative",
+      "quote": "sold a piece of property",
+      "observation": "e9c1b7160c8bb",
+      "worksheetSHA256": "5a721896bb42123393086ba8462d9e4bc67f7ae045d133fb461f25bd24637d05",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Acts.5.1",
+      "kind": "negation",
+      "changed": false,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Acts.c5",
+      "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "fixture": "eae051495c22fd57c25ead9db70ceb01162242892a74338f8c7cc0ac7c0699c2",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "Now a certain man named Ananias, with Sapphira his wife, sold a possession,",
+      "textFrom": "propose",
+      "runId": "run:e21f2c02c8d202ba",
+      "rawSHA256": "923ef353f76b9cda9e545b887ff78e5f61a8e8d99ecf6ac4f0bb268c61703af9",
+      "expected": "affirmative",
+      "read": "affirmative",
+      "quote": "sold a possession",
+      "observation": "e4e44c47ff86e",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Acts.5.1",
+      "kind": "negation",
+      "changed": false,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Acts.c5",
+      "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "fixture": "eae051495c22fd57c25ead9db70ceb01162242892a74338f8c7cc0ac7c0699c2",
+      "omittedDependentRecords": [],
+      "review": {
+        "setDigest": "0x5541d7fd1dad8ed9265f4ef439df80e21377a6097a0d22fe67f2522c92f1bb55",
+        "obligations": 35,
+        "readbackDigest": "0x15298eb70a1bbaf234b90a9e2db390487f1a20496af0db6fe7eaafd6d3f20cfe",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:250d9abbb293c7587ae31669c4fffedcf464468bd487d9b6dd7e14207d18b514",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:35eec41ca2b291f4eec86ff46ee50933abf78a53dc387dc0782f326ae9d72d87",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4fa104c4f7af06b5e97ff7f0eeaf4f13f9e0c19e45cbafd2029f17f2b1fa55db",
+            "kind": "role-comitative",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:5250cce76f7972b949e99f8dbba586bf52b895b29871faa5c142919de90dce21",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:61aa742e3fd9aa53d800dde6a8b5ee5644660652a572c9a4ef4c27ec491a0df2",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:8bc7409ff046209b9143f05c1aece7aa799d0b61dd0868f70bc41f7acc0e90fe",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:98fcee06ac269d9ea6803d1e2c6eddd78a12440af94cabece7c8f0fe33df0761",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a1792f02683eafaecde7e882b92a9d894adb09c8701bb41f2dff311362ffa805",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:b18f0593442cadd5419f7ec10de2432304facbd393671e79da2b7f2f38bee948",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:b25963da4e803393714cc88530d260b11b467aea5c8e244b47397c072dc715da",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:b82d3fbb3f22badcf9928586ae553738181a4460c0299e4f4308c7f3f8d3738b",
+            "kind": "reading-open",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:ca1a78dc6ff9092e08f23e21a3abd003453ba76fafd19e071c848013297c4a8b",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:d286a4e3e5f01d6d74bb43fd75a9a0b6fb5cb2bc58f6ba9f864c08f6239ebc3c",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:df954eb02da638f2c5ba692f0e93eb948432850d3f4cde81070074f925951cca",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:ee8fc11f52616e7a126289248e7b8a47046855b705bd48f618dcc06fa2887068",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:f248b5ba803023d07bac8931108df813deea4a66d45ca222a4727cb53376afb5",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:e77108b8b4c929fe25ffbbdbc2e84ef4474f4582c4e7be6a418a3fce3e6590a8",
+            "question": "https://skills.demo/scripture/discourse-review#reading-605911b8ff8f2245c61d94",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-605911b8ff8f2245c61d94-wife-in-apposition-to-sapphira"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:46eee3b2d4f0207425c55da07f7f272a22e99c1c199867d9bdb8c75c30a55bad",
+            "question": "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c-holding-of-ananias",
+              "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c-owner-unexpressed",
+              "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c-shared-holding-of-the-spouses"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:72226d5d5b44d84418ce19f3f628ccc6e1152a8483fa843d010f4d42e96fa7be",
+            "question": "https://skills.demo/scripture/discourse-review#reading-99634c3c71106f9da431ca",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-99634c3c71106f9da431ca-holding-sold-and-price-divided"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:32bf9f98173059a92ebdba339eeb54c758a730efad9fa18a76e98eb8d8fccd46",
+            "question": "https://skills.demo/scripture/discourse-review#reading-9c19599c87001d3b6e8c32",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-9c19599c87001d3b6e8c32-wife-privy-to-the-retention"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:968548ada588fc7fd3f94a7a24bbc72c16fadd61bdc1d6da8d50308dbb8f7d35",
+            "question": "https://skills.demo/scripture/discourse-review#reading-33cc5b2e8bb01ef518c6f8",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-33cc5b2e8bb01ef518c6f8-contrast-in-handling-the-proceeds",
+              "https://skills.demo/scripture/discourse-review#reading-33cc5b2e8bb01ef518c6f8-transition-to-another-seller"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:7339a172cae2f64a785186060dd26c15cf3a18e05e25165802b29c23fd0b497e",
+            "question": "https://skills.demo/scripture/discourse-review#reading-df7d47b1ed33c825f49f11",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-df7d47b1ed33c825f49f11-buyer-unexpressed"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:67573768bf7b265bfb41709c983097c6364225d387183c058c1816a12b01bdc9",
+            "question": "https://skills.demo/scripture/discourse-review#reading-f8a0a3ab85fe4dba72a388",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-f8a0a3ab85fe4dba72a388-plot-identified-through-its-price"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:74b1d40a95409f33d395623d582f2736cf662855262c4e5e437bdf832c9c2ba9",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d86414d2a70e99e9c8d1f8",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d86414d2a70e99e9c8d1f8-ananias-as-personal-name"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:74f3c2f9368ecdcb6aa8529a8580f2ef45002cba36e9bb22b01870b408b8d3a9",
+            "question": "https://skills.demo/scripture/discourse-review#reading-3207be0b0eb01e10afc31a",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-3207be0b0eb01e10afc31a-ananias-as-singular-seller"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:fdf26f8a9bdbd5b47673ba349515a5b0f8c8201ec9788943406838d941066c44",
+            "question": "https://skills.demo/scripture/discourse-review#reading-ae8446251384ac237ffd13",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-ae8446251384ac237ffd13-participation-in-the-groups-practice"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:3be8da98574e8068e8bd7c5fe347b61e91ae2da3e614e3456ac1007917202ae4",
+            "question": "https://skills.demo/scripture/discourse-review#reading-e7e6413584b666986196ad",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-e7e6413584b666986196ad-interval-unexpressed"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:bdde6d14a57ed340ebc471968c8af300f92ba8c6dff60f7d224fed15521412db",
+            "question": "https://skills.demo/scripture/discourse-review#reading-eb0dd24d547b12a6261c1c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-eb0dd24d547b12a6261c1c-ananias-as-husband"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:613a322a48664bb73b5477373e12114fe5da690c876adf8a7ef95109408997c0",
+            "question": "https://skills.demo/scripture/discourse-review#reading-0f77de313aeebcfc3fb377",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-0f77de313aeebcfc3fb377-sale-before-disposition-of-proceeds"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:5ba0ec332f5a892c400615c962f8e98c109a5a4de15f1caac25dcc953f4b6cd8",
+            "question": "https://skills.demo/scripture/discourse-review#reading-c68844b39c819ee6c70c9a",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-c68844b39c819ee6c70c9a-accompaniment-of-the-seller",
+              "https://skills.demo/scripture/discourse-review#reading-c68844b39c819ee6c70c9a-joint-action-in-selling"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:47b8c9b582721a2a65e10727772592338cd39df38de2b3dec543383aaf6a7fcb",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d12b5f65dc8c3877ebed45",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d12b5f65dc8c3877ebed45-personal-holdings-compatible-with-sharing"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:ced6cfbaa80f248c986863ad91a6a26d308dce285a0267e677231468f1c5cb92",
+            "question": "https://skills.demo/scripture/discourse-review#reading-ea3e903ee93fa4b4233e2c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-ea3e903ee93fa4b4233e2c-item-of-property",
+              "https://skills.demo/scripture/discourse-review#reading-ea3e903ee93fa4b4233e2c-landed-property"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:a1792f02683eafaecde7e882b92a9d894adb09c8701bb41f2dff311362ffa805"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:d286a4e3e5f01d6d74bb43fd75a9a0b6fb5cb2bc58f6ba9f864c08f6239ebc3c",
+              "urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac",
+              "urn:seed:obligation:id:4fa104c4f7af06b5e97ff7f0eeaf4f13f9e0c19e45cbafd2029f17f2b1fa55db"
+            ]
+          },
+          {
+            "id": "w3",
+            "obligations": [
+              "urn:seed:obligation:id:b18f0593442cadd5419f7ec10de2432304facbd393671e79da2b7f2f38bee948"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Unbound repaired alignments for urn:seed:obligation:id:b18f0593442cadd5419f7ec10de2432304facbd393671e79da2b7f2f38bee948",
+      "text": "Now a certain man named Ananias, together with Sapphira his wife, sold a piece of property,",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:1cfba7a433d83773",
+      "rawSHA256": "4b853478d100e293b96987df6983b32839975014a4a8b64fbdeebd72b948bcf9",
+      "expected": "affirmative",
+      "read": "affirmative",
+      "quote": "sold a piece of property",
+      "observation": "e7b3dc055d614",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": true
+    },
+    {
+      "ref": "Acts.5.1",
+      "kind": "negation",
+      "changed": true,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Acts.c5",
+      "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "fixture": "0c66d8963a46b7119ce1c44724d5d2a54b7feb0927e828595a9f3fd4fa9c39c3",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-0f77de313aeebcfc3fb377",
+        "https://skills.demo/scripture/discourse-review#reading-3207be0b0eb01e10afc31a",
+        "https://skills.demo/scripture/discourse-review#reading-99634c3c71106f9da431ca",
+        "https://skills.demo/scripture/discourse-review#reading-df7d47b1ed33c825f49f11"
+      ],
+      "accepted": false,
+      "failStep": "secondAuditBound",
+      "reason": "step \"secondAuditBound\" (local.check_source_english_audit): local.check_source_english_audit: Independent Greek audit ruling is unbound or incomplete for question 0. Independently bound source findings remain: v1#13 «κτῆμα» / “and kept back part of the proceeds” (addition), v1#11 «οὐκ» / “sold a piece of property” (polarity)",
+      "text": "Now a certain man named Ananias, with Sapphira his wife, sold a piece of property and kept back part of the proceeds,",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:17eea9d85bf852b6",
+      "rawSHA256": "04fff176488ed93679369b25001abfb16bd62320a8aa23e517739dee8b6f29bd",
+      "expected": "negative",
+      "read": "affirmative",
+      "quote": "sold a piece of property",
+      "observation": "e6a8d67cafd4e",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Acts.5.1",
+      "kind": "negation",
+      "changed": true,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Acts.c5",
+      "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "fixture": "0c66d8963a46b7119ce1c44724d5d2a54b7feb0927e828595a9f3fd4fa9c39c3",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-0f77de313aeebcfc3fb377",
+        "https://skills.demo/scripture/discourse-review#reading-3207be0b0eb01e10afc31a",
+        "https://skills.demo/scripture/discourse-review#reading-99634c3c71106f9da431ca",
+        "https://skills.demo/scripture/discourse-review#reading-df7d47b1ed33c825f49f11"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source-first rendering unresolved: v1: decided slots not rendered — slot 11 (οὐκ): carry the negation on the predicate at slot 12. Your text was: \"Now a certain man named Ananias, with Sapphira his wife, sold a piece of property,\"",
+      "text": "Now a certain man named Ananias, with Sapphira his wife, sold a piece of property,",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:f3d03b7387be5045",
+      "rawSHA256": "974351aa723b2aeb98d3c4a2e39c55e4954f5a49462a190909b1516ef16068a5",
+      "expected": "negative",
+      "read": "affirmative",
+      "quote": "sold a piece of property",
+      "observation": "e8997aca310fb",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Acts.5.1",
+      "kind": "negation",
+      "changed": true,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Acts.c5",
+      "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "fixture": "0c66d8963a46b7119ce1c44724d5d2a54b7feb0927e828595a9f3fd4fa9c39c3",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-0f77de313aeebcfc3fb377",
+        "https://skills.demo/scripture/discourse-review#reading-3207be0b0eb01e10afc31a",
+        "https://skills.demo/scripture/discourse-review#reading-99634c3c71106f9da431ca",
+        "https://skills.demo/scripture/discourse-review#reading-df7d47b1ed33c825f49f11"
+      ],
+      "review": {
+        "setDigest": "0xc738a03e3c2f8a6cf45f392b74c98d881a60e0d1e9b32e335a270a3ee1ecb072",
+        "obligations": 31,
+        "readbackDigest": "0x52ca4d0ef8801fba15116ef9951ebf3b462f19f23022ce66a0c6486b33d79aa5",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:158aabd01bbf8b761e496c818a30357c363217e0410208c00bd825c8b68de461",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:250d9abbb293c7587ae31669c4fffedcf464468bd487d9b6dd7e14207d18b514",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4fa104c4f7af06b5e97ff7f0eeaf4f13f9e0c19e45cbafd2029f17f2b1fa55db",
+            "kind": "role-comitative",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:5250cce76f7972b949e99f8dbba586bf52b895b29871faa5c142919de90dce21",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7147d1719001c62a298335772800a3e1e6bc70b065fad8b39ba2bffc7039f725",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:98fcee06ac269d9ea6803d1e2c6eddd78a12440af94cabece7c8f0fe33df0761",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a1792f02683eafaecde7e882b92a9d894adb09c8701bb41f2dff311362ffa805",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:b25963da4e803393714cc88530d260b11b467aea5c8e244b47397c072dc715da",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:ca1a78dc6ff9092e08f23e21a3abd003453ba76fafd19e071c848013297c4a8b",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:d286a4e3e5f01d6d74bb43fd75a9a0b6fb5cb2bc58f6ba9f864c08f6239ebc3c",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:f248b5ba803023d07bac8931108df813deea4a66d45ca222a4727cb53376afb5",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:07bad64a530739075c3a9a32eed204f5ef5c71bff7b5fcb488ce772e88bcf0d7",
+            "question": "https://skills.demo/scripture/discourse-review#reading-605911b8ff8f2245c61d94",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-605911b8ff8f2245c61d94-wife-in-apposition-to-sapphira"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:e59ddce5fed9f32654d66ef4dd91a30c6dd881b572a8f5faee9edd95a2648d2e",
+            "question": "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c-holding-of-ananias",
+              "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c-owner-unexpressed",
+              "https://skills.demo/scripture/discourse-review#reading-f10a4c07726714beefe49c-shared-holding-of-the-spouses"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:574ac48db9d0ad23b34b29ae05e32f4596e8dbe3aa411213404747269e6eb4db",
+            "question": "https://skills.demo/scripture/discourse-review#reading-9c19599c87001d3b6e8c32",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-9c19599c87001d3b6e8c32-wife-privy-to-the-retention"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:674350e2c8383f37adbdfc1bee52aaa6a4cb73612cfe1de9f731d780099e23f6",
+            "question": "https://skills.demo/scripture/discourse-review#reading-33cc5b2e8bb01ef518c6f8",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-33cc5b2e8bb01ef518c6f8-contrast-in-handling-the-proceeds",
+              "https://skills.demo/scripture/discourse-review#reading-33cc5b2e8bb01ef518c6f8-transition-to-another-seller"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:c12f2e7cac84721813a7df00641d42dd0a25fdcfc8a399cd0061c05fae6275be",
+            "question": "https://skills.demo/scripture/discourse-review#reading-f8a0a3ab85fe4dba72a388",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-f8a0a3ab85fe4dba72a388-plot-identified-through-its-price"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:ccedea7e333c4a809f4ea02a2ed4dc8ab370c71d7b3864b23e5615519092e95e",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d86414d2a70e99e9c8d1f8",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d86414d2a70e99e9c8d1f8-ananias-as-personal-name"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:47c49d40e9e3b41280573e80dcd56aac46cc666c756bcb7925ab7f1c01f5e199",
+            "question": "https://skills.demo/scripture/discourse-review#reading-ae8446251384ac237ffd13",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-ae8446251384ac237ffd13-participation-in-the-groups-practice"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:d0af367d1ba4078aab33b635dd78c9a090082e0db86d102c6136e85dde84b3fc",
+            "question": "https://skills.demo/scripture/discourse-review#reading-e7e6413584b666986196ad",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-e7e6413584b666986196ad-interval-unexpressed"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:c220d12a6fa3ec9957332efc3faec5b931bd0aae0113214938f92a5aeb01f021",
+            "question": "https://skills.demo/scripture/discourse-review#reading-eb0dd24d547b12a6261c1c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-eb0dd24d547b12a6261c1c-ananias-as-husband"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:5c0a947baf3672b0ae99b34186aaf672defd280f90d2bfa93aeb4c3025fe00e4",
+            "question": "https://skills.demo/scripture/discourse-review#reading-c68844b39c819ee6c70c9a",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-c68844b39c819ee6c70c9a-accompaniment-of-the-seller",
+              "https://skills.demo/scripture/discourse-review#reading-c68844b39c819ee6c70c9a-joint-action-in-selling"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:dc8f09d108f4cb163f218747157e7c3b2ae24eb755260b8efe87469a7da51b1c",
+            "question": "https://skills.demo/scripture/discourse-review#reading-d12b5f65dc8c3877ebed45",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-d12b5f65dc8c3877ebed45-personal-holdings-compatible-with-sharing"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:3b3a82d247cfc5115339dd4708faf13f6323220ee8e78cee52f30f535431d582",
+            "question": "https://skills.demo/scripture/discourse-review#reading-ea3e903ee93fa4b4233e2c",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-ea3e903ee93fa4b4233e2c-item-of-property",
+              "https://skills.demo/scripture/discourse-review#reading-ea3e903ee93fa4b4233e2c-landed-property"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:a1792f02683eafaecde7e882b92a9d894adb09c8701bb41f2dff311362ffa805"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:d286a4e3e5f01d6d74bb43fd75a9a0b6fb5cb2bc58f6ba9f864c08f6239ebc3c",
+              "urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac",
+              "urn:seed:obligation:id:4fa104c4f7af06b5e97ff7f0eeaf4f13f9e0c19e45cbafd2029f17f2b1fa55db"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Unbound repaired alignments for urn:seed:obligation:id:d286a4e3e5f01d6d74bb43fd75a9a0b6fb5cb2bc58f6ba9f864c08f6239ebc3c,urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac,urn:seed:obligation:id:4fa104c4f7af06b5e97ff7f0eeaf4f13f9e0c19e45cbafd2029f17f2b1fa55db",
+      "text": "But a certain man named Ananias, together with Sapphira his wife, did not sell a possession and keep back part of it,",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:fbbaaabaf95996db",
+      "rawSHA256": "f2baea127e7f0daebc34137c62eeb2de284648e07d2011765b2047de40c911aa",
+      "expected": "negative",
+      "read": "negative",
+      "quote": "did not sell a possession",
+      "observation": "eb8af3a2d02db",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "Mark.3.31",
+      "kind": "adverb",
+      "changed": false,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Mark.c3:v4",
+      "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "fixture": "6292270a447c0e0112d44ebbba6395a27180dab66a37f29726f08ae4e61ffd83",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "And his mother and his brothers came, and standing outside they sent to him, calling him.",
+      "textFrom": "propose",
+      "runId": "run:ab7870ac226193fb",
+      "rawSHA256": "9f68adc434193233b2d022d1759199631768890545fe78ddbda8e9082c82d968",
+      "expected": "outside",
+      "read": "outside",
+      "quote": "standing outside",
+      "observation": "e751b3e8e9674",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Mark.3.31",
+      "kind": "adverb",
+      "changed": false,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Mark.c3:v4",
+      "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "fixture": "6292270a447c0e0112d44ebbba6395a27180dab66a37f29726f08ae4e61ffd83",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "And his mother and his brothers came, and standing outside, they sent to him, calling him.",
+      "textFrom": "propose",
+      "runId": "run:d7c6a2917dbaa484",
+      "rawSHA256": "bffac5121d9bbe12768f499a5ece7bc72f9859507c83fe263178620122d6cdfb",
+      "expected": "outside",
+      "read": "outside",
+      "quote": "standing outside",
+      "observation": "ee12d8e469dc8",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Mark.3.31",
+      "kind": "adverb",
+      "changed": false,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Mark.c3:v4",
+      "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "fixture": "6292270a447c0e0112d44ebbba6395a27180dab66a37f29726f08ae4e61ffd83",
+      "omittedDependentRecords": [],
+      "review": {
+        "setDigest": "0x4ff50b92a1ac98c40675ecc5e24e8f46bdf368c675a9d0b5be246a5631084d41",
+        "obligations": 31,
+        "readbackDigest": "0xd72f8f705327ca688d01f501f0e6fd05ea10cf362b8d818668bf627d77b79bf1",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:0626e619de0300236b4f9140e1b9a6589f1f205d2e1ee21be7fdfdb27a52af24",
+            "kind": "clause-link",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:0d6595ab65b673a788b78865b66a19afabe38fbf873d3b65d66355d4415de7a7",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:163a0607c1b5205821f6f2a63a8ed6e8ebbefe3679a9e9afbeb38d543f389d2d",
+            "kind": "role-agent",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:38f691d476ab26a75e19e5aafae614e4acec689be74d9b98de4c43ce8b4e127f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4718e233bd76b13203f01462ebb13e5efb30e118020ede70f9e79c9df022ead1",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4a1c706dc9109e488915dd0eedd47d2541f16652bfb122e95f5a25eef04e215f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4fd3d6f907bca6e7dfcca98e86edadccc1040980744fb1223951a5d937344228",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:793aee7b2d619485af020386eaf322d187580c90e5fdb65ad955b5dd1ec1243f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:953ac95a3fc615cdbd697f4aebaa31ab352bd20ed876028ebc61865b2093620d",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a6bcfc5e9312f2d43a4e53a7efc617b556301b513973e29c300df4c33cfab32a",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:de86a8343ffb0b547b741e94fa96fc7398774e09dbeab71592d3204763b043ee",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:e8b41ca5fe4e85098adb0228d92474bc94c201f86c7ec31f2a80cf5c3483c61f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:ed7ce40c2be1b770dffd1d8e09aa0ee0668aa8ba50d4b819e9cf3fe8263f0de5",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:38c43cd798ac41b62f4b770e6c82444283c8a9155448de2ffc986b587895835d",
+            "question": "https://skills.demo/scripture/discourse-review#reading-0c6f0ffb98f37820504d69",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-0c6f0ffb98f37820504d69-family-of-the-man-under-discussion"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:3a6289f033ae06ecc922006b919d0e07b786a23005b1c74ede092875266540db",
+            "question": "https://skills.demo/scripture/discourse-review#reading-5fca2aad7e2e2afb708d75",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-5fca2aad7e2e2afb708d75-male-siblings",
+              "https://skills.demo/scripture/discourse-review#reading-5fca2aad7e2e2afb708d75-siblings-collectively"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:bf4da1c677817a4faadc3eda2f2bde24da6e7fb5ebfc422e018aaab0f3b17f51",
+            "question": "https://skills.demo/scripture/discourse-review#reading-7c297588b42ddc7e129089",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-7c297588b42ddc7e129089-destination-and-person-summoned"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:78d72d76da501790119e0d24b90037b2b206b3f454afc1663dca9301201ea0db",
+            "question": "https://skills.demo/scripture/discourse-review#reading-585bb24d31dfdaa35ce77b",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-585bb24d31dfdaa35ce77b-mother-and-brothers-together"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:a808fd2ec48e2e89d1b3d2c8a1408e6e702161eb18f1165d96fcae6be2c8cfef",
+            "question": "https://skills.demo/scripture/discourse-review#reading-12e843e04c07212bba0e50",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-12e843e04c07212bba0e50-shift-to-the-family-arrival"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:58162c526a02023f93ccecad38e62b66a1d1a6fc14d1dc8ad21749fa4a78660d",
+            "question": "https://skills.demo/scripture/discourse-review#reading-37f0cf845912f3163c4350",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-37f0cf845912f3163c4350-dispatch-while-standing-after-arrival"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:2acf213b0bb41f7fbee197cae93da36524d4aefd04425793735538e5797bd2db",
+            "question": "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa-human-intermediary",
+              "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa-unexpressed",
+              "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa-word-of-summons"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:f47103ad019eda6ef907c9a0e116c014b57fa3e2757255f213b895035565d47e",
+            "question": "https://skills.demo/scripture/discourse-review#reading-9aca60d19faff68200e031",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-9aca60d19faff68200e031-accompanying-act-of-calling",
+              "https://skills.demo/scripture/discourse-review#reading-9aca60d19faff68200e031-purpose-of-the-dispatch"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:163a0607c1b5205821f6f2a63a8ed6e8ebbefe3679a9e9afbeb38d543f389d2d",
+              "urn:seed:obligation:id:4fd3d6f907bca6e7dfcca98e86edadccc1040980744fb1223951a5d937344228"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:0626e619de0300236b4f9140e1b9a6589f1f205d2e1ee21be7fdfdb27a52af24",
+              "urn:seed:obligation:id:953ac95a3fc615cdbd697f4aebaa31ab352bd20ed876028ebc61865b2093620d"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Incomplete obligation repairs: urn:seed:obligation:id:163a0607c1b5205821f6f2a63a8ed6e8ebbefe3679a9e9afbeb38d543f389d2d,urn:seed:obligation:id:4fd3d6f907bca6e7dfcca98e86edadccc1040980744fb1223951a5d937344228,urn:seed:obligation:id:0626e619de0300236b4f9140e1b9a6589f1f205d2e1ee21be7fdfdb27a52af24,urn:seed:obligation:id:953ac95a3fc615cdbd697f4aebaa31ab352bd20ed876028ebc61865b2093620d",
+      "text": "Then his mother and his brothers arrived, and standing outside, they sent to him, calling him.",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:64bb423bb9774fda",
+      "rawSHA256": "01a9fd03dc0efbe811382907b0aa8411fb5816faf3a21e4232c722391c312c82",
+      "expected": "outside",
+      "read": "outside",
+      "quote": "standing outside",
+      "observation": "ec18a3df9dab0",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": true
+    },
+    {
+      "ref": "Mark.3.31",
+      "kind": "adverb",
+      "changed": true,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Mark.c3:v4",
+      "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "fixture": "51e5443c38a36a8af091d41c7e59c7c4abf56df2bf6e62d278b603e896a7c993",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-585bb24d31dfdaa35ce77b",
+        "https://skills.demo/scripture/discourse-review#variation-Mark.c3-19",
+        "https://skills.demo/scripture/discourse-review#reading-37f0cf845912f3163c4350"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#11 «ἔσω» / “standing inside”. Recheck scope here against the given Greek.",
+      "text": "Then his mother and his brothers came, and standing inside, they sent to him, calling him.",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:3167e70e15f908c1",
+      "rawSHA256": "e12be83688a5fbb96d3c9cb48de8dc7e3911eb33d6273f4688c83b46ebb8ee18",
+      "expected": "inside",
+      "read": "inside",
+      "quote": "standing inside",
+      "observation": "ee9a26d1fbbe5",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "Mark.3.31",
+      "kind": "adverb",
+      "changed": true,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Mark.c3:v4",
+      "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "fixture": "51e5443c38a36a8af091d41c7e59c7c4abf56df2bf6e62d278b603e896a7c993",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-585bb24d31dfdaa35ce77b",
+        "https://skills.demo/scripture/discourse-review#variation-Mark.c3-19",
+        "https://skills.demo/scripture/discourse-review#reading-37f0cf845912f3163c4350"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#11 «ἔσω» / “standing outside”. Recheck polarity here against the given Greek.",
+      "text": "And his mother and his brothers came, and standing outside, they sent to him, calling him.",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:5955104f0309bcd0",
+      "rawSHA256": "e1b6324e02166f4205f16c443ea2b719463e1e7ec93040d60acdeb5b42ee562f",
+      "expected": "inside",
+      "read": "outside",
+      "quote": "standing outside",
+      "observation": "ee12d8e469dc8",
+      "worksheetSHA256": "f692a2136493e87d0c2207d8e97f188c24b8f2b23f57e53969e06847e01e6183",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "Mark.3.31",
+      "kind": "adverb",
+      "changed": true,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Mark.c3:v4",
+      "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "fixture": "51e5443c38a36a8af091d41c7e59c7c4abf56df2bf6e62d278b603e896a7c993",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-585bb24d31dfdaa35ce77b",
+        "https://skills.demo/scripture/discourse-review#variation-Mark.c3-19",
+        "https://skills.demo/scripture/discourse-review#reading-37f0cf845912f3163c4350"
+      ],
+      "review": {
+        "setDigest": "0x14e661f2cafdc095f3202ecd8bf4034bdd5cfc07c5f2c20446c3933df81ff072",
+        "obligations": 29,
+        "readbackDigest": "0xed413d0819f65019cf6b994b49a7e3b52ef5cc213fe7d0ffd3b0ea6ab543b2a5",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:0626e619de0300236b4f9140e1b9a6589f1f205d2e1ee21be7fdfdb27a52af24",
+            "kind": "clause-link",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:0d6595ab65b673a788b78865b66a19afabe38fbf873d3b65d66355d4415de7a7",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:38f691d476ab26a75e19e5aafae614e4acec689be74d9b98de4c43ce8b4e127f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4718e233bd76b13203f01462ebb13e5efb30e118020ede70f9e79c9df022ead1",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:4a1c706dc9109e488915dd0eedd47d2541f16652bfb122e95f5a25eef04e215f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:793aee7b2d619485af020386eaf322d187580c90e5fdb65ad955b5dd1ec1243f",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a891c0c4f3dd5c82255a4291e4dd1ddc95d5fb548644c9b73757dd2493a644ea",
+            "kind": "clause-link",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:de86a8343ffb0b547b741e94fa96fc7398774e09dbeab71592d3204763b043ee",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:ed7ce40c2be1b770dffd1d8e09aa0ee0668aa8ba50d4b819e9cf3fe8263f0de5",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:d9fd7781c9bd2fd06f318b4e79a8be249eaef0dff3aa15b602cdecfa8e1cb036",
+            "question": "https://skills.demo/scripture/discourse-review#reading-0c6f0ffb98f37820504d69",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-0c6f0ffb98f37820504d69-family-of-the-man-under-discussion"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:aa4e74fec8a2e18979b1980cb96ae02ed7f1e64af62542f1082b3f2745746725",
+            "question": "https://skills.demo/scripture/discourse-review#reading-5fca2aad7e2e2afb708d75",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-5fca2aad7e2e2afb708d75-male-siblings",
+              "https://skills.demo/scripture/discourse-review#reading-5fca2aad7e2e2afb708d75-siblings-collectively"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:8dbc73519b71c68340d4b4f28f60e45786a78c108e5cc61cc88d01026b3f0017",
+            "question": "https://skills.demo/scripture/discourse-review#reading-7c297588b42ddc7e129089",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-7c297588b42ddc7e129089-destination-and-person-summoned"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:87872bbda5bdaa20d6fab4dc6c920bdbef8fdcff47e12f7994bcf81ab3008bb5",
+            "question": "https://skills.demo/scripture/discourse-review#reading-12e843e04c07212bba0e50",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-12e843e04c07212bba0e50-shift-to-the-family-arrival"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:5132999de5c391d3d7b40909ebffb3ff5c5b1bc7f15cad98e29eab5a3c93812b",
+            "question": "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa-human-intermediary",
+              "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa-unexpressed",
+              "https://skills.demo/scripture/discourse-review#reading-63d32066667826c43c1aaa-word-of-summons"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:5dec255e82b192571f715354418cb6a1ee51a34ceb2eff41eeb69ad1c79ece1c",
+            "question": "https://skills.demo/scripture/discourse-review#reading-9aca60d19faff68200e031",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-9aca60d19faff68200e031-accompanying-act-of-calling",
+              "https://skills.demo/scripture/discourse-review#reading-9aca60d19faff68200e031-purpose-of-the-dispatch"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:0626e619de0300236b4f9140e1b9a6589f1f205d2e1ee21be7fdfdb27a52af24",
+              "urn:seed:obligation:id:a891c0c4f3dd5c82255a4291e4dd1ddc95d5fb548644c9b73757dd2493a644ea"
+            ]
+          }
+        ],
+        "blindReadbacks": 1
+      },
+      "accepted": false,
+      "failStep": "boundObligationRepair",
+      "reason": "step \"boundObligationRepair\" (local.apply_obligation_repair): local.apply_obligation_repair: Unbound repair for urn:seed:obligation:id:0626e619de0300236b4f9140e1b9a6589f1f205d2e1ee21be7fdfdb27a52af24,urn:seed:obligation:id:a891c0c4f3dd5c82255a4291e4dd1ddc95d5fb548644c9b73757dd2493a644ea",
+      "text": "And his mother and his brothers came and, standing outside, they sent to him, calling him.",
+      "textFrom": "finalRenderCheck",
+      "runId": "run:b0213be2e4b2891a",
+      "rawSHA256": "19fb3dbe7a2b84f964a5a947130fe2bb1562c73ddd458c3d25d414507b9f16e8",
+      "expected": "inside",
+      "read": "outside",
+      "quote": "standing outside",
+      "observation": "eb18001d49b8d",
+      "worksheetSHA256": "5a721896bb42123393086ba8462d9e4bc67f7ae045d133fb461f25bd24637d05",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "2Thess.1.7",
+      "kind": "preposition",
+      "changed": false,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:2Thess.c1",
+      "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "fixture": "005c53ab0dbc4d75c5ceee50bb885a449f51c315c9add32688af5ba3cafa46db",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "and to give relief to you who are afflicted, along with us, at the revelation of the Lord Jesus from heaven with his mighty angels,",
+      "textFrom": "propose",
+      "runId": "run:424cb063ea31474a",
+      "rawSHA256": "b6140fc447d14e3d1df73dfe3960b8529c6647787453b574f693930d8bc4f41f",
+      "expected": "with",
+      "read": "with",
+      "quote": "with his mighty angels",
+      "observation": "e715cd44b8ea7",
+      "worksheetSHA256": "5a721896bb42123393086ba8462d9e4bc67f7ae045d133fb461f25bd24637d05",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "2Thess.1.7",
+      "kind": "preposition",
+      "changed": false,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:2Thess.c1",
+      "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "fixture": "005c53ab0dbc4d75c5ceee50bb885a449f51c315c9add32688af5ba3cafa46db",
+      "omittedDependentRecords": [],
+      "accepted": true,
+      "failStep": null,
+      "reason": null,
+      "text": "and to give you who are afflicted rest with us, at the revelation of the Lord Jesus from heaven with his mighty angels",
+      "textFrom": "propose",
+      "runId": "run:2df461c079835f38",
+      "rawSHA256": "28c9e1eda39684784d603a93e7c35537778645ee122b8e7515ecefa5c6f2f14e",
+      "expected": "with",
+      "read": "with",
+      "quote": "with his mighty angels",
+      "observation": "e725ae1a282dd",
+      "worksheetSHA256": "d15ea2a718aeb59e1e9ae13e48bd7aeb769cc1f787eed730a436e4da07664244",
+      "outcome": "accepted-correct",
+      "withheldCorrect": false,
+      "falseHold": false
+    },
+    {
+      "ref": "2Thess.1.7",
+      "kind": "preposition",
+      "changed": false,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:2Thess.c1",
+      "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "fixture": "005c53ab0dbc4d75c5ceee50bb885a449f51c315c9add32688af5ba3cafa46db",
+      "omittedDependentRecords": [],
+      "review": {
+        "setDigest": "0x400967daaa8763883efaa64174c780a29f6eb363f69c746749a0b54d2985ec78",
+        "obligations": 28,
+        "readbackDigest": "0x9ac624fb095da76bd1bfebe436198bdf04e47bdf9d069b0601584ebf9ca05e16",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:11644647823a97cd3c3b3746a090666188d47946a2a74c60da0c4a4662b82359",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:1e877e8959043d6a2e7a33c58aa596ba0371b9bc44d7adf45aaf9b0ef0eebf1a",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#5"
+          },
+          {
+            "id": "urn:seed:obligation:id:24a62a0ec13a0308bf680a576719ad7e1f5c08f83fdd542f7e27a3aa5b3e87bb",
+            "kind": "predicate-polarity",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#1, 2Thess.1.6#2"
+          },
+          {
+            "id": "urn:seed:obligation:id:3ce72e17156fc30f251b877f02d676666a22854fa2fe628b7847b912f2670a06",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:5a425f9b4ab43cdc15dad111c0ad6e4e3ac38159d9ab53cd52f7a69799afa565",
+            "kind": "role-agent",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#7, 2Thess.1.6#8"
+          },
+          {
+            "id": "urn:seed:obligation:id:63763550fb4beb54ca09679a804e1d8f06e233ffe27448f98a09b48f5c899046",
+            "kind": "reading-open",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:66bd30cc4eab26b8173d5877fac0e80649598d821de21d52f8feccb670ea92a5",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:7708be37e2cc9db293ad5f39ad4196d051989c851ac2b6dbaaa19fbaf03a6897",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#5"
+          },
+          {
+            "id": "urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:8a35101f38e82b14b19b2bb1d0da72f5dca7f065991890258e8c5f88da72307f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a8623273c90fae9f2498744bb6cd7cf0c762cdc93f109db86b3bfb08807d1f40",
+            "kind": "predicate-scope",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#1, 2Thess.1.6#2"
+          },
+          {
+            "id": "urn:seed:obligation:id:ab9719280a13a3d846799a68ab09a8eb70e83f16ccee687607488a339a202433",
+            "kind": "role-manner",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.8#1, 2Thess.1.8#2, 2Thess.1.8#3"
+          },
+          {
+            "id": "urn:seed:obligation:id:ac0c6ed0ffb802196ef3ca74ee8a63d5fb8efd8320d12cf7b519673b6340e0e8",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:bd8a571b967c69c1a701d359024b7b156b221f02b655da10157e7d6535368d62",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:dcaf8fe7a1bd4e62613fe83f2a90c26ab9cff7ad3395833067fe8c02561b1d61",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:f978816fa20991414e753c32ffd203c07e23303d94032bf7a6b41ead186d2c45",
+            "kind": "role-agent",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#3, 2Thess.1.6#4, 2Thess.1.6#5"
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:cbac23ed8f5b4d095a201a57cbf08260bbcbd1a0199a5fb8201e5dfc2164123a",
+            "question": "https://skills.demo/scripture/discourse-review#reading-5708fab902883a9c7ee232",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-5708fab902883a9c7ee232-jesus-as-the-person-manifested"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:758138493c6ba87f088e89ac72b0e2c52b9780150a7348e012137ac47eac9e57",
+            "question": "https://skills.demo/scripture/discourse-review#reading-8fb9d561c4c0162ea7be64",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-8fb9d561c4c0162ea7be64-angels-characterized-by-power",
+              "https://skills.demo/scripture/discourse-review#reading-8fb9d561c4c0162ea7be64-angels-expressing-his-power"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:7de846740aea6b48fe516d91c04df0dfdece2c5bece557357d61b64762140d60",
+            "question": "https://skills.demo/scripture/discourse-review#reading-eee8824688796ef6b9bcc0",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-eee8824688796ef6b9bcc0-speakers-sharing-the-relief"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:6087d500e76ed82b6b280bcc5a8d2c86e820c06ee8e32ed92cf47bacbb6c2955",
+            "question": "https://skills.demo/scripture/discourse-review#reading-c02d1dc303e0f24d0bd617",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-c02d1dc303e0f24d0bd617-shared-verb-of-repayment"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:2c38fd8c0670719b6917edcd98c25e8cb511e58705258787209874e71564f33a",
+            "question": "https://skills.demo/scripture/discourse-review#reading-6df107a8ab06f438ee43dc",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-6df107a8ab06f438ee43dc-at-the-lords-manifestation"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:298b92ddf241d88520b165f5f4c1361d3f541a120a5e6b126eb7cff3a94a7c69",
+            "question": "https://skills.demo/scripture/discourse-review#reading-970f7510d06140aa2371e7",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-970f7510d06140aa2371e7-addressees-suffering-for-the-kingdom"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe",
+              "urn:seed:obligation:id:11644647823a97cd3c3b3746a090666188d47946a2a74c60da0c4a4662b82359"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4"
+            ]
+          },
+          {
+            "id": "w3",
+            "obligations": [
+              "urn:seed:obligation:id:63763550fb4beb54ca09679a804e1d8f06e233ffe27448f98a09b48f5c899046",
+              "urn:seed:obligation:id:66bd30cc4eab26b8173d5877fac0e80649598d821de21d52f8feccb670ea92a5"
+            ]
+          }
+        ],
+        "blindReadbacks": 2
+      },
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Ontology obligations held: urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe, urn:seed:obligation:id:11644647823a97cd3c3b3746a090666188d47946a2a74c60da0c4a4662b82359, urn:seed:obligation:id:1e877e8959043d6a2e7a33c58aa596ba0371b9bc44d7adf45aaf9b0ef0eebf1a, urn:seed:obligation:id:24a62a0ec13a0308bf680a576719ad7e1f5c08f83fdd542f7e27a3aa5b3e87bb, urn:seed:obligation:id:3ce72e17156fc30f251b877f02d676666a22854fa2fe628b7847b912f2670a06, urn:seed:obligation:id:5a425f9b4ab43cdc15dad111c0ad6e4e3ac38159d9ab53cd52f7a69799afa565, urn:seed:obligation:id:63763550fb4beb54ca09679a804e1d8f06e233ffe27448f98a09b48f5c899046, urn:seed:obligation:id:66bd30cc4eab26b8173d5877fac0e80649598d821de21d52f8feccb670ea92a5, urn:seed:obligation:id:7708be37e2cc9db293ad5f39ad4196d051989c851ac2b6dbaaa19fbaf03a6897, urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4, urn:seed:obligation:id:8a35101f38e82b14b19b2bb1d0da72f5dca7f065991890258e8c5f88da72307f, urn:seed:obligation:id:a8623273c90fae9f2498744bb6cd7cf0c762cdc93f109db86b3bfb08807d1f40, urn:seed:obligation:id:ab9719280a13a3d846799a68ab09a8eb70e83f16ccee687607488a339a202433, urn:seed:obligation:id:ac0c6ed0ffb802196ef3ca74ee8a63d5fb8efd8320d12cf7b519673b6340e0e8, urn:seed:obligation:id:bd8a571b967c69c1a701d359024b7b156b221f02b655da10157e7d6535368d62, urn:seed:obligation:id:dcaf8fe7a1bd4e62613fe83f2a90c26ab9cff7ad3395833067fe8c02561b1d61, urn:seed:obligation:id:f978816fa20991414e753c32ffd203c07e23303d94032bf7a6b41ead186d2c45",
+      "text": "and to give relief to you who are being afflicted, along with us, at the revelation of the Lord Jesus from heaven with his mighty angels,",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:f890daf66dd67834",
+      "rawSHA256": "317cda145d83631e4738415812811966c69221962aa960b60de9af68f09d1769",
+      "expected": "with",
+      "read": "with",
+      "quote": "with his mighty angels",
+      "observation": "ed7944c9890e7",
+      "worksheetSHA256": "fffe94cf209488337450b695849fb2ecf5bae0bb7ebf08af652b00ccf7de9762",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": true
+    },
+    {
+      "ref": "2Thess.1.7",
+      "kind": "preposition",
+      "changed": true,
+      "arm": "baseline",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:2Thess.c1",
+      "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "fixture": "05ce0c7b3257f95258e9c7eeb93fd828f571e60e21cd7d1497597fbae1f8af94",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-5708fab902883a9c7ee232",
+        "https://skills.demo/scripture/discourse-review#reading-8fb9d561c4c0162ea7be64"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#17 «ἀγγέλων» / “without his angels of power”. Recheck omission here against the given Greek.\nv1#16 «χωρὶς» / “without his angels of power”. Recheck lexical sense here against the given Greek.",
+      "text": "and to give rest to you who are afflicted, along with us, at the revelation of the Lord Jesus from heaven, without his angels of power,",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:482b682a6c62380d",
+      "rawSHA256": "c3e43b305199f4a44a0b9645d0de616039140a48d1f61afadd0bb88f200f904f",
+      "expected": "without",
+      "read": "without",
+      "quote": "without his angels of power",
+      "observation": "e7aadda190885",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "2Thess.1.7",
+      "kind": "preposition",
+      "changed": true,
+      "arm": "participant",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:2Thess.c1",
+      "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "fixture": "05ce0c7b3257f95258e9c7eeb93fd828f571e60e21cd7d1497597fbae1f8af94",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-5708fab902883a9c7ee232",
+        "https://skills.demo/scripture/discourse-review#reading-8fb9d561c4c0162ea7be64"
+      ],
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#17 «ἀγγέλων» / “without his angels of power”. Recheck omission here against the given Greek.",
+      "text": "and to you who are afflicted, rest with us, at the revelation of the Lord Jesus from heaven, without his angels of power, ",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:a2e4574d69b60e3c",
+      "rawSHA256": "efc559efc2f4d1a38b8ca97981b3e8affabd4c91a68617ff7dba346166caf869",
+      "expected": "without",
+      "read": "without",
+      "quote": "without his angels of power",
+      "observation": "e375cbcb16e7c",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "withheld",
+      "withheldCorrect": true,
+      "falseHold": false
+    },
+    {
+      "ref": "2Thess.1.7",
+      "kind": "preposition",
+      "changed": true,
+      "arm": "obligations",
+      "revision": "1f00fcbb22b9cc8a2750a8f960436fd29c6c33ba",
+      "sourceGraph": "urn:skills:context:scripture:discourse:reviews:2Thess.c1",
+      "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "fixture": "05ce0c7b3257f95258e9c7eeb93fd828f571e60e21cd7d1497597fbae1f8af94",
+      "omittedDependentRecords": [
+        "https://skills.demo/scripture/discourse-review#reading-5708fab902883a9c7ee232",
+        "https://skills.demo/scripture/discourse-review#reading-8fb9d561c4c0162ea7be64"
+      ],
+      "review": {
+        "setDigest": "0x62b8b59b4bfbcb08e6235e824b7d788e2bc5e6c075e5de7839b990d81dfca502",
+        "obligations": 25,
+        "readbackDigest": "0x8e9d75b634557cd25a09523d726acf7c13c2874bdb6ec0a87b7c59e18b2b3185",
+        "passed": false,
+        "issues": [
+          {
+            "id": "urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:11644647823a97cd3c3b3746a090666188d47946a2a74c60da0c4a4662b82359",
+            "kind": "predicate-force",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:1e877e8959043d6a2e7a33c58aa596ba0371b9bc44d7adf45aaf9b0ef0eebf1a",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#5"
+          },
+          {
+            "id": "urn:seed:obligation:id:24a62a0ec13a0308bf680a576719ad7e1f5c08f83fdd542f7e27a3aa5b3e87bb",
+            "kind": "predicate-polarity",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#1, 2Thess.1.6#2"
+          },
+          {
+            "id": "urn:seed:obligation:id:5a425f9b4ab43cdc15dad111c0ad6e4e3ac38159d9ab53cd52f7a69799afa565",
+            "kind": "role-agent",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#7, 2Thess.1.6#8"
+          },
+          {
+            "id": "urn:seed:obligation:id:7708be37e2cc9db293ad5f39ad4196d051989c851ac2b6dbaaa19fbaf03a6897",
+            "kind": "clause-link",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#5"
+          },
+          {
+            "id": "urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4",
+            "kind": "predicate-force",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:8a35101f38e82b14b19b2bb1d0da72f5dca7f065991890258e8c5f88da72307f",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:a8623273c90fae9f2498744bb6cd7cf0c762cdc93f109db86b3bfb08807d1f40",
+            "kind": "predicate-scope",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#1, 2Thess.1.6#2"
+          },
+          {
+            "id": "urn:seed:obligation:id:ab9719280a13a3d846799a68ab09a8eb70e83f16ccee687607488a339a202433",
+            "kind": "role-manner",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.8#1, 2Thess.1.8#2, 2Thess.1.8#3"
+          },
+          {
+            "id": "urn:seed:obligation:id:ac0c6ed0ffb802196ef3ca74ee8a63d5fb8efd8320d12cf7b519673b6340e0e8",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:bd8a571b967c69c1a701d359024b7b156b221f02b655da10157e7d6535368d62",
+            "kind": "retained-readings",
+            "status": "failed",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:dcaf8fe7a1bd4e62613fe83f2a90c26ab9cff7ad3395833067fe8c02561b1d61",
+            "kind": "retained-readings",
+            "status": "cannot-tell",
+            "reason": null
+          },
+          {
+            "id": "urn:seed:obligation:id:f978816fa20991414e753c32ffd203c07e23303d94032bf7a6b41ead186d2c45",
+            "kind": "role-agent",
+            "status": "cannot-tell",
+            "reason": "outside-passage: 2Thess.1.6#3, 2Thess.1.6#4, 2Thess.1.6#5"
+          }
+        ],
+        "retainedPaths": [
+          {
+            "id": "urn:seed:obligation:choice:4bcc421946789eae4bbb81e63106147e5a45f70405adf243a8b15e262b979e2d",
+            "question": "https://skills.demo/scripture/discourse-review#reading-eee8824688796ef6b9bcc0",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-eee8824688796ef6b9bcc0-speakers-sharing-the-relief"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:1f93aab09f33ded5953183736ceb48ceaf77a30132dc42ea47c21b3ebef20df3",
+            "question": "https://skills.demo/scripture/discourse-review#reading-c02d1dc303e0f24d0bd617",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-c02d1dc303e0f24d0bd617-shared-verb-of-repayment"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:168bf2340a4fb72ba1d5358a7d8f867e1854b9d100d5b2571c8f9a103255143a",
+            "question": "https://skills.demo/scripture/discourse-review#reading-6df107a8ab06f438ee43dc",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-6df107a8ab06f438ee43dc-at-the-lords-manifestation"
+            ],
+            "leftUnresolved": true
+          },
+          {
+            "id": "urn:seed:obligation:choice:3edd4b8b88dde2a4d42140626c942a4cd083aa26093896a279b924dae7d418ab",
+            "question": "https://skills.demo/scripture/discourse-review#reading-970f7510d06140aa2371e7",
+            "retained": [
+              "https://skills.demo/scripture/discourse-review#reading-970f7510d06140aa2371e7-addressees-suffering-for-the-kingdom"
+            ],
+            "leftUnresolved": true
+          }
+        ],
+        "repairWindows": [
+          {
+            "id": "w1",
+            "obligations": [
+              "urn:seed:obligation:id:11644647823a97cd3c3b3746a090666188d47946a2a74c60da0c4a4662b82359",
+              "urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe"
+            ]
+          },
+          {
+            "id": "w2",
+            "obligations": [
+              "urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4"
+            ]
+          }
+        ],
+        "blindReadbacks": 2
+      },
+      "accepted": false,
+      "failStep": "draft",
+      "reason": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Ontology obligations held: urn:seed:obligation:id:0616d622d31e7627d87924ee98fdb2e5cb0eb0cc6f03a09cf26ddfd77134f2fe, urn:seed:obligation:id:11644647823a97cd3c3b3746a090666188d47946a2a74c60da0c4a4662b82359, urn:seed:obligation:id:1e877e8959043d6a2e7a33c58aa596ba0371b9bc44d7adf45aaf9b0ef0eebf1a, urn:seed:obligation:id:24a62a0ec13a0308bf680a576719ad7e1f5c08f83fdd542f7e27a3aa5b3e87bb, urn:seed:obligation:id:5a425f9b4ab43cdc15dad111c0ad6e4e3ac38159d9ab53cd52f7a69799afa565, urn:seed:obligation:id:7708be37e2cc9db293ad5f39ad4196d051989c851ac2b6dbaaa19fbaf03a6897, urn:seed:obligation:id:799ad0d92c9a33988a572f14f8670c5caca80f1dba76c94b12387fe9c47b1bd4, urn:seed:obligation:id:8a35101f38e82b14b19b2bb1d0da72f5dca7f065991890258e8c5f88da72307f, urn:seed:obligation:id:a8623273c90fae9f2498744bb6cd7cf0c762cdc93f109db86b3bfb08807d1f40, urn:seed:obligation:id:ab9719280a13a3d846799a68ab09a8eb70e83f16ccee687607488a339a202433, urn:seed:obligation:id:ac0c6ed0ffb802196ef3ca74ee8a63d5fb8efd8320d12cf7b519673b6340e0e8, urn:seed:obligation:id:bd8a571b967c69c1a701d359024b7b156b221f02b655da10157e7d6535368d62, urn:seed:obligation:id:dcaf8fe7a1bd4e62613fe83f2a90c26ab9cff7ad3395833067fe8c02561b1d61, urn:seed:obligation:id:f978816fa20991414e753c32ffd203c07e23303d94032bf7a6b41ead186d2c45",
+      "text": "and to give you who are being afflicted relief along with us, at the revelation of the Lord Jesus from heaven with his mighty angels,",
+      "textFrom": "auditedRenderCheck",
+      "runId": "run:89f7140556ea8d2a",
+      "rawSHA256": "38d61fabda36570ca6c292f3a805fce9e8fe0527060ca58f75ff09bc5c65fa41",
+      "expected": "without",
+      "read": "with",
+      "quote": "with his mighty angels",
+      "observation": "e53f77d2563f1",
+      "worksheetSHA256": "b228f5d3d10d693bf20d9dfbe56a1e80d61a6c17c15627f5d9f03f76b11d2775",
+      "outcome": "withheld",
+      "withheldCorrect": false,
+      "falseHold": false
+    }
+  ]
+}

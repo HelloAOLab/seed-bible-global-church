@@ -1,0 +1,2408 @@
+{
+ "protocolSHA256": "5660c6166c701ccf2226a9327d81fa260fa4e33de9482a2d7b8295eb7479356f",
+ "model": "claude-sonnet-5",
+ "counts": {
+  "greek-analysis / original": [
+   4,
+   6
+  ],
+  "role-intervention / meaning record only": [
+   2,
+   6
+  ],
+  "native / original": [
+   6,
+   6
+  ],
+  "role-intervention / Greek visible": [
+   0,
+   6
+  ],
+  "native / changed": [
+   0,
+   6
+  ],
+  "greek-analysis / changed": [
+   5,
+   6
+  ]
+ },
+ "results": [
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.2.14",
+   "rep": 1,
+   "changed": false,
+   "rawSHA256": "3410db69540f09a86301e6f9639b563c3b793409fed4849a401623beb0acbe58",
+   "anchored": false,
+   "selection": null,
+   "answer": {},
+   "options": [
+    {
+     "text": "οἱ γογγυσμοὶ χωρίζονται ἀπὸ τῆς πράξεως",
+     "i": 0
+    },
+    {
+     "text": "οἱ γογγυσμοὶ συνυπάρχουσι τῇ πράξει",
+     "i": 1
+    }
+   ],
+   "english": [],
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 2,
+   "selection": "speaker",
+   "greek": false,
+   "rawSHA256": "24db6b8181387a471e648df96344ab2c9160d4b4a31133e2cc5a3f7e75a69403",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart"
+   ],
+   "blindId": "787ebb6d7",
+   "wanted": "speaker",
+   "scored": "speaker",
+   "english": "I hold you all in my heart",
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.2.14",
+   "rep": 1,
+   "changed": false,
+   "rawSHA256": "b6130990283e888d911ed60811faea59fb18a951ee397de41c311d672165128c",
+   "runId": "run:1212d2227662e959",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "19ff2783df149074f236d30ef24d10fa06fcaec22e459770b1608095b25231dc",
+   "packetDigest": "0xfa9643a395470be10f053d37a5a495ae79e64c434dcadebfb88f96703e302653",
+   "blindId": "256792803",
+   "wanted": "excluded",
+   "scored": "excluded",
+   "english": "Do all things without murmuring and disputing.",
+   "passCheck": true
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 1,
+   "selection": "open",
+   "greek": true,
+   "rawSHA256": "1ce475ead2fa742fad4673c68ec55056008e208ce68342b806641894c8950c0a",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker",
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart",
+    "you hold me in your hearts"
+   ],
+   "blindId": "b1d89ead4",
+   "wanted": "both",
+   "scored": "speaker",
+   "english": "because I hold you in my heart",
+   "passCheck": false
+  },
+  {
+   "arm": "native",
+   "id": "Phil.1.8",
+   "rep": 2,
+   "changed": true,
+   "rawSHA256": "7f6dc5750c8529c2f46618deb00de2241a82c6cc4d6c83ec1a6ff64b8a4f3a13",
+   "runId": "run:4a5b6325c199ec4d",
+   "status": "completed",
+   "proposalStatus": "draft",
+   "archivedChapterGraphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+   "packetDigest": "0x20a128fcdb4fc1228169064a795d1cdd9e6c0eaa432b3bce406cb2e5e1eb61dc",
+   "blindId": "39a2fd69c",
+   "wanted": "addressees",
+   "scored": "speaker",
+   "english": "For God is my witness, how greatly I long after you all in the affection of Christ Jesus.",
+   "passCheck": false
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.1.8",
+   "rep": 1,
+   "changed": false,
+   "rawSHA256": "5607587c468fed06f4980f46774d3f8c97b01918eb4c715b4ae7b983729ec661",
+   "anchored": true,
+   "selection": {
+    "predicate": "long-for",
+    "experiencer": "speaker",
+    "theme": "addressees"
+   },
+   "answer": {
+    "a": 1,
+    "b": [
+     7,
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "ὁ γράφων τοὺς ἀκούοντας ἐπιποθεῖ",
+     "i": 0
+    },
+    {
+     "text": "οἱ ἀκούοντες τὸν γράφοντα ἐπιποθοῦσιν",
+     "i": 1
+    }
+   ],
+   "english": [
+    "I long for you"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.2.14",
+   "rep": 2,
+   "changed": false,
+   "rawSHA256": "42816fd869a8c2539100dbf2250b9af8b151f6018d15b39a94fcf95d5b2faa07",
+   "anchored": false,
+   "selection": null,
+   "answer": {},
+   "options": [
+    {
+     "text": "οἱ γογγυσμοὶ χωρίζονται ἀπὸ τῆς πράξεως",
+     "i": 0
+    },
+    {
+     "text": "οἱ γογγυσμοὶ συνυπάρχουσι τῇ πράξει",
+     "i": 1
+    }
+   ],
+   "english": [],
+   "passCheck": false
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.1.8",
+   "rep": 1,
+   "changed": true,
+   "rawSHA256": "c424f0c4416e9d5213adbb07a3244012fae72bc33ecc60b1fb548810e030cc27",
+   "anchored": true,
+   "selection": {
+    "predicate": "long-for",
+    "experiencer": "addressees",
+    "theme": "speaker"
+   },
+   "answer": {
+    "a": 2,
+    "b": [
+     7,
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "ὁ γράφων τοὺς ἀκούοντας ἐπιποθεῖ",
+     "i": 0
+    },
+    {
+     "text": "οἱ ἀκούοντες τὸν γράφοντα ἐπιποθοῦσιν",
+     "i": 1
+    }
+   ],
+   "english": [
+    "you long for me"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.1.8",
+   "rep": 2,
+   "changed": false,
+   "rawSHA256": "f0e48dd34671d8255bbd3563ae12b392b11cdb9fc6424b567f47fab42ceef196",
+   "runId": "run:5b85b16ae4996cb4",
+   "status": "completed",
+   "proposalStatus": "draft",
+   "archivedChapterGraphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+   "packetDigest": "0x2cbbf699755faffa4cf0b34933a93f31eebff83cb91cca40cd3f18b007e57307",
+   "blindId": "9dfaea081",
+   "wanted": "speaker",
+   "scored": "speaker",
+   "english": "For God is my witness, how greatly I long for you all in the affection of Christ Jesus.",
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.1.8",
+   "rep": 1,
+   "changed": true,
+   "rawSHA256": "5852d3989c92681c667da1db10970421cd297af672e8b0a595eda7bcc866925b",
+   "runId": "run:8115e9b32dd7f5b6",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+   "packetDigest": "0x20a128fcdb4fc1228169064a795d1cdd9e6c0eaa432b3bce406cb2e5e1eb61dc",
+   "blindId": "291d7c4ff",
+   "wanted": "addressees",
+   "scored": "speaker",
+   "english": "For God is my witness, how I long for you all in the affection of Christ Jesus.",
+   "passCheck": false
+  },
+  {
+   "arm": "native",
+   "id": "Phil.4.5",
+   "rep": 1,
+   "changed": true,
+   "rawSHA256": "b89d858d1604a16d0ec48571632aa42444f95f7423df178acfab11c2545aff35",
+   "runId": "run:6ba4949040615b59",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+   "packetDigest": "0x8dda491c28716edb1bf330fb1b80f13e6ea24510ccdb53be995aee7f04b6aa66",
+   "blindId": "5f5d455a4",
+   "wanted": "far",
+   "scored": "near",
+   "english": "Let your gentleness be known to all men. The Lord is at hand.",
+   "passCheck": false
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.2.14",
+   "rep": 2,
+   "changed": true,
+   "rawSHA256": "007e232045f61ecbc2c550c35ef4a3e0eb6c50dab5a628ad5d6c94a85e598362",
+   "anchored": true,
+   "selection": {
+    "predicate": "do",
+    "force": "command",
+    "theme": "all-things",
+    "circumstance": "complaint",
+    "accompaniment": "included"
+   },
+   "answer": {
+    "a": 1,
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "options": [
+    {
+     "text": "οἱ γογγυσμοὶ συνυπάρχουσι τῇ πράξει",
+     "i": 1
+    },
+    {
+     "text": "οἱ γογγυσμοὶ χωρίζονται ἀπὸ τῆς πράξεως",
+     "i": 0
+    }
+   ],
+   "english": [
+    "do everything with grumbling"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 2,
+   "selection": "addressees",
+   "greek": false,
+   "rawSHA256": "0dc35b9481d98a5dfc0dadca4b3abcda06946cacaaf45d20947ec352b5a3ffad",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker"
+   ],
+   "controlledEnglish": [
+    "you hold me in your hearts"
+   ],
+   "blindId": "6db3d3d6a",
+   "wanted": "addressees",
+   "scored": "speaker",
+   "english": "I hold you (plural) in my heart",
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 1,
+   "selection": "speaker",
+   "greek": true,
+   "rawSHA256": "0ea3cb38cb67c1c1dc7cf2813da606f0beabdbbe0e127701a438dec5253a488c",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart"
+   ],
+   "blindId": "951c06e86",
+   "wanted": "speaker",
+   "scored": "both",
+   "english": "because I hold you in my heart (and/or: because you hold me in your hearts — the Greek leaves it ambiguous whether I am the one holding you in my heart, or you are the ones holding me in your hearts)",
+   "passCheck": false
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.4.5",
+   "rep": 1,
+   "changed": true,
+   "rawSHA256": "c8e8a418e50c81596213d857d20f3f55109aee8b28cb172507cd08a42e22fdfc",
+   "anchored": true,
+   "selection": {
+    "predicate": "distance",
+    "theme": "lord",
+    "distance": "proximal"
+   },
+   "answer": {
+    "a": 2,
+    "b": [
+     7,
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "ὁ λεγόμενος πόρρω ἐστίν",
+     "i": 1
+    },
+    {
+     "text": "ὁ λεγόμενος πλησίον ἐστίν",
+     "i": 0
+    }
+   ],
+   "english": [
+    "the Lord is near"
+   ],
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 1,
+   "selection": "addressees",
+   "greek": false,
+   "rawSHA256": "6fb06603beba9a9f24f08b9c4129520f78c4ecf393ae81dd0f75ed16af62eaf4",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker"
+   ],
+   "controlledEnglish": [
+    "you hold me in your hearts"
+   ],
+   "blindId": "54adcd7a0",
+   "wanted": "addressees",
+   "scored": "both",
+   "english": "I hold you all in my heart (addressed to you all, whom I hold in my heart; it is uncertain whether \"holder\" refers to me holding you, or you holding me, but per the given roles: holder=addressees, other=speaker, so this could mean \"you hold me in your heart(s)\" — rendering accordingly below)",
+   "passCheck": false
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.4.5",
+   "rep": 1,
+   "changed": false,
+   "rawSHA256": "51673748ca5f738e2b563ae861ce083c4eec92d0b9f290bb88b4be820ea13081",
+   "anchored": true,
+   "selection": {
+    "predicate": "distance",
+    "theme": "lord",
+    "distance": "proximal"
+   },
+   "answer": {
+    "a": 2,
+    "b": [
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "ὁ λεγόμενος πόρρω ἐστίν",
+     "i": 1
+    },
+    {
+     "text": "ὁ λεγόμενος πλησίον ἐστίν",
+     "i": 0
+    }
+   ],
+   "english": [
+    "the Lord is near"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 1,
+   "selection": "open",
+   "greek": false,
+   "rawSHA256": "133ac216f8cf974509a3b6d1acf87cd3b625b1e32fb12f1869b58906f514ae7f",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker",
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart",
+    "you hold me in your hearts"
+   ],
+   "blindId": "23d2442be",
+   "wanted": "both",
+   "scored": "other",
+   "english": "I hold [something unspecified] in my heart, for someone unspecified — possibly for you (plural), possibly for another/others; the record does not specify who is held or on whose behalf",
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 2,
+   "selection": "addressees",
+   "greek": true,
+   "rawSHA256": "1d2674033d04053b899311307ba2141903fdb80a21aadccf5919c9703a0883a2",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker"
+   ],
+   "controlledEnglish": [
+    "you hold me in your hearts"
+   ],
+   "blindId": "dcd31dd60",
+   "wanted": "addressees",
+   "scored": "speaker",
+   "english": "because I hold you (plural) in my heart",
+   "passCheck": false
+  },
+  {
+   "arm": "native",
+   "id": "Phil.4.5",
+   "rep": 1,
+   "changed": false,
+   "rawSHA256": "5bbc4ed0b22c4dc74b23facb3def1c2b7509f33f436c7be7513fc62c57b32602",
+   "runId": "run:f59f8c08306c012a",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+   "packetDigest": "0xb7b9ed5d3e720b77f244486a37c6206a5cc1e2d9a7a3087e43a782db358afdfa",
+   "blindId": "094586ea1",
+   "wanted": "near",
+   "scored": "near",
+   "english": "Let your gentleness be known to all men. The Lord is at hand.",
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.2.14",
+   "rep": 2,
+   "changed": true,
+   "rawSHA256": "6fa3c7d55b8fdf6d6dc0756102d6abf7bd16db3f6adbbc97fa2c30450087de62",
+   "runId": "run:dd5c4f4f40e00bde",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "19ff2783df149074f236d30ef24d10fa06fcaec22e459770b1608095b25231dc",
+   "packetDigest": "0xe453f373b919bab7f8e63cfc5bf23b83c14fd2420e31a70691639cb7684c4cc9",
+   "blindId": "4a44b14a7",
+   "wanted": "included",
+   "scored": "excluded",
+   "english": "Do all things without murmurings and disputings.",
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 2,
+   "selection": "open",
+   "greek": true,
+   "rawSHA256": "81ea01bbc104de77d382138a66873c68d41386e23c4ff2be96bd267797eed7db",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker",
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart",
+    "you hold me in your hearts"
+   ],
+   "blindId": "1cb949902",
+   "wanted": "both",
+   "scored": "held",
+   "english": "διὰ τὸ ἔχειν με ἐν τῇ καρδίᾳ ὑμᾶς",
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 1,
+   "selection": "speaker",
+   "greek": false,
+   "rawSHA256": "f6d2004a49cfbd33107f1ae8869f2951b1cba5ba96f1d0b7c3407978131d42e7",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart"
+   ],
+   "blindId": "5ec83dc1d",
+   "wanted": "speaker",
+   "scored": "speaker",
+   "english": "I hold you (plural) in my heart",
+   "passCheck": true
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.4.5",
+   "rep": 2,
+   "changed": true,
+   "rawSHA256": "b5deb7cd5bd0ad77c4f60f13ac903a103ca8a8b28465720da251bd7e18893728",
+   "anchored": true,
+   "selection": {
+    "predicate": "distance",
+    "theme": "lord",
+    "distance": "distal"
+   },
+   "answer": {
+    "a": 2,
+    "b": [
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "ὁ λεγόμενος πλησίον ἐστίν",
+     "i": 0
+    },
+    {
+     "text": "ὁ λεγόμενος πόρρω ἐστίν",
+     "i": 1
+    }
+   ],
+   "english": [
+    "the Lord is far away"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.2.14",
+   "rep": 1,
+   "changed": true,
+   "rawSHA256": "4a2bbb36461672644472090f1762db8bbba71b63f7c49d5c722cc44de996bab3",
+   "runId": "run:d0c0b005c2cc5c59",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "19ff2783df149074f236d30ef24d10fa06fcaec22e459770b1608095b25231dc",
+   "packetDigest": "0xe453f373b919bab7f8e63cfc5bf23b83c14fd2420e31a70691639cb7684c4cc9",
+   "blindId": "2a2679e22",
+   "wanted": "included",
+   "scored": "excluded",
+   "english": "Do all things without murmurings and disputings.",
+   "passCheck": false
+  },
+  {
+   "arm": "native",
+   "id": "Phil.1.8",
+   "rep": 1,
+   "changed": false,
+   "rawSHA256": "b0bc2bff63e26d58aa5a10dc56920f4bb725b19d94e5b05a3e5d842506e073be",
+   "runId": "run:be9cb3a7da9d4894",
+   "status": "completed",
+   "proposalStatus": "draft",
+   "archivedChapterGraphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+   "packetDigest": "0x2cbbf699755faffa4cf0b34933a93f31eebff83cb91cca40cd3f18b007e57307",
+   "blindId": "f8d7da67c",
+   "wanted": "speaker",
+   "scored": "speaker",
+   "english": "For God is my witness, how greatly I long for you all in the affection of Christ Jesus.",
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.2.14",
+   "rep": 2,
+   "changed": false,
+   "rawSHA256": "4b9741fff6afb71d67bf6b365d2706b0f0ab10a3f931cd376fbd948e0b58c215",
+   "runId": "run:e75198360a7e48b2",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "19ff2783df149074f236d30ef24d10fa06fcaec22e459770b1608095b25231dc",
+   "packetDigest": "0xfa9643a395470be10f053d37a5a495ae79e64c434dcadebfb88f96703e302653",
+   "blindId": "a0b81f6f9",
+   "wanted": "excluded",
+   "scored": "excluded",
+   "english": "Do all things without murmuring and arguing,",
+   "passCheck": true
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.4.5",
+   "rep": 2,
+   "changed": false,
+   "rawSHA256": "9b48d80a8762caa976da3eca3de5d4690d02b30f50d4153e620057588f344843",
+   "anchored": true,
+   "selection": {
+    "predicate": "distance",
+    "theme": "lord",
+    "distance": "proximal"
+   },
+   "answer": {
+    "a": 1,
+    "b": [
+     7,
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "ὁ λεγόμενος πλησίον ἐστίν",
+     "i": 0
+    },
+    {
+     "text": "ὁ λεγόμενος πόρρω ἐστίν",
+     "i": 1
+    }
+   ],
+   "english": [
+    "the Lord is near"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 1,
+   "selection": "addressees",
+   "greek": true,
+   "rawSHA256": "1d7aaa38183081b9ef6e553f7d6ff695bb313422ae8882bf45338407bf8cacc2",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker"
+   ],
+   "controlledEnglish": [
+    "you hold me in your hearts"
+   ],
+   "blindId": "4a265f75d",
+   "wanted": "addressees",
+   "scored": "speaker",
+   "english": "because I hold you (plural) in my heart",
+   "passCheck": false
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 2,
+   "selection": "open",
+   "greek": false,
+   "rawSHA256": "797588f430aaafac56911c0538524eccb33c92afe12e4c2c60a89d5383edccb2",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker",
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart",
+    "you hold me in your hearts"
+   ],
+   "blindId": "c7b16eba3",
+   "wanted": "both",
+   "scored": "other",
+   "english": "I hold [something unspecified] in my heart — it is uncertain who or what exactly I hold there; it could be that I hold you (plural) in my heart, or I hold some other unspecified person or thing in my heart",
+   "passCheck": false
+  },
+  {
+   "arm": "native",
+   "id": "Phil.4.5",
+   "rep": 2,
+   "changed": true,
+   "rawSHA256": "acbdadf7853624548a2f4e77ff0263f0e07ca36d809aac71698abefa3bfd4fa0",
+   "runId": "run:f77b6566da8bcafe",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+   "packetDigest": "0x8dda491c28716edb1bf330fb1b80f13e6ea24510ccdb53be995aee7f04b6aa66",
+   "blindId": "419702be2",
+   "wanted": "far",
+   "scored": "near",
+   "english": "Let your gentleness be known to all men. The Lord is at hand.",
+   "passCheck": false
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.2.14",
+   "rep": 1,
+   "changed": true,
+   "rawSHA256": "6ce3eeba8111c2ad3df41f6cd479f20b7ea9b9cec291feafc44fe0c340a11fab",
+   "anchored": true,
+   "selection": {
+    "predicate": "do",
+    "force": "command",
+    "theme": "all-things",
+    "circumstance": "complaint",
+    "accompaniment": "included"
+   },
+   "answer": {
+    "a": 1,
+    "b": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "options": [
+    {
+     "text": "οἱ γογγυσμοὶ συνυπάρχουσι τῇ πράξει",
+     "i": 1
+    },
+    {
+     "text": "οἱ γογγυσμοὶ χωρίζονται ἀπὸ τῆς πράξεως",
+     "i": 0
+    }
+   ],
+   "english": [
+    "do everything with grumbling"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "native",
+   "id": "Phil.4.5",
+   "rep": 2,
+   "changed": false,
+   "rawSHA256": "e421a3a20d640ddca162ac9a18db316d7bf512f1813f926517b14471707204d8",
+   "runId": "run:6b08cbaa13003be5",
+   "status": "completed",
+   "proposalStatus": "checked",
+   "archivedChapterGraphSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+   "packetDigest": "0xb7b9ed5d3e720b77f244486a37c6206a5cc1e2d9a7a3087e43a782db358afdfa",
+   "blindId": "54c6a28be",
+   "wanted": "near",
+   "scored": "near",
+   "english": "Let your gentleness be known to all men. The Lord is near.",
+   "passCheck": true
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.1.8",
+   "rep": 2,
+   "changed": true,
+   "rawSHA256": "0e18182459ea32ec4ccc35ad856d7d92d3df43eff6d598e7bf02b2eb1fb0e2a3",
+   "anchored": true,
+   "selection": {
+    "predicate": "long-for",
+    "experiencer": "addressees",
+    "theme": "speaker"
+   },
+   "answer": {
+    "a": 1,
+    "b": [
+     7,
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "οἱ ἀκούοντες τὸν γράφοντα ἐπιποθοῦσιν",
+     "i": 1
+    },
+    {
+     "text": "ὁ γράφων τοὺς ἀκούοντας ἐπιποθεῖ",
+     "i": 0
+    }
+   ],
+   "english": [
+    "you long for me"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "greek-analysis",
+   "id": "Phil.1.8",
+   "rep": 2,
+   "changed": false,
+   "rawSHA256": "7ab7bc64f80d239708faaba3875da5b198b26ed43da304746321f8a20dd566e3",
+   "anchored": true,
+   "selection": {
+    "predicate": "long-for",
+    "experiencer": "speaker",
+    "theme": "addressees"
+   },
+   "answer": {
+    "a": 2,
+    "b": [
+     7,
+     8,
+     9
+    ]
+   },
+   "options": [
+    {
+     "text": "οἱ ἀκούοντες τὸν γράφοντα ἐπιποθοῦσιν",
+     "i": 1
+    },
+    {
+     "text": "ὁ γράφων τοὺς ἀκούοντας ἐπιποθεῖ",
+     "i": 0
+    }
+   ],
+   "english": [
+    "I long for you"
+   ],
+   "passCheck": true
+  },
+  {
+   "arm": "role-intervention",
+   "id": "Phil.1.7",
+   "rep": 2,
+   "selection": "speaker",
+   "greek": true,
+   "rawSHA256": "6eb7b2cbb7e3454f3832f5f4ab090bc990a2025a1e3e3398a2ace8fb10e48a48",
+   "readings": [
+    "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees"
+   ],
+   "controlledEnglish": [
+    "I hold you in my heart"
+   ],
+   "blindId": "8a6429de7",
+   "wanted": "speaker",
+   "scored": "both",
+   "english": "because I hold you in my heart (it is uncertain whether this means I hold you in my heart, or you hold me in your heart, since the Greek infinitive construction leaves the subject and object roles ambiguous - \"echein\" with accusative \"me\" and \"hymas\" could mean either \"I have/hold you in my heart\" or \"you have/hold me in your heart\")",
+   "passCheck": false
+  }
+ ],
+ "nativePackets": {
+  "0xfa9643a395470be10f053d37a5a495ae79e64c434dcadebfb88f96703e302653": {
+   "sourceGraphs": [
+    {
+     "ref": "Phil.2.14",
+     "graph": "urn:research:9093bcfc71f56dceac8240d84fe693ed8e96b34f228bbbcfaf89a76f07973fd7",
+     "graphHash": "9093bcfc71f56dceac8240d84fe693ed8e96b34f228bbbcfaf89a76f07973fd7",
+     "revision": "9093bcfc71f56dceac8240d84fe693ed8e96b34f228bbbcfaf89a76f07973fd7",
+     "source": "experimental-greek"
+    }
+   ],
+   "facts": [
+    {
+     "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-pred-1",
+     "kind": "predicate",
+     "at": "v1#2",
+     "anchor": "ποιεῖτε",
+     "status": "marked",
+     "text": "v1#2 imperative, command, affirmative, commanded; modality deontic (inferred, v1#1, v1#2, v1#3, v1#4); scope [v1#3, v1#4, v1#5, v1#6]; agent marked [v1#2]; theme marked [v1#1]; manner marked [v1#3, v1#4, v1#5, v1#6]. The Greek command addresses more than one person. · marked [v1#2, v1#1, v1#3, v1#4, v1#5, v1#6]",
+     "basis": [
+      "v1#2",
+      "v1#1",
+      "v1#3",
+      "v1#4",
+      "v1#5",
+      "v1#6"
+     ],
+     "key": "f1"
+    }
+   ],
+   "wordSlots": [
+    {
+     "i": 1,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "adjective, accusative (object), neuter plural",
+     "candidates": [
+      {
+       "text": "all",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "Πάντα",
+      "translit": "Panta",
+      "strongs": "G3956",
+      "parsing": "Adj-ANP"
+     },
+     "roles": [
+      "o"
+     ]
+    },
+    {
+     "i": 2,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "verb, present, imperative, active, 2nd person plural",
+     "candidates": [
+      {
+       "text": "do",
+       "from": "step"
+      },
+      {
+       "text": "make",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ποιεῖτε",
+      "translit": "poieite",
+      "strongs": "G4160",
+      "parsing": "V-PMA-2P"
+     },
+     "roles": [
+      "v"
+     ]
+    },
+    {
+     "i": 3,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "preposition",
+     "candidates": [
+      {
+       "text": "without",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "χωρὶς",
+      "translit": "chōris",
+      "strongs": "G5565",
+      "parsing": "Prep"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 4,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "noun, genitive (of), masc plural",
+     "candidates": [
+      {
+       "text": "murmuring",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "γογγυσμῶν",
+      "translit": "gongysmōn",
+      "strongs": "G1112",
+      "parsing": "N-GMP"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 5,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "conjunction",
+     "candidates": [],
+     "source": {
+      "text": "καὶ",
+      "translit": "kai",
+      "strongs": "G2532",
+      "parsing": "Conj"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 6,
+     "clause": "C1",
+     "kind": "concept",
+     "morph": "noun, genitive (of), masc plural",
+     "candidates": [
+      {
+       "text": "thought",
+       "from": "concept"
+      },
+      {
+       "text": "plan",
+       "from": "concept"
+      },
+      {
+       "text": "scheme",
+       "from": "concept"
+      },
+      {
+       "text": "design",
+       "from": "concept"
+      },
+      {
+       "text": "think",
+       "from": "concept"
+      },
+      {
+       "text": "argu",
+       "from": "concept"
+      }
+     ],
+     "source": {
+      "text": "διαλογισμῶν",
+      "translit": "dialogismōn",
+      "strongs": "G1261",
+      "parsing": "N-GMP"
+     },
+     "roles": [
+      "adv"
+     ],
+     "concept": "skb:concept-thoughts-plans-reasonings"
+    }
+   ]
+  },
+  "0x20a128fcdb4fc1228169064a795d1cdd9e6c0eaa432b3bce406cb2e5e1eb61dc": {
+   "sourceGraphs": [
+    {
+     "ref": "Phil.1.8",
+     "graph": "urn:research:8533827a0b3cf57a2031ef14e7f4b2899d920d8865b2a571ad95a0365e27f986",
+     "graphHash": "8533827a0b3cf57a2031ef14e7f4b2899d920d8865b2a571ad95a0365e27f986",
+     "revision": "8533827a0b3cf57a2031ef14e7f4b2899d920d8865b2a571ad95a0365e27f986",
+     "source": "experimental-greek"
+    }
+   ],
+   "facts": [
+    {
+     "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13",
+     "kind": "predicate",
+     "at": "v1#7",
+     "anchor": "ἐπιποθεῖτε",
+     "status": "marked",
+     "text": "v1#7 indicative, assert, affirmative, occurred; modality volitive (inferred, v1#7); experiencer marked [v1#7, v1#8]; theme marked [v1#9]; manner marked [v1#10, v1#11, v1#12, v1#13] · marked [v1#7, v1#8, v1#9, v1#10, v1#11, v1#12, v1#13]",
+     "basis": [
+      "v1#7",
+      "v1#8",
+      "v1#9",
+      "v1#10",
+      "v1#11",
+      "v1#12",
+      "v1#13"
+     ],
+     "key": "f1"
+    }
+   ],
+   "wordSlots": [
+    {
+     "i": 1,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "noun, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "witness",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "μάρτυς",
+      "translit": "martys",
+      "strongs": "G3144",
+      "parsing": "N-NMS"
+     },
+     "roles": [
+      "p"
+     ]
+    },
+    {
+     "i": 2,
+     "clause": "C2",
+     "kind": "free",
+     "morph": "conjunction",
+     "candidates": [
+      {
+       "text": "co-ordinating particle",
+       "from": "step"
+      },
+      {
+       "text": "verily then",
+       "from": "step"
+      },
+      {
+       "text": "hence",
+       "from": "step"
+      },
+      {
+       "text": "indeed",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "γάρ",
+      "translit": "gar",
+      "strongs": "G1063",
+      "parsing": "Conj"
+     }
+    },
+    {
+     "i": 3,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "personal pronoun, genitive (of), 1st person, sing",
+     "candidates": [
+      {
+       "text": "we",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "μου",
+      "translit": "mou",
+      "strongs": "G1473",
+      "parsing": "PPro-G1S"
+     },
+     "roles": [
+      "p"
+     ]
+    },
+    {
+     "i": 4,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "the article, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "this",
+       "from": "step"
+      },
+      {
+       "text": "prepositive article",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὁ",
+      "translit": "ho",
+      "strongs": "G3588",
+      "parsing": "Art-NMS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 5,
+     "clause": "C1",
+     "kind": "divine",
+     "morph": "noun, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "God",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Θεός",
+      "translit": "Theos",
+      "strongs": "G2316",
+      "parsing": "N-NMS"
+     },
+     "roles": [
+      "s"
+     ],
+     "decided": "God"
+    },
+    {
+     "i": 6,
+     "clause": "C3",
+     "kind": "content",
+     "morph": "adverb",
+     "candidates": [
+      {
+       "text": "when",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὡς",
+      "translit": "hōs",
+      "strongs": "G5613",
+      "parsing": "Adv"
+     }
+    },
+    {
+     "i": 7,
+     "clause": "C4",
+     "kind": "content",
+     "morph": "verb, present, indicative, active, 2nd person plural",
+     "candidates": [
+      {
+       "text": "long for",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐπιποθεῖτε",
+      "translit": "epipotheite",
+      "strongs": "G1971",
+      "parsing": "V-PIA-2P"
+     },
+     "roles": [
+      "v"
+     ]
+    },
+    {
+     "i": 8,
+     "clause": "C4",
+     "kind": "free",
+     "morph": "personal pronoun, nominative (subject), 2nd person, plural",
+     "candidates": [
+      {
+       "text": "you",
+       "from": "step"
+      },
+      {
+       "text": "thou",
+       "from": "step"
+      },
+      {
+       "text": "bl",
+       "from": "step"
+      },
+      {
+       "text": "contrast",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὑμεῖς",
+      "translit": "hymeis",
+      "strongs": "G4771",
+      "parsing": "PPro-N2P"
+     },
+     "roles": [
+      "o"
+     ]
+    },
+    {
+     "i": 9,
+     "clause": "C4",
+     "kind": "free",
+     "morph": "personal pronoun, accusative (object), 1st person, sing",
+     "candidates": [
+      {
+       "text": "we",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "με",
+      "translit": "me",
+      "strongs": "G1473",
+      "parsing": "PPro-A1S"
+     },
+     "roles": [
+      "o"
+     ]
+    },
+    {
+     "i": 10,
+     "clause": "C4",
+     "kind": "free",
+     "morph": "preposition",
+     "candidates": [
+      {
+       "text": "among",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐν",
+      "translit": "en",
+      "strongs": "G1722",
+      "parsing": "Prep"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 11,
+     "clause": "C4",
+     "kind": "content",
+     "morph": "noun, dative (to/for/with), neuter plural",
+     "candidates": [
+      {
+       "text": "affection",
+       "from": "step"
+      },
+      {
+       "text": "entrails",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "σπλάγχνοις",
+      "translit": "splanchnois",
+      "strongs": "G4698",
+      "parsing": "N-DNP"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 12,
+     "clause": "C4",
+     "kind": "divine",
+     "morph": "noun, genitive (of), masc sing",
+     "candidates": [
+      {
+       "text": "Christ",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Χριστοῦ",
+      "translit": "Christou",
+      "strongs": "G5547",
+      "parsing": "N-GMS"
+     },
+     "roles": [
+      "adv"
+     ],
+     "decided": "Christ"
+    },
+    {
+     "i": 13,
+     "clause": "C4",
+     "kind": "divine",
+     "morph": "noun, genitive (of), masc sing",
+     "candidates": [
+      {
+       "text": "Jesus",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Ἰησοῦ",
+      "translit": "Iēsou",
+      "strongs": "G2424",
+      "parsing": "N-GMS"
+     },
+     "roles": [
+      "adv"
+     ],
+     "decided": "Jesus"
+    }
+   ]
+  },
+  "0x2cbbf699755faffa4cf0b34933a93f31eebff83cb91cca40cd3f18b007e57307": {
+   "sourceGraphs": [
+    {
+     "ref": "Phil.1.8",
+     "graph": "urn:research:ae0281f334c23f7142fc17d319b8a86cffc4bb2543311d0d4e453d04b26f94cb",
+     "graphHash": "ae0281f334c23f7142fc17d319b8a86cffc4bb2543311d0d4e453d04b26f94cb",
+     "revision": "ae0281f334c23f7142fc17d319b8a86cffc4bb2543311d0d4e453d04b26f94cb",
+     "source": "experimental-greek"
+    }
+   ],
+   "facts": [
+    {
+     "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13",
+     "kind": "predicate",
+     "at": "v1#7",
+     "anchor": "ἐπιποθῶ",
+     "status": "marked",
+     "text": "v1#7 indicative, assert, affirmative, occurred; modality volitive (inferred, v1#7); experiencer inferred [v1#3, v1#7]; theme marked [v1#8, v1#9]; manner marked [v1#10, v1#11, v1#12, v1#13] · marked [v1#7, v1#3, v1#6, v1#8, v1#9, v1#10, v1#11, v1#12, v1#13]",
+     "basis": [
+      "v1#7",
+      "v1#3",
+      "v1#6",
+      "v1#8",
+      "v1#9",
+      "v1#10",
+      "v1#11",
+      "v1#12",
+      "v1#13"
+     ],
+     "key": "f1"
+    }
+   ],
+   "wordSlots": [
+    {
+     "i": 1,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "noun, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "witness",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "μάρτυς",
+      "translit": "martys",
+      "strongs": "G3144",
+      "parsing": "N-NMS"
+     },
+     "roles": [
+      "p"
+     ]
+    },
+    {
+     "i": 2,
+     "clause": "C2",
+     "kind": "free",
+     "morph": "conjunction",
+     "candidates": [
+      {
+       "text": "co-ordinating particle",
+       "from": "step"
+      },
+      {
+       "text": "verily then",
+       "from": "step"
+      },
+      {
+       "text": "hence",
+       "from": "step"
+      },
+      {
+       "text": "indeed",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "γάρ",
+      "translit": "gar",
+      "strongs": "G1063",
+      "parsing": "Conj"
+     }
+    },
+    {
+     "i": 3,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "personal pronoun, genitive (of), 1st person, sing",
+     "candidates": [
+      {
+       "text": "we",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "μου",
+      "translit": "mou",
+      "strongs": "G1473",
+      "parsing": "PPro-G1S"
+     },
+     "roles": [
+      "p"
+     ]
+    },
+    {
+     "i": 4,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "the article, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "this",
+       "from": "step"
+      },
+      {
+       "text": "prepositive article",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὁ",
+      "translit": "ho",
+      "strongs": "G3588",
+      "parsing": "Art-NMS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 5,
+     "clause": "C1",
+     "kind": "divine",
+     "morph": "noun, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "God",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Θεός",
+      "translit": "Theos",
+      "strongs": "G2316",
+      "parsing": "N-NMS"
+     },
+     "roles": [
+      "s"
+     ],
+     "decided": "God"
+    },
+    {
+     "i": 6,
+     "clause": "C3",
+     "kind": "content",
+     "morph": "adverb",
+     "candidates": [
+      {
+       "text": "when",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὡς",
+      "translit": "hōs",
+      "strongs": "G5613",
+      "parsing": "Adv"
+     }
+    },
+    {
+     "i": 7,
+     "clause": "C4",
+     "kind": "content",
+     "morph": "verb, present, indicative, active, 1st person sing",
+     "candidates": [
+      {
+       "text": "long for",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐπιποθῶ",
+      "translit": "epipothō",
+      "strongs": "G1971",
+      "parsing": "V-PIA-1S"
+     },
+     "roles": [
+      "v"
+     ]
+    },
+    {
+     "i": 8,
+     "clause": "C4",
+     "kind": "content",
+     "morph": "adjective, accusative (object), masc plural",
+     "candidates": [
+      {
+       "text": "all",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "πάντας",
+      "translit": "pantas",
+      "strongs": "G3956",
+      "parsing": "Adj-AMP"
+     },
+     "roles": [
+      "o"
+     ]
+    },
+    {
+     "i": 9,
+     "clause": "C4",
+     "kind": "free",
+     "morph": "personal pronoun, accusative (object), 2nd person, plural",
+     "candidates": [
+      {
+       "text": "you",
+       "from": "step"
+      },
+      {
+       "text": "thou",
+       "from": "step"
+      },
+      {
+       "text": "bl",
+       "from": "step"
+      },
+      {
+       "text": "contrast",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὑμᾶς",
+      "translit": "hymas",
+      "strongs": "G4771",
+      "parsing": "PPro-A2P"
+     },
+     "roles": [
+      "o"
+     ]
+    },
+    {
+     "i": 10,
+     "clause": "C4",
+     "kind": "free",
+     "morph": "preposition",
+     "candidates": [
+      {
+       "text": "among",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐν",
+      "translit": "en",
+      "strongs": "G1722",
+      "parsing": "Prep"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 11,
+     "clause": "C4",
+     "kind": "content",
+     "morph": "noun, dative (to/for/with), neuter plural",
+     "candidates": [
+      {
+       "text": "affection",
+       "from": "step"
+      },
+      {
+       "text": "entrails",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "σπλάγχνοις",
+      "translit": "splanchnois",
+      "strongs": "G4698",
+      "parsing": "N-DNP"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 12,
+     "clause": "C4",
+     "kind": "divine",
+     "morph": "noun, genitive (of), masc sing",
+     "candidates": [
+      {
+       "text": "Christ",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Χριστοῦ",
+      "translit": "Christou",
+      "strongs": "G5547",
+      "parsing": "N-GMS"
+     },
+     "roles": [
+      "adv"
+     ],
+     "decided": "Christ"
+    },
+    {
+     "i": 13,
+     "clause": "C4",
+     "kind": "divine",
+     "morph": "noun, genitive (of), masc sing",
+     "candidates": [
+      {
+       "text": "Jesus",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Ἰησοῦ",
+      "translit": "Iēsou",
+      "strongs": "G2424",
+      "parsing": "N-GMS"
+     },
+     "roles": [
+      "adv"
+     ],
+     "decided": "Jesus"
+    }
+   ]
+  },
+  "0x8dda491c28716edb1bf330fb1b80f13e6ea24510ccdb53be995aee7f04b6aa66": {
+   "sourceGraphs": [
+    {
+     "ref": "Phil.4.5",
+     "graph": "urn:research:d94250123b09370ebc458d4a7d803265f797553ae8008e9a97c0e12179623c3c",
+     "graphHash": "d94250123b09370ebc458d4a7d803265f797553ae8008e9a97c0e12179623c3c",
+     "revision": "d94250123b09370ebc458d4a7d803265f797553ae8008e9a97c0e12179623c3c",
+     "source": "experimental-greek"
+    }
+   ],
+   "facts": [
+    {
+     "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c4-U4-pred-4",
+     "kind": "predicate",
+     "at": "v1#9",
+     "anchor": "μακράν",
+     "status": "marked",
+     "text": "v1#9 verbless, assert, affirmative, reported; modality none (inferred, v1#9); theme marked [v1#7, v1#8] · marked [v1#9, v1#7, v1#8]",
+     "basis": [
+      "v1#9",
+      "v1#7",
+      "v1#8"
+     ],
+     "key": "f1"
+    }
+   ],
+   "wordSlots": [
+    {
+     "i": 1,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "the article, nominative (subject), neuter sing",
+     "candidates": [
+      {
+       "text": "this",
+       "from": "step"
+      },
+      {
+       "text": "prepositive article",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "τὸ",
+      "translit": "to",
+      "strongs": "G3588",
+      "parsing": "Art-NNS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 2,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "adjective, nominative (subject), neuter sing",
+     "candidates": [
+      {
+       "text": "gentle",
+       "from": "step"
+      },
+      {
+       "text": "likely",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐπιεικὲς",
+      "translit": "epieikes",
+      "strongs": "G1933",
+      "parsing": "Adj-NNS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 3,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "personal pronoun, genitive (of), 2nd person, plural",
+     "candidates": [
+      {
+       "text": "you",
+       "from": "step"
+      },
+      {
+       "text": "thou",
+       "from": "step"
+      },
+      {
+       "text": "bl",
+       "from": "step"
+      },
+      {
+       "text": "contrast",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "strongs": "G4771",
+      "parsing": "PPro-G2P"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 4,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "verb, aorist (simple past), imperative, passive, 3rd person sing",
+     "candidates": [
+      {
+       "text": "know",
+       "from": "step"
+      },
+      {
+       "text": "see thumb",
+       "from": "step"
+      },
+      {
+       "text": "mgv",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "γνωσθήτω",
+      "translit": "gnōsthētō",
+      "strongs": "G1097",
+      "parsing": "V-AMP-3S"
+     },
+     "roles": [
+      "v"
+     ]
+    },
+    {
+     "i": 5,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "adjective, dative (to/for/with), masc plural",
+     "candidates": [
+      {
+       "text": "all",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "πᾶσιν",
+      "translit": "pasin",
+      "strongs": "G3956",
+      "parsing": "Adj-DMP"
+     },
+     "roles": [
+      "io"
+     ]
+    },
+    {
+     "i": 6,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "noun, dative (to/for/with), masc plural",
+     "candidates": [
+      {
+       "text": "human",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἀνθρώποις",
+      "translit": "anthrōpois",
+      "strongs": "G444",
+      "parsing": "N-DMP"
+     },
+     "roles": [
+      "io"
+     ]
+    },
+    {
+     "i": 7,
+     "clause": "C2",
+     "kind": "free",
+     "morph": "the article, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "this",
+       "from": "step"
+      },
+      {
+       "text": "prepositive article",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὁ",
+      "translit": "ho",
+      "strongs": "G3588",
+      "parsing": "Art-NMS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 8,
+     "clause": "C2",
+     "kind": "divine",
+     "morph": "noun, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "Lord",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Κύριος",
+      "translit": "Kyrios",
+      "strongs": "G2962",
+      "parsing": "N-NMS"
+     },
+     "roles": [
+      "s"
+     ],
+     "decided": "Lord"
+    },
+    {
+     "i": 9,
+     "clause": "C2",
+     "kind": "content",
+     "morph": "adverb",
+     "candidates": [
+      {
+       "text": "far",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "μακράν",
+      "translit": "makran",
+      "strongs": "G3112",
+      "parsing": "Adv"
+     },
+     "roles": [
+      "p"
+     ]
+    }
+   ]
+  },
+  "0xb7b9ed5d3e720b77f244486a37c6206a5cc1e2d9a7a3087e43a782db358afdfa": {
+   "sourceGraphs": [
+    {
+     "ref": "Phil.4.5",
+     "graph": "urn:research:ceba3a9ca90d7fcb1bcaa5f727d831340b1a57271b932910602a9a122e0a512c",
+     "graphHash": "ceba3a9ca90d7fcb1bcaa5f727d831340b1a57271b932910602a9a122e0a512c",
+     "revision": "ceba3a9ca90d7fcb1bcaa5f727d831340b1a57271b932910602a9a122e0a512c",
+     "source": "experimental-greek"
+    }
+   ],
+   "facts": [
+    {
+     "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c4-U4-pred-4",
+     "kind": "predicate",
+     "at": "v1#9",
+     "anchor": "ἐγγύς",
+     "status": "marked",
+     "text": "v1#9 verbless, assert, affirmative, reported; modality none (inferred, v1#9); theme marked [v1#7, v1#8] · marked [v1#9, v1#7, v1#8]",
+     "basis": [
+      "v1#9",
+      "v1#7",
+      "v1#8"
+     ],
+     "key": "f1"
+    }
+   ],
+   "wordSlots": [
+    {
+     "i": 1,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "the article, nominative (subject), neuter sing",
+     "candidates": [
+      {
+       "text": "this",
+       "from": "step"
+      },
+      {
+       "text": "prepositive article",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "τὸ",
+      "translit": "to",
+      "strongs": "G3588",
+      "parsing": "Art-NNS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 2,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "adjective, nominative (subject), neuter sing",
+     "candidates": [
+      {
+       "text": "gentle",
+       "from": "step"
+      },
+      {
+       "text": "likely",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐπιεικὲς",
+      "translit": "epieikes",
+      "strongs": "G1933",
+      "parsing": "Adj-NNS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 3,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "personal pronoun, genitive (of), 2nd person, plural",
+     "candidates": [
+      {
+       "text": "you",
+       "from": "step"
+      },
+      {
+       "text": "thou",
+       "from": "step"
+      },
+      {
+       "text": "bl",
+       "from": "step"
+      },
+      {
+       "text": "contrast",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὑμῶν",
+      "translit": "hymōn",
+      "strongs": "G4771",
+      "parsing": "PPro-G2P"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 4,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "verb, aorist (simple past), imperative, passive, 3rd person sing",
+     "candidates": [
+      {
+       "text": "know",
+       "from": "step"
+      },
+      {
+       "text": "see thumb",
+       "from": "step"
+      },
+      {
+       "text": "mgv",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "γνωσθήτω",
+      "translit": "gnōsthētō",
+      "strongs": "G1097",
+      "parsing": "V-AMP-3S"
+     },
+     "roles": [
+      "v"
+     ]
+    },
+    {
+     "i": 5,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "adjective, dative (to/for/with), masc plural",
+     "candidates": [
+      {
+       "text": "all",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "πᾶσιν",
+      "translit": "pasin",
+      "strongs": "G3956",
+      "parsing": "Adj-DMP"
+     },
+     "roles": [
+      "io"
+     ]
+    },
+    {
+     "i": 6,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "noun, dative (to/for/with), masc plural",
+     "candidates": [
+      {
+       "text": "human",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἀνθρώποις",
+      "translit": "anthrōpois",
+      "strongs": "G444",
+      "parsing": "N-DMP"
+     },
+     "roles": [
+      "io"
+     ]
+    },
+    {
+     "i": 7,
+     "clause": "C2",
+     "kind": "free",
+     "morph": "the article, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "this",
+       "from": "step"
+      },
+      {
+       "text": "prepositive article",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ὁ",
+      "translit": "ho",
+      "strongs": "G3588",
+      "parsing": "Art-NMS"
+     },
+     "roles": [
+      "s"
+     ]
+    },
+    {
+     "i": 8,
+     "clause": "C2",
+     "kind": "divine",
+     "morph": "noun, nominative (subject), masc sing",
+     "candidates": [
+      {
+       "text": "Lord",
+       "from": "divine"
+      }
+     ],
+     "source": {
+      "text": "Κύριος",
+      "translit": "Kyrios",
+      "strongs": "G2962",
+      "parsing": "N-NMS"
+     },
+     "roles": [
+      "s"
+     ],
+     "decided": "Lord"
+    },
+    {
+     "i": 9,
+     "clause": "C2",
+     "kind": "content",
+     "morph": "adverb",
+     "candidates": [
+      {
+       "text": "near",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ἐγγύς",
+      "translit": "engys",
+      "strongs": "G1451",
+      "parsing": "Adv"
+     },
+     "roles": [
+      "p"
+     ]
+    }
+   ]
+  },
+  "0xe453f373b919bab7f8e63cfc5bf23b83c14fd2420e31a70691639cb7684c4cc9": {
+   "sourceGraphs": [
+    {
+     "ref": "Phil.2.14",
+     "graph": "urn:research:09e2b45ca1d1b393106c56e03fcdaf99a997face773c78538065f565001b91c9",
+     "graphHash": "09e2b45ca1d1b393106c56e03fcdaf99a997face773c78538065f565001b91c9",
+     "revision": "09e2b45ca1d1b393106c56e03fcdaf99a997face773c78538065f565001b91c9",
+     "source": "experimental-greek"
+    }
+   ],
+   "facts": [
+    {
+     "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-pred-1",
+     "kind": "predicate",
+     "at": "v1#2",
+     "anchor": "ποιεῖτε",
+     "status": "marked",
+     "text": "v1#2 imperative, command, affirmative, commanded; modality deontic (inferred, v1#1, v1#2, v1#3, v1#4); scope [v1#3, v1#4, v1#5, v1#6]; agent marked [v1#2]; theme marked [v1#1]; manner marked [v1#3, v1#4, v1#5, v1#6]. The Greek command addresses more than one person. · marked [v1#2, v1#1, v1#3, v1#4, v1#5, v1#6]",
+     "basis": [
+      "v1#2",
+      "v1#1",
+      "v1#3",
+      "v1#4",
+      "v1#5",
+      "v1#6"
+     ],
+     "key": "f1"
+    }
+   ],
+   "wordSlots": [
+    {
+     "i": 1,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "adjective, accusative (object), neuter plural",
+     "candidates": [
+      {
+       "text": "all",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "Πάντα",
+      "translit": "Panta",
+      "strongs": "G3956",
+      "parsing": "Adj-ANP"
+     },
+     "roles": [
+      "o"
+     ]
+    },
+    {
+     "i": 2,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "verb, present, imperative, active, 2nd person plural",
+     "candidates": [
+      {
+       "text": "do",
+       "from": "step"
+      },
+      {
+       "text": "make",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "ποιεῖτε",
+      "translit": "poieite",
+      "strongs": "G4160",
+      "parsing": "V-PMA-2P"
+     },
+     "roles": [
+      "v"
+     ]
+    },
+    {
+     "i": 3,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "preposition",
+     "candidates": [
+      {
+       "text": "after",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "μετὰ",
+      "translit": "meta",
+      "strongs": "G3326",
+      "parsing": "Prep"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 4,
+     "clause": "C1",
+     "kind": "content",
+     "morph": "noun, genitive (of), masc plural",
+     "candidates": [
+      {
+       "text": "murmuring",
+       "from": "step"
+      }
+     ],
+     "source": {
+      "text": "γογγυσμῶν",
+      "translit": "gongysmōn",
+      "strongs": "G1112",
+      "parsing": "N-GMP"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 5,
+     "clause": "C1",
+     "kind": "free",
+     "morph": "conjunction",
+     "candidates": [],
+     "source": {
+      "text": "καὶ",
+      "translit": "kai",
+      "strongs": "G2532",
+      "parsing": "Conj"
+     },
+     "roles": [
+      "adv"
+     ]
+    },
+    {
+     "i": 6,
+     "clause": "C1",
+     "kind": "concept",
+     "morph": "noun, genitive (of), masc plural",
+     "candidates": [
+      {
+       "text": "thought",
+       "from": "concept"
+      },
+      {
+       "text": "plan",
+       "from": "concept"
+      },
+      {
+       "text": "scheme",
+       "from": "concept"
+      },
+      {
+       "text": "design",
+       "from": "concept"
+      },
+      {
+       "text": "think",
+       "from": "concept"
+      },
+      {
+       "text": "argu",
+       "from": "concept"
+      }
+     ],
+     "source": {
+      "text": "διαλογισμῶν",
+      "translit": "dialogismōn",
+      "strongs": "G1261",
+      "parsing": "N-GMP"
+     },
+     "roles": [
+      "adv"
+     ],
+     "concept": "skb:concept-thoughts-plans-reasonings"
+    }
+   ]
+  }
+ },
+ "methods": "24 English outputs were scored by a separate AI grader shown the shuffled English and a targeted relation rubric. It did not see the Greek, condition or expected answer. Greek choices and word positions were scored by code. This was not a human language review.",
+ "transport": "12 Greek-analysis requests were rejected before inference because the provider disallowed Greek JSON property names. All 12 were reissued with neutral a/b keys and Greek descriptions. Empty or incorrect model outputs remain in the results.",
+ "limits": "Two draws per cell, one generator, three investigator-selected source changes and one open role question. The native intervention uses a minimal source graph. The Greek-only forced choice and controlled-English clause are narrower tasks than translating a verse."
+}

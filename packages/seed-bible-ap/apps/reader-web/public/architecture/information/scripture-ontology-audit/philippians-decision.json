@@ -1,0 +1,910 @@
+{
+  "date": "2026-11-19",
+  "scope": "Philippians 1–4",
+  "decision": "Supervised source-anchored proposals. Hold the unattended New Testament run and release of the drafts.",
+  "humanAdjudications": 0,
+  "sourceEdition": {
+    "base": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+    "frozen": "wlc-ne1904",
+    "syntax": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+    "tree": "SBLGNT/lowfat",
+    "variants": "c09d1a31212d57b1c3207dadae904594d31d90d7160b4c784dd2fcf80d870180"
+  },
+  "scopeCounts": {
+    "blindJudgments": {
+      "en-US": {
+        "defensible": 7,
+        "partial": 1,
+        "preserved": 16
+      },
+      "es-419": {
+        "defensible": 6,
+        "error": 1,
+        "partial": 5,
+        "preserved": 12
+      },
+      "graph": {
+        "partial": 18,
+        "structured": 6
+      }
+    },
+    "blindedPairedTranslationComparisons": 8,
+    "bookTriples": 1884,
+    "chapterTriples": 39274,
+    "directedClauseLinks": 161,
+    "englishSpanishPairs": 208,
+    "finiteUnresolved": 0,
+    "finiteVerbs": 161,
+    "grammaticalVariants": 15,
+    "heldGrammaticalVariants": 0,
+    "humanReviews": 0,
+    "lexicalVariants": 38,
+    "openRoles": 20,
+    "pairedJudgments": {
+      "ask": {
+        "clarity": {
+          "control": 8
+        },
+        "mainFidelity": {
+          "control": 4,
+          "enriched": 1,
+          "tie": 3
+        },
+        "notes": {
+          "inapplicable": 8
+        }
+      },
+      "en-US": {
+        "clarity": {
+          "control": 2,
+          "enriched": 2,
+          "tie": 4
+        },
+        "mainFidelity": {
+          "control": 2,
+          "tie": 6
+        },
+        "notes": {
+          "control": 6,
+          "enriched": 2
+        }
+      },
+      "es-419": {
+        "clarity": {
+          "control": 3,
+          "enriched": 2,
+          "tie": 3
+        },
+        "mainFidelity": {
+          "control": 2,
+          "enriched": 5,
+          "tie": 1
+        },
+        "notes": {
+          "control": 5,
+          "enriched": 2,
+          "tie": 1
+        }
+      }
+    },
+    "predications": 322,
+    "primaryAndControlCheckerFindings": {
+      "enforce": {
+        "blocking": 1,
+        "major": 4,
+        "minor": 12
+      },
+      "record": {
+        "blocking": 9,
+        "major": 44,
+        "minor": 68
+      }
+    },
+    "roles": 739,
+    "verses": 104,
+    "words": 1631
+  },
+  "chapters": {
+    "1": {
+      "allWordRowsCompared": 30,
+      "chapter": 1,
+      "editionInflections": 3,
+      "explicitTriples": 11371,
+      "finiteCoverage": {
+        "finiteAccounts": {},
+        "finitePredications": 33,
+        "finiteVerbs": 33,
+        "nonfiniteAttachments": {
+          "linked": 12,
+          "nominal": 8,
+          "open": 1
+        },
+        "totalPredications": 89,
+        "variantImpact": {
+          "reading-dependent": 6,
+          "same-local-claim": 7
+        }
+      },
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c1",
+      "graphHash": "1cb0a5c1d3d0f22c4ee84bfb30a014d47e03d2c8a64aa4bff2bdd9a0ba069004",
+      "heldInflections": [],
+      "meaningChecks": {
+        "asides": 1,
+        "castMatches": 8,
+        "clauseLinks": 46,
+        "editionReadings": 26,
+        "embedded": 4,
+        "finiteAccounts": 0,
+        "nonfiniteAttachments": 21,
+        "predications": 89,
+        "reviews": 1,
+        "roleAnchors": 129,
+        "speeches": 8,
+        "variants": 13
+      },
+      "openRoles": 9,
+      "scopeRoles": 219,
+      "shapeChecks": 7,
+      "sourceSHA256": "f843e7f879a1defaa3f2417c0bf004623d4640e29332a25614e89d343ddb6bdc",
+      "translationRevision": "f5b8d6dc7b0fdc8a481b6cca7a19922307f3e141bb0dbc2dc9fd2a362b9241fe",
+      "verses": 30,
+      "versesWithPredications": 30,
+      "words": 501
+    },
+    "2": {
+      "allWordRowsCompared": 30,
+      "chapter": 2,
+      "editionInflections": 7,
+      "explicitTriples": 10185,
+      "finiteCoverage": {
+        "finiteAccounts": {
+          "supports-predication": 2
+        },
+        "finitePredications": 46,
+        "finiteVerbs": 48,
+        "nonfiniteAttachments": {
+          "linked": 17,
+          "nominal": 1
+        },
+        "totalPredications": 87,
+        "variantImpact": {
+          "open": 1,
+          "reading-dependent": 7,
+          "same-local-claim": 10
+        }
+      },
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c2",
+      "graphHash": "97aec934858c8ed27888744c07886f7a06197a86862fb46b0ce5ca86dedaf046",
+      "heldInflections": [],
+      "meaningChecks": {
+        "asides": 1,
+        "castMatches": 6,
+        "clauseLinks": 56,
+        "editionReadings": 38,
+        "embedded": 2,
+        "finiteAccounts": 2,
+        "nonfiniteAttachments": 18,
+        "predications": 87,
+        "reviews": 1,
+        "roleAnchors": 93,
+        "speeches": 7,
+        "variants": 18
+      },
+      "openRoles": 5,
+      "scopeRoles": 200,
+      "shapeChecks": 7,
+      "sourceSHA256": "7fee892b5c217f8a6cdcf3ab2a1a7e80205ccc0ea8795d49db591111a4ab7651",
+      "translationRevision": "fcc69d91e8391c73edc617f4ace4d9676970cb315afc95fba85625e5d7ec123e",
+      "verses": 30,
+      "versesWithPredications": 30,
+      "words": 431
+    },
+    "3": {
+      "allWordRowsCompared": 21,
+      "chapter": 3,
+      "editionInflections": 3,
+      "explicitTriples": 8618,
+      "finiteCoverage": {
+        "finiteAccounts": {
+          "supports-predication": 1
+        },
+        "finitePredications": 33,
+        "finiteVerbs": 34,
+        "nonfiniteAttachments": {
+          "independent": 3,
+          "linked": 7,
+          "nominal": 7
+        },
+        "totalPredications": 71,
+        "variantImpact": {
+          "open": 1,
+          "reading-dependent": 5,
+          "same-local-claim": 8
+        }
+      },
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c3",
+      "graphHash": "c02d6d18c2f0ad4f4b6cd061a4095422a205a1adea22e7377d1285d48ea0e350",
+      "heldInflections": [],
+      "meaningChecks": {
+        "asides": 1,
+        "castMatches": 8,
+        "clauseLinks": 35,
+        "editionReadings": 29,
+        "embedded": 1,
+        "finiteAccounts": 1,
+        "nonfiniteAttachments": 17,
+        "predications": 71,
+        "reviews": 1,
+        "roleAnchors": 69,
+        "speeches": 6,
+        "variants": 14
+      },
+      "openRoles": 4,
+      "scopeRoles": 157,
+      "shapeChecks": 7,
+      "sourceSHA256": "37ffe4ce6bad4856cf5f02af59117e246a77fc28f3023cf5e454b9719ffa46a9",
+      "translationRevision": "78854574b3d43456bc046d392e5b0fea89005877de21e6f995221b844cfbff36",
+      "verses": 21,
+      "versesWithPredications": 21,
+      "words": 342
+    },
+    "4": {
+      "allWordRowsCompared": 23,
+      "chapter": 4,
+      "editionInflections": 2,
+      "explicitTriples": 9100,
+      "finiteCoverage": {
+        "finiteAccounts": {
+          "introduces-speech": 1,
+          "supports-predication": 1
+        },
+        "finitePredications": 44,
+        "finiteVerbs": 46,
+        "nonfiniteAttachments": {
+          "linked": 9,
+          "nominal": 3
+        },
+        "totalPredications": 75,
+        "variantImpact": {
+          "reading-dependent": 4,
+          "same-local-claim": 4
+        }
+      },
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c4",
+      "graphHash": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+      "heldInflections": [],
+      "meaningChecks": {
+        "asides": 2,
+        "castMatches": 10,
+        "clauseLinks": 24,
+        "editionReadings": 17,
+        "embedded": 1,
+        "finiteAccounts": 2,
+        "nonfiniteAttachments": 12,
+        "predications": 75,
+        "reviews": 1,
+        "roleAnchors": 146,
+        "speeches": 13,
+        "variants": 8
+      },
+      "openRoles": 2,
+      "scopeRoles": 163,
+      "shapeChecks": 7,
+      "sourceSHA256": "6db08bdcca5b91ebab24fe1e4323de3fbdfb90cbca3d2f669be40bd9521c10df",
+      "translationRevision": "3b19ba0f5b8b97dc6ea0964045c6f8b50649f331443ce3874cdf7ac1a4cd5cba",
+      "verses": 23,
+      "versesWithPredications": 23,
+      "words": 357
+    }
+  },
+  "book": {
+    "allWordRowsCompared": 104,
+    "distinct": 19,
+    "explicitTriples": 1884,
+    "graph": "urn:skills:context:scripture:discourse:reviews:Phil.book",
+    "graphHash": "c1c70077d49ca18f96f88018ac77d2d3920b382ee5b05085134885a50a4f8fc2",
+    "links": 32,
+    "markers": {
+      "reference-chain": 32,
+      "repeated-lemma": 37
+    },
+    "namedExamples": {
+      "Epaphroditus": {
+        "groupWithBothNamesAsEvidence": [
+          "https://skills.demo/scripture/discourse-review#reconciliation-Phil-same-7"
+        ],
+        "sourceNameTokens": [
+          "Phil.2.25#4",
+          "Phil.4.18#9"
+        ]
+      },
+      "Timothy": {
+        "groupWithBothNamesAsEvidence": [
+          "https://skills.demo/scripture/discourse-review#reconciliation-Phil-same-2"
+        ],
+        "sourceNameTokens": [
+          "Phil.1.1#3",
+          "Phil.2.19#6"
+        ]
+      }
+    },
+    "policy": "member-and-unit-anchors/1",
+    "revision": "29ed847abeb2edde0fae1a379265d8ce3e3ee71d38871cbef639bd04cd3770c2",
+    "sameParty": 7,
+    "versesWithBookContext": 73
+  },
+  "sourceCorrections": {
+    "Phil.1": {
+      "chapter": "Phil.1",
+      "database": "translation-store",
+      "edition": "wlc-ne1904",
+      "exactReadback": true,
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c1",
+      "graphHash": "1cb0a5c1d3d0f22c4ee84bfb30a014d47e03d2c8a64aa4bff2bdd9a0ba069004",
+      "previous": "f5b8d6dc7b0fdc8a481b6cca7a19922307f3e141bb0dbc2dc9fd2a362b9241fe",
+      "records": 234,
+      "revision": "b3142b83e0964debb1475fd4e9bf9f7686a3cecce4ed420506a65a2772e73135",
+      "rows": 30,
+      "source": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb"
+    },
+    "Phil.2": {
+      "chapter": "Phil.2",
+      "database": "translation-store",
+      "edition": "wlc-ne1904",
+      "exactReadback": true,
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c2",
+      "graphHash": "97aec934858c8ed27888744c07886f7a06197a86862fb46b0ce5ca86dedaf046",
+      "previous": "fcc69d91e8391c73edc617f4ace4d9676970cb315afc95fba85625e5d7ec123e",
+      "records": 226,
+      "revision": "e161341548795a60190d7a193ec13d4088440d6712c28b9fd6d079fa6f969924",
+      "rows": 30,
+      "source": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb"
+    },
+    "supplement": {
+      "explicitTriples": 134,
+      "graph": "urn:skills:context:scripture:discourse:reviews:edition-addresses:Phil",
+      "philippiansRows": 31,
+      "recovered": [
+        {
+          "alternatives": [
+            {
+              "editions": [
+                "TR"
+              ],
+              "kind": "substitution",
+              "reading": "ἐπιφέρειν",
+              "strongs": [
+                2018
+              ],
+              "tier": "meaningful"
+            }
+          ],
+          "base": "ἐγείρειν",
+          "baseSupport": [
+            "Byz",
+            "NA27",
+            "NA28",
+            "NE1904",
+            "SBL",
+            "Treg",
+            "Tyn",
+            "WH"
+          ],
+          "id": "tv:Phil.1.17:12",
+          "kind": "substitution",
+          "osisRef": "Phil.1.17",
+          "tier": "meaningful",
+          "tokens": [
+            12
+          ]
+        }
+      ],
+      "sha256": "2ec7f5490c94b1e2697e2adf735b66742df73787096c3d14d6918f5678cde4bc",
+      "sourceRows": 235,
+      "withdrawn": [
+        "tv:Phil.2.7:10+",
+        "tv:Phil.2.8:1-5"
+      ]
+    }
+  },
+  "publicTranslation": {
+    "ref": "Phil.4.18",
+    "decision": "dec-7bd7238359d2",
+    "bookAssertions": [
+      "https://skills.demo/scripture/discourse-review#reconciliation-Phil-same-1",
+      "https://skills.demo/scripture/discourse-review#reconciliation-Phil-same-7",
+      "https://skills.demo/scripture/discourse-review#reconciliation-Phil-distinct-15",
+      "https://skills.demo/scripture/discourse-review#reconciliation-Phil-link-26",
+      "https://skills.demo/scripture/discourse-review#reconciliation-Phil-link-27",
+      "https://skills.demo/scripture/discourse-review#reconciliation-Phil-link-28"
+    ]
+  },
+  "publicCorrectedVerse": {
+    "ref": "Phil.2.8",
+    "decision": "dec-447ed6c39657",
+    "exactStoredSegments": true
+  },
+  "tests": {
+    "ask": 30,
+    "harness": 26,
+    "mcp": 227,
+    "orchestration": 261,
+    "python": 28,
+    "runtime": 52
+  },
+  "primaryDictionaryOrderChangedInPairs": 5,
+  "repeatedDecisions": 21,
+  "exactlyMatchedFollowUpPairs": 8,
+  "followUpCoverage": {
+    "enforce": {
+      "checks": {
+        "blocking": 1,
+        "major": 2,
+        "minor": 9
+      },
+      "jobsWithBlocking": 1,
+      "requests": 8,
+      "verseLanguagePairs": 34
+    },
+    "record": {
+      "checks": {
+        "blocking": 5,
+        "major": 12,
+        "minor": 19
+      },
+      "jobsWithBlocking": 4,
+      "requests": 13,
+      "verseLanguagePairs": 59
+    }
+  },
+  "followUpFidelity": {
+    "en-US": {
+      "clarity": {
+        "control": 4,
+        "enriched": 2,
+        "tie": 2
+      },
+      "mainFidelity": {
+        "enriched": 2,
+        "tie": 6
+      },
+      "notes": {
+        "control": 3,
+        "enriched": 1,
+        "tie": 4
+      }
+    },
+    "es-419": {
+      "clarity": {
+        "control": 2,
+        "enriched": 4,
+        "tie": 2
+      },
+      "mainFidelity": {
+        "control": 2,
+        "enriched": 4,
+        "tie": 2
+      },
+      "notes": {
+        "control": 4,
+        "enriched": 3,
+        "tie": 1
+      }
+    }
+  },
+  "spanishPhil212FollowUp": "defensible",
+  "unreconciledDualAddressRowsElsewhere": 0,
+  "remaining": {
+    "archivedAwaitingRicherReview": 49,
+    "new": 205
+  },
+  "originalStudyUnreconciledDualAddressRowsElsewhere": 204,
+  "continuation": {
+    "scope": "12 Greek excerpts in 67 focus verses, within the original 104-verse Philippians pilot",
+    "questions": 513,
+    "candidates": 790,
+    "screen": {
+      "plausible": 410,
+      "supported": 380,
+      "weak": 41
+    },
+    "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5",
+    "explicitStatements": 36840,
+    "greekAssessment": {
+      "original diagnostic": {
+        "after": {
+          "partial": 8,
+          "structured": 16
+        },
+        "before": {
+          "partial": 23,
+          "structured": 1
+        }
+      },
+      "within-letter holdout": {
+        "after": {
+          "partial": 4,
+          "structured": 8
+        },
+        "before": {
+          "partial": 10,
+          "structured": 2
+        }
+      }
+    },
+    "freshTranslation": {
+      "blockingRequests": 1,
+      "findings": {
+        "blocking": 1,
+        "major": 2,
+        "minor": 9
+      },
+      "requests": 8,
+      "verseLanguagePairs": 37
+    },
+    "freshControl": {
+      "blockingRequests": 0,
+      "findings": {
+        "major": 3,
+        "minor": 1
+      },
+      "requests": 4,
+      "verseLanguagePairs": 16
+    },
+    "exactPairs": 4,
+    "pairedAssessments": {
+      "ask": {
+        "en-US": {
+          "clarity": {
+            "comparison": 8
+          },
+          "mainFidelity": {
+            "assisted": 1,
+            "comparison": 5,
+            "tie": 2
+          },
+          "notes": {
+            "inapplicable": 8
+          }
+        }
+      },
+      "paired": {
+        "en-US": {
+          "clarity": {
+            "assisted": 1,
+            "comparison": 1,
+            "tie": 2
+          },
+          "mainFidelity": {
+            "comparison": 2,
+            "tie": 2
+          },
+          "notes": {
+            "assisted": 3,
+            "comparison": 1
+          }
+        },
+        "es-419": {
+          "clarity": {
+            "assisted": 1,
+            "comparison": 2,
+            "tie": 1
+          },
+          "mainFidelity": {
+            "comparison": 3,
+            "tie": 1
+          },
+          "notes": {
+            "assisted": 2,
+            "comparison": 1,
+            "tie": 1
+          }
+        }
+      },
+      "published": {
+        "en-US": {
+          "clarity": {
+            "comparison": 3,
+            "tie": 1
+          },
+          "mainFidelity": {
+            "assisted": 2,
+            "comparison": 2
+          },
+          "notes": {
+            "assisted": 2,
+            "comparison": 2
+          }
+        },
+        "es-419": {
+          "clarity": {
+            "comparison": 4
+          },
+          "mainFidelity": {
+            "assisted": 2,
+            "comparison": 1,
+            "tie": 1
+          },
+          "notes": {
+            "tie": 4
+          }
+        }
+      }
+    },
+    "sourceAddresses": {
+      "editionOnly": 15,
+      "frozenAndNestle": 189,
+      "pairs": 35,
+      "positions": 204
+    },
+    "sourceRegister": {
+      "digest": "sha256:50aa3615224bbff4212de38d915e92a240204b996ccda82189191aaf88c47114",
+      "readBackRows": 2712,
+      "exactWholeRegister": true
+    },
+    "ordinaryAgent": [
+      {
+        "decision": "dec-7c2a676054d0",
+        "edition": "nt-meaning-pilot-es-419",
+        "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5",
+        "passage": "Phil.2.6",
+        "readings": [
+          {
+            "dimension": "referent",
+            "id": "https://skills.demo/scripture/discourse-review#reading-8fa77cff83c84dc2f4110e"
+          },
+          {
+            "dimension": "attachment",
+            "id": "https://skills.demo/scripture/discourse-review#reading-a3320abef8b988507ef3a1"
+          },
+          {
+            "dimension": "sense",
+            "id": "https://skills.demo/scripture/discourse-review#reading-0df98364240ee36524d155"
+          }
+        ],
+        "segments": [
+          {
+            "id": "Phil.2.6",
+            "kind": "verse",
+            "markers": [
+              "v"
+            ],
+            "notes": [
+              "El sustantivo griego «ἁρπαγμὸν» admite varias lecturas en esta frase. Puede referirse a un acto de apoderarse de algo, una ventaja que se puede usar en beneficio propio, algo que se busca conseguir o algo a lo que aferrarse."
+            ],
+            "text": "El cual, siendo en forma de Dios, no consideró el ser igual a Dios como algo a qué aferrarse,"
+          }
+        ],
+        "status": "checked"
+      },
+      {
+        "decision": "dec-8feef0c322e3",
+        "edition": "nt-meaning-pilot-en-us",
+        "graph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5",
+        "passage": "Phil.4.13",
+        "readings": [
+          {
+            "dimension": "scope",
+            "id": "https://skills.demo/scripture/discourse-review#reading-cc26637e22ef06373abafc"
+          },
+          {
+            "dimension": "sense",
+            "id": "https://skills.demo/scripture/discourse-review#reading-cb4baa536f46bfd4e765af"
+          },
+          {
+            "dimension": "referent",
+            "id": "https://skills.demo/scripture/discourse-review#reading-f7a7a772c3ab0e189cb13e"
+          }
+        ],
+        "segments": [
+          {
+            "id": "Phil.4.13",
+            "kind": "verse",
+            "markers": [
+              "v"
+            ],
+            "notes": [
+              "Textual variant, after word 6. Base text (NA27, NA28, NE1904, SBL, Treg, Tyn, WH) — omission. Alternative (Byz, TR) — «Χριστῷ.». Greek spellings represent each reading group."
+            ],
+            "text": "I can do all things through him who strengthens me."
+          }
+        ],
+        "status": "checked"
+      }
+    ],
+    "nameRecheck": {
+      "passage": "Phil.4.1–3",
+      "decision": "dec-37a35f51b5ea",
+      "remainingBlocking": 0
+    },
+    "writing": {
+      "graph": "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b-writing",
+      "identicalSourceEvidence": true,
+      "previousRun": "run:343ebeb7cb49bb93",
+      "records": [
+        "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b#E-1-annotation",
+        "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b#E-2-annotation",
+        "urn:skills:context:scripture:discourse:reviews:pilot:meaning-9fefd7db4662007b093b#E-4-annotation"
+      ],
+      "revision": "1346abc6bfc00c651717ceea22b8d0a1a6b2fbbe341c357e1e7ac2e44530472d",
+      "run": "run:8e29dd34a61acf74",
+      "scriptureIntrusion": false,
+      "status": "matched",
+      "tool": "writingMeaning"
+    },
+    "queries": {
+      "lexical": {
+        "bindings": [
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#10"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#5"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#6"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=act-of-usurpation",
+            "word": "Phil.2.6#8"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.6#8"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#1"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#3"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#4"
+          },
+          {
+            "reading": "sense=advantage-to-exploit",
+            "word": "Phil.2.7#5"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#10"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#11"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#8"
+          },
+          {
+            "reading": "sense=prize-to-acquire",
+            "word": "Phil.2.6#9"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#3"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#4"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#5"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.6#7"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.7#2"
+          },
+          {
+            "reading": "sense=prize-to-retain",
+            "word": "Phil.2.7#3"
+          }
+        ],
+        "sparql": "PREFIX scr: <https://skills.demo/scripture#>\nPREFIX oa: <http://www.w3.org/ns/oa#>\nSELECT DISTINCT ?reading ?word WHERE {\n  GRAPH <urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5> {\n    ?q scr:questionTarget/oa:hasSelector/scr:startToken \"Phil.2.6#7\" .\n    ?option scr:candidateFor ?q ; scr:candidateReading ?reading ;\n            scr:supportedBy/scr:evidenceLocator ?word .\n    FILTER(STRSTARTS(?reading, \"sense=\"))\n  }\n} ORDER BY ?reading ?word"
+      },
+      "scope": {
+        "bindings": [
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.11#10"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.11#12"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#11"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#14"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#16"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#18"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#20"
+          },
+          {
+            "reading": "scope=range-of-circumstances-just-described",
+            "word": "Phil.4.12#8"
+          }
+        ],
+        "sparql": "PREFIX scr: <https://skills.demo/scripture#>\nPREFIX oa: <http://www.w3.org/ns/oa#>\nSELECT DISTINCT ?reading ?word WHERE { GRAPH <urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil:d6a4676ea3f3e23cedc5> {\n    ?q scr:questionTarget/oa:hasSelector/scr:startToken \"Phil.4.13#1\" .\n    ?option scr:candidateFor ?q ; scr:candidateReading ?reading ; oa:hasTarget/oa:hasSelector/scr:startToken ?word .\n    FILTER(STRSTARTS(?reading, \"scope=\"))\n} } ORDER BY ?reading ?word"
+      }
+    },
+    "comparedReleases": {
+      "en-US": {
+        "publicId": "rbs-en-us",
+        "publishedAt": "2026-11-08",
+        "scope": "whole",
+        "version": "2026-11-07-v4.0.4"
+      },
+      "es-419": {
+        "publicId": "rbs-es-419",
+        "publishedAt": "2026-10-20",
+        "scope": "whole",
+        "version": "2026-10-20-v1"
+      }
+    },
+    "unplacedInflectionPositions": 245,
+    "humanAdjudications": 0,
+    "reviewVocabulary": {
+      "coreShapes": [
+        "https://skills.demo/scripture#InterpretationQuestionShape",
+        "https://skills.demo/scripture#ReadingCandidateShape",
+        "https://skills.demo/scripture#EvidenceItemShape",
+        "https://skills.demo/scripture#SpanShape",
+        "https://skills.demo/scripture#TokenRangeSelectorShape"
+      ],
+      "exactReadback": true,
+      "namedGraph": "urn:skills:context:scripture:discourse:reviews:schema",
+      "reviewPredicates": [
+        "https://skills.demo/scripture/review#explanation",
+        "https://skills.demo/scripture/review#marking",
+        "https://skills.demo/scripture/review#parsing",
+        "https://skills.demo/scripture/review#proposedOptionCount",
+        "https://skills.demo/scripture/review#screenedAgainst",
+        "https://skills.demo/scripture/review#screeningReason",
+        "https://skills.demo/scripture/review#screeningStatus"
+      ],
+      "schemaFileSHA256": "8dbbb1217ce636f1b279630850547ebfc8338be7a0cc84514dd2df85fb31f3e7",
+      "schemaTriples": 367,
+      "screeningShapes": [
+        "https://skills.demo/scripture/review#ScreenedQuestionShape",
+        "https://skills.demo/scripture/review#ScreenedReadingShape"
+      ]
+    }
+  }
+}

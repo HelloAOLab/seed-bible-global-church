@@ -1,0 +1,171 @@
+# THE DISCOURSE-REVIEW TERMS (2026-11-10). Additive: nothing here changes scripture.ttl. Instances: ontology/scripture.discourse-review/*.ttl,
+# built by scripts/build-discourse-review-abox.py. Two layers are kept apart: what the text says (srv:layer-ancient-text, and the review's
+# reading of it, srv:layer-reviewer-inference) and what later sources say (srv:layer-modern-english, srv:layer-later-catalogue).
+@prefix srv:  <https://skills.demo/scripture/review#> .
+@prefix scr:  <https://skills.demo/scripture#> .
+@prefix at:   <https://agentictrustlabs.dev/ns/agentic-trust#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://skills.demo/scripture/review> a owl:Ontology ; rdfs:label "Scripture discourse review" ; owl:versionInfo "1.1.0" .
+
+srv:Review a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Review" ; rdfs:comment "A model's review of one book or chapter's discourse from its source forms. A proposal, checked by code for its grammatical claims." .
+srv:Unit a owl:Class ; rdfs:subClassOf scr:DiscourseUnit ; rdfs:label "Unit" ; rdfs:comment "A stretch of text whose beginning the text itself marks: a time phrase, a motion verb with a place, a new participant, a speech formula." .
+srv:Speech a owl:Class ; rdfs:label "Speech" ; rdfs:comment "Words spoken (or placed in someone's thought) inside a unit." .
+srv:inUnit a owl:ObjectProperty ; rdfs:range srv:Unit ; rdfs:label "in reviewed unit" .
+srv:contextToken a owl:DatatypeProperty ; rdfs:label "Greek evidence in another unit of the reviewed chapter" .
+srv:scopeToken a owl:DatatypeProperty ; rdfs:label "token marking the scope of a reading" .
+srv:discourseSource a owl:ObjectProperty ; rdfs:label "reviewed discourse span supplying the voice" .
+srv:packetSha256 a owl:DatatypeProperty ; rdfs:label "source packet SHA-256" .
+
+srv:marking a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "textual basis of the reading" ;
+    rdfs:comment "Describes how directly the source marks the proposed reading. Open identifies a choice the source leaves unresolved." .
+srv:parsing a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "source morphological analysis" .
+srv:explanation a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "reason given by the proposer" .
+srv:proposedOptionCount a owl:DatatypeProperty ; rdfs:domain scr:InterpretationQuestion ; rdfs:range xsd:integer ;
+    rdfs:label "number of options before screening" .
+srv:screeningStatus a owl:DatatypeProperty ; rdfs:domain scr:ReadingCandidate ; rdfs:range xsd:string ;
+    rdfs:label "independent assessment of this candidate" ;
+    rdfs:comment "The screened source graph admits supported and plausible candidates. The raw screening record also retains assessments of weak or contradicted proposals." .
+srv:screeningReason a owl:DatatypeProperty ; rdfs:domain scr:ReadingCandidate ; rdfs:range xsd:string ;
+    rdfs:label "independent assessor's reason" .
+srv:screenedAgainst a owl:ObjectProperty ; rdfs:domain scr:ReadingCandidate ; rdfs:range scr:EvidenceItem ;
+    rdfs:label "source evidence examined by the independent assessor" .
+
+srv:ScreenedReadingShape a sh:NodeShape ;
+    sh:targetSubjectsOf srv:screenedAgainst, srv:screeningStatus, srv:screeningReason ;
+    sh:class scr:ReadingCandidate ;
+    sh:property srv:ScreeningVerdictShape, srv:ScreeningReasonShape, srv:ScreeningEvidenceShape .
+srv:ScreeningVerdictShape a sh:PropertyShape ; sh:path srv:screeningStatus ;
+    sh:datatype xsd:string ; sh:pattern "^(supported|plausible)$" ; sh:minCount 1 ; sh:maxCount 1 .
+srv:ScreeningReasonShape a sh:PropertyShape ; sh:path srv:screeningReason ;
+    sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 .
+srv:ScreeningEvidenceShape a sh:PropertyShape ; sh:path srv:screenedAgainst ;
+    sh:class scr:EvidenceItem ; sh:minCount 1 .
+
+srv:ScreenedQuestionShape a sh:NodeShape ; sh:targetSubjectsOf srv:proposedOptionCount ;
+    sh:class scr:InterpretationQuestion ; sh:property srv:OptionCountShape, srv:ReadingMarkingShape .
+srv:OptionCountShape a sh:PropertyShape ; sh:path srv:proposedOptionCount ;
+    sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 .
+srv:ReadingMarkingShape a sh:PropertyShape ; sh:path srv:marking ;
+    sh:datatype xsd:string ; sh:pattern "^(marked|inferred|open)$" ; sh:minCount 1 ; sh:maxCount 1 .
+srv:PriorCastMatch a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "Proposed identification with an earlier cast record" .
+srv:FiniteVerbAccount a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "Reviewed function of a finite verb" .
+srv:ClauseLink a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "Reviewed relationship between predications" .
+srv:dependentPredication a owl:ObjectProperty ; rdfs:range scr:Predication ; rdfs:label "dependent predication" .
+srv:governingPredication a owl:ObjectProperty ; rdfs:range scr:Predication ; rdfs:label "governing predication" .
+srv:relationType a owl:ObjectProperty ; rdfs:range scr:ClauseRelation ; rdfs:label "clause relationship from the canonical vocabulary" .
+srv:EditionReading a owl:Class ; rdfs:label "Reading in a compared textual edition" .
+srv:editionReading a owl:ObjectProperty ; rdfs:range srv:EditionReading ; rdfs:label "documented edition reading" .
+srv:editionParsing a owl:DatatypeProperty ; rdfs:label "parsing in the edition collation" ; rdfs:comment "The grammatical code supplied by the named collation for this particular edition reading." .
+srv:edition a owl:DatatypeProperty ; rdfs:label "edition siglum in the variation register" .
+srv:isBase a owl:DatatypeProperty ; rdfs:label "is the held base reading" .
+srv:NarratorAside a owl:Class ; rdfs:label "Narrator aside" ; rdfs:comment "A reviewed source span attributed to the framing narrator." .
+srv:hasAside a owl:ObjectProperty ; rdfs:domain srv:Unit ; rdfs:range srv:NarratorAside ; rdfs:label "has narrator aside" .
+srv:hasEmbeddedSpeech a owl:ObjectProperty ; rdfs:domain srv:Speech ; rdfs:range srv:Speech ; rdfs:label "contains embedded speech" .
+srv:speechMode a owl:DatatypeProperty ; rdfs:label "reviewed discourse mode" ; rdfs:comment "The mode assigned in the chapter review, including direct, indirect, thought, written, recalled and cited." .
+srv:RoleAssertion a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "RoleAssertion" ; rdfs:comment "Who speaks or is addressed, as an assertion with a status and a confidence. Never a fact on a knowledge-base subject." .
+srv:SettingLink a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "SettingLink" ; rdfs:comment "An earlier unit this unit rests on, with a confidence and whether code verified its basis." .
+srv:ParticipantMention a owl:Class ; rdfs:label "ParticipantMention" ; rdfs:comment "The tokens that bring a participant into a unit. Unnamed participants are included." .
+srv:NameBinding a owl:Class ; rdfs:label "NameBinding" ; rdfs:comment "A proper name's tokens and the knowledge-base entity an existing record binds them to, with what code found about that binding." .
+srv:VerbUse a owl:Class ; rdfs:label "VerbUse" ; rdfs:comment "A finite verb and the subject words its clause gives it, from parsing and syntax." .
+srv:CatalogueEventReview a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "CatalogueEventReview" ; rdfs:comment "A modern catalogue's event on these verses, with the review's verdict on whether the text states it." .
+srv:Finding a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "Finding" ; rdfs:comment "What the review found in a record that existed before it." .
+srv:MarkedText a owl:Class ; rdfs:label "MarkedText" ; rdfs:comment "A label, name or source form with its language, layer and origin." .
+srv:Layer a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Layer" ; rdfs:comment "Where a text comes from: the source forms, the review's reading of them, an English label or rendering, or a modern catalogue." .
+srv:Status a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Status" ; rdfs:comment "How far the text itself shows a thing: marked, inferred, open, unmarked." .
+srv:ofBook a rdf:Property ; rdfs:label "ofBook" .
+srv:chapter a rdf:Property ; rdfs:label "chapter" .
+srv:reviewerModel a rdf:Property ; rdfs:label "reviewerModel" .
+srv:method a rdf:Property ; rdfs:label "method" .
+srv:reviewStatus a rdf:Property ; rdfs:label "reviewStatus" .
+srv:sourceSha256 a rdf:Property ; rdfs:label "sourceSha256" .
+srv:markersVerifiedByCode a rdf:Property ; rdfs:label "markersVerifiedByCode" .
+srv:relationsNotVerifiedByCode a rdf:Property ; rdfs:label "relationsNotVerifiedByCode" .
+srv:tokensCovered a rdf:Property ; rdfs:label "tokensCovered" .
+srv:editionWordingFindings a rdf:Property ; rdfs:label "editionWordingFindings" .
+srv:inputExcluded a rdf:Property ; rdfs:label "inputExcluded" .
+srv:inReview a rdf:Property ; rdfs:label "inReview" .
+srv:order a rdf:Property ; rdfs:label "order" .
+srv:canonicalId a rdf:Property ; rdfs:label "canonicalId" .
+srv:firstToken a rdf:Property ; rdfs:label "firstToken" .
+srv:lastToken a rdf:Property ; rdfs:label "lastToken" .
+srv:tokenCount a rdf:Property ; rdfs:label "tokenCount" .
+srv:label a rdf:Property ; rdfs:label "label" .
+srv:nestsScene a rdf:Property ; rdfs:label "nestsScene" .
+srv:speaker a rdf:Property ; rdfs:label "speaker" .
+srv:addressee a rdf:Property ; rdfs:label "addressee" .
+srv:hasSpeech a rdf:Property ; rdfs:label "hasSpeech" .
+srv:hasMention a rdf:Property ; rdfs:label "hasMention" .
+srv:place a rdf:Property ; rdfs:label "place" .
+srv:time a rdf:Property ; rdfs:label "time" .
+srv:hasSettingLink a rdf:Property ; rdfs:label "hasSettingLink" .
+srv:marker a rdf:Property ; rdfs:label "marker" .
+srv:restsOn a rdf:Property ; rdfs:label "restsOn" .
+srv:codeVerified a rdf:Property ; rdfs:label "codeVerified" .
+srv:opens a rdf:Property ; rdfs:label "opens" .
+srv:role a rdf:Property ; rdfs:label "role" .
+srv:status a rdf:Property ; rdfs:label "status" .
+srv:cast a rdf:Property ; rdfs:label "cast" .
+srv:alsoCast a rdf:Property ; rdfs:label "alsoCast" .
+srv:alternativeCast a rdf:Property ; rdfs:label "alternativeCast" .
+srv:modalityStatus a owl:ObjectProperty ; rdfs:range srv:Status ; rdfs:label "review status of this modality classification" .
+srv:modalityBasis a owl:DatatypeProperty ; rdfs:label "source token supporting a semantic modality judgment" .
+srv:basisToken a rdf:Property ; rdfs:label "basisToken" .
+srv:basisForm a rdf:Property ; rdfs:label "basisForm" .
+srv:participant a rdf:Property ; rdfs:label "participant" .
+srv:castId a rdf:Property ; rdfs:label "castId" .
+srv:participantKind a rdf:Property ; rdfs:label "participantKind" .
+srv:inExistingCast a rdf:Property ; rdfs:label "inExistingCast" .
+srv:named a rdf:Property ; rdfs:label "named" .
+srv:atToken a rdf:Property ; rdfs:label "atToken" .
+srv:text a rdf:Property ; rdfs:label "text" .
+srv:lemma a rdf:Property ; rdfs:label "lemma" .
+srv:layer a rdf:Property ; rdfs:label "layer" .
+srv:origin a rdf:Property ; rdfs:label "origin" .
+srv:language a rdf:Property ; rdfs:label "language" .
+srv:of a rdf:Property ; rdfs:label "of" .
+srv:boundTo a rdf:Property ; rdfs:label "boundTo" .
+srv:candidate a rdf:Property ; rdfs:label "candidate" .
+srv:codeStatus a rdf:Property ; rdfs:label "codeStatus" .
+srv:name a rdf:Property ; rdfs:label "name" .
+srv:verdict a rdf:Property ; rdfs:label "verdict" .
+srv:catalogueEventId a rdf:Property ; rdfs:label "catalogueEventId" .
+srv:assignedYear a rdf:Property ; rdfs:label "assignedYear" .
+srv:assignedPlace a rdf:Property ; rdfs:label "assignedPlace" .
+srv:catalogueParticipant a rdf:Property ; rdfs:label "catalogueParticipant" .
+srv:about a rdf:Property ; rdfs:label "about" .
+srv:target a rdf:Property ; rdfs:label "target" .
+srv:record a rdf:Property ; rdfs:label "record" .
+srv:person a rdf:Property ; rdfs:label "person" .
+srv:subjectToken a rdf:Property ; rdfs:label "subjectToken" .
+srv:subjectText a rdf:Property ; rdfs:label "subjectText" .
+srv:layer-ancient-text a srv:Layer ; skos:notation "ancient-text" ; rdfs:comment "Copied by code from the Hebrew, Aramaic or Greek tokens." .
+srv:layer-reviewer-inference a srv:Layer ; skos:notation "reviewer-inference" ; rdfs:comment "The review's own reading of the source forms." .
+srv:layer-modern-english a srv:Layer ; skos:notation "modern-english" ; rdfs:comment "An English label or rendering kept from an existing record." .
+srv:layer-later-catalogue a srv:Layer ; skos:notation "later-catalogue" ; rdfs:comment "A date, title, place or harmonised event from a modern catalogue." .
+srv:status-marked a srv:Status ; skos:notation "marked" ; rdfs:comment "The text itself shows it." .
+srv:status-inferred a srv:Status ; skos:notation "inferred" ; rdfs:comment "Likely, but no form states it." .
+srv:status-open a srv:Status ; skos:notation "open" ; rdfs:comment "The text does not identify it." .
+srv:status-unmarked a srv:Status ; skos:notation "unmarked" ; rdfs:comment "Nothing to identify." .
+srv:Reconciliation a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Reconciliation" ; rdfs:comment "One reviewer's reconciliation of a book's separately reviewed chapters: ids that are one party, and links between units of different chapters." .
+srv:SameParty a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "SameParty" ; rdfs:comment "Participant ids a reconciliation takes to be one party. Applied only where srv:applied is true: a shared name is not an identity." .
+srv:keeps a rdf:Property ; rdfs:label "keeps" .
+srv:member a rdf:Property ; rdfs:label "member" .
+srv:applied a rdf:Property ; rdfs:label "applied" .
+srv:fromUnit a rdf:Property ; rdfs:label "fromUnit" .
+srv:hasPart a rdf:Property ; rdfs:label "hasPart" .
+
+srv:DistinctParty a owl:Class ; rdfs:subClassOf at:Assertion ; rdfs:label "Distinct participants" ; rdfs:comment "A source review distinguishes the cited participant mentions." .
+srv:ReconciliationMarker a owl:Class ; rdfs:label "Evidence for a cross-chapter link" .
+srv:basisMarker a rdf:Property ; rdfs:label "basis marker" .
+srv:markerType a rdf:Property ; rdfs:label "kind of evidence" .
+srv:fromToken a rdf:Property ; rdfs:label "token in the later unit" .
+srv:toToken a rdf:Property ; rdfs:label "token in the earlier unit" .
+srv:GrammaticalAnalysis a owl:Class ; rdfs:label "Source grammatical analysis" .
+srv:hasGrammaticalAnalysis a owl:ObjectProperty ; rdfs:range srv:GrammaticalAnalysis ; rdfs:label "independently sourced morphology" .

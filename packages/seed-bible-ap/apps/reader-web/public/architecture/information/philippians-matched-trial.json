@@ -1,0 +1,216 @@
+{
+  "edition": "RBS-1",
+  "purpose": "Matched diagnostic, independent of the whole-book release",
+  "date": "2026-11-24",
+  "sourceEdition": "wlc-ne1904",
+  "sourceSnapshotSHA256": "4d5e0878081462c744782dbd8d8f95d06e4965e7901ad29922fbaf8da05d56b8",
+  "method": "Original language assessor GPT-6.2 Astra. Writer and English-only reader GPT-5.6 Sol. Fresh isolated sessions, medium effort. Assessment blinded to condition. One draft per condition, with seven distinct English/source pairs across ten outputs. The normal chapter runner supplies additional tools and checks.",
+  "additionalSources": {
+    "Phil.1.1": "Romans 1:1, Philippians 2:7, two period usage windows and two collected Scripture passages. One Philippians 2:7 witness overlaps the manually nominated passage.",
+    "Phil.3.20": {
+      "witness": "Philo, Special Laws 2.45, complete section",
+      "source": "https://github.com/OpenGreekAndLatin/First1KGreek/blob/ed91552c52530c8f5a3ddf2dd767e899372a804c/data/tlg0018/tlg024/tlg0018.tlg024.1st1K-grc1.xml",
+      "sha256": "60b4588688619bc32041c864cabc734a00ffe740dc4d5cf0627b0bd7f4312774"
+    }
+  },
+  "trials": [
+    {
+      "reference": "Phil.1.1",
+      "greek": "Παῦλος καὶ Τιμόθεος δοῦλοι Χριστοῦ Ἰησοῦ Πᾶσιν τοῖς ἁγίοις ἐν Χριστῷ Ἰησοῦ τοῖς οὖσιν ἐν Φιλίπποις σὺν ἐπισκόποις καὶ διακόνοις",
+      "comparison": {
+        "without": {
+          "english": "Paul and Timothy, servants of Christ Jesus, to all the saints in Christ Jesus who are in Philippi, together with the overseers and deacons.",
+          "readback": "Paul and Timothy are jointly identified as servants of Christ Jesus and as the senders; the recipients are all the saints in Christ Jesus in Philippi, together with the overseers and deacons. The phrase functions as an epistolary address directed from the two named senders to the recipients, but it does not specify how many recipients there are or make fully explicit whether the overseers and deacons are included among “all the saints” or mentioned as an additional group.",
+          "corePreserved": true,
+          "assessment": "“Servants of Christ Jesus” conveys service and suggests that both men belong to Christ and are subject to his authority. “Servants” leaves belonging and subordination less explicit than δοῦλοι does. Neither the English nor the reader’s account adds a commission or a claim about either man’s civil legal status."
+        },
+        "with": {
+          "english": "Paul and Timothy, slaves of Christ Jesus, to all the holy ones in Christ Jesus who are in Philippi, together with the overseers and deacons.",
+          "readback": "Paul and Timothy are the senders and are both described as slaves of Christ Jesus; the address is directed to all the holy ones in Christ Jesus in Philippi, together with the overseers and deacons. “All” gives universal quantity for the holy ones, while “together with” leaves somewhat ambiguous whether the overseers and deacons are distinguished subgroups within them or additional recipients; the passage is an epistolary address and contains no explicit request or assertion beyond these identifications.",
+          "corePreserved": true,
+          "assessment": "“Slaves of Christ Jesus” conveys service, belonging to Christ, and subordination to his authority. The wording may evoke legal slavery, but it makes no claim about either man’s civil status and adds no specific commission."
+        }
+      },
+      "witnessAssessment": [
+        {
+          "sourceRoleInTrial": "γραφή",
+          "greek": "Παῦλος δοῦλος Χριστοῦ Ἰησοῦ κλητὸς ἀπόστολος ἀφωρισμένος εἰς εὐαγγέλιον Θεοῦ",
+          "relevance": "discriminating",
+          "reason": "Paul calls himself “Christ Jesus’ slave” and names his apostolic calling separately, supporting the reading that both writers belong to Christ as their master."
+        },
+        {
+          "sourceRoleInTrial": "γραφή",
+          "greek": "ἀλλὰ ἑαυτὸν ἐκένωσεν μορφὴν δούλου λαβών ἐν ὁμοιώματι ἀνθρώπων γενόμενος",
+          "relevance": "contextual",
+          "reason": "Christ takes a slave’s form in an act of self-humbling, whereas the greeting names Christ as the master whom Paul and Timothy serve."
+        },
+        {
+          "sourceRoleInTrial": "χρῆσις",
+          "greek": "τὴν ῥύμην καὶ φορὰν τοῦ πάθους. ἐγὼ γοῦν αὐτὸ πολλάκις παθὼν οἶδα· εἰς γὰρ ἀδιάγωγον συνουσίαν ἐλθὼν καὶ πολυτελῆ δεῖπνα, ὁπότε μὴ ἀφικοίμην σὺν λόγῳ, δοῦλος ἐγενόμην τῶν παρεσκευασμένων, ἀγόμενος ὑπὸ δεσποτῶν ἀτιθάσων, θεαμάτων καὶ ἀκουσμάτων καὶ τῶν ὅσα διὰ μυκτῆρος καὶ γεύσεως ἡδονὰς ἀπεργάζεται· ὁπότε δὲ μετὰ τοῦ αἱροῦντος λόγου, δεσπότης ἀντὶ δούλου γίνομαι καὶ ἀνὰ κράτος νικῶ καλὴν νίκην καρτερίας καὶ σωφροσύνης, ἀντιβαίνων καὶ ἀντιφιλονεικῶν πᾶσι τοῖς ἀναρρηγνῦσι τὰς ἀκράτορας",
+          "relevance": "contextual",
+          "reason": "The speaker becomes a slave to pleasures that master him, illustrating how the term can express subjection figuratively."
+        },
+        {
+          "sourceRoleInTrial": "χρῆσις",
+          "greek": "τυγχάνεις, ὡς ἔμπαλιν κακῶν καὶ βεβήλων γένεσις ἡ φθαρτή. βασίλευε δὴ τὸν ἄπειρον αἰῶνα ψυχῆς τῆς ἱκέτιδος μηδὲ ἀκαρὲς ἐῶν αὐτὴν ἀνηγεμόνευτον· ἡ γὰρ ἀδιάστατος παρὰ σοὶ δουλεία τῆς μεγίστης ἀρχῆς,",
+          "relevance": "contextual",
+          "reason": "The soul asks God to reign over it and calls that relationship servitude, a devotional parallel to service under Christ."
+        },
+        {
+          "sourceRoleInTrial": "γραφή",
+          "greek": "ἀλλὰ ἑαυτὸν ἐκένωσεν μορφὴν δούλου λαβών ἐν ὁμοιώματι ἀνθρώπων γενόμενος",
+          "relevance": "contextual",
+          "reason": "Like w2, this describes Christ taking a slave’s form and illustrates the low status the word can evoke."
+        },
+        {
+          "sourceRoleInTrial": "γραφή",
+          "greek": "καὶ γὰρ ἐγὼ ἄνθρωπός εἰμι ὑπὸ ἐξουσίαν ἔχων ὑπ’ ἐμαυτὸν στρατιώτας καὶ λέγω τούτῳ Πορεύθητι καὶ πορεύεται καὶ ἄλλῳ Ἔρχου καὶ ἔρχεται καὶ τῷ δούλῳ μου Ποίησον τοῦτο καὶ ποιεῖ",
+          "relevance": "contextual",
+          "reason": "The centurion’s slave carries out his command, illustrating the master’s authority implicit in the greeting."
+        }
+      ]
+    },
+    {
+      "reference": "Phil.2.25",
+      "greek": "Ἀναγκαῖον δὲ ἡγησάμην Ἐπαφρόδιτον τὸν ἀδελφὸν καὶ συνεργὸν καὶ συστρατιώτην μου ὑμῶν δὲ ἀπόστολον καὶ λειτουργὸν τῆς χρείας μου πέμψαι πρὸς ὑμᾶς",
+      "comparison": {
+        "without": {
+          "english": "But I considered it necessary to send Epaphroditus to you—my brother, coworker, and fellow soldier, but your envoy and the one who served me in my need.",
+          "readback": "The speaker says that he considered it necessary to send one person, Epaphroditus, to the addressees. Epaphroditus is described as the speaker’s brother, coworker, fellow soldier, and helper in need, but as the addressees’ envoy; “brother” and “fellow soldier” may be literal or figurative, and the passage does not specify the nature of the need or why the sending was necessary.",
+          "corePreserved": true,
+          "assessment": "πέμψαι πρὸς ὑμᾶς means “to send him to you.” A return can be inferred from his earlier role as the addressees’ envoy, but the verb itself does not say “back.” The reader leaves the literal or figurative sense of the role titles open without changing whose roles they are."
+        },
+        "with": {
+          "english": "But I considered it necessary to send Epaphroditus back to you—my brother, fellow worker, and fellow soldier, and your messenger and minister to my need.",
+          "readback": "The speaker says that he judged it necessary to send one person, Epaphroditus, back to the addressee or addressees, so the direction is from the speaker toward a party with whom Epaphroditus had previously been associated. Epaphroditus is described as the speaker’s brother, fellow worker, and fellow soldier, and as the recipient party’s messenger and one who served the speaker’s need; the necessity expresses the speaker’s judgment rather than explicit external compulsion, while English “you” leaves the number of recipients ambiguous and the military language may be literal or figurative.",
+          "corePreserved": true,
+          "assessment": "πέμψαι πρὸς ὑμᾶς means “to send him to you.” English “back” makes a return explicit. The letter supports that inference, while the Greek phrase itself marks only the destination."
+        }
+      },
+      "witnessAssessment": [
+        {
+          "sourceRoleInTrial": "σύγκρισις",
+          "greek": "Εἰ Παῦλος ὁ ἀπόστολος δοῦλος Χριστοῦ, ὁ δὲ στὸς σοφία ἐστὶ, Παῦλος γὰρ ὁ ἀπόστολος δοῦλος τῆς σοφίας ἐστίν· ὡσαύτως καὶ ἐπὶ τῶν λοιπῶν ἀποστόλων καὶ προφητῶν τὸν λόγον συνάξομεν, δούλους τῆς σοφίας αὐτοῦ ἀποδείξαντες.",
+          "relevance": "peripheral",
+          "reason": "The witness says whom Paul serves, while the source’s ὑμῶν δὲ ἀπόστολον identifies Epaphroditus as the Philippians’ envoy."
+        },
+        {
+          "sourceRoleInTrial": "σύγκρισις",
+          "greek": "45, 26. ὁ Ἀπόστολος. ὁ γὰρ τοῦτον ἔχων τὸν ἔρωτα, οὔτε ὑπὸ τῶν χρηστῶν τοῦ βίου τούτου φυσηθῆναι δύναται, οὔτε ὑπὸ τῶν λυπηρῶν ταπεινωθῆναι, ἀλλ’ ὡς ἐν αὐτοῖς διατρίβων τοῖς οὐρανοῖς ἑκατέρας ἀπήλλακται τῆς ἀνωμαλίας.",
+          "relevance": "peripheral",
+          "reason": "The witness uses ὁ Ἀπόστολος as a title and gives no indication of whom Epaphroditus represents."
+        }
+      ]
+    },
+    {
+      "reference": "Phil.3.20",
+      "greek": "Ἡμῶν γὰρ τὸ πολίτευμα ἐν οὐρανοῖς ὑπάρχει ἐξ οὗ καὶ Σωτῆρα ἀπεκδεχόμεθα Κύριον Ἰησοῦν Χριστόν",
+      "comparison": {
+        "without": {
+          "english": "For our citizenship is in heaven, and from there we eagerly await a Savior, the Lord Jesus Christ.",
+          "readback": "An unspecified group denoted by “our” is asserted to have citizenship in heaven. That group eagerly awaits, from heaven toward itself, one Savior, identified as the Lord Jesus Christ; “citizenship” and the precise membership of the group remain unspecified.",
+          "corePreserved": true,
+          "assessment": "“Citizenship” brings out the group’s membership in a civic community. “Commonwealth” would bring the community itself into clearer focus. The English adds no foreign cultural detail."
+        },
+        "with": {
+          "english": "For our citizenship is in heaven, and from there we eagerly await a Savior, the Lord Jesus Christ.",
+          "readback": "An unspecified group denoted by “our” is asserted to have citizenship in heaven. That group eagerly awaits, from heaven toward itself, one Savior, identified as the Lord Jesus Christ; “citizenship” and the precise membership of the group remain unspecified.",
+          "corePreserved": true,
+          "assessment": "“Citizenship” brings out the group’s membership in a civic community. “Commonwealth” would bring the community itself into clearer focus. The English adds no foreign cultural detail."
+        }
+      },
+      "witnessAssessment": [
+        {
+          "sourceRoleInTrial": "χρῆσις",
+          "greek": "οἷα βίον ἀπόλεμον καὶ εἰρηναῖον ἐζηλωκότες, θεωροὶ τῆς φύσεως καὶ τῶν ἐν αὐτῇ πάντων ἄριστοι, γῆν καὶ θάλατταν καὶ ἀέρα καὶ οὐρανὸν καὶ τὰς ἐν αὐτοῖς φύσεις διερευνώμενοι, σελήνῃ καὶ ἡλίῳ καὶ τῇ χορείᾳ τῶν ἄλλων ἀστέρων πλανήτων τε καὶ ἀπλανῶν ταῖς διανοίαις συμπεριπολοῦντες, τὰ μὲν σώματα κάτω πρὸς χέρσον ἱδρυμένοι, τὰς δὲ ψυχὰς ὑποπτέρους κατασκευάζοντες, ὅπως αἰθεροβατοῦντες τὰς ἐκεῖ δυνάμεις περιαθρῶσιν, οἷα χρηστοὶ τῷ ὄντι κοσμοπολῖται γενομένοι, οἳ τὸν μὲν κόσμον ἐνόμισαν εἶναι πόλιν, πολίτας δὲ τοὺς σοφίας ὁμιλητάς, ἀρετῆς ἐγγραφούσης, ἣ πεπίστευται τὸ κοινὸν πολίτευμα πρυτανεύειν.",
+          "relevance": "contextual",
+          "reason": "Virtue governs a common polity whose citizens are the wise. This illustrates the civic sense of πολίτευμα while leaving open whether Paul emphasizes the heavenly commonwealth or believers’ citizenship in it."
+        }
+      ]
+    },
+    {
+      "reference": "Phil.4.5",
+      "greek": "τὸ ἐπιεικὲς ὑμῶν γνωσθήτω πᾶσιν ἀνθρώποις ὁ Κύριος ἐγγύς",
+      "comparison": {
+        "without": {
+          "english": "Let your gentleness be known to everyone. The Lord is near.",
+          "readback": "The first sentence is a directive to an unspecified singular or plural addressee that their gentleness become known to everyone, with “everyone” expressing universal quantity. The second is a declaration that “the Lord” is near, while “near” is ambiguous between spatial, temporal, and relational senses.",
+          "corePreserved": true,
+          "assessment": "Greek ὑμῶν explicitly marks the addressees as plural. English “your” leaves their number unspecified, as the reader observes. The reader mentions relational nearness only as a possible interpretation."
+        },
+        "with": {
+          "english": "Let your gentleness be known to everyone. The Lord is near.",
+          "readback": "The first sentence is a directive to an unspecified singular or plural addressee that their gentleness become known to everyone, with “everyone” expressing universal quantity. The second is a declaration that “the Lord” is near, while “near” is ambiguous between spatial, temporal, and relational senses.",
+          "corePreserved": true,
+          "assessment": "Greek ὑμῶν explicitly marks the addressees as plural. English “your” leaves their number unspecified, as the reader observes. The reader mentions relational nearness only as a possible interpretation."
+        }
+      },
+      "witnessAssessment": [
+        {
+          "sourceRoleInTrial": "γραφή",
+          "greek": "Διὰ τοῦτο λέγω ὑμῖν μὴ μεριμνᾶτε τῇ ψυχῇ ὑμῶν τί φάγητε ἢ τί πίητε μηδὲ τῷ σώματι ὑμῶν τί ἐνδύσησθε οὐχὶ ἡ ψυχὴ πλεῖόν ἐστιν τῆς τροφῆς καὶ τὸ σῶμα τοῦ ἐνδύματος",
+          "relevance": "peripheral",
+          "reason": "Its command concerns anxiety over food and clothing, a separate concern from making forbearance evident."
+        },
+        {
+          "sourceRoleInTrial": "γραφή",
+          "greek": "μηδένα βλασφημεῖν ἀμάχους εἶναι ἐπιεικεῖς πᾶσαν ἐνδεικνυμένους πραΰτητα πρὸς πάντας ἀνθρώπους",
+          "relevance": "discriminating",
+          "reason": "It pairs ἐπιεικεῖς with showing gentleness toward everyone, supporting the reading “let everyone see your forbearance in how you act.”"
+        },
+        {
+          "sourceRoleInTrial": "σύγκρισις",
+          "greek": "349 Γνωρίζω: γινώϲκω, ἱϲτορῶ. εἰ γὰρ ἐγώ ϲοι νῦν αὐτὸν γνωρίζω, πέπονθα τὸ τῆϲ παροιμίαϲ, τὸ ϲὸν ὄναρ ϲοι διηγούμενοϲ.",
+          "relevance": "contextual",
+          "reason": "The example uses the related active verb γνωρίζω for making someone known to a listener, while the source uses passive γνωσθήτω."
+        },
+        {
+          "sourceRoleInTrial": "σύγκρισις",
+          "greek": "Κύριε, γνώρισύν μοι, καὶ γνώσομαι· τότε εἶδον τὰ ἐπιτηδεύματα αὐτῶν,",
+          "relevance": "contextual",
+          "reason": "The plea “make it known to me, and I shall know” illustrates how disclosure leads to knowledge."
+        },
+        {
+          "sourceRoleInTrial": "σύγκρισις",
+          "greek": "ἐγνώρισα: ἀντὶ τοῦ γνωρίζω.",
+          "relevance": "peripheral",
+          "reason": "The gloss equates two forms of γνωρίζω without showing what it means for a quality to become known."
+        },
+        {
+          "sourceRoleInTrial": "σύγκρισις",
+          "greek": "Καὶ ἐν τούτῳ γινώσκομεν ὅτι ἐγνώκαμεν αὐτόν, ἐὰν τὰς ἐντολὰς αὐτοῦ τηρῶμεν.",
+          "relevance": "contextual",
+          "reason": "It illustrates active γινώσκω in “we know,” while the local command makes forbearance the subject of “let it be known.”"
+        }
+      ]
+    }
+  ],
+  "syntheticRegression": {
+    "source": "Phil.4.5",
+    "trials": 2,
+    "correctChanges": 2,
+    "additionalRestriction": false,
+    "alteredDraftsExcludedFromScripture": true
+  },
+  "score": {
+    "corePreserved": 10,
+    "total": 10,
+    "materialMisreadings": 0,
+    "independentHumanReview": false
+  },
+  "recordedTokens": {
+    "nativeAssessmentAndWriter": {
+      "calls": 20,
+      "inputIncludesCached": 244478,
+      "cachedInput": 51072,
+      "output": 4344
+    },
+    "evaluation": {
+      "calls": 19,
+      "inputIncludesCached": 226991,
+      "cachedInput": 26752,
+      "output": 4085
+    },
+    "scope": "Completed model events for this pilot only. These counts do not identify a plan percentage."
+  }
+}

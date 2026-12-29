@@ -1,0 +1,28 @@
+{
+  "schema": "seed-ontology-terms/1",
+  "source": {
+    "repo": "skills",
+    "commit": "fe502764e8272af415fde3f4131677dd3fdc83d7",
+    "inputs": {
+      "scripture.ttl": "5f56154a696020bfe6525f867f97348365251617ac63ada864c1575efe9dc9c3",
+      "writings.ttl": "70a5d054c1804057cd7e5774a9ece4eede7d560e4538ba8b6ecccb0d2dfa549f",
+      "bible-translation.ttl": "d75de35278c4b79c11b1c5a3254b3523866413f24cf388ebd93a4edcf6120e26",
+      "agentic-trust/tbox.ttl": "7ce386fc1552943f579b42a86be8b9b11abe0b618024aae64845ef1b8c5c6ec4",
+      "scripture.kb/concepts.ttl": "62ef70fa6fb1aa75d0f5637aa5e25134885d814ef09af31497dcbe283614750d",
+      "agentic-trust/cbox.ttl": "ab6ba0da178963cb17de7b8ce71e0ed11356325a51878ab964b7c8d665f69457",
+      "scripture.data.ttl": "d3591f49e5f8d80990f01bb79000b596411a9158cb6769e3ce6e6c82668ba26f",
+      "bible-translation.data.ttl": "d8ce0b87cc40734bcc6b9a785969c8f183b305957248740bb7226a93c6e44aa4",
+      "scripture.kb/people.ttl": "66444648966dac60131e1704195abd3652fbdda8e72ee5271bd4060567ec5aee",
+      "scripture.kb/places.ttl": "796f7ef17feb19e4f01a3bc39a4fa1089a4b327db8d0fd10123564a233ef3289",
+      "scripture.kb/realia.ttl": "33f663c5f26910aa8e33b5315fcd02206c65afe3545ba02c8a076c26975dfc26",
+      "scripture.kb/other.ttl": "aafd173254e65245d6eb22850bd8e74108ce062ff619a5033785b6c259b6e35c"
+    }
+  },
+  "counts": {
+    "T": 2724,
+    "C": 1425,
+    "A": 9855,
+    "shards": 256
+  },
+  "abox": "abox/<first two hex of sha1(curie)>.json"
+}

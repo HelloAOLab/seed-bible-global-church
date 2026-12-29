@@ -109,6 +109,8 @@ export function createSvcHost(deps: SvcHostDeps): ServiceHost {
     origin: deps.origin,
     card: svcAgentCard(deps.origin),
     playbook: () => null,
+    // Every act here is this host's own code with an invoker beside it: one without an adapter is a mistake, so refuse.
+    missingAdapter: "refuse",
     tools: [REGISTRY_QUERY, REGISTRY_REINDEX],
     invokers: () => ({
       [REGISTRY_QUERY.id]: async (_t, args) => {

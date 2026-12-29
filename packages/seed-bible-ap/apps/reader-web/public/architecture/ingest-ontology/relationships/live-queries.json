@@ -1,0 +1,113 @@
+{
+  "verifiedAt": "2026-12-01T14:08:49.571764+00:00",
+  "infer": false,
+  "results": {
+    "host": [
+      {
+        "host": "Ποπλίῳ",
+        "guests": "ἡμᾶς",
+        "verb": "https://skills.demo/scripture/words#t-Acts.28.7.22",
+        "context": "https://skills.demo/scripture/words#t-Acts.28.1.4"
+      },
+      {
+        "host": "Ποπλίῳ",
+        "guests": "ἡμᾶς",
+        "verb": "https://skills.demo/scripture/words#t-Acts.28.7.22",
+        "context": "https://skills.demo/scripture/words#t-Acts.28.7.16"
+      }
+    ],
+    "disciples": [
+      {
+        "word": "https://skills.demo/scripture/words#t-John.19.38.12",
+        "scope": "narrator-identifies-disciple",
+        "holder": "https://skills.demo/scripture/words#t-John.19.38.7",
+        "master": "https://skills.demo/scripture/words#t-John.19.38.14"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-John.9.27.18",
+        "scope": "question-about-possible-discipleship",
+        "holder": "https://skills.demo/scripture/words#t-John.9.27.15",
+        "master": "https://skills.demo/scripture/words#t-John.9.27.17"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-John.9.28.15",
+        "scope": "self-description-in-quoted-speech",
+        "holder": "https://skills.demo/scripture/words#t-John.9.28.10",
+        "master": "https://skills.demo/scripture/words#t-John.9.28.13"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-John.9.28.7",
+        "scope": "attribution-to-addressee-in-quoted-speech",
+        "holder": "https://skills.demo/scripture/words#t-John.9.28.6",
+        "master": "https://skills.demo/scripture/words#t-John.9.28.9"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-Luke.14.26.37",
+        "scope": "negated-conditional-criterion",
+        "holder": "https://skills.demo/scripture/words#t-Luke.14.26.2",
+        "master": "https://skills.demo/scripture/words#t-Luke.14.26.36"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-Luke.14.27.15",
+        "scope": "negated-conditional-criterion",
+        "holder": "https://skills.demo/scripture/words#t-Luke.14.27.1",
+        "master": "https://skills.demo/scripture/words#t-Luke.14.27.14"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-Luke.14.33.17",
+        "scope": "negated-general-criterion",
+        "holder": "https://skills.demo/scripture/words#t-Luke.14.33.3",
+        "master": "https://skills.demo/scripture/words#t-Luke.14.33.16"
+      },
+      {
+        "word": "https://skills.demo/scripture/words#t-Matt.10.42.14",
+        "scope": "generic-recipient-in-conditional-saying",
+        "holder": "https://skills.demo/scripture/words#t-Matt.10.42.5"
+      }
+    ],
+    "situations": [
+      {
+        "participant": "ἡμᾶς",
+        "predicate": "https://skills.demo/scripture/words#t-Acts.28.7.22",
+        "role": "guest-group",
+        "scope": "narrated-hospitality"
+      },
+      {
+        "participant": "Ποπλίῳ",
+        "predicate": "https://skills.demo/scripture/words#t-Acts.28.7.22",
+        "role": "host",
+        "scope": "narrated-hospitality"
+      },
+      {
+        "participant": "Ταβιθά",
+        "predicate": "https://skills.demo/scripture/words#t-Acts.9.36.6",
+        "role": "role-holder",
+        "scope": "narrator-identifies-disciple"
+      },
+      {
+        "participant": "Πιλᾶτον",
+        "predicate": "https://skills.demo/scripture/words#t-John.19.38.4",
+        "role": "addressee",
+        "scope": "narrated-request"
+      },
+      {
+        "participant": "Ἰωσὴφ",
+        "predicate": "https://skills.demo/scripture/words#t-John.19.38.4",
+        "role": "speaker",
+        "scope": "narrated-request"
+      },
+      {
+        "participant": "πενθερὰ",
+        "predicate": "https://skills.demo/scripture/words#t-Mark.1.30.5",
+        "role": "experiencer",
+        "scope": "narrated-state"
+      },
+      {
+        "participant": "πενθερὰ",
+        "predicate": "https://skills.demo/scripture/words#t-Mark.1.30.6",
+        "role": "experiencer",
+        "scope": "narrated-illness"
+      }
+    ]
+  }
+}

@@ -1,18 +1,18 @@
 {
   "lockVersion": 1,
   "packages": {
-    "@agenticprimitives/a2a": "0.0.0-alpha.45",
-    "@agenticprimitives/agent-account": "1.0.0-alpha.41",
-    "@agenticprimitives/agent-naming": "1.0.0-alpha.41",
-    "@agenticprimitives/connect-client": "1.0.0-alpha.31",
-    "@agenticprimitives/delegation": "1.0.0-alpha.41",
-    "@agenticprimitives/devkit": "0.0.0-alpha.29",
-    "@agenticprimitives/orchestration": "0.0.0-alpha.22",
-    "@agenticprimitives/service-host": "0.0.0-alpha.24",
-    "@agenticprimitives/types": "1.0.0-alpha.41"
+    "@agenticprimitives/a2a": "0.0.0-alpha.60",
+    "@agenticprimitives/agent-account": "1.0.0-alpha.58",
+    "@agenticprimitives/agent-naming": "1.0.0-alpha.58",
+    "@agenticprimitives/connect-client": "1.0.0-alpha.48",
+    "@agenticprimitives/delegation": "1.0.0-alpha.58",
+    "@agenticprimitives/devkit": "0.0.0-alpha.48",
+    "@agenticprimitives/orchestration": "0.0.0-alpha.43",
+    "@agenticprimitives/service-host": "0.0.0-alpha.43",
+    "@agenticprimitives/types": "1.0.0-alpha.58"
   },
   "rules": {},
-  "devkit": "0.0.0-alpha.29",
+  "devkit": "0.0.0-alpha.48",
   "doctor": {
     "custodianCoverage": {
       "skip": "This product is a relying app only: custody is handed off to the faithnet Home through @agenticprimitives/connect-client, and no Home custody surface lives here."

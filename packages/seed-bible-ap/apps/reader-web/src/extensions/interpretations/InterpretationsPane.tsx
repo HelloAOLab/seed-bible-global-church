@@ -2,8 +2,11 @@
 // questions (status first), the reading this translation chose with the note it owes the reader, the alternatives it kept, the
 // writings consulted (by work, with the cited quotes where the edition allows one) and the story paths. The selected verses come
 // first. Each verse links to the translation workbench, where the evidence is read in full and a reviewer proposes.
+import { EnglishTranslationStudy } from "./TranslationStudy";
+import { philippiansChapter } from "@seed/scripture/translationStudy";
 import { useEffect, useState } from "preact/hooks";
 import { signal } from "@preact/signals";
+import type { OntologyReview } from "@seed/scripture/ontologyReviews";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
 import {
@@ -11,6 +14,7 @@ import {
   statusWords,
   WORKBENCH_URL,
   type ChapterInterpretations,
+  type GreekUsage,
   type InterpretationQuestion,
   type InterpretationPath,
   type InterpretedVerse,
@@ -124,8 +128,15 @@ function Question({ q }: { q: InterpretationQuestion }) {
                       ) : c.says ? (
                         <p>{c.says}</p>
                       ) : null}
+                      {c.quote && c.says && <p>{c.says}</p>}
                       <footer>
-                        {c.source}
+                        {c.url?.startsWith("https://") ? (
+                          <a href={c.url} target="_blank" rel="noreferrer">
+                            {c.source}
+                          </a>
+                        ) : (
+                          c.source
+                        )}
                         {c.authorDate ? ` · ${c.authorDate}` : ""}
                         {c.stance ? ` · ${c.stance}` : ""}
                         {c.informedDecision ? " · informed the decision" : ""}
@@ -251,6 +262,169 @@ function Verse({
 
 /** One verse in plain words: the verse, each question as a reader would ask it with the readings on the table and
  *  what this translation did, what the translators say, who read it which way — the full record folded under it. */
+function GreekContext({ usage }: { usage: GreekUsage }) {
+  const [index, setIndex] = useState(0);
+  const item = usage.targets[index] ?? usage.targets[0];
+  if (!item) return null;
+  const scopes = {
+    sameBook: "Same NT book",
+    otherNT: "Other NT books",
+    greekOT: "Greek Old Testament",
+    period: "Period writings",
+  };
+  return (
+    <details className="sb-interp-plain-q">
+      <summary>
+        <strong>Greek usage in context</strong>
+      </summary>
+      <p>
+        {usage.stage === "before-drafting"
+          ? "The writer received the corpus research before choosing English. Its recorded decisions identify the examples it used."
+          : "These searches took place after the wording was frozen. The translation’s decision notes record its original sources."}
+      </p>
+      <label>
+        Explore a word or expression{" "}
+        <select
+          value={String(index)}
+          onChange={(event) => setIndex(Number(event.currentTarget.value))}
+        >
+          {usage.targets.map((t, i) => (
+            <option key={i} value={String(i)}>
+              {t.greek}
+              {t.case ? " · " + t.case : ""} (word {t.slots.join(", ")})
+            </option>
+          ))}
+        </select>
+      </label>
+      <p>
+        {Object.entries(scopes)
+          .map(([key, title]) => title + " " + item.counts[key])
+          .join(" · ")}
+      </p>
+      <p>
+        The count excludes this verse. Each passage is a candidate for the sense
+        in context.
+      </p>
+      {item.examples.map((id) => {
+        const e = usage.examples[id];
+        if (!e) return null;
+        return (
+          <blockquote key={id} className="sb-interp-quote">
+            <p lang="grc">{e.quote}</p>
+            <footer>
+              {e.url?.startsWith("https://") ? (
+                <a href={e.url} target="_blank" rel="noreferrer">
+                  {e.locator}
+                </a>
+              ) : (
+                e.locator
+              )}
+              {" · "}
+              {e.period}
+              {" · "}
+              {e.genre}
+              {e.possibleVerbalDependence &&
+                " · shared Greek wording, possible dependence"}
+              <details>
+                <summary>Source and licence</summary>
+                {e.attribution}
+                {" · "}
+                {e.licence}
+              </details>
+            </footer>
+          </blockquote>
+        );
+      })}
+      {/^[a-f0-9]{64}$/.test(usage.request) && (
+        <a
+          href={"https://translation.faithnet.io/source-usage/" + usage.request}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Full Greek search record for all {usage.coverage.wordCount} positions
+        </a>
+      )}
+    </details>
+  );
+}
+
+export function OntologyReviews({ verse }: { verse: InterpretedVerse }) {
+  const rows = verse.interpretation.sourceProposal?.ontologyReviews;
+  if (!rows?.length) return null;
+  if (!verse.ontologyReviewsVerified)
+    return (
+      <p className="sb-small sb-muted">
+        The signed release could not verify this verse’s Greek screening
+        receipts.
+      </p>
+    );
+  const questions = new Map<string, OntologyReview[]>();
+  for (const row of rows) {
+    const options = questions.get(row.questionId) ?? [];
+    options.push(row);
+    questions.set(row.questionId, options);
+  }
+  return (
+    <details className="sb-interp-plain-q sb-interp-screening">
+      <summary>
+        <strong>Who reviewed the Greek readings?</strong>
+      </summary>
+      <p>
+        Each option has a recorded assessment of the Greek evidence. The signed
+        release ties these receipts to the English shown here.
+      </p>
+      {Array.from(questions, ([questionId, options]) => (
+        <section key={questionId}>
+          <h4 className="sb-interp-plain-ask">
+            {options[0]?.question || questionId}
+          </h4>
+          <ul className="sb-interp-plain-readings">
+            {options.map((row) => (
+              <li key={row.optionId}>
+                <strong>{row.reading || row.optionId}</strong>
+                <p>
+                  Assessment <b>{row.verdict}</b> ·{" "}
+                  <code>{row.reviewedBy.model}</code>
+                  {" · "}
+                  {row.reviewedBy.effort
+                    ? `${row.reviewedBy.effort} effort`
+                    : "Effort unrecorded"}
+                  {row.reviewedBy.method && <> · {row.reviewedBy.method}</>}
+                </p>
+                <details>
+                  <summary>Receipt identifiers</summary>
+                  <dl>
+                    <dt>Ontology question</dt>
+                    <dd>
+                      <code>{row.questionId}</code>
+                    </dd>
+                    <dt>Ontology option</dt>
+                    <dd>
+                      <code>{row.optionId}</code>
+                    </dd>
+                    <dt>Option in review batch</dt>
+                    <dd>
+                      <code>{row.reviewedBy.optionId}</code>
+                    </dd>
+                    <dt>Review receipt SHA-256</dt>
+                    <dd>
+                      <code>{row.reviewedBy.receiptSHA256}</code>
+                    </dd>
+                    <dt>Review batch SHA-256</dt>
+                    <dd>
+                      <code>{row.reviewedBy.batchSHA256}</code>
+                    </dd>
+                  </dl>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </details>
+  );
+}
+
 function PlainVerse({
   v,
   edition,
@@ -275,6 +449,21 @@ function PlainVerse({
       <blockquote className="sb-interp-plain-verse">
         “{v.text}”<span className="sb-interp-plain-edition"> — {ed}</span>
       </blockquote>
+      {v.interpretation.revision && (
+        <details className="sb-interp-plain-question">
+          <summary>
+            <strong>Why the English was corrected</strong>
+          </summary>
+          <p lang="grc">{v.interpretation.revision.greek}</p>
+          <p>{v.interpretation.revision.reason}</p>
+          <p>Earlier draft</p>
+          <blockquote>{v.interpretation.revision.previousText}</blockquote>
+        </details>
+      )}
+      {v.interpretation.contextUsage && (
+        <GreekContext usage={v.interpretation.contextUsage} />
+      )}
+      <OntologyReviews verse={v} />
       {isDraft(v) && (
         <p className="sb-small sb-muted">
           {t("interp-draft", {
@@ -462,8 +651,21 @@ export function InterpretationsPane({ state }: { state: ReaderState }) {
   const chapterLabel = `${reading.bookName.value} ${reading.chapterNumber.value}`;
   const label = (v: InterpretedVerse) =>
     `${reading.bookName.value} ${v.chapter}:${v.verse}`;
+  const studyChapter = philippiansChapter(chapterRef);
   return (
     <div className="sb-interp-pane">
+      {studyChapter && (
+        <EnglishTranslationStudy
+          key={chapterRef}
+          chapter={studyChapter}
+          verse={
+            (focus?.chapterRef === chapterRef ? focus.verse : undefined) ??
+            selected[0] ??
+            current?.verse ??
+            1
+          }
+        />
+      )}
       {data && edition.toLowerCase() !== translationId.toLowerCase() && (
         <p className="sb-interp-meta sb-interp-other-edition">
           {t("interpretations-other-edition", {

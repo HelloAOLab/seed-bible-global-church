@@ -171,6 +171,11 @@ export interface ExtensionRegistration {
 
 const KEY = "extensions:enabled";
 const SETTINGS_KEY = "extensions:settings";
+/** The extensions this reader has been offered. One registered later and on by default is turned on once, the first time
+ *  it is seen; one the reader turned off stays off, because it is in this list. */
+const SEEN_KEY = "extensions:seen";
+/** Extensions added after the seen list was introduced (2026-11-12): a reader without the list has seen every other one. */
+const ADDED_SINCE_SEEN = new Set(["ontology"]);
 
 function registry<T extends { id: string }>(): {
   items: Signal<T[]>;
@@ -200,11 +205,15 @@ export function createExtensionHost(stores: ReaderStores) {
   const errors = signal<Record<string, string>>({});
   let state: ReaderState | null = null;
   let saved: string[] | null = null;
+  let seen: string[] | null = null;
   /** Each extension's changed settings (what is not here is its default). */
   const settings = signal<Record<string, Record<string, SettingValue>>>({});
   const ready = Promise.all([
     stores.prefs.get(KEY).then((v) => {
       if (Array.isArray(v)) saved = v as string[];
+    }),
+    stores.prefs.get(SEEN_KEY).then((v) => {
+      if (Array.isArray(v)) seen = v as string[];
     }),
     stores.prefs.get(SETTINGS_KEY).then((v) => {
       if (v && typeof v === "object")
@@ -337,11 +346,25 @@ export function createExtensionHost(stores: ReaderStores) {
   async function bind(s: ReaderState) {
     state = s;
     await ready;
-    const ids =
-      saved ??
-      registered.value
-        .filter((r) => r.defaultEnabled !== false)
-        .map((r) => r.id);
+    const all = registered.value.map((r) => r.id);
+    const defaults = registered.value
+      .filter((r) => r.defaultEnabled !== false)
+      .map((r) => r.id);
+    let ids = saved ?? defaults;
+    if (saved) {
+      const offered = new Set(
+        seen ?? all.filter((id) => !ADDED_SINCE_SEEN.has(id))
+      );
+      const fresh = defaults.filter(
+        (id) => !offered.has(id) && !saved!.includes(id)
+      );
+      if (fresh.length) {
+        ids = [...saved, ...fresh];
+        await stores.prefs.set(KEY, ids);
+      }
+    }
+    if (!seen || all.some((id) => !seen!.includes(id)))
+      await stores.prefs.set(SEEN_KEY, [...new Set([...(seen ?? []), ...all])]);
     enabled.value = new Set(ids);
     for (const id of ids) install(id);
   }

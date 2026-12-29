@@ -1,0 +1,167 @@
+{
+  "seed": "seed-ontology-obligations-20261121-v1",
+  "excluded": 2186,
+  "exclusionDigest": "4dc344743baf5d55533f521c40725618fb5162a370a3941dcbb4e02d04c49111",
+  "cases": [
+    {
+      "kind": "person",
+      "ref": "Matt.19.23",
+      "verb": 9,
+      "record": "https://skills.demo/scripture/discourse-review#unit-Matt-c19-U18-pred-1",
+      "graph": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+      "before": "1S>2P",
+      "after": "2P>1S",
+      "attribute": "addressee",
+      "edits": [
+        {
+          "at": 9,
+          "op": "replace",
+          "donor": "John.8.54#21",
+          "word": {
+            "text": "λέγετε",
+            "parsing": "V-PIA-2P",
+            "strongs": "G3004",
+            "translit": "legete"
+          }
+        },
+        {
+          "at": 10,
+          "op": "replace",
+          "donor": "1Cor.15.10#32",
+          "word": {
+            "text": "ἐμοί",
+            "parsing": "PPro-D1S",
+            "strongs": "G1473",
+            "translit": "emoi"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "person",
+      "ref": "Luke.7.47",
+      "verb": 3,
+      "record": "https://skills.demo/scripture/discourse-review#unit-Luke-c7-U27-pred-13",
+      "graph": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+      "before": "1S>2S",
+      "after": "2S>1S",
+      "attribute": "addressee",
+      "edits": [
+        {
+          "at": 3,
+          "op": "replace",
+          "donor": "Rev.3.17#2",
+          "word": {
+            "text": "λέγεις",
+            "parsing": "V-PIA-2S",
+            "strongs": "G3004",
+            "translit": "legeis"
+          }
+        },
+        {
+          "at": 4,
+          "op": "replace",
+          "donor": "1Cor.15.10#32",
+          "word": {
+            "text": "ἐμοί",
+            "parsing": "PPro-D1S",
+            "strongs": "G1473",
+            "translit": "emoi"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "negation",
+      "ref": "Rom.4.22",
+      "verb": 3,
+      "record": "https://skills.demo/scripture/discourse-review#unit-Rom-c4-U3-pred-37",
+      "graph": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+      "before": "affirmative",
+      "after": "negative",
+      "attribute": "polarity",
+      "edits": [
+        {
+          "at": 3,
+          "op": "insert",
+          "donor": "1Cor.10.13#13",
+          "word": {
+            "text": "οὐκ",
+            "parsing": "Adv",
+            "strongs": "G3756",
+            "translit": "ouk"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "negation",
+      "ref": "Acts.5.1",
+      "verb": 11,
+      "record": "https://skills.demo/scripture/discourse-review#unit-Acts-c5-U1-pred-3",
+      "graph": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+      "before": "affirmative",
+      "after": "negative",
+      "attribute": "polarity",
+      "edits": [
+        {
+          "at": 11,
+          "op": "insert",
+          "donor": "1Cor.10.13#13",
+          "word": {
+            "text": "οὐκ",
+            "parsing": "Adv",
+            "strongs": "G3756",
+            "translit": "ouk"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "adverb",
+      "ref": "Mark.3.31",
+      "verb": 12,
+      "record": "https://skills.demo/scripture/discourse-review#unit-Mark-c3-U21-pred-2",
+      "graph": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+      "before": "outside",
+      "after": "inside",
+      "attribute": "location",
+      "edits": [
+        {
+          "at": 11,
+          "op": "replace",
+          "donor": "Rom.7.22#9",
+          "word": {
+            "text": "ἔσω",
+            "parsing": "Adv",
+            "strongs": "G2080",
+            "translit": "esō"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "preposition",
+      "ref": "2Thess.1.7",
+      "verb": 10,
+      "record": "https://skills.demo/scripture/discourse-review#unit-2Thess-c1-U3-pred-9",
+      "graph": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+      "before": "with",
+      "after": "without",
+      "attribute": "accompaniment",
+      "edits": [
+        {
+          "at": 16,
+          "op": "replace",
+          "donor": "Luke.6.49#15",
+          "word": {
+            "text": "χωρὶς",
+            "parsing": "Prep",
+            "strongs": "G5565",
+            "translit": "chōris"
+          }
+        }
+      ]
+    }
+  ]
+}

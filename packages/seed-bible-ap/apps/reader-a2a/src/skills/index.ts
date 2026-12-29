@@ -17,6 +17,7 @@ import {
 import { publishSlice, withdrawSlice, type PublishArgs } from "./publish";
 import { FAITH_TOOLS, faithInvokers } from "./faith";
 import { SHARE_TOOLS, shareInvokers } from "./share";
+import { CHURCH_TOOLS, churchInvokers, type ChurchEnv } from "./church";
 import {
   platformGet,
   platformSend,
@@ -316,7 +317,27 @@ export const TOOLS: ToolSpec[] = [
   PREVIEW,
   ...FAITH_TOOLS,
   ...SHARE_TOOLS,
+  ...CHURCH_TOOLS,
 ];
+
+/** What a person of another estate may use (estate `reach: "own"`): their own Library, and what anyone may see. */
+export const OWN_TOOLS: ReadonlySet<string> = new Set(
+  [
+    HELLO_TOOL,
+    HIGHLIGHT_PUT,
+    ANNOTATION_PUT,
+    BOOKMARK_PUT,
+    BUCKET_READ,
+    BUCKET_LIST,
+    BUCKET_MERGE,
+    WORK_SAVE,
+    WORK_LIST,
+    WORK_READ,
+    DISCOVER,
+    PREVIEW,
+    ...CHURCH_TOOLS,
+  ].map((t) => t.id)
+);
 
 const COLLECTIONS: ReadonlySet<string> = new Set([
   "highlights",
@@ -333,7 +354,7 @@ const collectionOf = (raw: unknown): Collection => {
 };
 
 export interface SkillDeps {
-  env: VaultEnv & PlatformEnv & RoomsEnv;
+  env: VaultEnv & PlatformEnv & RoomsEnv & ChurchEnv;
   hello: (
     name: string | undefined
   ) => Promise<{ greeting: string; workspace: string }>;
@@ -345,7 +366,8 @@ export interface SkillDeps {
 
 /** Every act needs a signed-in reader; a stranger is refused in words, never served someone else's Library. */
 function readerOf(asker: AdmittedPrincipal): string {
-  if (asker.credential.kind === "public")
+  // No authenticated address (a pairwise subject, or nobody) has no Library to keep marks in.
+  if (asker.credential.kind === "public" || !asker.agent)
     throw new WireRefusal(
       401,
       "sign in with your Home to keep marks in your Library"
@@ -365,6 +387,7 @@ export function invokers(
   return {
     ...faithInvokers(deps.env, () => readerOf(asker)),
     ...shareInvokers(deps.env, () => readerOf(asker)),
+    ...churchInvokers(deps.env),
     [HELLO_TOOL.id]: async (_t, args) => {
       const name =
         typeof args.name === "string" && args.name.trim()
@@ -699,7 +722,9 @@ export function invokers(
         refused?: string;
       }>([{ toolId: "person.friend.list", args: {} }], "who are my friends");
       if (out.result.refused) throw new WireRefusal(403, out.result.refused);
-      const friends = out.result.friends ?? [];
+      const friends = out.result.friends;
+      if (!Array.isArray(friends))
+        throw new WireRefusal(502, "Your agent did not return a friends list.");
       const requests = out.result.requests ?? [];
       const requested = out.result.requested ?? [];
       // Friends who removed the reader: the reader's own half still stands (their profile is still shared) until

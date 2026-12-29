@@ -1,0 +1,32 @@
+h1, h2, h3 { text-wrap: balance; }
+section { margin-block: 3rem; scroll-margin-top: 1rem; }
+section p, .layers dd, .cycles li { max-width: 81ch; }
+.toc { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.layers { display: grid; gap: 1rem; padding: 0; }
+.layers div { border-inline-start: 3px solid var(--accent); padding-inline-start: 1rem; }
+.layers dt, summary { font-weight: 650; }
+.layers dd { margin: .25rem 0; }
+.cycles { padding-inline-start: 1.45rem; }
+.cycles li { padding-inline-start: .4rem; }
+.cycles li + li { margin-top: 1.6rem; }
+.cycles h3 { margin-bottom: .35rem; }
+.cycles p { margin-block: .5rem; }
+.table-wrap { overflow-x: auto; }
+table th { text-align: left; }
+td, th { font-variant-numeric: tabular-nums; }
+caption { text-align: left; padding: .6rem 0; font-weight: 650; }
+.dates { white-space: nowrap; }
+summary { cursor: pointer; color: var(--link); }
+details dl { margin-top: .5rem; }
+details dd { margin: 0 0 .5rem; }
+.chapter { border-top: 1px solid var(--line); padding: 1rem 0; }
+.chapter h3 { margin: 0; }
+.chapter p { margin: .4rem 0; }
+.chapter details { margin-top: .55rem; }
+.chapter summary { overflow-wrap: break-word; }
+.chapters-nav { display: flex; gap: .25rem .9rem; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .books th:nth-child(2), .books td:nth-child(2) { display: none; }
+  .books th, .books td { font-size: .86rem; padding: .45rem .3rem; }
+  .books .dates { white-space: normal; }
+}

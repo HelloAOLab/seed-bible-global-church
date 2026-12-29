@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Philippians 1:1 execution trace · RBS-1 · Seed Architecture</title>
+  <meta name="description" content="The verified RBS-1 Philippians 1:1 execution trace, including model turns, MCP dispatch, local operations, skipped branches and two readback holds.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/architecture/arch.css">
+  <style>
+    .jump, .workflow { padding-left: 1.25rem; }
+    .jump li, .workflow li { margin-block: .3rem; }
+    .check-label { cursor: pointer; padding: .5rem .3rem; }
+    .toggle { width: 1.1rem; height: 1.1rem; vertical-align: middle; }
+    .toggle:checked ~ section tr.skipped:not(:target) { display: none; }
+    .trace-section { scroll-margin-top: 5rem; }
+    .trace-section h2 { margin-bottom: 0; }
+    .trace-table { margin: .75rem 0 1rem; background: var(--surface); }
+    .trace-table caption { text-align: left; padding: .35rem 0; color: var(--muted); background: var(--bg); }
+    .trace-table .action { width: 33%; }
+    .trace-table td, .trace-table th { overflow-wrap: anywhere; white-space: normal; }
+    .trace-table tbody th { background: transparent; font-weight: 500; }
+    .trace-table tbody tr { border-block-end: 1px solid var(--line); scroll-margin-top: 5rem; }
+    .trace-table tbody tr:target { outline: 2px solid var(--link); outline-offset: -2px; }
+    .seq, .who, .signature, .data { display: block; }
+    .seq, .who, .data, .signature, .details { font-size: .85rem; }
+    .seq, .data, .details { color: var(--muted); }
+    .seq { font-variant-numeric: tabular-nums; }
+    .who { font-weight: 650; margin-top: .35rem; }
+    .signature { margin-top: .15rem; }
+    .signature code, .data code { font-size: inherit; padding: 0; background: none; }
+    .details { margin-top: .3rem; }
+    .details summary { cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+    .details dl { margin: .35rem 0 0; } .details dt { font-weight: 650; } .details dd { margin: .1rem 0 .4rem; }
+    .nested { background: var(--c-home); color: var(--c-home-ink); }
+    .nested .seq, .nested .data { color: inherit; }
+    .receipts dd { margin-left: 0; margin-bottom: .6rem; }
+    a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    @media (max-width: 540px) {
+      .trace-table { font-size: .93rem; } .trace-table .action { width: 35%; }
+      .trace-table td, .trace-table th { padding: .65rem .35rem; }
+      .who, .seq, .data, .details, .signature { font-size: .8rem; }
+    }
+    @media print { .toggle, .check-label { display: none; } .trace-table tr { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/architecture/"><span>Architecture</span></a>
+  <nav aria-label="Architecture"><a href="/architecture/information/">Information Architecture</a><a href="/">Open the reader →</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumbs"><a href="/architecture/information/#translation-harness-flow">← Translation harness flow</a></p>
+  <h1>Philippians 1:1 execution trace</h1>
+  <p class="lede">RBS-1’s Greek-first study of one verse, recorded on 24 November 2026. Follow each controller dispatch, the evidence a model received and the decision that held the translation twice.</p>
+  <p>The saved plan contains <strong>61 activities</strong>. Forty-seven completed and fourteen conditional activities were skipped. Ten completed activities requested a structured model response. The retrieval service also used a saved model judgment inside step 9. Seven fresh model responses were produced over the three attempts shown here.</p>
+  <h2 id="attempts">Why the gate held twice</h2>
+  <ol class="workflow">
+    <li><strong>First attempt.</strong> The renderer wrote “those responsible for care and those who serve.” The blind reader recovered two groups of people. Reconciliation found that the wording weakened the possibility that the Greek terms named recognized groups. The controller held the text at its readback gate.</li>
+    <li><strong>First resumption.</strong> The controller kept the prior results through reconciliation. An independent judge examined the adjacent Greek and the disputed readings. The status of the two designations remained uncertain and the gate held again.</li>
+    <li><strong>Second resumption.</strong> The controller kept the results through adjudication. A drafter proposed “overseers and deacons” as an alternative for slots 18 and 20 in a reader note. An independent reviewer approved the note. The gate accepted the same main text with that note and preserved the earlier text-only ruling in the receipt.</li>
+  </ol>
+  <p>The tables show the combined history retained by the final plan. They end with a checked proposal for <code>rbs-1-phil-source-study-en</code>. Publication to Seed is a separate operation.</p>
+  <nav aria-label="Execution stages"><ul class="jump">
+<li><a href="#research">Source evidence and retrieval</a></li>
+<li><a href="#rendering">Meaning and English drafting</a></li>
+<li><a href="#audit">Source audit and citation checks</a></li>
+<li><a href="#readback">Blind readback and disputed readings</a></li>
+<li><a href="#proposal">Comparison and proposal</a></li>
+<li><a href="#receipts">Record identifiers</a></li></ul></nav>
+  <p>Each model row names the role and the structured response the provider returns. The controller runs the translation MCP tools. Open a row’s wiring to see its scheduling dependency, input bindings and any branch condition. Inputs can also include saved dispute records when the controller resumes.</p>
+  <input type="checkbox" class="toggle" id="hide-skipped"><label for="hide-skipped" class="check-label">Hide the 14 skipped activities</label>
+<section id="research" class="trace-section" aria-labelledby="title-research"><h2 id="title-research">Source evidence and retrieval</h2>
+<table class="trace-table"><caption>Steps 1–12 in the final plan</caption><thead><tr><th scope="col" class="action">Activity and result</th><th scope="col">Operation and inputs</th></tr></thead><tbody>
+<tr id="step-tokens" class="complete"><th scope="row"><span class="seq">01 · OK</span><code>tokens</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.get_source_tokens</code></span> Load 20 numbered Nestle 1904 Greek tokens with morphology and Strong’s identifiers. The controller retains the verse identifier and provides a blind label in prompts.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd>Run intent</dd>
+<dt>Fixed arguments</dt><dd><code>ref=Phil.1.1</code>, <code>edition=wlc-ne1904</code>, <code>blind=true</code></dd>
+</dl></details></td></tr>
+<tr id="step-lexicon" class="complete"><th scope="row"><span class="seq">02 · OK</span><code>lexicon</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.lookup_lexicon</code></span> Look up lexical candidates and concept rules by the tokens’ Strong’s identifiers.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>tokens</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code></dd>
+<dt>Fixed arguments</dt><dd><code>variety=en-US</code></dd>
+</dl></details></td></tr>
+<tr id="step-names" class="complete"><th scope="row"><span class="seq">03 · OK</span><code>names</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.lookup_names</code></span> Resolve personal and place names against the knowledge base for American English.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>lexicon</code></dd>
+<dt>Fixed arguments</dt><dd><code>ref=Phil.1.1</code>, <code>edition=wlc-ne1904</code>, <code>variety=en-US</code></dd>
+</dl></details></td></tr>
+<tr id="step-meaningReview" class="complete"><th scope="row"><span class="seq">04 · OK</span><code>meaningReview</code></th><td><span class="who">Controller</span><span class="signature"><code>local.scripture_meaning</code></span> Read source-matched predicates, arguments, clause links, open questions and paired-role evidence.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>tokens</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code></dd>
+<dt>Fixed arguments</dt><dd><code>roleResearch=paired-roles/1</code></dd>
+</dl></details></td></tr>
+<tr id="step-admission" class="complete"><th scope="row"><span class="seq">05 · OK</span><code>admission</code></th><td><span class="who">Controller</span><span class="signature"><code>local.admit_evidence</code></span> Record evidence admitted for drafting and the resources used. Later steps consume the projected fields.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>tokens</code>, <code>lexicon</code>, <code>names</code>, <code>meaningReview</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>lexicon</code>, <code>names</code>, <code>meaningReview</code></dd>
+<dt>Fixed arguments</dt><dd><code>purpose=drafting</code>, <code>mode=record</code></dd>
+</dl></details></td></tr>
+<tr id="step-occurrenceReferents" class="complete"><th scope="row"><span class="seq">06 · OK</span><code>occurrenceReferents</code></th><td><span class="who">Controller</span><span class="signature"><code>local.lookup_occurrence_referents</code></span> Resolve indexed mentions against the occurrence’s Greek wording and retrieve supporting Scripture witnesses.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>tokens</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code></dd>
+</dl></details></td></tr>
+<tr id="step-greekQueryView" class="complete"><th scope="row"><span class="seq">07 · OK</span><code>greekQueryView</code></th><td><span class="who">Controller</span><span class="signature"><code>local.greek_query_view</code></span> Build a Greek query view with source words, numbered slots, grammar and eligible occurrence evidence.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>tokens</code>, <code>admission</code>, <code>occurrenceReferents</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>meaningReview</code>, <code>admission.prompts.meaningReview</code>, <code>occurrenceReferents</code></dd>
+</dl></details></td></tr>
+<tr id="step-usagePlan" class="complete"><th scope="row"><span class="seq">08 · OK</span><code>usagePlan</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → locate_expressions</code></span> Select expressions and Greek terms to research. One nominated question concerns the relationship of the two groups to the addressees in slots 17–20.
+<span class="data">gpt-5.6-sol · Saved response reused in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>greekQueryView</code></dd>
+<dt>Input bindings</dt><dd><code>greekQueryView.prompt</code></dd>
+</dl></details></td></tr>
+<tr id="step-usageLookup" class="complete"><th scope="row"><span class="seq">09 · OK</span><code>usageLookup</code></th><td><span class="who">Controller</span><span class="signature"><code>local.source_context_usage</code></span> Search Scripture and period Greek for source words and expressions. Return attested uses, selected library passages, role queries and the separately reviewed source-link receipt below.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>usagePlan</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>usagePlan</code>, <code>meaningReview</code></dd>
+</dl></details></td></tr>
+<tr id="source-link-judgment" class="nested"><th scope="row"><span class="seq">Inside 09 · OK</span><code>judge_source_link</code></th><td><span class="who">Nested LLM judgment</span>For <span lang="grc">σὺν ἐπισκόποις καὶ διακόνοις</span>, the lookup reviewed six candidate witnesses. The source-link judge returned <span lang="grc">ἄδηλον</span> (unresolved), with no citations. This is a separate judgment from the larger Greek witness review at step 11.<span class="data">gpt-5.6-sol · saved response reused in attempt 1</span><span class="data">Input: source anchor at slots 17–20, Greek question and original-language witness excerpts. Structured return: <code>judge_source_link</code>.</span></td></tr>
+<tr id="step-greekWitnessView" class="complete"><th scope="row"><span class="seq">10 · OK</span><code>greekWitnessView</code></th><td><span class="who">Controller</span><span class="signature"><code>local.greek_witness_view</code></span> Prepare a Greek-only evidence view with anonymous witness keys, excerpts, disputed positions and limits on what a comparison establishes.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>admission</code>, <code>usageLookup</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>usageLookup</code>, <code>usagePlan</code>, <code>meaningReview</code>, <code>admission.prompts.meaningReview</code></dd>
+</dl></details></td></tr>
+<tr id="step-greekReview" class="complete"><th scope="row"><span class="seq">11 · OK</span><code>greekReview</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → review_readings</code></span> Review what the Greek supports, leaves open and requires English to preserve. This review cites 1 Peter 2:25, Colossians 1:23, 1 Clement 42 and Polycarp’s To the Philippians 5 on the paired role words.
+<span class="data">gpt-5.6-sol · Saved response reused in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>greekWitnessView</code></dd>
+<dt>Input bindings</dt><dd><code>greekWitnessView.roleInstruction</code>, <code>greekWitnessView.prompt</code></dd>
+</dl></details></td></tr>
+<tr id="step-sourcePacket" class="complete"><th scope="row"><span class="seq">12 · OK</span><code>sourcePacket</code></th><td><span class="who">Controller</span><span class="signature"><code>local.source_reading_packet</code></span> Bind six source-matched findings and 113 keyed writing excerpts to source slots. The Greek review cites a subset of the available excerpts.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>usageLookup</code>, <code>greekReview</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>meaningReview</code>, <code>admission.prompts.meaningReview</code>, <code>usageLookup</code>, <code>usagePlan</code>, <code>greekReview</code></dd>
+</dl></details></td></tr>
+</tbody></table></section>
+<section id="rendering" class="trace-section" aria-labelledby="title-rendering"><h2 id="title-rendering">Meaning and English drafting</h2>
+<table class="trace-table"><caption>Steps 13–22 in the final plan</caption><thead><tr><th scope="col" class="action">Activity and result</th><th scope="col">Operation and inputs</th></tr></thead><tbody>
+<tr id="step-skeleton" class="complete"><th scope="row"><span class="seq">13 · OK</span><code>skeleton</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.get_skeleton</code></span> Build a clause and token skeleton, using the Greek review, lemma-specific concepts and one numbered slot per source word.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>tokens</code>, <code>lexicon</code>, <code>names</code>, <code>meaningReview</code>, <code>admission</code>, <code>sourcePacket</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket.greekReview</code></dd>
+<dt>Fixed arguments</dt><dd><code>ref=Phil.1.1</code>, <code>edition=wlc-ne1904</code>, <code>blind=true</code>, <code>sourceOnly=true</code>, <code>conceptSenses=by-lemma-v1</code></dd>
+</dl></details></td></tr>
+<tr id="step-sense" class="complete"><th scope="row"><span class="seq">14 · OK</span><code>sense</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → decide_senses</code></span> Select a sense for each open content slot using the skeleton and source packet.
+<span class="data">gpt-5.6-sol · Saved response reused in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>skeleton</code></dd>
+<dt>Input bindings</dt><dd><code>skeleton.promptWithSource</code>, <code>sourcePacket.prompt</code></dd>
+<dt>Recorded skill</dt><dd><code>skill:bible-translation/translate-from-source</code></dd>
+</dl></details></td></tr>
+<tr id="step-senseAdmitted" class="complete"><th scope="row"><span class="seq">15 · OK</span><code>senseAdmitted</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.admit_skeleton_senses</code></span> Accept an eligible sense or declared word. Record slots whose sense remains open.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>sense</code></dd>
+<dt>Input bindings</dt><dd><code>skeleton</code>, <code>sense</code></dd>
+<dt>Fixed arguments</dt><dd><code>sourceOnly=true</code></dd>
+</dl></details></td></tr>
+<tr id="step-meaningHandoff" class="complete"><th scope="row"><span class="seq">16 · OK</span><code>meaningHandoff</code></th><td><span class="who">Controller</span><span class="signature"><code>local.freeze_greek_meaning</code></span> Freeze the source reading, alternatives and features the English should preserve before drafting begins.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>sourcePacket</code>, <code>senseAdmitted</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>sourcePacket</code></dd>
+</dl></details></td></tr>
+<tr id="step-render" class="complete"><th scope="row"><span class="seq">17 · OK</span><code>render</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → render_skeleton</code></span> Draft English from the Greek, accepted senses and frozen judgments. Return alignments, difficult choices, alternatives and evidence keys.
+<span class="data">gpt-5.6-sol · Fresh response in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>meaningHandoff</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>senseAdmitted.prompt</code>, <code>sourcePacket.prompt</code>, <code>meaningHandoff.meanings</code></dd>
+<dt>Recorded skill</dt><dd><code>skill:bible-translation/translate-from-source</code></dd>
+</dl></details></td></tr>
+<tr id="step-renderChecked" class="complete"><th scope="row"><span class="seq">18 · OK</span><code>renderChecked</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.check_skeleton_render</code></span> Check the draft’s required wording, source alignments and contrasts.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>render</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket.greekReview</code>, <code>senseAdmitted</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>sourceOnly=true</code></dd>
+</dl></details></td></tr>
+<tr id="step-render2" class="skipped"><th scope="row"><span class="seq">19 · Skipped</span><code>render2</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → render_skeleton</code></span> Revise the English if the first check reports misses.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>renderChecked</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>senseAdmitted.prompt</code>, <code>sourcePacket.prompt</code>, <code>meaningHandoff.meanings</code>, <code>renderChecked.complaints</code></dd>
+<dt>Recorded skill</dt><dd><code>skill:bible-translation/translate-from-source</code></dd>
+<dt>Run when</dt><dd><code>renderChecked.misses</code> greater than 0</dd>
+</dl></details></td></tr>
+<tr id="step-render2Checked" class="skipped"><th scope="row"><span class="seq">20 · Skipped</span><code>render2Checked</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.check_skeleton_render</code></span> Check the revised draft if the preceding step produced one.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>render2</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket.greekReview</code>, <code>senseAdmitted</code>, <code>render2</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>sourceOnly=true</code></dd>
+<dt>Run when</dt><dd><code>render2</code> has a value</dd>
+</dl></details></td></tr>
+<tr id="step-render3" class="skipped"><th scope="row"><span class="seq">21 · Skipped</span><code>render3</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → render_skeleton</code></span> Request a final revision if the second check still reports misses.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>render2Checked</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>senseAdmitted.prompt</code>, <code>sourcePacket.prompt</code>, <code>meaningHandoff.meanings</code>, <code>render2Checked.complaints</code></dd>
+<dt>Recorded skill</dt><dd><code>skill:bible-translation/translate-from-source</code></dd>
+<dt>Run when</dt><dd><code>render2Checked.misses</code> greater than 0</dd>
+</dl></details></td></tr>
+<tr id="step-finalRenderCheck" class="complete"><th scope="row"><span class="seq">22 · OK</span><code>finalRenderCheck</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.check_skeleton_render</code></span> Check the latest available rendering. Here the original draft passed without a revision.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>render3</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket.greekReview</code>, <code>senseAdmitted</code>, <code>render3</code>, <code>render2</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>sourceOnly=true</code></dd>
+</dl></details></td></tr>
+</tbody></table></section>
+<section id="audit" class="trace-section" aria-labelledby="title-audit"><h2 id="title-audit">Source audit and citation checks</h2>
+<table class="trace-table"><caption>Steps 23–40 in the final plan</caption><thead><tr><th scope="col" class="action">Activity and result</th><th scope="col">Operation and inputs</th></tr></thead><tbody>
+<tr id="step-sourceAudit" class="complete"><th scope="row"><span class="seq">23 · OK</span><code>sourceAudit</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → audit_rendering</code></span> Compare Greek propositions against the English for additions, losses and changed relations.
+<span class="data">gpt-5.6-sol · Fresh response in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>finalRenderCheck</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>finalRenderCheck.auditText</code></dd>
+<dt>Run when</dt><dd><code>finalRenderCheck.canAudit</code> is true</dd>
+</dl></details></td></tr>
+<tr id="step-auditBoundFirst" class="complete"><th scope="row"><span class="seq">24 · OK</span><code>auditBoundFirst</code></th><td><span class="who">Controller</span><span class="signature"><code>local.check_source_english_audit</code></span> Bind each audit finding to the quoted Greek and English. Identify disputed or unbound observations.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>sourceAudit</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>finalRenderCheck</code>, <code>sourceAudit</code></dd>
+<dt>Fixed arguments</dt><dd><code>protocol=source-contrast-v1</code></dd>
+<dt>Run when</dt><dd><code>finalRenderCheck.canAudit</code> is true</dd>
+</dl></details></td></tr>
+<tr id="step-sourceAuditRebound" class="skipped"><th scope="row"><span class="seq">25 · Skipped</span><code>sourceAuditRebound</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → resolve_source_findings</code></span> Ask for anchored rulings on pending observations.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>auditBoundFirst</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>auditBoundFirst.englishToReview</code>, <code>auditBoundFirst.questionText</code></dd>
+<dt>Run when</dt><dd><code>auditBoundFirst.pending</code> is true</dd>
+</dl></details></td></tr>
+<tr id="step-auditBound" class="complete"><th scope="row"><span class="seq">26 · OK</span><code>auditBound</code></th><td><span class="who">Controller</span><span class="signature"><code>local.check_source_english_audit</code></span> Combine bound findings and any follow-up rulings.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>sourceAuditRebound</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>finalRenderCheck</code>, <code>sourceAudit</code>, <code>auditBoundFirst</code>, <code>sourceAuditRebound</code></dd>
+<dt>Fixed arguments</dt><dd><code>protocol=source-contrast-v1</code></dd>
+<dt>Run when</dt><dd><code>finalRenderCheck.canAudit</code> is true</dd>
+</dl></details></td></tr>
+<tr id="step-auditRender" class="skipped"><th scope="row"><span class="seq">27 · Skipped</span><code>auditRender</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → render_skeleton</code></span> Revise the full draft for material, bound audit findings.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>auditBound</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>senseAdmitted.prompt</code>, <code>sourcePacket.prompt</code>, <code>meaningHandoff.meanings</code>, <code>finalRenderCheck.verses</code>, <code>auditBound.complaints</code></dd>
+<dt>Run when</dt><dd><code>auditBound.count</code> greater than 0</dd>
+</dl></details></td></tr>
+<tr id="step-completedAuditRender" class="skipped"><th scope="row"><span class="seq">28 · Skipped</span><code>completedAuditRender</code></th><td><span class="who">Controller</span><span class="signature"><code>local.complete_source_audit_render</code></span> Require a replacement for each challenged verse and keep the previously cleared verses.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>auditRender</code>, <code>auditBound</code>, <code>finalRenderCheck</code></dd>
+<dt>Input bindings</dt><dd><code>auditRender</code>, <code>render3</code>, <code>render2</code>, <code>render</code>, <code>auditBound</code>, <code>finalRenderCheck</code></dd>
+<dt>Run when</dt><dd><code>auditRender</code> has a value</dd>
+</dl></details></td></tr>
+<tr id="step-focusedAuditRender" class="skipped"><th scope="row"><span class="seq">29 · Skipped</span><code>focusedAuditRender</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → render_skeleton</code></span> Ask for a focused correction when a challenged sentence still requires repair.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>completedAuditRender</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>sourcePacket.prompt</code>, <code>completedAuditRender.focusPrompt</code>, <code>meaningHandoff.meanings</code></dd>
+<dt>Run when</dt><dd><code>completedAuditRender.needsCorrection</code> is true</dd>
+</dl></details></td></tr>
+<tr id="step-boundFocusedRender" class="skipped"><th scope="row"><span class="seq">30 · Skipped</span><code>boundFocusedRender</code></th><td><span class="who">Controller</span><span class="signature"><code>local.bind_source_audit_correction</code></span> Bind the focused correction and carry forward the other wording unchanged.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>focusedAuditRender</code></dd>
+<dt>Input bindings</dt><dd><code>completedAuditRender</code>, <code>focusedAuditRender</code></dd>
+<dt>Run when</dt><dd><code>focusedAuditRender</code> has a value</dd>
+</dl></details></td></tr>
+<tr id="step-auditedRenderCheck" class="complete"><th scope="row"><span class="seq">31 · OK</span><code>auditedRenderCheck</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.check_skeleton_render</code></span> Recheck the surviving rendering and its alignments.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>boundFocusedRender</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket.greekReview</code>, <code>senseAdmitted</code>, <code>boundFocusedRender</code>, <code>completedAuditRender</code>, <code>render3</code>, <code>render2</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>sourceOnly=true</code></dd>
+</dl></details></td></tr>
+<tr id="step-secondSourceAudit" class="skipped"><th scope="row"><span class="seq">32 · Skipped</span><code>secondSourceAudit</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → audit_rendering</code></span> Audit a revised draft against Greek.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>auditedRenderCheck</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>auditedRenderCheck.auditText</code></dd>
+<dt>Run when</dt><dd><code>auditRender</code> has a value</dd>
+</dl></details></td></tr>
+<tr id="step-secondAuditBoundFirst" class="skipped"><th scope="row"><span class="seq">33 · Skipped</span><code>secondAuditBoundFirst</code></th><td><span class="who">Controller</span><span class="signature"><code>local.check_source_english_audit</code></span> Check the revised audit’s findings and identify pending observations.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>secondSourceAudit</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>auditedRenderCheck</code>, <code>secondSourceAudit</code></dd>
+<dt>Fixed arguments</dt><dd><code>protocol=source-contrast-v1</code></dd>
+<dt>Run when</dt><dd><code>auditRender</code> has a value</dd>
+</dl></details></td></tr>
+<tr id="step-secondSourceAuditRebound" class="skipped"><th scope="row"><span class="seq">34 · Skipped</span><code>secondSourceAuditRebound</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → resolve_source_findings</code></span> Resolve disputed observations from the revised audit.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>secondAuditBoundFirst</code></dd>
+<dt>Input bindings</dt><dd><code>tokens.prompt</code>, <code>secondAuditBoundFirst.englishToReview</code>, <code>secondAuditBoundFirst.questionText</code></dd>
+<dt>Run when</dt><dd><code>secondAuditBoundFirst.pending</code> is true</dd>
+</dl></details></td></tr>
+<tr id="step-secondAuditBound" class="skipped"><th scope="row"><span class="seq">35 · Skipped</span><code>secondAuditBound</code></th><td><span class="who">Controller</span><span class="signature"><code>local.check_source_english_audit</code></span> Bind the final rulings on the revised draft.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>secondSourceAuditRebound</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>auditedRenderCheck</code>, <code>secondSourceAudit</code>, <code>secondAuditBoundFirst</code>, <code>secondSourceAuditRebound</code>, <code>auditBound</code></dd>
+<dt>Fixed arguments</dt><dd><code>protocol=source-contrast-v1</code></dd>
+<dt>Run when</dt><dd><code>auditRender</code> has a value</dd>
+</dl></details></td></tr>
+<tr id="step-citationOptions" class="complete"><th scope="row"><span class="seq">36 · OK</span><code>citationOptions</code></th><td><span class="who">Controller</span><span class="signature"><code>local.inspect_source_citations</code></span> Inspect citations and identify eligible source evidence for any unbound note.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>secondAuditBound</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket</code>, <code>tokens</code>, <code>boundFocusedRender</code>, <code>completedAuditRender</code>, <code>render3</code>, <code>render2</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>protocol=source-citation/2</code></dd>
+</dl></details></td></tr>
+<tr id="step-citationCorrections" class="skipped"><th scope="row"><span class="seq">37 · Skipped</span><code>citationCorrections</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → correct_source_citations</code></span> Choose eligible source citations for the challenged notes.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>citationOptions</code></dd>
+<dt>Input bindings</dt><dd><code>citationOptions.items</code></dd>
+<dt>Run when</dt><dd><code>citationOptions.count</code> greater than 0</dd>
+</dl></details></td></tr>
+<tr id="step-boundCitations" class="skipped"><th scope="row"><span class="seq">38 · Skipped</span><code>boundCitations</code></th><td><span class="who">Controller</span><span class="signature"><code>local.bind_corrected_citations</code></span> Validate corrected citations while preserving the audited wording and alignments.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>citationCorrections</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket</code>, <code>tokens</code>, <code>boundFocusedRender</code>, <code>completedAuditRender</code>, <code>render3</code>, <code>render2</code>, <code>render</code>, <code>citationCorrections</code></dd>
+<dt>Fixed arguments</dt><dd><code>protocol=source-citation/2</code></dd>
+<dt>Run when</dt><dd><code>citationOptions.count</code> greater than 0</dd>
+</dl></details></td></tr>
+<tr id="step-reviewedRenderCheck" class="complete"><th scope="row"><span class="seq">39 · OK</span><code>reviewedRenderCheck</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.check_skeleton_render</code></span> Run the alignment and source checks on the surviving text after citation inspection.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>boundCitations</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket.greekReview</code>, <code>senseAdmitted</code>, <code>boundCitations</code>, <code>boundFocusedRender</code>, <code>completedAuditRender</code>, <code>render3</code>, <code>render2</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>sourceOnly=true</code></dd>
+</dl></details></td></tr>
+<tr id="step-candidateDraft" class="complete"><th scope="row"><span class="seq">40 · OK</span><code>candidateDraft</code></th><td><span class="who">Controller</span><span class="signature"><code>local.freeze_source_render</code></span> Freeze the English candidate and validate its evidence citations.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>reviewedRenderCheck</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket</code>, <code>reviewedRenderCheck</code>, <code>tokens</code>, <code>secondAuditBound</code>, <code>auditBound</code>, <code>boundCitations</code>, <code>boundFocusedRender</code>, <code>completedAuditRender</code>, <code>render3</code>, <code>render2</code>, <code>render</code></dd>
+<dt>Fixed arguments</dt><dd><code>auditRequired=true</code></dd>
+</dl></details></td></tr>
+</tbody></table></section>
+<section id="readback" class="trace-section" aria-labelledby="title-readback"><h2 id="title-readback">Blind readback and disputed readings</h2>
+<table class="trace-table"><caption>Steps 41–52 in the final plan</caption><thead><tr><th scope="col" class="action">Activity and result</th><th scope="col">Operation and inputs</th></tr></thead><tbody>
+<tr id="step-englishOnly" class="complete"><th scope="row"><span class="seq">41 · OK</span><code>englishOnly</code></th><td><span class="who">Controller</span><span class="signature"><code>local.blind_english_text</code></span> Project only the blind label v1 and its English text for the next model. Greek, reference identifiers and witness notes are withheld from that reader.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>candidateDraft</code></dd>
+<dt>Input bindings</dt><dd><code>candidateDraft</code></dd>
+</dl></details></td></tr>
+<tr id="step-blindReadback" class="complete"><th scope="row"><span class="seq">42 · OK</span><code>blindReadback</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → report_english_meaning</code></span> Identify what a reader can infer from the English alone. The answer records five observations with exact English quotations.
+<span class="data">gpt-5.6-sol · Fresh response in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>englishOnly</code></dd>
+<dt>Input bindings</dt><dd><code>englishOnly</code></dd>
+</dl></details></td></tr>
+<tr id="step-boundObservations" class="complete"><th scope="row"><span class="seq">43 · OK</span><code>boundObservations</code></th><td><span class="who">Controller</span><span class="signature"><code>local.bind_english_observations</code></span> Bind each observation to wording in the frozen English.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>blindReadback</code></dd>
+<dt>Input bindings</dt><dd><code>englishOnly</code>, <code>blindReadback</code></dd>
+</dl></details></td></tr>
+<tr id="step-readbackItems" class="complete"><th scope="row"><span class="seq">44 · OK</span><code>readbackItems</code></th><td><span class="who">Controller</span><span class="signature"><code>local.number_readback_items</code></span> Number the English observations and frozen Greek requirements so reviewers can cite the exact item under dispute.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>boundObservations</code>, <code>meaningHandoff</code></dd>
+<dt>Input bindings</dt><dd><code>englishOnly</code>, <code>meaningHandoff</code>, <code>boundObservations</code>, <code>candidateDraft.roleWordings</code></dd>
+</dl></details></td></tr>
+<tr id="step-reconciliation" class="complete"><th scope="row"><span class="seq">45 · OK</span><code>reconciliation</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → reconcile_meaning</code></span> Check in both directions. Compare English observations to the source and ask whether the English carries each required Greek feature.
+<span class="data">gpt-5.6-sol · Fresh response in attempt 1</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>readbackItems</code></dd>
+<dt>Input bindings</dt><dd><code>readbackItems</code></dd>
+</dl></details></td></tr>
+<tr id="step-adjudicationContext" class="complete"><th scope="row"><span class="seq">46 · OK</span><code>adjudicationContext</code></th><td><span class="who">Controller</span><span class="signature"><code>local.get_review_boundary_greek</code></span> Load the surrounding Greek clauses from the same source edition for review of the outstanding concerns.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>reconciliation</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code></dd>
+</dl></details></td></tr>
+<tr id="step-independentAdjudication" class="complete"><th scope="row"><span class="seq">47 · OK</span><code>independentAdjudication</code></th><td><span class="who">LLM</span><span class="signature"><code>judge → adjudicate_disputed_readings</code></span> Evaluate disputed items against the frozen judgments and adjacent Greek, including the strongest source-based objection.
+<span class="data">gpt-6.2-astra · Fresh response in attempt 2</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>adjudicationContext</code></dd>
+<dt>Input bindings</dt><dd><code>adjudicationContext.context</code>, <code>meaningHandoff.meanings</code></dd>
+<dt>Checkpoint data</dt><dd>The resumed plan also embeds the frozen English and the numbered disputed items in this request.</dd>
+</dl></details></td></tr>
+<tr id="step-adjudicatedReconciliation" class="complete"><th scope="row"><span class="seq">48 · OK</span><code>adjudicatedReconciliation</code></th><td><span class="who">Controller</span><span class="signature"><code>local.bind_disputed_readings</code></span> Attach independent rulings to the disputed items while retaining earlier supported findings.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>independentAdjudication</code></dd>
+<dt>Input bindings</dt><dd><code>readbackItems</code>, <code>reconciliation</code>, <code>independentAdjudication</code></dd>
+</dl></details></td></tr>
+<tr id="step-translationNoteDraft" class="complete"><th scope="row"><span class="seq">49 · OK</span><code>translationNoteDraft</code></th><td><span class="who">LLM</span><span class="signature"><code>drafter → propose_translation_notes</code></span> Draft a word-anchored note covering the interpretation left open in the Greek and less visible in the main English.
+<span class="data">gpt-5.6-sol · Fresh response in attempt 3</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>adjudicatedReconciliation</code></dd>
+<dt>Input bindings</dt><dd><code>meaningHandoff.meanings</code>, <code>adjudicationContext.context</code></dd>
+<dt>Checkpoint data</dt><dd>The resumed plan also embeds the frozen English and the numbered disputed items in this request.</dd>
+</dl></details></td></tr>
+<tr id="step-translationNoteReview" class="complete"><th scope="row"><span class="seq">50 · OK</span><code>translationNoteReview</code></th><td><span class="who">LLM</span><span class="signature"><code>judge → verify_translation_notes</code></span> Independently test the proposed note, the English and the strongest objection against Greek. The note qualifies for slots 18 and 20.
+<span class="data">gpt-6.2-astra · Fresh response in attempt 3</span>
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>translationNoteDraft</code></dd>
+<dt>Input bindings</dt><dd><code>meaningHandoff.meanings</code>, <code>adjudicationContext.context</code>, <code>translationNoteDraft.notes</code></dd>
+<dt>Checkpoint data</dt><dd>The resumed plan also embeds the frozen English and the numbered disputed items in this request.</dd>
+</dl></details></td></tr>
+<tr id="step-readbackGate" class="complete"><th scope="row"><span class="seq">51 · OK</span><code>readbackGate</code></th><td><span class="who">Controller</span><span class="signature"><code>local.reconcile_english_readback</code></span> Bind the approved note to the exact English, Greek handoff and source packet. The text-only ruling remains uncertain in the receipt.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>translationNoteReview</code></dd>
+<dt>Input bindings</dt><dd><code>sourcePacket</code>, <code>englishOnly</code>, <code>meaningHandoff</code>, <code>boundObservations</code>, <code>adjudicatedReconciliation</code>, <code>translationNoteDraft</code>, <code>translationNoteReview</code></dd>
+</dl></details></td></tr>
+<tr id="step-draft" class="complete"><th scope="row"><span class="seq">52 · OK</span><code>draft</code></th><td><span class="who">Controller</span><span class="signature"><code>local.accept_checked_readback</code></span> Accept the checked text, its evidence and the required note for downstream comparisons.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>readbackGate</code></dd>
+<dt>Input bindings</dt><dd><code>candidateDraft</code>, <code>sourcePacket</code>, <code>readbackGate</code>, <code>meaningHandoff</code></dd>
+</dl></details></td></tr>
+</tbody></table></section>
+<section id="proposal" class="trace-section" aria-labelledby="title-proposal"><h2 id="title-proposal">Comparison and proposal</h2>
+<table class="trace-table"><caption>Steps 53–61 in the final plan</caption><thead><tr><th scope="col" class="action">Activity and result</th><th scope="col">Operation and inputs</th></tr></thead><tbody>
+<tr id="step-unblind" class="complete"><th scope="row"><span class="seq">53 · OK</span><code>unblind</code></th><td><span class="who">Controller</span><span class="signature"><code>local.unblind</code></span> Map the blind reference v1 back to Phil.1.1.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>draft</code></dd>
+<dt>Input bindings</dt><dd><code>draft</code>, <code>tokens.labels</code></dd>
+</dl></details></td></tr>
+<tr id="step-repair" class="complete"><th scope="row"><span class="seq">54 · OK</span><code>repair</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.repair_alignments</code></span> Repair alignments to existing English spans. The accepted verse wording stays fixed.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>unblind</code></dd>
+<dt>Input bindings</dt><dd><code>unblind.value</code></dd>
+<dt>Fixed arguments</dt><dd><code>edition=wlc-ne1904</code>, <code>variety=en-US</code></dd>
+</dl></details></td></tr>
+<tr id="step-repaired" class="complete"><th scope="row"><span class="seq">55 · OK</span><code>repaired</code></th><td><span class="who">Controller</span><span class="signature"><code>local.coalesce</code></span> Select the repaired alignment set when available, with the accepted draft as fallback.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>repair</code></dd>
+<dt>Input bindings</dt><dd><code>repair.value</code>, <code>unblind.value</code></dd>
+</dl></details></td></tr>
+<tr id="step-checks" class="complete"><th scope="row"><span class="seq">56 · OK</span><code>checks</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.run_translation_checks</code></span> Run source coverage, negation, names, quantity, reference similarity and recall checks. Six English reference comparisons appear in this record.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>repaired</code></dd>
+<dt>Input bindings</dt><dd><code>repaired.value.verses</code></dd>
+<dt>Fixed arguments</dt><dd><code>edition=wlc-ne1904</code>, <code>variety=en-US</code>, <code>targetEdition=rbs-1-phil-source-study-en</code>, <code>recallBlocks=true</code></dd>
+</dl></details></td></tr>
+<tr id="step-checksBlind" class="complete"><th scope="row"><span class="seq">57 · OK</span><code>checksBlind</code></th><td><span class="who">Controller</span><span class="signature"><code>local.relabel_checks</code></span> Relabel the check results using blind verse labels.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>checks</code></dd>
+<dt>Input bindings</dt><dd><code>checks</code>, <code>tokens.labels</code></dd>
+</dl></details></td></tr>
+<tr id="step-sourceNotes" class="complete"><th scope="row"><span class="seq">58 · OK</span><code>sourceNotes</code></th><td><span class="who">Controller</span><span class="signature"><code>local.source_apparatus</code></span> Attach edition-specific source notes to the affected words.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>checks</code>, <code>admission</code></dd>
+<dt>Input bindings</dt><dd><code>repaired.value.verses</code>, <code>tokens</code>, <code>meaningReview</code>, <code>admission.receipt</code></dd>
+<dt>Fixed arguments</dt><dd><code>variety=en-US</code></dd>
+</dl></details></td></tr>
+<tr id="step-verseEvidence" class="complete"><th scope="row"><span class="seq">59 · OK</span><code>verseEvidence</code></th><td><span class="who">Controller</span><span class="signature"><code>local.verse_translation_evidence</code></span> Bind the decisions, source apparatus and retrospective comparisons to this exact English.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>sourceNotes</code></dd>
+<dt>Input bindings</dt><dd><code>tokens</code>, <code>sourcePacket</code>, <code>draft</code>, <code>sourceNotes.verses</code>, <code>checks</code></dd>
+<dt>Fixed arguments</dt><dd><code>edition=rbs-1-phil-source-study-en</code></dd>
+</dl></details></td></tr>
+<tr id="step-propose" class="complete"><th scope="row"><span class="seq">60 · OK</span><code>propose</code></th><td><span class="who">MCP</span><span class="signature"><code>mcp.translation.propose_translation</code></span> Record the study translation proposal with its alignments, evidence and checks. The proposal returns status checked and a content commitment.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>verseEvidence</code></dd>
+<dt>Input bindings</dt><dd><code>sourceNotes.verses</code>, <code>verseEvidence</code>, <code>admission.receipt</code>, <code>admission.resources.meaningReview</code>, <code>repaired.value.notes</code></dd>
+<dt>Fixed arguments</dt><dd><code>targetEdition=rbs-1-phil-source-study-en</code>, <code>arm=model-source-lexicon</code>, <code>ref=Phil.1.1</code>, <code>runRef=urn:study:rbs-1:original-greek:Phil.1.1</code>, <code>modelRole=drafter</code></dd>
+</dl></details></td></tr>
+<tr id="step-answer" class="complete"><th scope="row"><span class="seq">61 · OK</span><code>answer</code></th><td><span class="who">Return</span><span class="signature"><code>answer</code></span> Return the proposal and its checks to the caller.
+<details class="details"><summary>Step wiring</summary><dl>
+<dt>Scheduled after</dt><dd><code>propose</code></dd>
+<dt>Input bindings</dt><dd><code>propose</code></dd>
+</dl></details></td></tr>
+</tbody></table></section>
+<section id="receipts" class="trace-section" aria-labelledby="title-receipts"><h2 id="title-receipts">Record identifiers</h2>
+  <p>The run and content digests identify the precise evidence and decisions used in this example.</p><dl class="receipts">
+<dt>Verified run</dt><dd><code>run:3b4c9c043ac6bac2</code></dd>
+<dt>Source reading packet</dt><dd><code>0x650f3cbfe82a24e1b5d28a9bf750a8944c9b2b50f842f71ebeef1497bceb60fd</code></dd>
+<dt>Frozen Greek meaning</dt><dd><code>0x3517f9c98d4a211fad22fc278e6c0d925b5d214193a4dea49c75451398fd7b09</code></dd>
+<dt>Reviewed source-link receipt</dt><dd><code>348deb922c0ceb0c2b15af6aea999cae11baa18b78ab56c66591e6ba52d8d99a</code></dd>
+<dt>Readback and note decision</dt><dd><code>0xcbc0363e6967b07e767212f19b8536df5a2ebb17c443b0befae00ff10bc0dcf3</code></dd>
+<dt>Checked proposal</dt><dd><code>0xdb2303121ce699bf7aa864d0a9d057d46bc7f8fb0f6cbb3aada82e3c2f50b2e8</code></dd>
+</dl></section>
+  <p><a href="/architecture/information/#translation-harness-flow">← Back to the translation harness flow</a></p>
+</main></body></html>

@@ -1,0 +1,70 @@
+{
+  "chapterGraph": "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil.c4:a61d166602bd92b5ec00",
+  "fragmentTriples": 92,
+  "question": {
+    "dimension": "sense",
+    "extraction": "1d897f188bab9f373714ff93307483933e990bb4b598ded983e562d531e2061a",
+    "focus": "Phil.4.5#9",
+    "id": "https://skills.demo/scripture/discourse-review#reading-2ce3d8c7633f89e3782d5d",
+    "kind": "lexical-sense",
+    "options": [
+      {
+        "challenge": [],
+        "reason": "The bare adverb can locate a person close at hand, with the addressees as an inferred point of reference.",
+        "reviewedBy": {
+          "batchSHA256": "1a855dc5a2ba00740b7d0286b26e866f76ded899e3dec41f24b1fb109631a259",
+          "effort": "medium",
+          "method": "greek-screen/sol-medium-included/2",
+          "model": "gpt-6.2-sol",
+          "optionId": "20.1",
+          "receiptSHA256": "7920f61fcb2f2da4e8a1e1c046da73e6664c882faaf9faadfff8dc24743c5128"
+        },
+        "screenEvidence": [
+          "Phil.4.5#7",
+          "Phil.4.5#8",
+          "Phil.4.5#9"
+        ],
+        "screenReason": "Predicative ἐγγύς can describe the Lord as close at hand, with the addressees as the implied point of reference. The bare adverb also admits temporal proximity.",
+        "screening": "plausible",
+        "support": [
+          "Phil.4.5#7",
+          "Phil.4.5#8",
+          "Phil.4.5#9"
+        ],
+        "targets": [],
+        "value": "nearness-of-presence"
+      },
+      {
+        "challenge": [],
+        "reason": "The adverb can indicate imminence, leaving the anticipated arrival or action implicit.",
+        "reviewedBy": {
+          "batchSHA256": "1a855dc5a2ba00740b7d0286b26e866f76ded899e3dec41f24b1fb109631a259",
+          "effort": "medium",
+          "method": "greek-screen/sol-medium-included/2",
+          "model": "gpt-6.2-sol",
+          "optionId": "20.2",
+          "receiptSHA256": "7920f61fcb2f2da4e8a1e1c046da73e6664c882faaf9faadfff8dc24743c5128"
+        },
+        "screenEvidence": [
+          "Phil.4.5#7",
+          "Phil.4.5#8",
+          "Phil.4.5#9"
+        ],
+        "screenReason": "Predicative ἐγγύς can express imminence, with the relevant arrival or action left implicit. The bare adverb also admits nearness of presence.",
+        "screening": "plausible",
+        "support": [
+          "Phil.4.5#7",
+          "Phil.4.5#8",
+          "Phil.4.5#9"
+        ],
+        "targets": [],
+        "value": "nearness-in-time"
+      }
+    ],
+    "proposedOptions": 2,
+    "screen": "a4dd4c099fe03cf722d8eb8954056ca691970121b5845adf49a1fb032e0b72b2",
+    "status": "open",
+    "text": "What kind of proximity does ἐγγύς predicate of the Lord?"
+  },
+  "scope": "One of the 186 questions in Philippians 4. Option order and evidence fields are preserved from the published candidate graph."
+}

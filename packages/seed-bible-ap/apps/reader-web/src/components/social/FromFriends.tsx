@@ -4,6 +4,7 @@
 import { useEffect } from "preact/hooks";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
+import { isTownsPerson } from "../../session";
 import { sharedRefOf } from "../../state/social/sharedPage";
 
 type Kind = "playlist" | "plan" | "customization";
@@ -19,7 +20,8 @@ export function FromFriends({
 }) {
   const { t } = useI18n();
   const today = state.today;
-  const signedIn = !!state.session.value;
+  const session = state.session.value;
+  const signedIn = !!session && isTownsPerson(session);
   // opened before Today ever was: friends' releases are read now
   useEffect(() => {
     if (signedIn && !today.loadedFor.value) void today.refresh();

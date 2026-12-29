@@ -5,8 +5,14 @@
 // — and its reply's data part is handed back, its links moved under `/bible/`. Agent to agent: the browser talks only to
 // this origin. Nothing is decided here about the text: the verse commitments, proofs and the agent's signed attestation
 // pass through unchanged, and the reader checks them on the device (lib/scripture/verify.ts), so this hop cannot vouch
-// for a word it altered. Answers are kept at the edge (a chapter a day; the catalogue five minutes).
+// for a word it altered. Answers are kept at the edge (a chapter a day; the catalogue thirty seconds).
+import {
+  isRollingBiblePath,
+  isRollingEdition,
+} from "../../../../lib/scripture/rollingEdition";
 import { Hono, type Context } from "hono";
+import study from "./philippians-study.json";
+import type { StudyChapter } from "@seed/scripture/translationStudy";
 import {
   createStandardA2aClient,
   type PartV1,
@@ -115,7 +121,7 @@ export function skillForPath(
 ): { skill: string; args: Record<string, unknown>; maxAge: number } | null {
   const p = path.replace(/^\/bible\/api\//, "");
   if (p === "available_translations.json")
-    return { skill: "list-translations", args: {}, maxAge: 300 };
+    return { skill: "list-translations", args: {}, maxAge: 30 };
   if (p === "available_datasets.json")
     return { skill: "list-datasets", args: {}, maxAge: 300 };
   let m = /^d\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_./-]+)\.json$/.exec(p);
@@ -166,6 +172,22 @@ export function skillForPath(
       args: { edition: m[1], book: m[2], chapter: Number(m[3]) },
       maxAge: 300,
     };
+  // THE VERSE DOSSIER (2026-11-12, the ontology explorer): everything the scripture agent holds at ONE verse — its source words
+  // with their dictionary senses and clauses, the compiled relations (scr:refersTo, scr:hasSense …), the knowledge-base people and
+  // places, the concepts, the story scene, the edition's decisions and the writings placed there — as its `verse-dossier` skill
+  // answers it. The verse is OSIS (`Matt.1.1`); `?edition=` picks the edition whose wording rides along (default the agent's).
+  m = /^dossier\/([1-3]?[A-Za-z]{2,6})\.(\d{1,3})\.(\d{1,3})\.json$/.exec(p);
+  if (m) {
+    const edition = query.get("edition");
+    return {
+      skill: "verse-dossier",
+      args: {
+        reference: `${m[1]}.${Number(m[2])}.${Number(m[3])}`,
+        ...(edition && ID.test(edition) ? { edition } : {}),
+      },
+      maxAge: 3600,
+    };
+  }
   m = /^writings\/([A-Za-z0-9_-]+)\/(\d{1,3})\.json$/.exec(p);
   if (m) {
     const verse = query.get("verse");
@@ -225,10 +247,21 @@ async function edgeCached(
   c: Context<{ Bindings: BibleEnv }>,
   build: () => Promise<Response>
 ): Promise<Response> {
+  // Each release changes the picker, chapter proofs and interpretation records together.
+  if (isRollingBiblePath(c.req.path)) {
+    const res = await build();
+    const out = new Response(res.body, res);
+    out.headers.set("cache-control", "no-store");
+    return out;
+  }
   const cache = (globalThis as { caches?: { default?: Cache } }).caches
     ?.default;
   const url = new URL(c.req.url);
-  url.searchParams.set("_epoch", CACHE_EPOCH);
+  const catalogue = url.pathname === "/bible/api/available_translations.json";
+  url.searchParams.set(
+    "_epoch",
+    catalogue ? CACHE_EPOCH + "-live-catalogue" : CACHE_EPOCH
+  );
   const key = new Request(url, { method: "GET" });
   const hit = cache ? await cache.match(key) : undefined;
   if (hit) {
@@ -253,6 +286,15 @@ async function edgeCached(
 }
 
 export const bibleRoutes = new Hono<{ Bindings: BibleEnv }>();
+
+// The dated English study has its own namespace. The signed edition/chapter route keeps its own text and proofs.
+bibleRoutes.get("/bible/studies/philippians-en-20261120/:chapter", (c) => {
+  const key = c.req.param("chapter");
+  if (!/^[1-4]$/.test(key)) return c.notFound();
+  const chapter: StudyChapter = study[Number(key) - 1]!;
+  c.header("Cache-Control", "public, max-age=86400");
+  return c.json(chapter);
+});
 
 // A whole translation for reading offline: its books, then each book asked once, streamed as complete.json.
 bibleRoutes.get("/bible/api/:t/complete.json", async (c) => {
@@ -293,7 +335,9 @@ bibleRoutes.get("/bible/api/:t/complete.json", async (c) => {
   return new Response(stream, {
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "public, max-age=86400",
+      "cache-control": isRollingEdition(t)
+        ? "no-store"
+        : "public, max-age=86400",
     },
   });
 });

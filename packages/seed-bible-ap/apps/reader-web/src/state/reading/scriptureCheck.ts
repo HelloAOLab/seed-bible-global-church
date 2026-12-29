@@ -19,11 +19,47 @@ import { BIBLE_API_ENDPOINT } from "../../backend/bible";
 const viteEnv = (
   import.meta as unknown as { env?: Record<string, string | undefined> }
 ).env;
-/** The agent whose signature a translation's root must carry: scripture-resolver.svc on faithnet. */
+// Faithnet re-created scripture-resolver.svc for generation 4. The prior ten signed releases
+// remain verifiable under their published roots when readers open an older edition or cached copy.
+const CURRENT_AGENT = "0xbbca45e426d95c46fcccac0185c8245d9c420dc5";
+const PREVIOUS_AGENT = "0x3064d88922223881b206dcab68b992b9b2ba90b2";
+const previousRoots: Readonly<Record<string, string>> = {
+  BSB: "0x5917e6442331b56cac9c740bf20bed2b9f26d51787c1d7c4e60e487e467ccb2b",
+  ENGWEBP: "0xc11f9d8430bc4724a6ed6cb33c4a83a14e8f7ac9323230d6f14644b8ba923f14",
+  eng_asv: "0xae3995d4d2e63ebfdbf066ce544d1b83d6086db00739b0952ae33b1665412b94",
+  eng_kjv: "0x6c865ca54d9240b063ecae89e3580b17443f3d15d76342441ad480e07db50258",
+  rbs: "0x8129d8aea93abc2dc2c70c1c3965aca079029a492a2395eec72b04934cffb979",
+  "rbs-es-419":
+    "0xec17489002d0764cbf5c004c33925ed7b626397edcdbc93c5b1734e029775828",
+  "rbs-kbq-pilot":
+    "0xe43670241b58c445f9637dfc57dc5bd528f5298d6d82b6e88979d83470d2d059",
+  "rbs-mne":
+    "0xa603a37f24e23585214280df9ca0fe817217f03122f704fb91c0f333de47672d",
+  spa_blm: "0xeb93c1ef431b52dcecab908055b2fd17e4f46b06d4a0f416b56fac6563cbe1e8",
+  spa_r09: "0xe5649f83c8055307ad5a51c04f074b43b94a71ff5d3d7492f107769dd425e435",
+};
 export const SCRIPTURE_AGENT_SA = (
-  viteEnv?.["VITE_SCRIPTURE_AGENT_SA"] ??
-  "0x3064d88922223881b206dcab68b992b9b2ba90b2"
+  viteEnv?.["VITE_SCRIPTURE_AGENT_SA"] ?? CURRENT_AGENT
 ).toLowerCase();
+
+export function checkScriptureAttestation(
+  document: TranslationVerification,
+  translationId: string,
+  corpusRoot: string,
+  configuredAgent: string
+) {
+  const claimed =
+    document.attestation?.proof?.delegatingSigner?.delegatorIssuer?.toLowerCase();
+  const archived =
+    configuredAgent === CURRENT_AGENT &&
+    claimed === PREVIOUS_AGENT &&
+    previousRoots[translationId] === corpusRoot;
+  return checkAttestation(document, {
+    agentSa: archived ? PREVIOUS_AGENT : configuredAgent,
+    translationId,
+    corpusRoot,
+  });
+}
 
 export const RETRY_MS = 30_000;
 
@@ -117,16 +153,18 @@ export function createScriptureCheck(
       ]);
       let tv = first;
       const verses = checkChapterText(c.chapter.content, v, proofs);
-      const expected = {
-        agentSa,
-        translationId: c.translation.id,
-        corpusRoot: v.corpusRoot,
-      };
-      let attestation = await checkAttestation(tv, expected);
+      const verify = (document: TranslationVerification) =>
+        checkScriptureAttestation(
+          document,
+          c.translation.id,
+          v.corpusRoot,
+          agentSa
+        );
+      let attestation = await verify(tv);
       // "Not attested" is a verdict, so it is never given on a kept copy: ask the agent once more, fresh
       if (!attestation.ok) {
         tv = await translationOf(c.translation.id, true);
-        attestation = await checkAttestation(tv, expected);
+        attestation = await verify(tv);
       }
       const problems = Object.entries(verses)
         .filter(([, s]) => s === "text-differs" || s === "not-in-corpus")

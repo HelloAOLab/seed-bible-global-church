@@ -2,9 +2,12 @@
 // sidebar turns the sidebar into the Settings list — Account settings, Display & Theme, Toolbar, Extensions, Install
 // App, Launch tutorial, Customize, About Seed Bible, then Language and the version — and each row opens its page in
 // the sidebar, with ← back to the list. The pages hold the same cards as the Account settings pane.
+import { isTownsPerson } from "../../session";
+import { ScriptureMembersCard } from "../library/ScriptureMembersCard";
 import { useState } from "preact/hooks";
 import { ExtensionsIcon, InstallAppsIcon, ThemeIcon } from "./seedIcons";
 import { HighlightColorsCard } from "./HighlightColorsCard";
+import { MyChurchCard } from "../faith/MyChurchCard";
 import type { ComponentChildren } from "preact";
 import type { ReaderState } from "../../state";
 import type { SettingsPage } from "../../state";
@@ -86,6 +89,11 @@ export function SettingsView({ state }: { state: ReaderState }) {
   // What this reader adds to the old reader's list — after About, so the list reads as seedbible.org's.
   const extras: Row[] = [
     {
+      id: "church",
+      icon: "church",
+      label: t("my-church", { defaultValue: "My church" }),
+    },
+    {
       id: "toolbar",
       icon: "tune",
       label: t("toolbar", { defaultValue: "Toolbar" }),
@@ -110,8 +118,13 @@ export function SettingsView({ state }: { state: ReaderState }) {
               <AccountCard state={state} />
             </div>
             {state.session.value && <ProfileCard state={state} />}
-            {state.session.value && <PublishAsCard state={state} />}
-            <PresenceCard state={state} />
+            <ScriptureMembersCard state={state} />
+            {state.session.value && isTownsPerson(state.session.value) && (
+              <PublishAsCard state={state} />
+            )}
+            {(!state.session.value || isTownsPerson(state.session.value)) && (
+              <PresenceCard state={state} />
+            )}
           </>
         );
       case "display":
@@ -126,13 +139,17 @@ export function SettingsView({ state }: { state: ReaderState }) {
             <ListeningCard state={state} />
           </>
         );
+      case "church":
+        return <MyChurchCard state={state} />;
       case "toolbar":
         return <ToolbarCard state={state} />;
       case "extensions":
         return (
           <>
             <ExtensionsCard state={state} />
-            {state.session.value && <ConnectorsCard state={state} />}
+            {state.session.value && isTownsPerson(state.session.value) && (
+              <ConnectorsCard state={state} />
+            )}
           </>
         );
       case "install":

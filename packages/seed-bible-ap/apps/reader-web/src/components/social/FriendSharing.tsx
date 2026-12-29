@@ -3,13 +3,15 @@
 // Join (into the session, as when its link is opened) and Not now (this session, on this device, until reload).
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
+import { isTownsPerson } from "../../session";
 
 export function FriendSharing({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const sharing = state.presence.sharingNow.value;
   const inSession = state.live.sessionId.value;
   const s = sharing.find((x) => x.sessionId !== inSession);
-  if (!s || !state.session.value) return null;
+  if (!s || !state.session.value || !isTownsPerson(state.session.value))
+    return null;
   const name = s.name ?? t("a-friend", { defaultValue: "A friend" });
   const join = () => {
     state.presence.dismiss(s.sessionId);

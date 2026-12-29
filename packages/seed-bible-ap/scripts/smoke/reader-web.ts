@@ -86,7 +86,7 @@ function device() {
     backend,
     stores,
     isOnline: () => true,
-    settleMs: 50,
+    settleMs: 60_000, // only the explicit flush() below saves: a short timer empties the outbox first
     onMerged: (c, ch, b) => buckets.accept(c, ch, b),
   });
   const buckets = createBucketStore({ backend, stores, outbox });

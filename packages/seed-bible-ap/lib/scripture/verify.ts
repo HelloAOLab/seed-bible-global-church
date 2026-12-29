@@ -146,6 +146,7 @@ export interface TranslationVerification {
       translationId?: string;
       corpusRoot?: string;
       corpusRef?: string;
+      receivedSha256?: Record<string, string>;
     };
     proof?: {
       delegatingSigner?: { delegateKey?: string; delegatorIssuer?: string };

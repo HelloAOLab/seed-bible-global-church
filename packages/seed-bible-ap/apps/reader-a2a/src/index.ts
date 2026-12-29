@@ -8,10 +8,12 @@ import { joinSessionAsGuest } from "./skills/session";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import type { Address } from "@agenticprimitives/types";
-import { createReaderHost, ReaderRunDO } from "./host";
+import { createReaderHost, NOT_HERE_YET, ReaderRunDO } from "./host";
 import {
   bearerOf,
   devReaders,
+  envFor,
+  personFromToken,
   readerFromToken,
   type SessionEnv,
 } from "./session";
@@ -19,6 +21,7 @@ import { estateById, servedEstates, TOWN } from "../../../estate/faithnet";
 import { askScripture, bibleRoutes, type BibleEnv } from "./routes/bible";
 import { connectRoutes, hasWire } from "./routes/connect";
 import { publicRoutes } from "./routes/public";
+import { memberRoutes } from "./routes/members";
 import { huddleRoutes, type HuddleEnv } from "./routes/huddle";
 import { baseMapRoutes } from "./routes/basemap";
 import { chapterPlacesRoutes } from "./routes/chapter-places";
@@ -29,6 +32,7 @@ import { agentFor, readBucket } from "./skills/vault";
 // itself is exported from worker.ts, the deploy entry.
 import { askingKeyAddress, type WireEnv } from "./wires";
 import { platformSend, type PlatformEnv } from "./clients/platform";
+import { streamScriptureAsk } from "./routes/scripture-ask";
 import { askCompanion, type CompanionAsk } from "./routes/companion";
 export { ReaderRunDO };
 
@@ -51,6 +55,7 @@ export interface Env
   /** The live reading rooms (rooms/ReadingSession.ts), bound by class name as the Agents SDK routes them. */
   ReadingSession?: DurableObjectNamespace;
   A2A_INTERNAL_MARKER?: string;
+  SCRIPTURE_PREVIEW?: { fetch: (request: Request) => Promise<Response> };
 }
 
 /** A dev agent address for a worker that has no chartered Smart Agent yet — never used to sign anything. */
@@ -58,7 +63,27 @@ const DEV_AGENT: Address = "0x0000000000000000000000000000000000000001";
 
 const app = new Hono<{ Bindings: Env }>();
 app.use("*", cors());
+// A PERSON FROM ANOTHER TOWN is served what concerns only themself (session.ts `personFromToken`). What addresses other
+// people by a town account is shut to them, and says so; without this they would be told to sign in, which they are.
+const TOWN_ONLY = [
+  "/api/presence/*",
+  "/api/friends/invites",
+  "/api/findable",
+  "/api/session/:id/huddle/:op",
+];
+for (const path of TOWN_ONLY)
+  app.use(path, async (c, next) => {
+    const token = bearerOf(c.req.raw);
+    if (
+      token &&
+      (await personFromToken(c.env, token)) &&
+      !(await readerFromToken(c.env, token))
+    )
+      return c.json({ ok: false, code: "town_only", error: NOT_HERE_YET }, 403);
+    await next();
+  });
 app.route("/", connectRoutes);
+app.route("/", memberRoutes);
 app.route("/", bibleRoutes);
 app.route("/", publicRoutes);
 app.route("/", huddleRoutes);
@@ -68,10 +93,13 @@ app.route("/", chapterPlacesRoutes);
 app.route(
   "/",
   passageRoutes<Env>(async (c) => {
-    const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+    const reader = await personFromToken(c.env, bearerOf(c.req.raw));
     if (!reader) return null;
     return async (chapterRef) => {
-      const agent = await agentFor(c.env, reader.agent.toLowerCase());
+      const agent = await agentFor(
+        envFor(c.env, reader),
+        reader.agent.toLowerCase()
+      );
       const [h, a] = await Promise.all([
         readBucket(agent, "highlights", chapterRef),
         readBucket(agent, "annotations", chapterRef),
@@ -151,7 +179,7 @@ const readerHost = (c: {
       "x-ap-internal": String(c.env.A2A_INTERNAL_MARKER ?? ""),
     }),
     runs: c.env.RUNS,
-    bearer: (token) => readerFromToken(c.env, token),
+    bearer: (token) => personFromToken(c.env, token),
     hello: (name) => mcpHello(c.env, name),
     ...(ctx ? { waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p) } : {}),
     log: (line) => console.log(line),
@@ -191,10 +219,41 @@ app.all(
     c.json({ ok: false, error: "no such route" }, 404)
 );
 
+/** A signed-in reader may preview dictated words without starting a run or signing a turn. */
+app.post("/scripture/ask/preview", async (c) => {
+  if (!(await personFromToken(c.env, bearerOf(c.req.raw))))
+    return c.body(null, 401);
+  const body = await c.req.json().catch(() => null);
+  const question =
+    typeof body?.question === "string" ? body.question.trim() : "";
+  if (!question || question.length > 2000) return c.body(null, 400);
+  if (!c.env.SCRIPTURE_PREVIEW) return c.body(null, 503);
+  return c.env.SCRIPTURE_PREVIEW.fetch(
+    new Request("https://scripture.internal/preview", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question }),
+      signal: c.req.raw.signal,
+    })
+  );
+});
+
+/** An open question has no implicit verse. The Scripture service emits the intent and answer from one run. */
+app.post("/scripture/ask", async (c) => {
+  const reader = await personFromToken(c.env, bearerOf(c.req.raw));
+  if (!reader) return c.json({ error: "Connect to ask Scripture." }, 401);
+  return streamScriptureAsk(
+    c.env,
+    await c.req.json().catch(() => null),
+    c.req.raw.signal,
+    reader
+  );
+});
+
 /** The study companion: a signed-in reader's question about the verse they have open, answered by the scripture agent's
  *  ask-verse skill over A2A and streamed through (routes/companion.ts); the slow path (`mode: "writings"`) only when pressed. */
 app.post("/companion/ask", async (c) => {
-  const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+  const reader = await personFromToken(c.env, bearerOf(c.req.raw));
   if (!reader)
     return c.json({ ok: false, error: "sign in to ask the companion" }, 401);
   const body = (await c.req.json().catch(() => ({}))) as CompanionAsk;
@@ -254,10 +313,14 @@ async function homeForward(
   c: { req: { raw: Request }; env: Env },
   path: string,
   init: RequestInit,
-  opts: { signedOut?: boolean } = {}
+  opts: { signedOut?: boolean; own?: boolean } = {}
 ): Promise<Response> {
   const bearer = bearerOf(c.req.raw);
-  const reader = await readerFromToken(c.env, bearer);
+  // `own`: what is asked concerns only the person themself, so any served estate's person may ask their own Home.
+  const reader = await (opts.own ? personFromToken : readerFromToken)(
+    c.env,
+    bearer
+  );
   const signedIn = !!reader && !!bearer && !bearer.startsWith("dev:");
   if (!signedIn && !opts.signedOut)
     return Response.json(
@@ -327,16 +390,17 @@ app.get("/api/public-name", async (c) => {
  */
 app.get("/api/home-profile", async (c) => {
   const bearer = bearerOf(c.req.raw);
-  const reader = await readerFromToken(c.env, bearer);
+  const reader = await personFromToken(c.env, bearer);
   if (!reader || !bearer || bearer.startsWith("dev:"))
     return c.json(
       { ok: false, error: "sign in to see your Home profile" },
       401
     );
-  if (!c.env.A2A_URL)
+  const runtime = envFor(c.env, reader).A2A_URL;
+  if (!runtime)
     return c.json({ ok: false, error: "A2A_URL is not configured" }, 503);
   const res = await fetch(
-    `${c.env.A2A_URL.replace(/\/+$/, "")}/interactions/${reader.agent.toLowerCase()}/record.get`,
+    `${runtime.replace(/\/+$/, "")}/interactions/${reader.agent.toLowerCase()}/record.get`,
     {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -385,11 +449,16 @@ app.get("/api/home-profile", async (c) => {
   );
 });
 app.post("/api/home-profile/propose", async (c) =>
-  homeForward(c, "/connect/profile-proposal", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: await c.req.text(),
-  })
+  homeForward(
+    c,
+    "/connect/profile-proposal",
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: await c.req.text(),
+    },
+    { own: true }
+  )
 );
 app.get("/api/findable", async (c) =>
   homeForward(c, "/connect/findable", { method: "GET" })
@@ -440,7 +509,7 @@ app.post("/api/session/guest", async (c) => {
 
 /** Transcription (read-only): a chunk of the reader's audio to the serving plane's speech model; nothing is kept. */
 app.post("/api/transcribe", async (c) => {
-  const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+  const reader = await personFromToken(c.env, bearerOf(c.req.raw));
   if (!reader)
     return c.json({ ok: false, error: "sign in to transcribe" }, 401);
   const res = await platformSend(c.env, "/transcribe", {
@@ -493,7 +562,7 @@ app.post("/hello", async (c) => {
     id_token?: string;
     name?: string;
   };
-  const reader = await readerFromToken(
+  const reader = await personFromToken(
     c.env,
     body.id_token ?? bearerOf(c.req.raw)
   );
@@ -521,9 +590,13 @@ app.post("/hello", async (c) => {
 
 /** Who the presented token is — verified against their Home, never trusted from the browser. */
 app.get("/me", async (c) => {
-  const reader = await readerFromToken(c.env, bearerOf(c.req.raw));
+  const reader = await personFromToken(c.env, bearerOf(c.req.raw));
   if (!reader) return c.json({ ok: false, error: "no reader session" }, 401);
-  return c.json({ ok: true, reader, wire: await hasWire(c.env, reader.agent) });
+  return c.json({
+    ok: true,
+    reader,
+    wire: await hasWire(envFor(c.env, reader), reader.agent),
+  });
 });
 
 /** Local dev only: the seed demo reader(s) the web app may sign in as. Empty unless DEV_STUB_SESSIONS = "1". */

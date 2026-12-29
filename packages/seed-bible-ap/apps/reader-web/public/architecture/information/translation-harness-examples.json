@@ -1,0 +1,473 @@
+{
+  "scope": "Selected fields from two completed working passage runs, 2026-11-24. Publication is a separate step.",
+  "examples": [
+    {
+      "ref": "1Cor.7.13",
+      "run": "run:df3ec54ce6bdc1f1",
+      "status": "completed",
+      "textDigest": "0x5f6cac462de078422b7e0fbbe72cab6bc4af53a28777c97f8b260fe1983a832f",
+      "packetDigest": "0x107b484a84d7f626e5b9251217433a4aadef4d0db42bc893f2af308de6b68518",
+      "activities": [
+        {
+          "step": "tokens",
+          "target": "mcp.translation.get_source_tokens"
+        },
+        {
+          "step": "lexicon",
+          "target": "mcp.translation.lookup_lexicon"
+        },
+        {
+          "step": "names",
+          "target": "mcp.translation.lookup_names"
+        },
+        {
+          "step": "meaningReview",
+          "target": "local.scripture_meaning"
+        },
+        {
+          "step": "admission",
+          "target": "local.admit_evidence"
+        },
+        {
+          "step": "usagePlan",
+          "target": "drafter"
+        },
+        {
+          "step": "usageLookup",
+          "target": "local.source_context_usage"
+        },
+        {
+          "step": "sourcePacket",
+          "target": "local.source_reading_packet"
+        },
+        {
+          "step": "skeleton",
+          "target": "mcp.translation.get_skeleton"
+        },
+        {
+          "step": "sense",
+          "target": "drafter"
+        },
+        {
+          "step": "senseAdmitted",
+          "target": "mcp.translation.admit_skeleton_senses"
+        },
+        {
+          "step": "render",
+          "target": "drafter"
+        },
+        {
+          "step": "renderChecked",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "render2",
+          "target": "drafter"
+        },
+        {
+          "step": "render2Checked",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "render3",
+          "target": "drafter"
+        },
+        {
+          "step": "finalRenderCheck",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "sourceAudit",
+          "target": "drafter"
+        },
+        {
+          "step": "auditBoundFirst",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "sourceAuditRebound",
+          "target": "drafter"
+        },
+        {
+          "step": "auditBound",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "auditRender",
+          "target": "drafter"
+        },
+        {
+          "step": "completedAuditRender",
+          "target": "local.complete_source_audit_render"
+        },
+        {
+          "step": "focusedAuditRender",
+          "target": "drafter"
+        },
+        {
+          "step": "boundFocusedRender",
+          "target": "local.bind_source_audit_correction"
+        },
+        {
+          "step": "auditedRenderCheck",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "secondSourceAudit",
+          "target": "drafter"
+        },
+        {
+          "step": "secondAuditBoundFirst",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "secondSourceAuditRebound",
+          "target": "drafter"
+        },
+        {
+          "step": "secondAuditBound",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "draft",
+          "target": "local.freeze_source_render"
+        },
+        {
+          "step": "unblind",
+          "target": "local.unblind"
+        },
+        {
+          "step": "repair",
+          "target": "mcp.translation.repair_alignments"
+        },
+        {
+          "step": "repaired",
+          "target": "local.coalesce"
+        },
+        {
+          "step": "checks",
+          "target": "mcp.translation.run_translation_checks"
+        },
+        {
+          "step": "checksBlind",
+          "target": "local.relabel_checks"
+        },
+        {
+          "step": "sourceNotes",
+          "target": "local.source_apparatus"
+        },
+        {
+          "step": "verseEvidence",
+          "target": "local.verse_translation_evidence"
+        },
+        {
+          "step": "propose",
+          "target": "mcp.translation.propose_translation"
+        },
+        {
+          "step": "answer",
+          "target": "answer"
+        }
+      ],
+      "sourceWord": [
+        "ἀφιέτω",
+        "G863",
+        "V-PMA-3S"
+      ],
+      "lexicalMatchCounts": {
+        "sameBook": 2,
+        "otherNT": 140,
+        "greekOT": 97,
+        "period": 584
+      },
+      "usageInventory": {
+        "nt": 27,
+        "period": 204,
+        "lxx": 55
+      },
+      "decision": {
+        "label": "v1",
+        "slot": 15,
+        "wording": "divorce",
+        "alternative": "send away / leave",
+        "reason": "ἀφιέτω here governs marital separation initiated by the wife; 'divorce' captures the legal-relational sense intended in context with χωρίζεσθαι in v3.",
+        "facts": [
+          {
+            "id": "https://skills.demo/scripture/discourse-review#reading-aac8eb071b02f1d8db9612",
+            "kind": "reading-question",
+            "status": "marked",
+            "sourceWord": "μὴ"
+          },
+          {
+            "id": "https://skills.demo/scripture/discourse-review#reading-3bcaed60f967a02ac045ec",
+            "kind": "reading-question",
+            "status": "open",
+            "sourceWord": "ἀφιέτω"
+          },
+          {
+            "id": "https://skills.demo/scripture/discourse-review#unit-1Cor-c7-U4-pred-9",
+            "kind": "predicate",
+            "status": "marked",
+            "sourceWord": "ἀφιέτω"
+          }
+        ],
+        "writings": [
+          {
+            "id": "urn:seed:usage:0e5bcec1115395391c60c6991854773f1d4e5bd9181ab673ddc540b6a3210aec:e3c3173b24a6c30840eb24382",
+            "strongs": "G3361",
+            "lemma": "μὴ ἀφιέτω",
+            "quote": "καὶ ἄνδρα γυναῖκα μὴ ἀφιέναι",
+            "locator": "1Cor.7.11",
+            "source": "urn:scripture:wlc-ne1904:1Cor.7.11",
+            "licence": "public-domain",
+            "attribution": "Nestle 1904 Greek, positions and morphology from the frozen Berean source catalogue",
+            "period": "Greek New Testament",
+            "genre": "canonical source",
+            "corpusScope": "nt",
+            "sourceSHA256": "7338cb7fdca9a60552bc9ae0db9e99c34ecf3f75d2f5d3d55579bd0658617685",
+            "workSHA256": "7827e8bb28d070ddc0e8b92db68696da1f4b0bf2a1729098975a90b3dab231d9",
+            "positions": [
+              14,
+              15
+            ],
+            "matched": [
+              "μὴ",
+              "ἀφιέναι"
+            ],
+            "possibleVerbalDependence": false,
+            "role": "other-scripture-use",
+            "contribution": "shows ἀφιέναι paired with ἀνδρα γυναῖκα in a marital-release context, supporting 'divorce' sense",
+            "stance": "supports"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "1Cor.7.22",
+      "run": "run:7f4773a996e1cd63",
+      "status": "completed",
+      "textDigest": "0x70beef8e0bcd1852d826e94018dd37d622574d1833dc8577e4ab5984dea1a33b",
+      "packetDigest": "0xf2995cc7a4937e224884faed876bab0da93e7d226d67f704cebe4420633598a4",
+      "activities": [
+        {
+          "step": "tokens",
+          "target": "mcp.translation.get_source_tokens"
+        },
+        {
+          "step": "lexicon",
+          "target": "mcp.translation.lookup_lexicon"
+        },
+        {
+          "step": "names",
+          "target": "mcp.translation.lookup_names"
+        },
+        {
+          "step": "meaningReview",
+          "target": "local.scripture_meaning"
+        },
+        {
+          "step": "admission",
+          "target": "local.admit_evidence"
+        },
+        {
+          "step": "usagePlan",
+          "target": "drafter"
+        },
+        {
+          "step": "usageLookup",
+          "target": "local.source_context_usage"
+        },
+        {
+          "step": "sourcePacket",
+          "target": "local.source_reading_packet"
+        },
+        {
+          "step": "skeleton",
+          "target": "mcp.translation.get_skeleton"
+        },
+        {
+          "step": "sense",
+          "target": "drafter"
+        },
+        {
+          "step": "senseAdmitted",
+          "target": "mcp.translation.admit_skeleton_senses"
+        },
+        {
+          "step": "render",
+          "target": "drafter"
+        },
+        {
+          "step": "renderChecked",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "render2",
+          "target": "drafter"
+        },
+        {
+          "step": "render2Checked",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "render3",
+          "target": "drafter"
+        },
+        {
+          "step": "finalRenderCheck",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "sourceAudit",
+          "target": "drafter"
+        },
+        {
+          "step": "auditBoundFirst",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "sourceAuditRebound",
+          "target": "drafter"
+        },
+        {
+          "step": "auditBound",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "auditRender",
+          "target": "drafter"
+        },
+        {
+          "step": "completedAuditRender",
+          "target": "local.complete_source_audit_render"
+        },
+        {
+          "step": "focusedAuditRender",
+          "target": "drafter"
+        },
+        {
+          "step": "boundFocusedRender",
+          "target": "local.bind_source_audit_correction"
+        },
+        {
+          "step": "auditedRenderCheck",
+          "target": "mcp.translation.check_skeleton_render"
+        },
+        {
+          "step": "secondSourceAudit",
+          "target": "drafter"
+        },
+        {
+          "step": "secondAuditBoundFirst",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "secondSourceAuditRebound",
+          "target": "drafter"
+        },
+        {
+          "step": "secondAuditBound",
+          "target": "local.check_source_english_audit"
+        },
+        {
+          "step": "draft",
+          "target": "local.freeze_source_render"
+        },
+        {
+          "step": "unblind",
+          "target": "local.unblind"
+        },
+        {
+          "step": "repair",
+          "target": "mcp.translation.repair_alignments"
+        },
+        {
+          "step": "repaired",
+          "target": "local.coalesce"
+        },
+        {
+          "step": "checks",
+          "target": "mcp.translation.run_translation_checks"
+        },
+        {
+          "step": "checksBlind",
+          "target": "local.relabel_checks"
+        },
+        {
+          "step": "sourceNotes",
+          "target": "local.source_apparatus"
+        },
+        {
+          "step": "verseEvidence",
+          "target": "local.verse_translation_evidence"
+        },
+        {
+          "step": "propose",
+          "target": "mcp.translation.propose_translation"
+        },
+        {
+          "step": "answer",
+          "target": "answer"
+        }
+      ],
+      "sourceWord": [
+        "ἀπελεύθερος",
+        "G558",
+        "N-NMS"
+      ],
+      "lexicalMatchCounts": {
+        "sameBook": 0,
+        "otherNT": 0,
+        "greekOT": 0,
+        "period": 20
+      },
+      "usageInventory": {
+        "nt": 27,
+        "period": 204,
+        "lxx": 55
+      },
+      "decision": {
+        "label": "v6",
+        "slot": 7,
+        "wording": "freedman",
+        "alternative": "one set free",
+        "reason": "ἀπελεύθερος denotes a person formally released from slavery, here metaphorically the Lord's freedman.",
+        "facts": [
+          {
+            "id": "https://skills.demo/scripture/discourse-review#reading-42f83f3b9ee21bff7caddb",
+            "kind": "reading-question",
+            "status": "marked",
+            "sourceWord": "ἀπελεύθερος"
+          }
+        ],
+        "writings": [
+          {
+            "id": "urn:seed:usage:0e5bcec1115395391c60c6991854773f1d4e5bd9181ab673ddc540b6a3210aec:e7294574a5a3458ce5efd3a41",
+            "strongs": "G558",
+            "lemma": "ἀπελεύθερος",
+            "quote": "αὐτῷ Δημήτριος ἦν ἀπελεύθερος οὐκ ἄφρων εἰς",
+            "locator": "Plutarch, Pompey 40.1",
+            "source": "https://github.com/PerseusDL/canonical-greekLit/blob/a6eb0cc3e6f6e382934a2c8b33577d2fb4371e00/data/tlg0007/tlg045/tlg0007.tlg045.perseus-grc2.xml",
+            "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "attribution": "Plutarch. Plutarch's Lives, Vol. V. Perrin, Bernadotte, editor. Cambridge, MA: Harvard University Press; London: William Heinemann Ltd., 1917.",
+            "period": "late first to early second century CE",
+            "genre": "biography and moral essays",
+            "corpusScope": "period",
+            "sourceSHA256": "f435c6c229e3359a8500673c298bc543556754837ddce428aeb52402dbca363a",
+            "workSHA256": "7d98a28c1323b7081fe48e5cc341d68ed5f852315641e21c7b643ef670b424bd",
+            "positions": [
+              9
+            ],
+            "matched": [
+              "ἀπελεύθερος"
+            ],
+            "possibleVerbalDependence": false,
+            "role": "period-form-parallel",
+            "contribution": "Period usage of ἀπελεύθερος for a manumitted slave supports the technical sense of 'freedman' here.",
+            "stance": "supports"
+          }
+        ]
+      }
+    }
+  ]
+}

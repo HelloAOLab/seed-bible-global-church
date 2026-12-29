@@ -4,7 +4,11 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { createScriptureCheck } from "../../../apps/reader-web/src/state/reading/scriptureCheck";
+import {
+  checkScriptureAttestation,
+  createScriptureCheck,
+  SCRIPTURE_AGENT_SA,
+} from "../../../apps/reader-web/src/state/reading/scriptureCheck";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) =>
@@ -58,5 +62,52 @@ describe("the translation's attestation", () => {
     expect(asked.filter((u) => u.includes("verification.json"))).toHaveLength(
       1
     );
+  });
+});
+
+describe("the Scripture Agent generation change", () => {
+  it("verifies the RBS-1 release with the current agent and the archived BSB with its previous agent", async () => {
+    for (const doc of [fixture("RBS-1.verification.json"), good]) {
+      const result = await checkScriptureAttestation(
+        doc,
+        doc.translationId,
+        doc.corpus.root,
+        SCRIPTURE_AGENT_SA
+      );
+      expect(result.ok).toBe(true);
+    }
+  });
+
+  it("keeps the archived signature bound to its edition and published root", async () => {
+    const root = "0x" + "1".repeat(64);
+    const changed = {
+      ...good,
+      corpus: { ...good.corpus, root },
+      attestation: {
+        ...good.attestation,
+        credentialSubject: {
+          ...good.attestation.credentialSubject,
+          corpusRoot: root,
+        },
+      },
+    };
+    expect(
+      await checkScriptureAttestation(
+        changed,
+        good.translationId,
+        root,
+        SCRIPTURE_AGENT_SA
+      )
+    ).toMatchObject({ ok: false, reason: "not signed for the expected agent" });
+    expect(
+      (
+        await checkScriptureAttestation(
+          good,
+          "rbs-1",
+          good.corpus.root,
+          SCRIPTURE_AGENT_SA
+        )
+      ).ok
+    ).toBe(false);
   });
 });

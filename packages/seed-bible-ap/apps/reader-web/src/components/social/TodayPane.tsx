@@ -9,9 +9,8 @@ import type { RecentReading } from "../../state/records/history";
 import { CommunityFeed } from "./CommunityFeed";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
-import { AccountCard } from "../chrome/AccountPane";
-import { DEFAULT_ESTATE } from "../../session";
-import { estateById } from "../../../../../estate/faithnet";
+import { AccountCard, HomeSignInButton } from "../chrome/AccountPane";
+import { homeOf, isTownsPerson } from "../../session";
 import { parseRoute } from "../../state/reading/route";
 import { friendLink } from "../../state/social/friendship";
 import { isEmail } from "../../state/social/invites";
@@ -27,12 +26,13 @@ function label(state: ReaderState, chapter: string) {
 export function TodayPane({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const { today, bookmarks, saves, reading } = state;
-  const signedIn = !!state.session.value;
-  const home = estateById(DEFAULT_ESTATE)!.home;
+  const session = state.session.value;
+  const signedIn = !!session;
+  const townFeatures = !session || isTownsPerson(session);
 
   useEffect(() => {
-    if (signedIn && !today.loadedFor.value) void today.refresh();
-  }, [signedIn]);
+    if (session && townFeatures && !today.loadedFor.value) void today.refresh();
+  }, [session, townFeatures]);
   const [recent, setRecent] = useState<RecentReading[]>([]);
   const [recentRead, setRecentRead] = useState(false);
   const changed = state.buckets.changed.value;
@@ -71,7 +71,9 @@ export function TodayPane({ state }: { state: ReaderState }) {
           {recentRead && <TodayWelcome state={state} hasReading={hasReading} />}
           {/* As on seedbible.org, the verse of the day is for a signed-in reader. */}
           {signedIn && <VerseOfTheDay state={state} onOpen={open} />}
-          {signedIn && <SharedWithMe state={state} onOpen={(c) => open(c)} />}
+          {signedIn && townFeatures && (
+            <SharedWithMe state={state} onOpen={(c) => open(c)} />
+          )}
           <div className="sb-content-section">
             <div className="sb-content-section-head">
               <h3 className="sb-content-section-title">
@@ -197,16 +199,20 @@ export function TodayPane({ state }: { state: ReaderState }) {
             ))}
           </div>
 
-          <FriendsSection state={state} />
+          {townFeatures && (
+            <>
+              <FriendsSection state={state} />
 
-          <CommunityFeed state={state} />
-          <p className="sb-small sb-muted">
-            {t("today-how", {
-              defaultValue:
-                "Friends see only what you publish. Your private marks never leave your Library.",
-            })}{" "}
-            {parseRoute(location.pathname) ? "" : ""}
-          </p>
+              <CommunityFeed state={state} />
+              <p className="sb-small sb-muted">
+                {t("today-how", {
+                  defaultValue:
+                    "Friends see only what you publish. Your private marks never leave your Library.",
+                })}{" "}
+                {parseRoute(location.pathname) ? "" : ""}
+              </p>
+            </>
+          )}
         </div>
       )}
     </section>
@@ -218,11 +224,48 @@ export function TodayPane({ state }: { state: ReaderState }) {
  * and who is here right now (the green dot, tap to open the same chapter). Shown in Today and as its own pane
  * (the old FriendsPane); adding and inviting happen at your Home.
  */
-/** A refusal that only signing in again heals: the workspace holds no (or no longer a valid) wire for this reader. */
-export const needsSignInAgain = (message: string) =>
-  /no permission to ask your agent|sign in again|no longer accepts|no wire/i.test(
-    message
+export function FriendsReadNotice({ state }: { state: ReaderState }) {
+  const { t } = useI18n();
+  const error = state.today.contactsError.value;
+  if (!error) return null;
+  const reconnect = state.today.contactsStatus.value === "reconnect";
+  const session = state.session.value;
+  const home = homeOf(session).home;
+  return (
+    <div className="sb-pane-notice sb-friends-notice">
+      <p role="status">
+        {reconnect
+          ? t("friends-need-permission", {
+              defaultValue:
+                "Sign in again with your Faithnet account to let Seed Bible read your friends list.",
+            })
+          : t("friends-unreadable", {
+              defaultValue: "Your friends could not be read just now.",
+            })}
+      </p>
+      {reconnect ? (
+        <>
+          {session && !session.wire && session.wireNote && (
+            <p className="sb-small sb-muted">{session.wireNote}</p>
+          )}
+          <HomeSignInButton state={state} />
+        </>
+      ) : (
+        <button
+          className="sb-note-button"
+          onClick={() => void state.today.refresh()}
+        >
+          {t("try-again", { defaultValue: "Try again" })}
+        </button>
+      )}{" "}
+      <a href={`${home}/friends`} target="_blank" rel="noreferrer">
+        {t("view-friends-on-faithnet", {
+          defaultValue: "View friends on Faithnet",
+        })}
+      </a>
+    </div>
   );
+}
 
 export function FriendsSection({ state }: { state: ReaderState }) {
   const { t } = useI18n();
@@ -271,42 +314,10 @@ export function FriendsSection({ state }: { state: ReaderState }) {
         </p>
       )}
       {!signedIn && <AccountCard state={state} />}
-      {signedIn &&
-        today.contactsError.value &&
-        (needsSignInAgain(today.contactsError.value) ? (
-          <div className="sb-pane-notice sb-friends-notice">
-            <p>
-              {t("friends-need-permission", {
-                defaultValue:
-                  "To show your friends, the reader needs your permission to ask your agent. Sign in again to give it — nothing on this device is lost.",
-              })}
-            </p>
-            <button
-              className="sb-note-button sb-note-button-primary"
-              onClick={() => (state.ui.pane.value = "account")}
-            >
-              {t("connect-again", { defaultValue: "Sign in again" })}
-            </button>
-          </div>
-        ) : (
-          <div className="sb-pane-notice sb-friends-notice">
-            <p>
-              {t("friends-unreadable", {
-                defaultValue: "Your friends could not be read just now.",
-              })}
-            </p>
-            <p className="sb-small sb-muted">{today.contactsError.value}</p>
-            <button
-              className="sb-note-button"
-              onClick={() => void today.refresh()}
-            >
-              {t("try-again", { defaultValue: "Try again" })}
-            </button>
-          </div>
-        ))}
+      {signedIn && <FriendsReadNotice state={state} />}
       {signedIn && <FriendRequests state={state} />}
       {signedIn &&
-        !today.contactsLoading.value &&
+        today.contactsStatus.value === "ready" &&
         !today.friends.value.length &&
         !today.contactsError.value && (
           <p className="sb-content-empty">

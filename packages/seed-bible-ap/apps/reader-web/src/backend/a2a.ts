@@ -9,7 +9,7 @@ import type {
 } from "@seed/library-client";
 import type { BucketItem } from "@seed/seed-schema";
 import { A2A_BASE } from "../api";
-import type { ReaderSession } from "../session";
+import { isTownsPerson, type ReaderSession } from "../session";
 import {
   BackendError,
   type PublishReceipt,
@@ -29,7 +29,14 @@ import {
 } from "./ReaderBackend";
 import type { Offering } from "../state/social/discover";
 import type { HuddleAnswer } from "../state/sessions/huddle";
-import type { JourneyView, PrayersView } from "../state/faith/faith";
+import type {
+  ChurchDescription,
+  ChurchHome,
+  ChurchSite,
+  DirectoryChurch,
+  JourneyView,
+  PrayersView,
+} from "../state/faith/faith";
 import type { Contact } from "../state/social/today";
 import { agentAddress } from "../state/records/marks";
 
@@ -43,6 +50,18 @@ interface HarnessReply {
     results?: Array<{ toolId: string; result: unknown }>;
   };
   error?: string;
+}
+
+/** What the workspace's answer says of a church; a field left out here never reaches the page. */
+export function churchDescriptionOf(
+  r: Record<string, unknown>
+): ChurchDescription {
+  return {
+    church: r.church as ChurchDescription["church"],
+    sites: (r.sites as ChurchSite[] | undefined) ?? [],
+    groups: (r.groups as ChurchDescription["groups"] | undefined) ?? [],
+    ...(typeof r.rosterApp === "string" ? { rosterApp: r.rosterApp } : {}),
+  };
 }
 
 export function createA2aBackend(
@@ -221,11 +240,16 @@ export function createA2aBackend(
     },
     async contacts() {
       const r = await ask("seed.workspace.contacts", {}, "who are my contacts");
-      return (r.contacts as Contact[] | undefined) ?? [];
+      if (!Array.isArray(r.contacts))
+        throw new BackendError(
+          "The reader workspace did not return a contacts list.",
+          "unavailable"
+        );
+      return r.contacts as Contact[];
     },
     async presenceBeat(beat) {
       const s = getSession();
-      if (!s) return;
+      if (!s || !isTownsPerson(s)) return;
       await fetchImpl(`${A2A_BASE}/api/presence/beat`, {
         method: "POST",
         headers: {
@@ -238,7 +262,7 @@ export function createA2aBackend(
     },
     async presenceFriends() {
       const s = getSession();
-      if (!s) return [];
+      if (!s || !isTownsPerson(s)) return [];
       const res = await fetchImpl(`${A2A_BASE}/api/presence/friends`, {
         headers: { authorization: `Bearer ${s.token}` },
       });
@@ -272,8 +296,13 @@ export function createA2aBackend(
     },
     async friends() {
       const r = await ask("seed.workspace.friends", {}, "who are my friends");
+      if (!Array.isArray(r.friends))
+        throw new BackendError(
+          "The reader workspace did not return a friends list.",
+          "unavailable"
+        );
       return {
-        friends: (r.friends as FriendsView["friends"] | undefined) ?? [],
+        friends: r.friends as FriendsView["friends"],
         requests: (r.requests as FriendsView["requests"] | undefined) ?? [],
         requested: (r.requested as FriendsView["requested"] | undefined) ?? [],
         ended: (r.ended as FriendsView["ended"] | undefined) ?? [],
@@ -324,33 +353,48 @@ export function createA2aBackend(
       );
       return { ...(typeof r.answer === "string" ? { answer: r.answer } : {}) };
     },
-    async faithFindChurches(name) {
+    async churchDirectory() {
       const r = await ask(
-        "seed.faith.church.find",
-        { intent: `${name} church` },
-        "find a church on FaithNet"
+        "seed.church.directory",
+        {},
+        "which churches are on FaithNet"
       );
-      const agents =
-        (r.agents as
-          | Array<{
-              agent: string | null;
-              name: string | null;
-              displayName?: string;
-              agentType?: string;
-            }>
-          | undefined) ?? [];
-      // A church agent: typed so by the registry, or named under the .church root.
-      return agents
-        .filter(
-          (a) =>
-            a.agent &&
-            (/church/i.test(a.agentType ?? "") ||
-              /\.church$/i.test(a.name ?? ""))
-        )
-        .map((a) => ({
-          agent: a.agent!,
-          name: a.displayName || a.name || a.agent!,
-        }));
+      return (r.churches as DirectoryChurch[] | undefined) ?? [];
+    },
+    async describeChurch(name) {
+      const r = await ask(
+        "seed.church.describe",
+        { name },
+        "where does this church meet"
+      );
+      return churchDescriptionOf(r);
+    },
+    async faithChurchHome() {
+      const r = await ask(
+        "seed.faith.church.home",
+        {},
+        "which church and site are mine"
+      );
+      const h = (r.home ?? r.record ?? r) as Partial<ChurchHome>;
+      return {
+        churches: Array.isArray(h.churches) ? h.churches : [],
+        defaultChurch:
+          typeof h.defaultChurch === "string" ? h.defaultChurch : null,
+        // An agent that predates groups answers without them.
+        groups: Array.isArray(h.groups) ? h.groups : [],
+      };
+    },
+    async faithSaveChurchHome(args) {
+      const r = await ask(
+        "seed.faith.church.home.save",
+        {
+          churches: args.churches,
+          defaultChurch: args.defaultChurch ?? "",
+          ...(args.groups ? { groups: args.groups } : {}),
+        },
+        "keep my church, site and groups"
+      );
+      return { ...(typeof r.answer === "string" ? { answer: r.answer } : {}) };
     },
     async sharePut(friend, item) {
       const r = await ask(

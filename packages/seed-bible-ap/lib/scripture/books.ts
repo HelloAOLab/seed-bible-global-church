@@ -16,6 +16,7 @@ export interface TranslationBookLike {
   commonName: string;
   firstChapterNumber?: number;
   numberOfChapters?: number;
+  chapterNumbers?: number[];
 }
 
 export type BookId =

@@ -1,0 +1,121 @@
+{
+  "schema": "greek-screening-calibration/1",
+  "tested": "2026-11-21",
+  "scope": "Independent review of Greek interpretation options",
+  "pairedHistoricalBatches": 6,
+  "numberControls": 2,
+  "eligibility": [
+    "supported",
+    "plausible"
+  ],
+  "reference": {
+    "model": "gpt-6.2-astra",
+    "effort": "max"
+  },
+  "scores": {
+    "sol-high": {
+      "historicalOptions": 57,
+      "exactAgreement": 48,
+      "eligibilityAgreement": 53,
+      "speedup": 4.4321360117528545,
+      "seconds": 279.2614365010231,
+      "maxSeconds": 1237.7246694100177,
+      "controls": {
+        "intervention": true,
+        "original": true
+      },
+      "eligibilityDifferences": [
+        {
+          "case": "partnership",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "19.3",
+          "focus": "Phil.1.5#1",
+          "question": "For what does the second ἐπί phrase supply a ground?",
+          "reading": "ground-of-joy-in-petition"
+        },
+        {
+          "case": "partnership",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "23.4",
+          "focus": "Phil.1.5#8",
+          "question": "What can the first-day-to-now phrase qualify?",
+          "reading": "duration-of-confidence"
+        },
+        {
+          "case": "identity-john1",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "36.3",
+          "focus": "John.1.31#7",
+          "question": "How far can the agent behind φανερωθῇ be identified?",
+          "reading": "divine-agent-inferred"
+        },
+        {
+          "case": "greek-noun",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "25.2",
+          "focus": "Phil.2.6#7",
+          "question": "What sense can ἁρπαγμός bear as the rejected classification?",
+          "reading": "prize-to-acquire"
+        }
+      ]
+    },
+    "sol-medium": {
+      "historicalOptions": 57,
+      "exactAgreement": 49,
+      "eligibilityAgreement": 54,
+      "speedup": 6.149925900813336,
+      "seconds": 201.25846869900124,
+      "maxSeconds": 1237.7246694100177,
+      "controls": {
+        "intervention": true,
+        "original": true
+      },
+      "eligibilityDifferences": [
+        {
+          "case": "partnership",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "19.3",
+          "focus": "Phil.1.5#1",
+          "question": "For what does the second ἐπί phrase supply a ground?",
+          "reading": "ground-of-joy-in-petition"
+        },
+        {
+          "case": "partnership",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "23.4",
+          "focus": "Phil.1.5#8",
+          "question": "What can the first-day-to-now phrase qualify?",
+          "reading": "duration-of-confidence"
+        },
+        {
+          "case": "identity-john1",
+          "fast": "weak",
+          "max": "plausible",
+          "option": "36.3",
+          "focus": "John.1.31#7",
+          "question": "How far can the agent behind φανερωθῇ be identified?",
+          "reading": "divine-agent-inferred"
+        }
+      ]
+    }
+  },
+  "selected": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "access": "included-chatgpt",
+    "serviceTier": "default",
+    "appliesTo": "Previously unfinished independent reviews"
+  },
+  "limits": "Selected cases in John and Philippians measure agreement between models. They do not estimate accuracy against a human reference, establish absence of translation memory, or time the whole NT workflow.",
+  "evidence": {
+    "file": "2026-11-21-sol-astra-evidence.json.gz",
+    "sha256": "982abbb308c51eb32cefdbd4706bde1eedd4a18491ffc02ca8f103f8cac5a877",
+    "protocolSHA256": "e3d9580478fba23000b44419539152ae24fdbbaf388683b45551f0de62f73765"
+  }
+}

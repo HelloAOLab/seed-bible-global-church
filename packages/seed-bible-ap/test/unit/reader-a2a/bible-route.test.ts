@@ -89,6 +89,27 @@ describe("which skill a path asks for", () => {
       args: { language: "eng", translationId: "BSB", q: "shepherd", page: 2 },
     });
   });
+  it("maps a verse's dossier to the verse-dossier skill (2026-11-12, the ontology explorer)", () => {
+    const q = new URLSearchParams();
+    expect(skillForPath("/bible/api/dossier/Matt.1.1.json", q)).toEqual({
+      skill: "verse-dossier",
+      args: { reference: "Matt.1.1" },
+      maxAge: 3600,
+    });
+    expect(
+      skillForPath(
+        "/bible/api/dossier/1Cor.13.4.json",
+        new URLSearchParams("edition=rbs")
+      )
+    ).toMatchObject({ args: { reference: "1Cor.13.4", edition: "rbs" } });
+    expect(skillForPath("/bible/api/dossier/Matt.1.json", q)).toBeNull();
+    expect(
+      skillForPath(
+        "/bible/api/dossier/Matt.1.1.json",
+        new URLSearchParams("edition=../x")
+      )
+    ).toMatchObject({ args: { reference: "Matt.1.1" } });
+  });
   it("asks nothing for a path the API does not have", () => {
     expect(skillForPath("/bible/api/BSB/JHN/x.json", q)).toBeNull();
     expect(skillForPath("/bible/api/d/theographic/../../x.json", q)).toBeNull();
@@ -260,6 +281,48 @@ describe("the edge cache", () => {
     g.caches = before;
   });
 
+  it("reads a rolling edition from Scripture even when the edge still holds Philippians alone", async () => {
+    let matches = 0;
+    g.caches = {
+      default: {
+        match: async () => {
+          matches++;
+          return Response.json({ books: ["PHP"] });
+        },
+        put: async () => {
+          throw new Error("rolling release was written to the edge cache");
+        },
+      },
+    };
+    const env: BibleEnv = {
+      SCRIPTURE: {
+        fetch: async (_input, init) => {
+          const body = JSON.parse(String(init?.body));
+          return Response.json({
+            jsonrpc: "2.0",
+            id: body.id,
+            result: {
+              message: {
+                messageId: "m",
+                role: "ROLE_AGENT",
+                parts: [{ data: { books: ["JHN", "PHP"] } }],
+              },
+            },
+          });
+        },
+      },
+    };
+    const app = new Hono<{ Bindings: BibleEnv }>();
+    app.route("/", bibleRoutes);
+    const res = await app.fetch(
+      new Request("https://reader.test/bible/api/rbs-1/books.json"),
+      env
+    );
+    expect(await res.json()).toEqual({ books: ["JHN", "PHP"] });
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(matches).toBe(0);
+  });
+
   it("gives a cached answer back its own lifetime, not the zone's four hours", async () => {
     // Cloudflare's Cache API hands a hit back with the zone's browser lifetime in place of the stored one.
     const stored = new Map<string, Response>();
@@ -315,8 +378,8 @@ describe("the edge cache", () => {
     await Promise.all(pending);
     const second = await get();
     expect(asked).toBe(1);
-    expect(first.headers.get("cache-control")).toBe("public, max-age=300");
-    expect(second.headers.get("cache-control")).toBe("public, max-age=300");
+    expect(first.headers.get("cache-control")).toBe("public, max-age=30");
+    expect(second.headers.get("cache-control")).toBe("public, max-age=30");
     expect(await second.json()).toEqual({ translations: [{ id: "BSB" }] });
   });
 });

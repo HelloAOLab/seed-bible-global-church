@@ -1,0 +1,113 @@
+{
+  "translationId": "rbs-1",
+  "corpus": {
+    "issuer": "0xbbca45e426d95c46fcccac0185c8245d9c420dc5",
+    "edition": "rbs-1",
+    "version": "2026-11-20-philippians.1",
+    "ref": "0x50151c4d6da9e28019accd8cb68829c8ce4387e58ab374313046616785fc97a9",
+    "root": "0x2dee49f9dc1b1d50336209733cb23565a38060711061c3f8335202e5c1d13ca5",
+    "leafCount": 104,
+    "normalization": "ap:normalization:canonical-text-v1",
+    "leafOrder": "books in books.json order, chapters ascending, verses as the source orders them"
+  },
+  "provenance": {
+    "source": "the rbs-1 corpus in demo-bible-mcp's D1 (rbs-translation.svc, version 2026-11-20-philippians.1, corpusRef 0x12517b2fadc5d44657013b13244a1969efd8f0cb5ce031020b1202ab9e910a03, root 0x2dee49f9dc1b1d50336209733cb23565a38060711061c3f8335202e5c1d13ca5)",
+    "catalogSha256": "0x12517b2fadc5d44657013b13244a1969efd8f0cb5ce031020b1202ab9e910a03",
+    "receivedSha256": {
+      "complete": "91aeb5293b7138ab3ef5eb89c4531e5940f3a71be05c6074abe19d9acb3308ef",
+      "books": "ffb51572a0f7dac39010faec307562b81a509a09124281641e2f6652b7c178e9"
+    },
+    "receivedAt": "2026-11-21T01:23:06.737Z",
+    "license": {
+      "attribution": "required",
+      "commercialUse": "allowed",
+      "derivatives": "allowed",
+      "copyleft": false,
+      "publicDomain": false
+    },
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "website": null,
+    "bindingMethod": "usfm-book-chapter-verse",
+    "bindingConfidence": 1,
+    "omitted": [],
+    "refused": []
+  },
+  "attestation": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agenticprimitives.dev/contexts/eip712-signature-2026/v1"
+    ],
+    "type": [
+      "VerifiableCredential",
+      "CorpusAttestation"
+    ],
+    "issuer": "eip155:34348:0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5",
+    "validFrom": "2026-11-21T01:25:29.110Z",
+    "credentialSubject": {
+      "id": "urn:corpus:0x50151c4d6da9e28019accd8cb68829c8ce4387e58ab374313046616785fc97a9",
+      "translationId": "rbs-1",
+      "corpusRef": "0x50151c4d6da9e28019accd8cb68829c8ce4387e58ab374313046616785fc97a9",
+      "corpusRoot": "0x2dee49f9dc1b1d50336209733cb23565a38060711061c3f8335202e5c1d13ca5",
+      "leafCount": 104,
+      "normalization": "ap:normalization:canonical-text-v1",
+      "leafOrder": "books in books.json order, chapters ascending, verses as the source orders them",
+      "committedBy": "0xbbca45e426d95c46fcccac0185c8245d9c420dc5",
+      "source": "the rbs-1 corpus in demo-bible-mcp's D1 (rbs-translation.svc, version 2026-11-20-philippians.1, corpusRef 0x12517b2fadc5d44657013b13244a1969efd8f0cb5ce031020b1202ab9e910a03, root 0x2dee49f9dc1b1d50336209733cb23565a38060711061c3f8335202e5c1d13ca5)",
+      "sourceRelease": "0x12517b2fadc5d44657013b13244a1969efd8f0cb5ce031020b1202ab9e910a03",
+      "receivedSha256": {
+        "complete": "91aeb5293b7138ab3ef5eb89c4531e5940f3a71be05c6074abe19d9acb3308ef",
+        "books": "ffb51572a0f7dac39010faec307562b81a509a09124281641e2f6652b7c178e9"
+      },
+      "license": {
+        "attribution": "required",
+        "commercialUse": "allowed",
+        "derivatives": "allowed",
+        "copyleft": false,
+        "publicDomain": false
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "proof": {
+      "type": "Eip712Signature2026",
+      "created": "2026-11-21T01:25:29.494Z",
+      "verificationMethod": "eip155:34348:0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5#assertion-key-1",
+      "proofPurpose": "assertionMethod",
+      "proofValue": "0xdfe2a289d299a37a0da0ec2b81a4699625c53434ad523c9470446bd4bc5779e41fd3919a5d7632e9b5c211bb2308ae5c2b2fa02268f534efdda710332bb2e9fb1b",
+      "eip712Domain": {
+        "name": "AgenticPrimitivesVC",
+        "version": "1",
+        "chainId": 34348,
+        "verifyingContract": "0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5"
+      },
+      "credentialHash": "0xa7c38d053f16ee58c1e2b4ef1278c61979c3a3db5bffb16bbe0553e1f94a4ce1",
+      "delegatingSigner": {
+        "delegatorIssuer": "0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5",
+        "delegateKey": "0x43a07b8c5f96ffd62b2c5bc0f58bd21daca6e881",
+        "delegationLeaf": {
+          "delegator": "0xbbca45e426d95c46fcccac0185c8245d9c420dc5",
+          "delegate": "0x43a07b8c5f96ffd62b2c5bc0f58bd21daca6e881",
+          "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "caveats": [
+            {
+              "enforcer": "0x5A11D8ff4E5Ef341c66C98dFD2441b5858d8e293",
+              "terms": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006cd58461",
+              "args": "0x"
+            },
+            {
+              "enforcer": "0x147Bfc8736cC01566896442dac46499987C21E0d",
+              "terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "args": "0x"
+            },
+            {
+              "enforcer": "0x8176cd7441055a9022ff24c5447d42be161673b4",
+              "terms": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000bbca45e426d95c46fcccac0185c8245d9c420dc5",
+              "args": "0x"
+            }
+          ],
+          "salt": "295057130594740062106627441185668139080",
+          "signature": "0x9b1e9d908465291f0f893997729a6dfd2403c777e0dd572b51c8267f16ad72c75d10917880068654cef9d5f9a4551bdf4c8b750644742f30b54df253da840eaa1b"
+        }
+      }
+    }
+  }
+}

@@ -71,7 +71,8 @@ export function standingOf(
 export function createFriendship(deps: {
   prefs: KeyValueStore<unknown>;
   friendsView: () => FriendsView | null;
-  refresh: () => Promise<void>;
+  /** Only a freshly read Home roster can confirm a change. */
+  refresh: () => Promise<FriendsView | null>;
   homeOrigin: string;
   openWindow?: (url: string) => void;
   now?: () => number;
@@ -141,16 +142,16 @@ export function createFriendship(deps: {
         deps.openWindow ??
         ((u) => window.open(u, "_blank", "popup,width=520,height=760"))
       )(url);
-    waiting.value = { who, label: label || who, was, landed: false };
+    const pending = { who, label: label || who, was, landed: false };
+    waiting.value = pending;
     stopWatching();
     const before = known(deps.friendsView());
     const beforeRead = deps.friendsView() !== null;
     const start = (deps.now ?? Date.now)();
     watch = setInterval(() => {
-      void deps.refresh().then(() => {
+      void deps.refresh().then((v) => {
         const w = waiting.value;
-        if (!w) return stopWatching();
-        const v = deps.friendsView();
+        if (w !== pending) return;
         let now = standingOf(v, w.who);
         // The one being added, by what was typed; only a name the view cannot match (a name the Home resolved to
         // someone listed under another) falls back to whoever is new — and "new" means nothing while the view had
@@ -196,14 +197,15 @@ export function createFriendship(deps: {
       deps.openWindow ??
       ((u) => window.open(u, "_blank", "popup,width=520,height=760"))
     )(url);
-    removing.value = { who, label: label || who, done: false };
+    const pending = { who, label: label || who, done: false };
+    removing.value = pending;
     clearInterval(removeWatch);
     const start = (deps.now ?? Date.now)();
     removeWatch = setInterval(() => {
-      void deps.refresh().then(() => {
+      void deps.refresh().then((view) => {
         const r = removing.value;
-        if (!r) return clearInterval(removeWatch);
-        const gone = standingOf(deps.friendsView(), r.who) === "none";
+        if (r !== pending) return;
+        const gone = view !== null && standingOf(view, r.who) === "none";
         if (gone)
           removing.value = {
             ...r,

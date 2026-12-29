@@ -382,6 +382,9 @@ export function DiscoverPane({ state }: { state: ReaderState }) {
           </button>
         </div>
       </header>
+      <a className="sb-discover-histories" href="/people/">
+        {t("people-histories", { defaultValue: "People histories" })}
+      </a>
       <nav
         className="sb-discover-chips"
         aria-label={t("discover-sources", { defaultValue: "What to show" })}

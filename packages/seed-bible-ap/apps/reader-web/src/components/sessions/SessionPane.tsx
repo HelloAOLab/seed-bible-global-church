@@ -5,6 +5,8 @@ import { HuddleCard } from "./HuddleCall";
 import { useState } from "preact/hooks";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
+import { isTownsPerson } from "../../session";
+import { TOWN } from "../../../../../estate/faithnet";
 import { AccountCard } from "../chrome/AccountPane";
 import { requestEndSession } from "./SessionSettings";
 import { standingOf } from "../../state/social/friendship";
@@ -57,7 +59,9 @@ function ParticipantFriend(props: {
 export function SessionPane({ state }: { state: ReaderState }) {
   const { t } = useI18n();
   const live = state.live;
-  const signedIn = !!state.session.value;
+  const session = state.session.value;
+  const signedIn = !!session;
+  const canJoin = !session || isTownsPerson(session);
   const [joinId, setJoinId] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const [guestName, setGuestName] = useState("");
@@ -94,9 +98,20 @@ export function SessionPane({ state }: { state: ReaderState }) {
           <span className="material-symbols-outlined">close</span>
         </button>
       </header>
-      {live.error.value && <p className="sb-pane-error">{live.error.value}</p>}
+      {!canJoin && (
+        <p className="sb-small">
+          {t("account-other-town", {
+            town: TOWN.label,
+            defaultValue:
+              "Friends, live sessions and publishing are for people whose Home is on {{town}}. Reading, your own marks and the companion work the same.",
+          })}
+        </p>
+      )}
+      {canJoin && live.error.value && (
+        <p className="sb-pane-error">{live.error.value}</p>
+      )}
 
-      {!live.active.value && (
+      {canJoin && !live.active.value && (
         <div className="sb-account-card">
           {!signedIn && (
             <p className="sb-small">
@@ -217,7 +232,7 @@ export function SessionPane({ state }: { state: ReaderState }) {
         </div>
       )}
 
-      {live.active.value && s && (
+      {canJoin && live.active.value && s && (
         <>
           <div className="sb-account-card">
             <p className="sb-small">

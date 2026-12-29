@@ -2,6 +2,7 @@
 // toolbar opens a box just above it. Books match as you type, from the open translation's own list ("Gen 2" offers
 // Genesis 2); verses follow from the search service. ↑ ↓ and Enter choose; Esc or a tap elsewhere closes. A result
 // opens in the tab on screen, or with ↗ in a new one.
+import { bookHasChapter } from "../../../../../lib/scripture/verseReferenceBounds";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { ReaderState } from "../../state";
 import { useI18n } from "../../i18n";
@@ -51,8 +52,7 @@ export function matchBookReferences(
       return {
         bookId: b.id,
         bookName: b.commonName || b.name,
-        chapterNumber:
-          n >= b.firstChapterNumber && n <= b.lastChapterNumber ? n : null,
+        chapterNumber: bookHasChapter(b, n) ? n : null,
       };
     });
 }

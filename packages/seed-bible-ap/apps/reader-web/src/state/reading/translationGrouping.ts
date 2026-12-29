@@ -12,12 +12,33 @@ export interface TranslationLanguageGroup {
 
 /**
  * Which slice of the catalog the picker shows:
- * - "complete" — only translations with the full 66 books (plus whatever is
- *   already selected, so the current pick never disappears from the list).
+ * - "complete" — full Bibles, the current selection, and the English RBS comparison editions.
  * - "popular" — only the widely-read languages in `popularLanguages`.
  * - "all" — everything.
  */
 export type TranslationViewMode = "complete" | "all" | "popular";
+
+/** The two publisher editions readers compare side by side under English. */
+const englishComparisonEditions = ["rbs", "rbs-1"];
+function comparisonEditionRank(translation: Translation): number {
+  const index =
+    translation.language === "eng"
+      ? englishComparisonEditions.indexOf(translation.id)
+      : -1;
+  return index < 0 ? englishComparisonEditions.length : index;
+}
+
+export function orderPickerTranslations(
+  translations: Translation[],
+  selectedId: string
+): Translation[] {
+  return [...translations].sort(
+    (a, b) =>
+      comparisonEditionRank(a) - comparisonEditionRank(b) ||
+      Number(b.id === selectedId) - Number(a.id === selectedId) ||
+      a.name.localeCompare(b.name)
+  );
+}
 
 /** Languages treated as "popular" by the picker's default filter. */
 export const DEFAULT_POPULAR_LANGUAGES = [
@@ -175,10 +196,10 @@ export function filterTranslationGroups(
       if (viewMode === "complete") {
         const filteredTranslations = group.translations.filter(
           (translation) =>
-            !(
-              translation.numberOfBooks < 66 &&
-              translation.id !== selectedTranslation?.id
-            )
+            !(translation.numberOfBooks < 66) ||
+            translation.id === selectedTranslation?.id ||
+            comparisonEditionRank(translation) <
+              englishComparisonEditions.length
         );
 
         if (filteredTranslations.length > 0) {

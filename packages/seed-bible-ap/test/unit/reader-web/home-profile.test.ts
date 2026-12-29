@@ -53,7 +53,7 @@ function home(initial: Held | "no_grant", opts: { blocked?: boolean } = {}) {
   const hp = createHomeProfile({
     base: "https://reader-a2a.test",
     bearer: () => "id-token",
-    homeOrigin: "https://home.test",
+    homeOrigin: () => "https://home.test",
     fetchImpl,
     openWindow: () => {
       order.push("window");

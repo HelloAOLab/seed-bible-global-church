@@ -1,0 +1,123 @@
+{
+  "choices": [
+    {
+      "alternative": "reasonableness",
+      "facts": [
+        {
+          "id": "https://skills.demo/scripture/discourse-review#reading-4b82339e1d047cebf21689",
+          "kind": "reading-question",
+          "sourceWord": "ἐπιεικὲς",
+          "status": "open"
+        }
+      ],
+      "reason": "The underlying sense ranges from considerate gentleness to equitable reasonableness or yielding forbearance; 'gentleness' keeps the broad, personal-virtue reading most natural in English.",
+      "slot": 2,
+      "word": "ἐπιεικὲς",
+      "wording": "gentleness",
+      "writings": []
+    }
+  ],
+  "comparison": {
+    "measure": {
+      "ceiling": {
+        "basis": "independent",
+        "overlap": 0.533,
+        "pairs": 12,
+        "run": 8
+      },
+      "nearest": {
+        "edition": "web",
+        "identical": false,
+        "overlap": 0.769,
+        "run": 11,
+        "span": "let your gentleness be known to all men the lord is"
+      },
+      "perEdition": [
+        {
+          "edition": "apb",
+          "identical": false,
+          "overlap": 0.692,
+          "run": 7
+        },
+        {
+          "edition": "asv",
+          "identical": false,
+          "overlap": 0.353,
+          "run": 5
+        },
+        {
+          "edition": "bsb-ebible",
+          "identical": false,
+          "overlap": 0.5,
+          "run": 4
+        },
+        {
+          "edition": "kjv",
+          "identical": false,
+          "overlap": 0.353,
+          "run": 5
+        },
+        {
+          "edition": "lsv",
+          "identical": false,
+          "overlap": 0.692,
+          "run": 9
+        },
+        {
+          "edition": "web",
+          "identical": false,
+          "overlap": 0.769,
+          "run": 11
+        }
+      ],
+      "ref": "Phil.4.5",
+      "verdict": "recalled",
+      "words": 12
+    },
+    "pretraining": "unknown",
+    "stage": "after-text-freeze"
+  },
+  "decisionId": "dec-2a1efa26f083",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "ontologyInputsForThisVerse": [
+    {
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c4",
+      "graphHash": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+      "ref": "Phil.4.5",
+      "revision": "de15d5d0a2c0ca244051bc213f32bbcfe4f924ff67dff49c58812255c727d028",
+      "source": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb"
+    },
+    {
+      "graph": "urn:skills:context:scripture:discourse:reviews:Phil.book",
+      "graphHash": "c1c70077d49ca18f96f88018ac77d2d3920b382ee5b05085134885a50a4f8fc2",
+      "ref": "Phil.4.5",
+      "revision": "29ed847abeb2edde0fae1a379265d8ce3e3ee71d38871cbef639bd04cd3770c2",
+      "source": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb"
+    }
+  ],
+  "osis": "Phil.4.5",
+  "packetDigest": "0xdadfc9684987e19f83d85ccda0dbb1902550adaf2b392509cf4edbe291cbb2e0",
+  "passage": {
+    "checker": "2026-11-19.43",
+    "end": "2026-11-20T21:22:06.162Z",
+    "models": [
+      {
+        "model": "claude-sonnet-5",
+        "provider": "anthropic"
+      }
+    ],
+    "packet": "0xdadfc9684987e19f83d85ccda0dbb1902550adaf2b392509cf4edbe291cbb2e0",
+    "range": "Phil.4.4-Phil.4.9",
+    "run": "run:cae6f88b54f5c71b"
+  },
+  "runRef": "run:cae6f88b54f5c71b",
+  "text": "Let your gentleness be known to all men. The Lord is near.",
+  "textDigest": "0x001bba98bc1382913165bcc3ec46c87dfb37c364503708ca307db3159908f5e5",
+  "unresolved": [
+    {
+      "label": "v2",
+      "reason": "Interpretation could not be tied to the exact wording and cited source evidence",
+      "slot": 9
+    }
+  ]
+}

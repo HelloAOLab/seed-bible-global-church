@@ -105,13 +105,8 @@ describe("session expiry", () => {
     vi.setSystemTime(hours(2));
     const r = await state.outbox.flush();
     expect(r.merged).toEqual([]);
-    expect(r.error).toMatch(/wire/i);
-    expect(agent.refusals.length).toBeGreaterThan(0);
-    expect(new Set(agent.refusals.map((x) => x.error))).toEqual(
-      new Set([
-        "the Home returned a delegation that is not an ask-as-me wire (session wire outside its timestamp window)",
-      ])
-    );
+    expect(r.error).toMatch(/permission to ask your agent.*sign in again/i);
+    expect(agent.refusals).toEqual([]);
     expect(state.outbox.pending.value).toBe(1);
     expect(state.sessionTrouble.value).toBe("wire");
     expect(

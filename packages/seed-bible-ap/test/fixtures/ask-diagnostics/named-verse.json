@@ -1,0 +1,395 @@
+{
+  "recorded": "2026-12-03T14:23:15.927Z",
+  "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the memory endpoint is scripted.",
+  "answer": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
+  "ok": true,
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "Where did John baptize in John 3:23?",
+    "orchestration": "plan",
+    "totalMs": 17,
+    "outcome": {
+      "kind": "answer",
+      "status": "delivered",
+      "reason": null,
+      "explanation": null,
+      "needed": null,
+      "delivered": ["John.3.23"],
+      "locus": null
+    },
+    "route": {
+      "handledBy": "reader:named-verse",
+      "paths": [
+        {
+          "path": "reader:named-verse",
+          "atMs": 12,
+          "detail": {}
+        }
+      ],
+      "sentence": "The question named its verse, so the existing reader read it."
+    },
+    "steps": [
+      {
+        "step": "skills-registry",
+        "text": "Read the Scripture skill registry",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "greek-source",
+        "text": "Open the released Greek record source",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      }
+    ],
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1",
+          "digest": "0x6b710199db46b8f5562c2059b8005451634d94c0ee9835259e3849f30216adde"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 5,
+        "ms": 6,
+        "modelCalls": [7],
+        "detail": {
+          "koine": "Ποῦ ἐβάπτιζεν ὁ Ἰωάννης;",
+          "aspects": ["disputed"],
+          "mentions": [],
+          "versesNamed": ["John.3.23"],
+          "lexemes": [],
+          "flow": null,
+          "steps": [
+            {
+              "step": "skills-registry",
+              "text": "Read the Scripture skill registry",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            },
+            {
+              "step": "greek-source",
+              "text": "Open the released Greek record source",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            }
+          ],
+          "modelMs": 0
+        }
+      },
+      {
+        "id": "lookups",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the question asks no family relationship and continues no earlier relationship answer",
+        "modelCalls": [],
+        "detail": {
+          "steps": []
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 12,
+        "ms": 0,
+        "reason": "the passage finder was not eligible: the question names a verse, so the existing reader reads that verse; the typed plan was not eligible: the question names a verse (the typed plan adds only when no verse is named); the lift nominated no typed flow",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan",
+          "greekSource": true,
+          "namesVerse": true,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "peopleIndexLookup": false,
+          "finder": false,
+          "finderBlocked": [
+            "the question names a verse, so the existing reader reads that verse"
+          ],
+          "typedPlanEligible": false,
+          "typedBlocked": [
+            "the question names a verse (the typed plan adds only when no verse is named)",
+            "the lift nominated no typed flow"
+          ],
+          "typedPlanReason": "the question names a verse (the typed plan adds only when no verse is named); the lift nominated no typed flow"
+        }
+      },
+      {
+        "id": "dedicated",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no dedicated search (people index, person history, event location, shared event, later writings, group members) applied to this question",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not eligible: the question names a verse (the typed plan adds only when no verse is named); the lift nominated no typed flow",
+        "modelCalls": [],
+        "detail": {
+          "type": null,
+          "decision": null
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not eligible: the question names a verse, so the existing reader reads that verse",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": null,
+          "used": 0,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "done",
+        "startMs": 12,
+        "ms": 5,
+        "modelCalls": [],
+        "detail": {
+          "reads": [
+            {
+              "n": 1,
+              "verses": ["John.3.23"],
+              "result": {
+                "ok": true,
+                "status": "delivered",
+                "reason": null
+              }
+            }
+          ],
+          "evidence": {
+            "requested": ["John.3.23"],
+            "provided": ["John.3.23"],
+            "contextLimited": false,
+            "permitted": ["source-tokens", "discourse-review"],
+            "missingRequirements": [],
+            "modernTranslations": 0,
+            "laterCommentaries": 0
+          },
+          "search": []
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [14],
+        "detail": {
+          "from": "passage-reader",
+          "selected": 1,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [
+            {
+              "id": "c1",
+              "text": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
+              "verses": ["John.3.23"]
+            }
+          ],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [15],
+        "detail": {
+          "drafted": ["c1"],
+          "repaired": []
+        }
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "done",
+        "startMs": null,
+        "ms": null,
+        "modelCalls": [16],
+        "detail": {
+          "flagged": [],
+          "struck": [],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 17,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "kind": "answer",
+          "status": "delivered",
+          "reason": null,
+          "explanation": null,
+          "needed": null,
+          "delivered": ["John.3.23"],
+          "locus": null
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": false,
+      "reason": "not eligible: the question names a verse, so the existing reader reads that verse",
+      "cap": 4,
+      "used": 0,
+      "foundBy": null,
+      "ways": []
+    },
+    "memory": {
+      "status": "not-configured",
+      "reason": "no memory model endpoint is configured for this deployment",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "prompt": null,
+      "reply": null,
+      "keys": [],
+      "entities": [],
+      "dropped": [],
+      "omitted": 0,
+      "calls": []
+    },
+    "claims": {
+      "from": "passage-reader",
+      "selected": 1,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [
+        {
+          "id": "c1",
+          "text": "John was baptizing at Aenon near Salim, because there was much water there. (John 3:23)",
+          "verses": ["John.3.23"]
+        }
+      ],
+      "answerCheck": null
+    },
+    "writer": {
+      "drafted": ["c1"],
+      "flagged": [],
+      "repaired": [],
+      "struck": [],
+      "final": [
+        {
+          "id": "c1",
+          "finding": "supported"
+        }
+      ],
+      "layerChecks": []
+    },
+    "modelCalls": [
+      {
+        "seq": 7,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 11,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 14,
+        "name": "select_canonical_propositions",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 16,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Select claims as exact Greek spans",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 15,
+        "name": "render_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 16,
+        "ms": 1,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Write the answer in the reader’s language",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 16,
+        "name": "check_canonical_wording",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 17,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Independent check of each sentence against its Greek",
+        "during": "reader:1",
+        "codeCheck": "accepted"
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,10 @@
+PREFIX rel: <https://skills.demo/scripture/relationships#>
+SELECT ?word ?scope ?holder ?master WHERE {
+  GRAPH ?greek {
+    ?reading a rel:ScopedReading ; rel:kind rel:kind-disciple ;
+             rel:anchor ?word ; rel:scope ?scope ; rel:holderAnchor ?holder .
+    OPTIONAL { ?reading rel:masterAnchor ?master }
+  }
+  GRAPH ?index { <urn:skills:context:scripture:relationship-audit:manifest:f17ed5deeac6167a5b50f4b8412b3dbf1e24d0f2225d5a9a37921fa36182711e> <http://rdfs.org/ns/void#subset> ?greek }
+  FILTER(CONTAINS(STR(?greek), "-greek:"))
+} ORDER BY ?word

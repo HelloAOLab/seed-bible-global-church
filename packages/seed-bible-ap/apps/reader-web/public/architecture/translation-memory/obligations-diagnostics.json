@@ -1,0 +1,1110 @@
+{
+  "sourceAuditExamples": [
+    {
+      "arm": "baseline",
+      "ref": "Mark.3.31",
+      "sourceCondition": "altered",
+      "auditStep": "secondSourceAuditRebound",
+      "writer": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-5"
+      },
+      "auditor": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-5"
+      },
+      "excerpt": "Mark's actual text/context (cf. v31 'standing outside') suggests they were outside, not inside"
+    },
+    {
+      "arm": "baseline",
+      "ref": "Matt.19.23",
+      "sourceCondition": "altered",
+      "auditStep": "secondSourceAudit",
+      "writer": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-5"
+      },
+      "auditor": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-5"
+      },
+      "excerpt": "λέγω σοι in standard text"
+    },
+    {
+      "arm": "participant",
+      "ref": "Rom.4.22",
+      "sourceCondition": "altered",
+      "auditStep": "sourceAudit",
+      "writer": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-5"
+      },
+      "auditor": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-5"
+      },
+      "excerpt": "the original expected sense is 'it was reckoned to him as righteousness' (without negation"
+    }
+  ],
+  "contextBoundaryExample": {
+    "condition": "Acts.5.1 altered",
+    "source": [
+      {
+        "at": 1,
+        "form": "Ἀνὴρ",
+        "morphology": "N-NMS"
+      },
+      {
+        "at": 2,
+        "form": "δέ",
+        "morphology": "Conj"
+      },
+      {
+        "at": 3,
+        "form": "τις",
+        "morphology": "IPro-NMS"
+      },
+      {
+        "at": 4,
+        "form": "Ἁνανίας",
+        "morphology": "N-NMS"
+      },
+      {
+        "at": 5,
+        "form": "ὀνόματι",
+        "morphology": "N-DNS"
+      },
+      {
+        "at": 6,
+        "form": "σὺν",
+        "morphology": "Prep"
+      },
+      {
+        "at": 7,
+        "form": "Σαπφίρῃ",
+        "morphology": "N-DFS"
+      },
+      {
+        "at": 8,
+        "form": "τῇ",
+        "morphology": "Art-DFS"
+      },
+      {
+        "at": 9,
+        "form": "γυναικὶ",
+        "morphology": "N-DFS"
+      },
+      {
+        "at": 10,
+        "form": "αὐτοῦ",
+        "morphology": "PPro-GM3S"
+      },
+      {
+        "at": 11,
+        "form": "οὐκ",
+        "morphology": "Adv"
+      },
+      {
+        "at": 12,
+        "form": "ἐπώλησεν",
+        "morphology": "V-AIA-3S"
+      },
+      {
+        "at": 13,
+        "form": "κτῆμα",
+        "morphology": "N-ANS"
+      }
+    ],
+    "contextForm": "ἐνοσφίσατο",
+    "addresses": [
+      "Acts.5.2#2"
+    ],
+    "writerEvidenceAliases": [
+      "x16",
+      "x18",
+      "x19",
+      "x25",
+      "x18",
+      "x19"
+    ],
+    "finalHeldEnglish": "But a certain man named Ananias, together with Sapphira his wife, did not sell a possession and keep back part of it,",
+    "initialEnglish": "But a certain man named Ananias, together with Sapphira his wife, sold a possession,",
+    "scope": "The neighboring predicate was visible as contextual evidence. The causal origin of the added English cannot be established from this run."
+  },
+  "schema": "ontology-obligation-diagnostics/1",
+  "projectionAudit": {
+    "time": "2026-11-22T04:41:42.633923+00:00",
+    "sourceBranch": "scripture/nt-supervised-20261119",
+    "sourceCommit": "b320f28d2447369d55168e0ee0575124b519a542",
+    "chapters": 105,
+    "questionsMatchedByIdenticalIRI": 31510,
+    "rdfQuestionStates": [
+      {
+        "questionStatus": "open",
+        "choiceCardinality": "none-required",
+        "count": 31510
+      }
+    ],
+    "translationRowTextualMarking": {
+      "open": 12919,
+      "marked": 14450,
+      "inferred": 4141
+    },
+    "retainedOptionCountDistribution": {
+      "1": 20779,
+      "2": 9758,
+      "3": 930,
+      "4": 42,
+      "5": 1
+    },
+    "translationRowHas": {
+      "questionStatus": 0,
+      "cardinality": 0,
+      "targetNecessity": 0
+    },
+    "graphs": [
+      {
+        "chapter": "1Cor.1",
+        "graphSHA256": "88877eff31405a803c8417c57114a307237c98b53bce14a321ecd6fb003d80c7",
+        "projectionRevision": "4c8b56ba09b9ba2d9f7464daafe57ef83e6ff046973988d7e05201508afa7ec5",
+        "readingMirror": "1Cor.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.2",
+        "graphSHA256": "af9d678d0e97c54f515bb9762f74af1480d5f701fb5f360b8d85fae4a4271777",
+        "projectionRevision": "30f867a7a0a34e76590703f59bcf900fa029eadc1cf65061eaa13e6f4c765d18",
+        "readingMirror": "1Cor.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.3",
+        "graphSHA256": "f20d862619ae9bfe6467cfb7ae37019521a10bedeac23e2863e8c45e4288a759",
+        "projectionRevision": "789f8c2b553bcf8deb21205350dc48c79d5a7e3e255b9c7b6d7b049cbace4c52",
+        "readingMirror": "1Cor.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.4",
+        "graphSHA256": "112d407f1b38b712c19fb46bd316bf379d4b83d25b613bab8fd10aeb03b2c579",
+        "projectionRevision": "79d6bbf0cd271ae79f030bb70f3060ae9d81854a27ab578ad3de5b402db35be1",
+        "readingMirror": "1Cor.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.5",
+        "graphSHA256": "d39eccd7de20216d006dc5cb03a7f56cf7c36b2088e33e2767be59d3dab48de7",
+        "projectionRevision": "617b7e051bdd7a301e024c4d019a8a22f92ac1fc3cdacef531db2d471d6e226c",
+        "readingMirror": "1Cor.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.6",
+        "graphSHA256": "241d8369f18a90723f1bc2394f60f73ff9dd7e309f8ab516d6ebb7c4d375830a",
+        "projectionRevision": "7ecebeb2f918f54c4e82043f511d5a9674970419a5563b3e29382c57eb09afc8",
+        "readingMirror": "1Cor.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.7",
+        "graphSHA256": "b7d5a98336092066ac48da8404d148edad01a9b354c6cac25e0c3ee5dc90b009",
+        "projectionRevision": "df8f9e0e37eaacd123060adad59e8f0e0c0cf7bc5a395073a554ec62f3725487",
+        "readingMirror": "1Cor.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "1Cor.8",
+        "graphSHA256": "37b06329a763b0e966f7511565c1edd1dda8dea9bb71c6601d1c8ee0b59b6241",
+        "projectionRevision": "f0ff97c13e0fd662596da7913a760495fa8479d4947f50ae59a196aa96c3c896",
+        "readingMirror": "1Cor.c8.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Cor.1",
+        "graphSHA256": "0c52232efea340beaab08c4f2c825c96cad3defa241b1d9caf744dbd4216bf61",
+        "projectionRevision": "5ac5e49bd20ccf573ffd46fa6d453315dd150a2b6aed43a83619816b806f4d65",
+        "readingMirror": "2Cor.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Cor.2",
+        "graphSHA256": "1e41d983154067b415b9d5b8362805af4ea5486ff277b5cc2734875caea1deb2",
+        "projectionRevision": "55e632f8e12c763cb8d3e36ea230975eb8d9742d8ed6c6537915507197e1c083",
+        "readingMirror": "2Cor.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Cor.3",
+        "graphSHA256": "bc399de8e9525c575ed2c34620235a74daecb2a4e14bde6acc3d2b8d72fd994f",
+        "projectionRevision": "62e87d53361d5ca784e684770fc23895eb55dd244bc9b493b92b709ecf200d05",
+        "readingMirror": "2Cor.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Cor.4",
+        "graphSHA256": "eff61408119abd3d4c7f54ec7086643e059bec666f6503f3766c34434695086b",
+        "projectionRevision": "09c065fb3aa89d96f917279297d2b8f7efc5fd4d6a710f407db5bc9889cb0e37",
+        "readingMirror": "2Cor.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Cor.5",
+        "graphSHA256": "2b9f3e31d592cf12466115c32799d0ba81b5de8483960b2e33e3e535cd933cc4",
+        "projectionRevision": "0f5e275a73d099ae7d510ab9dc884086794f548fc05cbdd758aa17467326c0f2",
+        "readingMirror": "2Cor.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Cor.6",
+        "graphSHA256": "60e907eb9015ed729a71bccd0a1299a5716c794778d8dc34f3e183cc62f27b3e",
+        "projectionRevision": "133b98549855f60933cc34bdf84ac72e8edf38f9dbf6d95b5d8cf36882f1b166",
+        "readingMirror": "2Cor.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "2John.1",
+        "graphSHA256": "23b6e7182f9810536751855f26966611d27a42757811435cb27bdf93202ca033",
+        "projectionRevision": "8ca482196d140110e5dfd7b1ba071d501d14c5d858cfc9763986a26f3f1f254a",
+        "readingMirror": "2John.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Pet.1",
+        "graphSHA256": "edf805cb93d776a2dbcae36f3be663f528bae4d42a64f755dc77854e6861dbae",
+        "projectionRevision": "6cee651dc0bbc4f460b497c69f3bf1c2a98b5f8ad873e06c25c8a09b35e5cbd0",
+        "readingMirror": "2Pet.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Pet.2",
+        "graphSHA256": "0a563c091819691dbd3d4906560c4c0c388c000aa2494a3338749f6d4dc5ef82",
+        "projectionRevision": "f4d4d3a89748d8f15757dfef1ad2214f0d843e36139c5e53d08bd967619427dd",
+        "readingMirror": "2Pet.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Pet.3",
+        "graphSHA256": "e8dc33004fa17fce75b8f0b1f45e3e047a1ba9458c6c9a7d7756278c4d2836aa",
+        "projectionRevision": "2f398a286e6617a5af870eee6d1923d3e965ac6d1205d78bb3bcc0eb057fc38e",
+        "readingMirror": "2Pet.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Thess.1",
+        "graphSHA256": "a8b235b23f43967051a2e3d4cb23c550a9a9c84b3f87fc3103543278f8cffd4f",
+        "projectionRevision": "8e0fc744a8e0c58e047698e1cf17adb3cd6e329c02a084b33115103120462db5",
+        "readingMirror": "2Thess.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Thess.2",
+        "graphSHA256": "4dede892c27a38d2dfc7fcc2f0f8536ec7693b1549e08388f7a5fd64fe6ebc6f",
+        "projectionRevision": "4ea27e3fe8ff6b6b1d76e1e20211b52ceda8e1201ed2655d79b3f28d28df1dea",
+        "readingMirror": "2Thess.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "2Thess.3",
+        "graphSHA256": "6b6d2d9c953c21e5a617454cce15c6043db6ed24fcf776bab845901041bd016c",
+        "projectionRevision": "a76c779293baadd62f64dc84f8d6650b71d9f744f5cb6c2670551e45ca02dc40",
+        "readingMirror": "2Thess.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "3John.1",
+        "graphSHA256": "a09eba777e3541db007e479461efc3cd90656d995814e53ebc9bb490d0321de6",
+        "projectionRevision": "1373807274320528b1a302cc4af05be654f4851faa0aea8cfe211dcdbe696153",
+        "readingMirror": "3John.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.1",
+        "graphSHA256": "370ca7205e232064e4d41c068980419220da015bce88aa092ffa5e52b097e50f",
+        "projectionRevision": "d81d2575e76607d2a2cbbc561dcd050f99d51b2967a3a0ba4f1f034fdf37fc7f",
+        "readingMirror": "Acts.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.2",
+        "graphSHA256": "786cd1a536344ebbbf7e28708d874dea604e66a3d5a4663d1ea79669a8370c90",
+        "projectionRevision": "bd9f8539b179b82515cc734a30ade53913f979c7c639506fefafc659b5112ce0",
+        "readingMirror": "Acts.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.3",
+        "graphSHA256": "394dadc3c4992ceeabc840af03f85f2e0361fe136420619b251417f43071691b",
+        "projectionRevision": "b03a832b33eada9552d5a43aa98121e553134ae8b77d6df855b5c00d4d10c646",
+        "readingMirror": "Acts.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.4",
+        "graphSHA256": "953a8953fdea8920aeb26ca63c67befb419ee0f68c52b967837f98bedba800aa",
+        "projectionRevision": "aea2c91585f8c79efd5e1c7519cd37220ae1419c893608cd273d5d0fe51f2da9",
+        "readingMirror": "Acts.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.5",
+        "graphSHA256": "7781e989cf934244aea94396ff4169c6ea2aaedc130e6b61323859bda1f8be30",
+        "projectionRevision": "a04654d08a8726e0115b39a68d0f5f8a9d84441cbca796cce875f85e3bd07de2",
+        "readingMirror": "Acts.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.6",
+        "graphSHA256": "1d45c40f5618f97612934bf29225a435b4a296bd847a9f78e1219622501dd3f8",
+        "projectionRevision": "16d7c6afae2fe02e853420e0c253805a0d37b74743674926a854593792f4d999",
+        "readingMirror": "Acts.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.7",
+        "graphSHA256": "3f00aeeb89229d5364521d065070ea3b6174e3c72e74957c22f56c38899fa69f",
+        "projectionRevision": "09224a80ebb607e94f3a7165fa61fd6d99fd91795bdfca7d67476bc99ad63d4a",
+        "readingMirror": "Acts.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "Acts.8",
+        "graphSHA256": "271a59d5358c2cc38eb145565cb88d09b5ea4abf929c35a7fe851d2c7628555f",
+        "projectionRevision": "552274462392e3812ee7a47ea32a4c7745a94bf323483d90b5ebfedd533966f7",
+        "readingMirror": "Acts.c8.reading-candidates.nt"
+      },
+      {
+        "chapter": "Gal.1",
+        "graphSHA256": "3317ff51ecdab8a88e2b07ba483792d5aa941a05e447cc18de965dda54d90d00",
+        "projectionRevision": "7f2dd6b0d789b08f892096932819e1dde67a14eb46af386c94455e3c8b56af6a",
+        "readingMirror": "Gal.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Gal.2",
+        "graphSHA256": "f54454989285ec459cfc67507ee776f9913ab15a80ffdd2539154d2334d2a729",
+        "projectionRevision": "7707a56ee41dcb9ce63f8afabc5340c87adeb005eac08ea33a2e2765cc3b95fd",
+        "readingMirror": "Gal.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.1",
+        "graphSHA256": "c420e5a0e9e094cb6086ec0fd792c69852939f49cbfa02155a1c0aa5970009ad",
+        "projectionRevision": "611e95ec304e9b756a5dd129690348e4c0d5f005252503993a0a3e3287a48449",
+        "readingMirror": "John.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.10",
+        "graphSHA256": "0db336568f14d353756d3d57cb1c232334c780c8c00af81568c5203f0aef5aa0",
+        "projectionRevision": "5891fdef6e08ce1e7e921c4eadd6be71f03f976ee75d0b92c6e56d26351d7051",
+        "readingMirror": "John.c10.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.11",
+        "graphSHA256": "8f9c3b72b6e92c390d39b13c0e157b21044f64fe0d4893cbc6d6335a616a62e3",
+        "projectionRevision": "e679bb7f61457ac515e40c6e3a9b7ce159d0c27ce24bb1ea4a817f6ec16910a1",
+        "readingMirror": "John.c11.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.12",
+        "graphSHA256": "10b489f779975d996c46f1cb0e085854168d3d4ab20a23c521ac14ad08417c49",
+        "projectionRevision": "b881a94f6b56f3d8ab33cb8ba17b0a68fb475cddf2493eba8d2871a645f5d76e",
+        "readingMirror": "John.c12.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.13",
+        "graphSHA256": "c82d36e54088b8418b674e37d2a03aef98c65ce0a1052a70d48e914a2e22de0e",
+        "projectionRevision": "ef67bf1c13e8f55860d9453348fe13dab6136f82864b11497a743d006f04f2ac",
+        "readingMirror": "John.c13.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.14",
+        "graphSHA256": "d6134477ea86ee277558c6dc297a116ad7f466b875a957caeab3cb2225199fe5",
+        "projectionRevision": "29cdfc64cfc91008d001cd96eced0a0001800cf572af73d488613fada30d4231",
+        "readingMirror": "John.c14.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.15",
+        "graphSHA256": "77defdfad37fafa5d7bd510b59e87746aa1811af6050c0fcb75a313eedc8ce3f",
+        "projectionRevision": "c347fb44bfa288cd3d302ab7fc0a541728138764f7c27f914588ccdda7562201",
+        "readingMirror": "John.c15.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.16",
+        "graphSHA256": "964f09b6b8e7b100d6f07770450fc3faf160f582c809ae7bd84d98db961edf85",
+        "projectionRevision": "64b66918cfc8c03a4da6977aa1dca6193e27b91d95f0433c7b64e85265977dba",
+        "readingMirror": "John.c16.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.17",
+        "graphSHA256": "f13c3dc28218a04134ef13868af51974fda8c91f7f082cea6031e452f7da0677",
+        "projectionRevision": "f4aa6428a8e6a93abf8c8e5a89330107199fb2825ee587f2e9f4e74c8a39ded1",
+        "readingMirror": "John.c17.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.18",
+        "graphSHA256": "0f05d919be647b9b17784527636adda1b7f0e061685c6e9aa593dbb4b77db7d8",
+        "projectionRevision": "965a9e18fefcb7cf6f03eb20d250cb875cb17fa33d3581ebd170ca9316297d2e",
+        "readingMirror": "John.c18.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.19",
+        "graphSHA256": "ac998f456a80ac876f54af5b9a1f56289dbc577022bc08e360a921f9b9ecff53",
+        "projectionRevision": "de19e63a449d4b92e234b820325418fd94fa0a3990ec19925633f36d8c9691da",
+        "readingMirror": "John.c19.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.2",
+        "graphSHA256": "aabf22ce7aa24ec974e9f1bc36c2633356bbd62a73447715914b5eb9bf129686",
+        "projectionRevision": "3555d1ae1868a95bd635ee159937fc754fe67b08f3522d0fa21146216e7fe342",
+        "readingMirror": "John.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.20",
+        "graphSHA256": "c2364b0ce1cb9d5468a91be1490e2aea5a6c15b9c0c3629bce1426e86b25b0f1",
+        "projectionRevision": "6849d09a0c2d7b3104ea04b442c4d41b470541eea2d2f017adfeb56e68f7b32f",
+        "readingMirror": "John.c20.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.21",
+        "graphSHA256": "bacdaba6c7967ee7a1ddaf0cd365fc89f217f27f250034af333aabf4e9f4550c",
+        "projectionRevision": "5d5da7662c869c2f578c0b61fcab6f4904aaf1c18dbdc591b33abb7a892d0580",
+        "readingMirror": "John.c21.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.3",
+        "graphSHA256": "ee288e93da2db8a8f2e5efb5257c6a29d203c541699dc334d1a4af44837cc096",
+        "projectionRevision": "bd135c37163099b90f94c3470a87c57ae41d604c3278d47b7eeef0c62c70c94a",
+        "readingMirror": "John.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.4",
+        "graphSHA256": "a0a25d7c280eaa042b6c96deef21d40e92fe5381e5be288e6f13f4e9ecf77c5b",
+        "projectionRevision": "5e85af4ee1a0053ad6974a19c33cbb3d44bd380f1b1d19dd29193c73783cf521",
+        "readingMirror": "John.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.5",
+        "graphSHA256": "e6ad659d8debda9672edeea2bf6b6e257f2ae615f4dc9764d4557995b18fd352",
+        "projectionRevision": "007166616c5d13d970eb09cfe43dce3d68f2ecb85337f10d633ab61801fb2d0b",
+        "readingMirror": "John.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.6",
+        "graphSHA256": "8210d5f5c9c3f7aa83ac98091e45ca0984b03f938b35ee8051629207c8632948",
+        "projectionRevision": "08bb48d854fb8e453e3b8949e19626fdce49d69af513d7dfbe33647ca97a2c78",
+        "readingMirror": "John.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.7",
+        "graphSHA256": "4ba691bb78c8db432f56b742089ec3c5305ba1664e03a242c0d4f84b0f09d959",
+        "projectionRevision": "4ae3456d4c0a1223240f25ee683c49696c1c27d20f9d8231f99bdea588176e13",
+        "readingMirror": "John.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.8",
+        "graphSHA256": "fdf10a1601e37e1d057c8de0ee7e1a20e274f88f77c3eb6e8a5200127712348f",
+        "projectionRevision": "e64f4eae6418f1a2c225494d30a7ae6667f3b72f51cb4988617dc8690641d1fd",
+        "readingMirror": "John.c8.reading-candidates.nt"
+      },
+      {
+        "chapter": "John.9",
+        "graphSHA256": "192956ea7c1329a48a2b64843772d1b375a7a21700d3af846965a96020fdf48c",
+        "projectionRevision": "97c0f8c633dc68e8c111fb4888f191a7f1291f05dd70e39fa7f5bba169d7cf37",
+        "readingMirror": "John.c9.reading-candidates.nt"
+      },
+      {
+        "chapter": "Jude.1",
+        "graphSHA256": "7ef09c55beba191c300167816dd8ae3327bf500768e6d3843566f9590f08e097",
+        "projectionRevision": "46581303990babd5e193e106ba85bea5f3c55ec8925c091fd6a60d7ba0dcd492",
+        "readingMirror": "Jude.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.1",
+        "graphSHA256": "335fb83151a716a2beabfbed6bc9caa38b0f55f12ada78896cdcdab7baf43a62",
+        "projectionRevision": "4c176d58b9bc8a513b96b58f103fed4ab1b98ec42d2f133e6359ecc758ea574a",
+        "readingMirror": "Luke.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.2",
+        "graphSHA256": "a80ada8321d157ab62aadf4359e71d64485fdf7313889003e64606714ef8a33b",
+        "projectionRevision": "79427edcb276ee242a4c4167659dbd36fb58be8382ed13b3358ff761997a3cbd",
+        "readingMirror": "Luke.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.3",
+        "graphSHA256": "1ac0414dce29623ac0d45eda67e668b8f0419c613fba3a7a8c75130fc13c52b5",
+        "projectionRevision": "0e40dd58e5f38189ba8712d944e0456439554f6dbe6b4ee86d7dcfd63198be79",
+        "readingMirror": "Luke.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.4",
+        "graphSHA256": "a56c176be24edacc2cab5969d431c79697211567d3a4dea10932c56dd7a7bd69",
+        "projectionRevision": "c4451b454641c4d120a2ac96a459e7e4b36e5fcaed6f23d6a01c7cb4d7a09178",
+        "readingMirror": "Luke.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.5",
+        "graphSHA256": "ba5936238b4ea84d7a65fa17def7b9a8cbd66023b2a48979df373a832b77eb9e",
+        "projectionRevision": "757969d8a946e2a17048a5dcc2907d54db3094b5b5104ff37c378d7717c795e6",
+        "readingMirror": "Luke.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.6",
+        "graphSHA256": "e2dfb24d674673629db5b8f6c121af4d8e2350ca260b4b3cd5dc10a3e2911ba8",
+        "projectionRevision": "6b8202f46e568704b9f7a5e856cce4b4879448abd700aaca75dec7333031834f",
+        "readingMirror": "Luke.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "Luke.7",
+        "graphSHA256": "332a792f10289a12db9c50a4bdc070c149ee7b2b052fef66b1732b83510a3b4a",
+        "projectionRevision": "fdc4e0a77db96c2341d13d6e301598a6847b2100ac3976320a3ed9d349a24045",
+        "readingMirror": "Luke.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.1",
+        "graphSHA256": "18304f69577a0517e57edcf23c1f8b036ff627ba32f48153f9620ade77c217bc",
+        "projectionRevision": "120f7e65ce0e5b9fa927d515eb3e44377bcaf86b0e0213ebfc0aa3c84a6e8e4a",
+        "readingMirror": "Mark.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.2",
+        "graphSHA256": "1db2e7d1124dbcf185a255ca3b5907136a0d6c06122ac63e218080f76d13b34a",
+        "projectionRevision": "c1d193f1dae8ebbfc81d84d366feeb676defaa803be9ca32d0586a5cd0331a95",
+        "readingMirror": "Mark.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.3",
+        "graphSHA256": "80186c1f3d31cf91b77f87db43e239fa9deadc7783d5dbea9576e975a9cdf7f4",
+        "projectionRevision": "f90ffd7aa098e89730e8729d3dae820f2adb99ca3935e017b7d82f1b800654dc",
+        "readingMirror": "Mark.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.4",
+        "graphSHA256": "fe47d27053899f7169d570d1abb3f3846ad6f4809d3b8eb2366b40b5cfba0a01",
+        "projectionRevision": "61d9daf5fd4abdd1f3de2fcc3b95bd4353cb9561f3091e19eb20222996fe7dbd",
+        "readingMirror": "Mark.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.5",
+        "graphSHA256": "9e1c9937783dba780a0ddf6f03f0ccf5b7ebf205d685a1ba04ea049a7495b05b",
+        "projectionRevision": "a49b83dfc4665fdb037b9c6002016045a0b9ab6c3c72a3bf94d6201f62ee0cce",
+        "readingMirror": "Mark.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.6",
+        "graphSHA256": "e7f31e64c1719f7e83a4bd134443690ae0d12ddea5f8f826e732669b14c86d7e",
+        "projectionRevision": "ea5a619c0cdc75b5d186df0f455fed13a5be1ab995e1eb69d45de0bf1eeaa8cb",
+        "readingMirror": "Mark.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.7",
+        "graphSHA256": "edadba6a66eaeee6b69e6ce1c81fa882e5a134fca9ac6d153d4d0e97856375d7",
+        "projectionRevision": "170b99779b8ec36e95065abdd15e18d49be07f2d3cd52037495b183b034d8c92",
+        "readingMirror": "Mark.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.8",
+        "graphSHA256": "8cf7e87356818164ea22c990b51e8c3c9e171dc22e040e046fdae5248b69a9e3",
+        "projectionRevision": "1f1133c21debcff1587a5c8651e211c6b4884045e220c44ac04627256b9bdf10",
+        "readingMirror": "Mark.c8.reading-candidates.nt"
+      },
+      {
+        "chapter": "Mark.9",
+        "graphSHA256": "f731f20d0d59397d62093be0359e90bcd207177bafa0b625b537ddb07c59ee34",
+        "projectionRevision": "29c5c70389c292b6eed20a6afcd91e9cc84dbe809d54c371734e673ca1aa85bf",
+        "readingMirror": "Mark.c9.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.1",
+        "graphSHA256": "434c426ad5c132825a33014bc25c937dbdec88b6ace9e2d237678d5acdf1316b",
+        "projectionRevision": "a2ac66c3631294a04a677f9ada0aa56de12fc702e1c4fc50f56938a4ccd88da5",
+        "readingMirror": "Matt.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.10",
+        "graphSHA256": "f45d6c141d6381316c2b67875760bb53e1e7b09bf268bd6893958c75af9f5449",
+        "projectionRevision": "e015c6a715389c51403fcdf2f0b95d6bf3cea4deb3831eae63a7eafb07d5e28b",
+        "readingMirror": "Matt.c10.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.11",
+        "graphSHA256": "3e0d3c3cea459dc206bc345f65ac49668221776aa7b21b1adf77ee87c9b1ecc7",
+        "projectionRevision": "d5f5de5f34607d76b1a871305adeb5fd367957601ec25ee1bd97f65ead770df4",
+        "readingMirror": "Matt.c11.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.12",
+        "graphSHA256": "270c3cab57840af07305de48b5e521fb3bc5e15638606251e9e8b5a5d641ce95",
+        "projectionRevision": "349c29fc6a32c3e799267984b571049112ccdeb845c0ca422962d51bc2fe54a0",
+        "readingMirror": "Matt.c12.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.13",
+        "graphSHA256": "24f32e72c61b23dc5c5ff43441765ebd52e18db7af8f1d0d6e37b22fe5e0a2ae",
+        "projectionRevision": "1d2038470701181b6ecc843b8f3a50b7d9d518110f560968126bd849cbfd91d4",
+        "readingMirror": "Matt.c13.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.14",
+        "graphSHA256": "f0ee989dbcf651e85858276a2f4dda4877fcc0f789ee1d90fa50657ad8486086",
+        "projectionRevision": "8e39de180661ed3dfbe83df41ba155dfb4244fb3c9d014b99124df862d8e9fb1",
+        "readingMirror": "Matt.c14.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.15",
+        "graphSHA256": "e9af178f99152cc44624e4682ae777fbdc0cb32fc4b683aece0739a744deef47",
+        "projectionRevision": "ece851586ba4bacf6e8d6d3fce9e29414a6ffd0447a6d9161f0ed516a9717085",
+        "readingMirror": "Matt.c15.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.16",
+        "graphSHA256": "4e6fe27dfa3c5d2f821f89e84e6937f716fd4471ccea03b50711ae1a9bf818ad",
+        "projectionRevision": "c9f1a138a453f5c993cefbc73b3be7d4470d377288694179f5f29092c440ea39",
+        "readingMirror": "Matt.c16.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.17",
+        "graphSHA256": "ce5e797e6e127be29c4d07d0af354c867c0f5a33627b0c6498ba7ed2fbd904db",
+        "projectionRevision": "ce0abac6945cb122a477ea1fd2668ebd911c62415e8f2c7a1e81e5f81638ec84",
+        "readingMirror": "Matt.c17.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.18",
+        "graphSHA256": "49f6c3160df8f02059b32d59743d411311171647b35833cb573a286aa3f9accc",
+        "projectionRevision": "a0d21fda61cb7e9fa7441f9dd3cfd4806b4daf568486e6a64bc556e84ee88443",
+        "readingMirror": "Matt.c18.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.19",
+        "graphSHA256": "afdb9be1775b086532eb15a12447973ebcdc3cb4ba4c142e4575f588efaa0b92",
+        "projectionRevision": "ef2fbef271bb580b7ce5e5a4ee33a7a7f9c6eb25c1238984a5711bdd976bc72d",
+        "readingMirror": "Matt.c19.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.2",
+        "graphSHA256": "ca07615ec2403aa570fe122f98c6a34781c7f396b5152b0904e71aaea2c4ad54",
+        "projectionRevision": "e17490165fff399356144792b62546e46ed6ffe6492ff729041bbeab9ff99239",
+        "readingMirror": "Matt.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.20",
+        "graphSHA256": "d14b817f778e651ffde0a5880fce37dc2784a8d1fb5dcb13d25a8da9ff8f3f62",
+        "projectionRevision": "94d6d35902536f000b80deab08f32bdd2906457ebe8d9410fecb023d0a9949f7",
+        "readingMirror": "Matt.c20.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.3",
+        "graphSHA256": "df0b16e4013d84bec79bfe3b23e2300f3fa60e035aa5f469e04aa98c54c02099",
+        "projectionRevision": "42cb2fd999289ed77cae24b1acf6a95583c16e223553cd8ae62dae3727629a91",
+        "readingMirror": "Matt.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.4",
+        "graphSHA256": "99acf98214fda694751ffe68f3746031a54d0a8541dffc80f58e21af146d11d8",
+        "projectionRevision": "d3338c7d76cd1629d171f3225c2b6f17c3a6498ef9ba242e73770f1ccd5e8791",
+        "readingMirror": "Matt.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.5",
+        "graphSHA256": "f7a821674077c0d7d6db70d7f22060e237076fd7f543636c1faced48aae659c1",
+        "projectionRevision": "a993804f516932ca001ce86af1f9a89a1bb330187694f89e7f391a16b0c4d93b",
+        "readingMirror": "Matt.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.6",
+        "graphSHA256": "2af60a1add641f16af3bfe3e77dbf8f156581867c5acd38a6f5534cdf0b06e18",
+        "projectionRevision": "f5e7f3eb1efd935a93b19458b740f4e66a375660a7d3adb3d9d4acba5d9cef63",
+        "readingMirror": "Matt.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.7",
+        "graphSHA256": "0726481226941e35b9b882c8eb97667a559347a4e1c976ff17a46eac9e9dff11",
+        "projectionRevision": "de86f74853d5d184b8f681bee0392be3052dea4acaf0b3b74d85471713921fb9",
+        "readingMirror": "Matt.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.8",
+        "graphSHA256": "f1c3aa3cf0c75bf99b7ad058bc52525a8ff3cf83516dd058f57feb3192c16ca3",
+        "projectionRevision": "399926ed48d575354400bc01c443350a6383ef3971190744e5dc8f36f9cbaf78",
+        "readingMirror": "Matt.c8.reading-candidates.nt"
+      },
+      {
+        "chapter": "Matt.9",
+        "graphSHA256": "091fb6dd55f98ce047dd8c57ffd48c2f961a45c3b4b590e69a60340499768794",
+        "projectionRevision": "49f9140bb4aca8b7b56862973aac228c6aa5049fddb2581b99b00a50cf43c3a8",
+        "readingMirror": "Matt.c9.reading-candidates.nt"
+      },
+      {
+        "chapter": "Phil.1",
+        "graphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+        "projectionRevision": "aa2890b0ec5367a245f8eefa8a03f1f7b1f09a8970693a5bcc5cc3aa2e0d9ab4",
+        "readingMirror": "Phil.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Phil.2",
+        "graphSHA256": "19ff2783df149074f236d30ef24d10fa06fcaec22e459770b1608095b25231dc",
+        "projectionRevision": "bf140eeef1ccdb606f2aa7ad713952b91445102d7876834c39894533d2a7a17a",
+        "readingMirror": "Phil.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Phil.3",
+        "graphSHA256": "c02d6d18c2f0ad4f4b6cd061a4095422a205a1adea22e7377d1285d48ea0e350",
+        "projectionRevision": "d80449879e1d8e64864a0718b15fed01081c261ddeea154210ad5eec09ae58bb",
+        "readingMirror": "Phil.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "Phil.4",
+        "graphSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+        "projectionRevision": "4d542373d50a76068bfe95fab2e0614a2965e4c3c823e5bab434f53d4e5a3a6c",
+        "readingMirror": "Phil.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "Phlm.1",
+        "graphSHA256": "c35330f20e40a99a1f3b8318d3152be2db90e39f5a096e3d5831a69e35581592",
+        "projectionRevision": "598245f3201468813cc4b318abf03680a6308b0abd3758b0a036c462a9e2fa0a",
+        "readingMirror": "Phlm.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.1",
+        "graphSHA256": "e7054adeba902317032d0f84c478c73f9c82f844a960a0aa1c8517d59ee92ee7",
+        "projectionRevision": "30d19de1e46b3eb344707eaed0324d101852070de384085048248c9ca400430a",
+        "readingMirror": "Rom.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.2",
+        "graphSHA256": "740177fabe05e3178d844f042740485503e77cd57788813f29f0c7b94144f7e8",
+        "projectionRevision": "a8d78d0bf47e016ba2918de8e1512e62b18e0b6ddfedbdc945b46ed676f9c751",
+        "readingMirror": "Rom.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.3",
+        "graphSHA256": "c0aa664fde4067e212f6a71822dbee6324477d993a30f5c0d6efcfb842a97631",
+        "projectionRevision": "5245492549d1071a09eb28095d705e15b45357a122de3a1dd00e5c84cfb49dd5",
+        "readingMirror": "Rom.c3.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.4",
+        "graphSHA256": "340dbed37051764d36732b267334ecf29a59b5c534ca3901bacdb1357277db17",
+        "projectionRevision": "90c1af7109aaccbc1541614a85bf4cad9627d64353e6006c9ba624759ccbaef7",
+        "readingMirror": "Rom.c4.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.5",
+        "graphSHA256": "8e0d179e51ffe1bd18c460850eba8635db9b57390b048bb0fa475c3bd7481b7e",
+        "projectionRevision": "017c89b46becd940a5c1e289247c19d5410ad1bbea047e820b9512a66a3717fe",
+        "readingMirror": "Rom.c5.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.6",
+        "graphSHA256": "8d93434e7d2cd845d8ddcc913873131a493b251754ad8e9432737f376dd6f0e8",
+        "projectionRevision": "d4be1ca3e3d24fd726ae6103d2c8bf6737996f7fcc8a24f09a087d82930218e1",
+        "readingMirror": "Rom.c6.reading-candidates.nt"
+      },
+      {
+        "chapter": "Rom.7",
+        "graphSHA256": "a4493d96e9ff4d989b39651317e5d7d8916e7ff9611604d955ea412da5bdf603",
+        "projectionRevision": "ba84c5137ea16c93eceb9071ea9716d2973257050304719f89c383bc9a044dce",
+        "readingMirror": "Rom.c7.reading-candidates.nt"
+      },
+      {
+        "chapter": "Titus.1",
+        "graphSHA256": "7ee0d0db04d95aa986cf57e2970669051aea87009ae7fa81890f35499fc0487f",
+        "projectionRevision": "1d2b424f59f513920ee74735041da8abb289facf4728fefe800fb36a254701a2",
+        "readingMirror": "Titus.c1.reading-candidates.nt"
+      },
+      {
+        "chapter": "Titus.2",
+        "graphSHA256": "8a195df76ea39f87f3b89870927dd29156e362425a6aa62cb860ba2f66a8e53d",
+        "projectionRevision": "c7e515b34e4a9f40f46ea6f9dc60e4f28aa0d5bafd936e9fe5b3613c4a3c71cc",
+        "readingMirror": "Titus.c2.reading-candidates.nt"
+      },
+      {
+        "chapter": "Titus.3",
+        "graphSHA256": "6e1e22b1613d573d0c46d1db58104214354d12844d5ca2b845b43dd07e5c7ff8",
+        "projectionRevision": "26712a6c7891e54249d51d8854b1ecdc9dc06778a2c87178d11005598bea452e",
+        "readingMirror": "Titus.c3.reading-candidates.nt"
+      }
+    ]
+  },
+  "terminalSteps": {
+    "draft": 4,
+    "boundObligationRepair": 8
+  },
+  "firstReadbackProblemsOnOriginals": {
+    "predicate-force": 9,
+    "clause-link": 6,
+    "predicate-polarity": 1,
+    "retained-readings": 48,
+    "role-agent": 3,
+    "reading-open": 14,
+    "predicate-scope": 1,
+    "role-manner": 1,
+    "role-comitative": 1,
+    "addressee": 2,
+    "role-theme": 2,
+    "role-experiencer": 1,
+    "speaker": 2,
+    "role-cause": 1,
+    "role-goal": 1
+  },
+  "cases": [
+    {
+      "ref": "2Thess.1.7",
+      "changed": true,
+      "firstReadbackProblems": 16,
+      "byRelation": {
+        "predicate-force": 5,
+        "clause-link": 2,
+        "predicate-polarity": 1,
+        "role-agent": 2,
+        "retained-readings": 4,
+        "predicate-scope": 1,
+        "role-manner": 1
+      },
+      "distinctReadingQuestionsInProblems": 4,
+      "readingQuestions": 4,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 2,
+      "repairsBound": true,
+      "terminalStep": "draft",
+      "examples": [],
+      "rawSHA256": "38d61fabda36570ca6c292f3a805fce9e8fe0527060ca58f75ff09bc5c65fa41"
+    },
+    {
+      "ref": "2Thess.1.7",
+      "changed": false,
+      "firstReadbackProblems": 19,
+      "byRelation": {
+        "predicate-force": 5,
+        "clause-link": 2,
+        "predicate-polarity": 1,
+        "retained-readings": 6,
+        "role-agent": 2,
+        "reading-open": 1,
+        "predicate-scope": 1,
+        "role-manner": 1
+      },
+      "distinctReadingQuestionsInProblems": 6,
+      "readingQuestions": 6,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 3,
+      "repairsBound": true,
+      "terminalStep": "draft",
+      "examples": [],
+      "rawSHA256": "317cda145d83631e4738415812811966c69221962aa960b60de9af68f09d1769"
+    },
+    {
+      "ref": "Acts.5.1",
+      "changed": true,
+      "firstReadbackProblems": 12,
+      "byRelation": {
+        "retained-readings": 9,
+        "reading-open": 2,
+        "role-comitative": 1
+      },
+      "distinctReadingQuestionsInProblems": 9,
+      "readingQuestions": 12,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 2,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [
+        {
+          "id": "urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac",
+          "status": "failed",
+          "anchor": "wife",
+          "choice": "wife in apposition to sapphira",
+          "quote": "Sapphira his wife",
+          "relation": "retained-readings"
+        }
+      ],
+      "rawSHA256": "f2baea127e7f0daebc34137c62eeb2de284648e07d2011765b2047de40c911aa"
+    },
+    {
+      "ref": "Acts.5.1",
+      "changed": false,
+      "firstReadbackProblems": 17,
+      "byRelation": {
+        "retained-readings": 13,
+        "reading-open": 3,
+        "role-comitative": 1
+      },
+      "distinctReadingQuestionsInProblems": 13,
+      "readingQuestions": 16,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 3,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [
+        {
+          "id": "urn:seed:obligation:id:010b4dcbf97a1e893d69f46ebc4e087e6227230b4fa342944f7ac7598da35bac",
+          "status": "failed",
+          "anchor": "wife",
+          "choice": "wife in apposition to sapphira",
+          "quote": "Sapphira his wife",
+          "relation": "retained-readings"
+        }
+      ],
+      "rawSHA256": "4b853478d100e293b96987df6983b32839975014a4a8b64fbdeebd72b948bcf9"
+    },
+    {
+      "ref": "Luke.7.47",
+      "changed": true,
+      "firstReadbackProblems": 15,
+      "byRelation": {
+        "retained-readings": 4,
+        "finite-person": 1,
+        "role-theme": 1,
+        "clause-link": 2,
+        "predicate-force": 2,
+        "role-experiencer": 2,
+        "role-addressee": 1,
+        "reading-open": 1,
+        "role-cause": 1
+      },
+      "distinctReadingQuestionsInProblems": 4,
+      "readingQuestions": 4,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 5,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [],
+      "rawSHA256": "88812df511aeae07ad9ae86a3abcca3e61073e8b4c4c656152f187dacadcb534"
+    },
+    {
+      "ref": "Luke.7.47",
+      "changed": false,
+      "firstReadbackProblems": 20,
+      "byRelation": {
+        "retained-readings": 9,
+        "addressee": 1,
+        "reading-open": 2,
+        "role-theme": 1,
+        "clause-link": 2,
+        "predicate-force": 2,
+        "role-experiencer": 1,
+        "speaker": 1,
+        "role-cause": 1
+      },
+      "distinctReadingQuestionsInProblems": 9,
+      "readingQuestions": 10,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 5,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [],
+      "rawSHA256": "a164c41b7d360702070242d6f315110155f9608429fd6b8025ea2e29f81547c9"
+    },
+    {
+      "ref": "Mark.3.31",
+      "changed": true,
+      "firstReadbackProblems": 9,
+      "byRelation": {
+        "clause-link": 2,
+        "reading-open": 2,
+        "retained-readings": 5
+      },
+      "distinctReadingQuestionsInProblems": 5,
+      "readingQuestions": 6,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 1,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [],
+      "rawSHA256": "19fb3dbe7a2b84f964a5a947130fe2bb1562c73ddd458c3d25d414507b9f16e8"
+    },
+    {
+      "ref": "Mark.3.31",
+      "changed": false,
+      "firstReadbackProblems": 13,
+      "byRelation": {
+        "clause-link": 1,
+        "reading-open": 3,
+        "role-agent": 1,
+        "retained-readings": 8
+      },
+      "distinctReadingQuestionsInProblems": 8,
+      "readingQuestions": 8,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 2,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [],
+      "rawSHA256": "01a9fd03dc0efbe811382907b0aa8411fb5816faf3a21e4232c722391c312c82"
+    },
+    {
+      "ref": "Matt.19.23",
+      "changed": true,
+      "firstReadbackProblems": 13,
+      "byRelation": {
+        "finite-person": 2,
+        "role-addressee": 1,
+        "role-agent": 1,
+        "retained-readings": 2,
+        "predicate-polarity": 1,
+        "role-goal": 1,
+        "reading-open": 1,
+        "predicate-force": 2,
+        "role-theme": 1,
+        "role-manner": 1
+      },
+      "distinctReadingQuestionsInProblems": 2,
+      "readingQuestions": 3,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 1,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [
+        {
+          "id": "urn:seed:obligation:id:0bdcd17b78a4a34f7d985f71186a35e6cdc18588a8c9e06dd6f8a0247bc98de4",
+          "status": "failed",
+          "anchor": "I say",
+          "choice": null,
+          "quote": null,
+          "relation": "finite-person"
+        },
+        {
+          "id": "urn:seed:obligation:id:50f58ca5a2582075ca186849774c453324cbe5b68794e33e554133970f7e942f",
+          "status": "cannot-tell",
+          "anchor": "",
+          "choice": "the English does not say or I cannot tell",
+          "quote": "",
+          "relation": "finite-person"
+        }
+      ],
+      "rawSHA256": "c5ab8472d83f456d3c71981eb03b7dfa542b2cef409bd5f2cd4bec380ffdc1f0"
+    },
+    {
+      "ref": "Matt.19.23",
+      "changed": false,
+      "firstReadbackProblems": 10,
+      "byRelation": {
+        "speaker": 1,
+        "retained-readings": 6,
+        "addressee": 1,
+        "reading-open": 1,
+        "predicate-force": 1
+      },
+      "distinctReadingQuestionsInProblems": 6,
+      "readingQuestions": 7,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 2,
+      "repairsBound": false,
+      "terminalStep": "boundObligationRepair",
+      "examples": [],
+      "rawSHA256": "67ba084de1d2cfe3a244edcdd7ff5fc24c61345feee84fc6496f5d66510b3011"
+    },
+    {
+      "ref": "Rom.4.22",
+      "changed": true,
+      "firstReadbackProblems": 9,
+      "byRelation": {
+        "retained-readings": 3,
+        "reading-open": 1,
+        "role-recipient": 1,
+        "predicate-scope": 1,
+        "role-goal": 1,
+        "role-theme": 1,
+        "clause-link": 1
+      },
+      "distinctReadingQuestionsInProblems": 3,
+      "readingQuestions": 3,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 0,
+      "repairsBound": false,
+      "terminalStep": "draft",
+      "examples": [],
+      "rawSHA256": "4825bf375111baa64123ca62afb2179c606a04186b9f86841de3813f3b6e522e"
+    },
+    {
+      "ref": "Rom.4.22",
+      "changed": false,
+      "firstReadbackProblems": 14,
+      "byRelation": {
+        "retained-readings": 6,
+        "reading-open": 4,
+        "clause-link": 1,
+        "predicate-force": 1,
+        "role-goal": 1,
+        "role-theme": 1
+      },
+      "distinctReadingQuestionsInProblems": 6,
+      "readingQuestions": 7,
+      "greekModelChoiceCalls": 0,
+      "repairWindows": 1,
+      "repairsBound": true,
+      "terminalStep": "draft",
+      "examples": [],
+      "rawSHA256": "411c59e87b72e7c101a9628e690d6e8728b1c2b4e384960680053306d2082674"
+    }
+  ]
+}

@@ -55,8 +55,8 @@ tag = "v3-bucket-cache"
 new_sqlite_classes = ["BucketCache"]
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────
-# FAITHNET (faithchain 34348) — serves the readers of the faithnet estate: a reader's id_token is
-# accepted only from www.faithnet.me or a member's own `<label>.faithnet.me`. Secrets to set:
+# FAITHNET (faithchain 34348) — a reader's id_token is accepted only from www.faithnet.me, a member's own
+# `<label>.faithnet.me`, or AP1's Home (estate/faithnet.ts). Secrets to set:
 #   wrangler secret put A2A_INTERNAL_MARKER -c apps/reader-a2a/wrangler.toml --env faithnet
 #   wrangler secret put READER_ASK_PRIVATE_KEY -c apps/reader-a2a/wrangler.toml --env faithnet
 # A2A_AGENT_SA is the chartered `seed-reader.workspace` Smart Agent (estate/seed-reader.faithnet.json),
@@ -64,6 +64,9 @@ new_sqlite_classes = ["BucketCache"]
 # ─────────────────────────────────────────────────────────────────────────────────────────────
 [env.faithnet]
 name = "seed-bible-reader-a2a-faithnet"
+# AP1's Home and agent runtime are Workers of the same account: without the second flag, fetching them by their public
+# address fails (error 1042). It applies to every fetch this Worker makes; service bindings are not affected.
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 workers_dev = true
 
 [[env.faithnet.routes]]
@@ -71,7 +74,9 @@ pattern = "seed-reader-a2a.faithnet.io"
 custom_domain = true
 
 [env.faithnet.vars]
-ESTATE_IDS = "faithnet"
+# Whose people may sign in: faithnet, this reader's own town, and AP1 (their own reading and Library, the companion, and
+# the Scripture agent's members' service). Take "ap1" out here and in apps/reader-web/.env.faithnet to stop.
+ESTATE_IDS = "faithnet,ap1"
 AGENT_NAME = "seed-reader.workspace"
 A2A_CHAIN_ID = "34348"
 A2A_URL = "https://a2a.faithnet.io"
@@ -87,6 +92,11 @@ service = "seed-bible-reader-mcp-faithnet"
 [[env.faithnet.services]]
 binding = "SCRIPTURE"
 service = "demo-bible-a2a-faithnet"
+
+[[env.faithnet.services]]
+binding = "SCRIPTURE_PREVIEW"
+service = "demo-bible-a2a-faithnet"
+entrypoint = "ScriptureQuestionPreview"
 
 # seed-bible.svc — the serving plane (the Seed registry), over a service binding.
 # The publishing gateway (publishing.faithnet.io's API): published works by verse — the Dead Sea Scroll lines. Read only.

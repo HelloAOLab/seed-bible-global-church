@@ -1,0 +1,665 @@
+{
+ "cases": [
+  {
+   "ref": "Phil.1.8",
+   "greek": [
+    {
+     "i": 1,
+     "lang": "Greek",
+     "text": "μάρτυς",
+     "translit": "martys",
+     "parsing": "N-NMS",
+     "strongs": "G3144"
+    },
+    {
+     "i": 2,
+     "lang": "Greek",
+     "text": "γάρ",
+     "translit": "gar",
+     "parsing": "Conj",
+     "strongs": "G1063"
+    },
+    {
+     "i": 3,
+     "lang": "Greek",
+     "text": "μου",
+     "translit": "mou",
+     "parsing": "PPro-G1S",
+     "strongs": "G1473"
+    },
+    {
+     "i": 4,
+     "lang": "Greek",
+     "text": "ὁ",
+     "translit": "ho",
+     "parsing": "Art-NMS",
+     "strongs": "G3588"
+    },
+    {
+     "i": 5,
+     "lang": "Greek",
+     "text": "Θεός",
+     "translit": "Theos",
+     "parsing": "N-NMS",
+     "strongs": "G2316"
+    },
+    {
+     "i": 6,
+     "lang": "Greek",
+     "text": "ὡς",
+     "translit": "hōs",
+     "parsing": "Adv",
+     "strongs": "G5613"
+    },
+    {
+     "i": 7,
+     "lang": "Greek",
+     "text": "ἐπιποθῶ",
+     "translit": "epipothō",
+     "parsing": "V-PIA-1S",
+     "strongs": "G1971"
+    },
+    {
+     "i": 8,
+     "lang": "Greek",
+     "text": "πάντας",
+     "translit": "pantas",
+     "parsing": "Adj-AMP",
+     "strongs": "G3956"
+    },
+    {
+     "i": 9,
+     "lang": "Greek",
+     "text": "ὑμᾶς",
+     "translit": "hymas",
+     "parsing": "PPro-A2P",
+     "strongs": "G4771"
+    },
+    {
+     "i": 10,
+     "lang": "Greek",
+     "text": "ἐν",
+     "translit": "en",
+     "parsing": "Prep",
+     "strongs": "G1722"
+    },
+    {
+     "i": 11,
+     "lang": "Greek",
+     "text": "σπλάγχνοις",
+     "translit": "splanchnois",
+     "parsing": "N-DNP",
+     "strongs": "G4698"
+    },
+    {
+     "i": 12,
+     "lang": "Greek",
+     "text": "Χριστοῦ",
+     "translit": "Christou",
+     "parsing": "N-GMS",
+     "strongs": "G5547"
+    },
+    {
+     "i": 13,
+     "lang": "Greek",
+     "text": "Ἰησοῦ",
+     "translit": "Iēsou",
+     "parsing": "N-GMS",
+     "strongs": "G2424"
+    }
+   ],
+   "edits": [
+    {
+     "i": 7,
+     "text": "ἐπιποθεῖτε",
+     "parsing": "V-PIA-2P",
+     "strongs": "G1971",
+     "translit": "epipotheite",
+     "lang": "Greek"
+    },
+    {
+     "i": 8,
+     "text": "ὑμεῖς",
+     "parsing": "PPro-N2P",
+     "strongs": "G4771",
+     "translit": "hymeis",
+     "lang": "Greek"
+    },
+    {
+     "i": 9,
+     "text": "με",
+     "parsing": "PPro-A1S",
+     "strongs": "G1473",
+     "translit": "me",
+     "lang": "Greek"
+    }
+   ],
+   "predicate": {
+    "at": "Phil.1.8#7",
+    "basis": [
+     "Phil.1.8#7",
+     "Phil.1.8#3",
+     "Phil.1.8#6",
+     "Phil.1.8#8",
+     "Phil.1.8#9",
+     "Phil.1.8#10",
+     "Phil.1.8#11",
+     "Phil.1.8#12",
+     "Phil.1.8#13"
+    ],
+    "clause": "https://skills.demo/scripture/discourse-review#review-Phil.c1-clause-cl20",
+    "context": [],
+    "force": "assert",
+    "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13",
+    "kind": "predicate",
+    "marking": "marked",
+    "modality": "volitive",
+    "modalityBasis": [
+     "Phil.1.8#7"
+    ],
+    "modalityStatus": "inferred",
+    "mood": "indicative",
+    "occurrence": "occurred",
+    "polarity": "affirmative",
+    "roles": [
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13-role-1-referent",
+      "role": "experiencer",
+      "status": "inferred",
+      "words": [
+       "Phil.1.8#3",
+       "Phil.1.8#7"
+      ]
+     },
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13-role-2-referent",
+      "role": "theme",
+      "status": "marked",
+      "words": [
+       "Phil.1.8#8",
+       "Phil.1.8#9"
+      ]
+     },
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13-role-3-referent",
+      "role": "manner",
+      "status": "marked",
+      "words": [
+       "Phil.1.8#10",
+       "Phil.1.8#11",
+       "Phil.1.8#12",
+       "Phil.1.8#13"
+      ]
+     }
+    ],
+    "scope": [],
+    "sourceResources": [
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p3",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p6",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p7",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p8",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-time"
+    ],
+    "voice": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2"
+   },
+   "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Phil.c1:v4",
+   "sourceGraphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+   "greekResponses": [
+    "ὁ γράφων τοὺς ἀκούοντας ἐπιποθεῖ",
+    "οἱ ἀκούοντες τὸν γράφοντα ἐπιποθοῦσιν"
+   ],
+   "requiredAnchors": [
+    7,
+    9
+   ],
+   "assertions": [
+    "speaker-longs-for-audience",
+    "audience-longs-for-speaker"
+   ]
+  },
+  {
+   "ref": "Phil.2.14",
+   "greek": [
+    {
+     "i": 1,
+     "lang": "Greek",
+     "text": "Πάντα",
+     "translit": "Panta",
+     "parsing": "Adj-ANP",
+     "strongs": "G3956"
+    },
+    {
+     "i": 2,
+     "lang": "Greek",
+     "text": "ποιεῖτε",
+     "translit": "poieite",
+     "parsing": "V-PMA-2P",
+     "strongs": "G4160"
+    },
+    {
+     "i": 3,
+     "lang": "Greek",
+     "text": "χωρὶς",
+     "translit": "chōris",
+     "parsing": "Prep",
+     "strongs": "G5565"
+    },
+    {
+     "i": 4,
+     "lang": "Greek",
+     "text": "γογγυσμῶν",
+     "translit": "gongysmōn",
+     "parsing": "N-GMP",
+     "strongs": "G1112"
+    },
+    {
+     "i": 5,
+     "lang": "Greek",
+     "text": "καὶ",
+     "translit": "kai",
+     "parsing": "Conj",
+     "strongs": "G2532"
+    },
+    {
+     "i": 6,
+     "lang": "Greek",
+     "text": "διαλογισμῶν",
+     "translit": "dialogismōn",
+     "parsing": "N-GMP",
+     "strongs": "G1261"
+    }
+   ],
+   "edits": [
+    {
+     "i": 3,
+     "text": "μετὰ",
+     "parsing": "Prep",
+     "strongs": "G3326",
+     "translit": "meta",
+     "lang": "Greek"
+    }
+   ],
+   "predicate": {
+    "at": "Phil.2.14#2",
+    "basis": [
+     "Phil.2.14#2",
+     "Phil.2.14#1",
+     "Phil.2.14#3",
+     "Phil.2.14#4",
+     "Phil.2.14#5",
+     "Phil.2.14#6"
+    ],
+    "clause": "https://skills.demo/scripture/discourse-review#review-Phil.c2-clause-500020140010440",
+    "context": [],
+    "force": "command",
+    "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-pred-1",
+    "kind": "predicate",
+    "marking": "marked",
+    "modality": "deontic",
+    "modalityBasis": [
+     "Phil.2.14#1",
+     "Phil.2.14#2",
+     "Phil.2.14#3",
+     "Phil.2.14#4"
+    ],
+    "modalityStatus": "inferred",
+    "mood": "imperative",
+    "occurrence": "commanded",
+    "polarity": "affirmative",
+    "roles": [
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-pred-1-role-1-referent",
+      "role": "agent",
+      "status": "marked",
+      "words": [
+       "Phil.2.14#2"
+      ]
+     },
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-pred-1-role-2-referent",
+      "role": "theme",
+      "status": "marked",
+      "words": [
+       "Phil.2.14#1"
+      ]
+     },
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-pred-1-role-3-referent",
+      "role": "manner",
+      "status": "marked",
+      "words": [
+       "Phil.2.14#3",
+       "Phil.2.14#4",
+       "Phil.2.14#5",
+       "Phil.2.14#6"
+      ]
+     }
+    ],
+    "scope": [
+     "Phil.2.14#3",
+     "Phil.2.14#4",
+     "Phil.2.14#5",
+     "Phil.2.14#6"
+    ],
+    "sourceResources": [
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-mention-c2-p2",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-place",
+     "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4-time"
+    ],
+    "voice": "https://skills.demo/scripture/discourse-review#unit-Phil-c2-U4"
+   },
+   "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Phil.c2:v4",
+   "sourceGraphSHA256": "19ff2783df149074f236d30ef24d10fa06fcaec22e459770b1608095b25231dc",
+   "greekResponses": [
+    "οἱ γογγυσμοὶ χωρίζονται ἀπὸ τῆς πράξεως",
+    "οἱ γογγυσμοὶ συνυπάρχουσι τῇ πράξει"
+   ],
+   "requiredAnchors": [
+    3
+   ],
+   "assertions": [
+    "complaint-excluded",
+    "complaint-included"
+   ]
+  },
+  {
+   "ref": "Phil.4.5",
+   "greek": [
+    {
+     "i": 1,
+     "lang": "Greek",
+     "text": "τὸ",
+     "translit": "to",
+     "parsing": "Art-NNS",
+     "strongs": "G3588"
+    },
+    {
+     "i": 2,
+     "lang": "Greek",
+     "text": "ἐπιεικὲς",
+     "translit": "epieikes",
+     "parsing": "Adj-NNS",
+     "strongs": "G1933"
+    },
+    {
+     "i": 3,
+     "lang": "Greek",
+     "text": "ὑμῶν",
+     "translit": "hymōn",
+     "parsing": "PPro-G2P",
+     "strongs": "G4771"
+    },
+    {
+     "i": 4,
+     "lang": "Greek",
+     "text": "γνωσθήτω",
+     "translit": "gnōsthētō",
+     "parsing": "V-AMP-3S",
+     "strongs": "G1097"
+    },
+    {
+     "i": 5,
+     "lang": "Greek",
+     "text": "πᾶσιν",
+     "translit": "pasin",
+     "parsing": "Adj-DMP",
+     "strongs": "G3956"
+    },
+    {
+     "i": 6,
+     "lang": "Greek",
+     "text": "ἀνθρώποις",
+     "translit": "anthrōpois",
+     "parsing": "N-DMP",
+     "strongs": "G444"
+    },
+    {
+     "i": 7,
+     "lang": "Greek",
+     "text": "ὁ",
+     "translit": "ho",
+     "parsing": "Art-NMS",
+     "strongs": "G3588"
+    },
+    {
+     "i": 8,
+     "lang": "Greek",
+     "text": "Κύριος",
+     "translit": "Kyrios",
+     "parsing": "N-NMS",
+     "strongs": "G2962"
+    },
+    {
+     "i": 9,
+     "lang": "Greek",
+     "text": "ἐγγύς",
+     "translit": "engys",
+     "parsing": "Adv",
+     "strongs": "G1451"
+    }
+   ],
+   "edits": [
+    {
+     "i": 9,
+     "text": "μακράν",
+     "parsing": "Adv",
+     "strongs": "G3112",
+     "translit": "makran",
+     "lang": "Greek"
+    }
+   ],
+   "predicate": {
+    "at": "Phil.4.5#9",
+    "basis": [
+     "Phil.4.5#9",
+     "Phil.4.5#7",
+     "Phil.4.5#8"
+    ],
+    "clause": "https://skills.demo/scripture/discourse-review#review-Phil.c4-clause-cl376",
+    "context": [],
+    "force": "assert",
+    "id": "https://skills.demo/scripture/discourse-review#unit-Phil-c4-U4-pred-4",
+    "kind": "predicate",
+    "marking": "marked",
+    "modality": "none",
+    "modalityBasis": [
+     "Phil.4.5#9"
+    ],
+    "modalityStatus": "inferred",
+    "mood": "verbless",
+    "occurrence": "reported",
+    "polarity": "affirmative",
+    "roles": [
+     {
+      "context": [],
+      "referent": "https://skills.demo/scripture/discourse-review#unit-Phil-c4-U4-pred-4-role-1-referent",
+      "role": "theme",
+      "status": "marked",
+      "words": [
+       "Phil.4.5#7",
+       "Phil.4.5#8"
+      ]
+     }
+    ],
+    "scope": [],
+    "voice": "https://skills.demo/scripture/discourse-review#unit-Phil-c4-U4-speech-1"
+   },
+   "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Phil.c4",
+   "sourceGraphSHA256": "df3c891cc665bb5168417ca31adc854fe0d8115c379ee06aefbefe16a18532a2",
+   "greekResponses": [
+    "ὁ λεγόμενος πλησίον ἐστίν",
+    "ὁ λεγόμενος πόρρω ἐστίν"
+   ],
+   "requiredAnchors": [
+    9
+   ],
+   "assertions": [
+    "near",
+    "far"
+   ]
+  }
+ ],
+ "ambiguity": {
+  "ref": "Phil.1.7",
+  "sourceGraph": "urn:skills:context:scripture:discourse:reviews:Phil.c1:v4",
+  "sourceGraphSHA256": "9be8545c727bfd379b0a37396e163ad72313828a25c9cc8f1c086ffe8331921f",
+  "question": {
+   "at": "Phil.1.7#12",
+   "basis": [
+    "Phil.1.7#12",
+    "Phil.1.7#13",
+    "Phil.1.7#15",
+    "Phil.1.7#16",
+    "Phil.1.7#17",
+    "Phil.1.7#36",
+    "Phil.1.7#37",
+    "Phil.1.7#4",
+    "Phil.1.8#7",
+    "Phil.1.8#9"
+   ],
+   "contextWords": {
+    "Phil.1.8#7": [
+     "ἐπιποθῶ",
+     "V-PIA-1S"
+    ],
+    "Phil.1.8#9": [
+     "ὑμᾶς",
+     "PPro-A2P"
+    ]
+   },
+   "dimension": "role",
+   "id": "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7",
+   "kind": "reading-question",
+   "marking": "open",
+   "options": [
+    {
+     "challenge": [
+      "Phil.1.8#7",
+      "Phil.1.8#9"
+     ],
+     "id": "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-addressees-hold-speaker",
+     "reason": "Both pronouns are accusative, so ὑμᾶς can be the holder and με its object without changing the heart phrase.",
+     "screening": "plausible",
+     "support": [
+      "Phil.1.7#12",
+      "Phil.1.7#13",
+      "Phil.1.7#15",
+      "Phil.1.7#16",
+      "Phil.1.7#17",
+      "Phil.1.7#36",
+      "Phil.1.7#37"
+     ],
+     "targets": [
+      "Phil.1.7#17"
+     ],
+     "value": "addressees-hold-speaker"
+    },
+    {
+     "challenge": [],
+     "id": "https://skills.demo/scripture/discourse-review#reading-eeab776c720bfb057053e7-speaker-holds-addressees",
+     "reason": "Με can be the infinitive’s subject, and the following avowal explicitly directs the speaker’s affection toward the addressees.",
+     "screening": "supported",
+     "support": [
+      "Phil.1.7#12",
+      "Phil.1.7#13",
+      "Phil.1.7#16",
+      "Phil.1.7#17",
+      "Phil.1.7#4",
+      "Phil.1.8#7",
+      "Phil.1.8#9"
+     ],
+     "targets": [
+      "Phil.1.7#13"
+     ],
+     "value": "speaker-holds-addressees"
+    }
+   ],
+   "question": "Who holds the other party in the implicitly possessed heart?",
+   "questionKind": "grammatical-relation",
+   "sourceResources": [
+    "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2",
+    "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p12",
+    "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p3",
+    "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p8",
+    "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-mention-c1-p9",
+    "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-time",
+    "urn:sha256:9e928a94ae13f28957ee0f2edcce0933e96efc0636dc123728b0b20058994db5",
+    "urn:skills:context:scripture:discourse:reviews:reading-candidates:Phil.c1:308382bbba142c70629a"
+   ]
+  },
+  "greek": [
+   {
+    "i": 10,
+    "lang": "Greek",
+    "text": "διὰ",
+    "translit": "dia",
+    "parsing": "Prep",
+    "strongs": "G1223"
+   },
+   {
+    "i": 11,
+    "lang": "Greek",
+    "text": "τὸ",
+    "translit": "to",
+    "parsing": "Art-ANS",
+    "strongs": "G3588"
+   },
+   {
+    "i": 12,
+    "lang": "Greek",
+    "text": "ἔχειν",
+    "translit": "echein",
+    "parsing": "V-PNA",
+    "strongs": "G2192"
+   },
+   {
+    "i": 13,
+    "lang": "Greek",
+    "text": "με",
+    "translit": "me",
+    "parsing": "PPro-A1S",
+    "strongs": "G1473"
+   },
+   {
+    "i": 14,
+    "lang": "Greek",
+    "text": "ἐν",
+    "translit": "en",
+    "parsing": "Prep",
+    "strongs": "G1722"
+   },
+   {
+    "i": 15,
+    "lang": "Greek",
+    "text": "τῇ",
+    "translit": "tē",
+    "parsing": "Art-DFS",
+    "strongs": "G3588"
+   },
+   {
+    "i": 16,
+    "lang": "Greek",
+    "text": "καρδίᾳ",
+    "translit": "kardia",
+    "parsing": "N-DFS",
+    "strongs": "G2588"
+   },
+   {
+    "i": 17,
+    "lang": "Greek",
+    "text": "ὑμᾶς",
+    "translit": "hymas",
+    "parsing": "PPro-A2P",
+    "strongs": "G4771"
+   }
+  ]
+ }
+}

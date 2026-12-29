@@ -117,16 +117,20 @@ describe("the places of a chapter", () => {
       }>;
       sources: unknown[];
     };
-    expect(a.asked).toEqual([
-      {
-        to: "scripture publisher.at-verse",
-        args: { span: "John.1", relation: "locates", kind: "feature" },
-      },
-      {
-        to: "publishing /publisher/at-verse",
-        args: { span: "John.1", relation: "locates", kind: "feature" },
-      },
-    ]);
+    // Both requests start concurrently. Each publisher receives the same chapter query.
+    expect(a.asked).toHaveLength(2);
+    expect(a.asked).toEqual(
+      expect.arrayContaining([
+        {
+          to: "scripture publisher.at-verse",
+          args: { span: "John.1", relation: "locates", kind: "feature" },
+        },
+        {
+          to: "publishing /publisher/at-verse",
+          args: { span: "John.1", relation: "locates", kind: "feature" },
+        },
+      ])
+    );
     expect(body.chapter).toBe("John.1");
     expect(
       body.places.map((p) => `${p.name} ${p.verses.join(",")} ${p.source}`)

@@ -3,6 +3,7 @@
 import { EditProfilePane, ProfilePane } from "./components/chrome/ProfilePane";
 import { ShareWithFriend } from "./components/social/ShareWithFriend";
 import { FullScreenHelp } from "./components/chrome/FullScreenHelp";
+import { ScriptureAskPane } from "./components/reader/ScriptureAskPane";
 import { ActivityBar } from "./components/chrome/ActivityBar";
 import { Toast } from "./components/chrome/Toast";
 import { FriendSharing } from "./components/social/FriendSharing";
@@ -50,11 +51,13 @@ import { OfflineRecovery } from "./components/reader/OfflineRecovery";
 import { AdoptPrompt } from "./components/chrome/AdoptPrompt";
 import { NoteConflict } from "./components/records/NoteConflict";
 import { ScriptureMapPane } from "./components/chrome/ScriptureMapPane";
-import { completeRedirectIfReturning } from "./session";
+import { completeRedirectIfReturning, silentSignInIfDue } from "./session";
+import { isHomeReturn } from "./sign-in-modes";
 
 /** Panes that take the whole reading area, as in the old reader (its `fullscreen` placement). */
 const FULL_WIDTH_PANES: readonly string[] = [
   "today",
+  "ask",
   "profile",
   "edit-profile",
   "friends",
@@ -65,14 +68,23 @@ export function App({ state }: { state: ReaderState }) {
   useEffect(() => {
     let stop: (() => void) | undefined;
     void state.start().then((s) => (stop = s));
+    // A load that is the Home's answer never starts a silent attempt, whatever the answer was.
+    const fromHome = isHomeReturn(location.search);
     completeRedirectIfReturning()
-      .then((s) => s && state.signIn(s, { announce: true }))
+      .then(async (s) => {
+        if (s) await state.signIn(s, { announce: true });
+        else if (!fromHome) await silentSignInIfDue();
+      })
       .catch((e: unknown) => console.warn("[connect]", e));
     return () => stop?.();
   }, []);
   useEffect(() => watchActivity(), []);
 
   const pane = state.ui.pane.value;
+  const owner = state.session.value?.sub;
+  useEffect(() => {
+    if (!owner && pane === "ask") state.ui.pane.value = "none";
+  }, [owner, pane]);
   const collapsed = state.ui.sidebarCollapsed.value;
   const embed = state.ui.embed.value;
   // The old reader's full-width panes: they take the reading area beside the sidebar (the chapter stays mounted
@@ -149,6 +161,11 @@ export function App({ state }: { state: ReaderState }) {
       {pane === "content" && (
         <aside className={paneClass}>
           <YourContentPane state={state} />
+        </aside>
+      )}
+      {pane === "ask" && owner && (
+        <aside className={paneClass}>
+          <ScriptureAskPane key={owner} state={state} />
         </aside>
       )}
       {pane === "today" && (

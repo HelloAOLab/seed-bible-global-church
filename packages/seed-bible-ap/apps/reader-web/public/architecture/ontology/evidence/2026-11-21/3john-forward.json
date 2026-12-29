@@ -1,0 +1,204 @@
+{
+  "schema": "source-ontology-english-trace/1",
+  "verse": "3John.1.1",
+  "english": "The elder, to the beloved Gaius, whom I love in truth.",
+  "englishTextDigest": "0x4da9217191adb9581372be552a6bf301658516fd659621852e44d4598a5dc747",
+  "frozenAt": "2026-11-21T14:55:34.267Z",
+  "models": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5"
+    }
+  ],
+  "release": {
+    "issuer": "0xbbca45e426d95c46fcccac0185c8245d9c420dc5",
+    "edition": "rbs-1",
+    "version": "nt-454-bf42631a1723",
+    "ref": "0x11237c656eda4a8583cd072d17285930e8e65ac5daa86aff0802b912dd80623d",
+    "root": "0xbf42631a17238703d8b985538b5ef6f41940e033685f579bbe7c67c7e377d422",
+    "leafCount": 454,
+    "normalization": "ap:normalization:canonical-text-v1",
+    "leafOrder": "books in books.json order, chapters ascending, verses as the source orders them"
+  },
+  "sourcePacketDigest": "0x82d8fe8b8b244ed8c5c7691e2169185ae9c72156a470499ae70742928aae79f8",
+  "preDraftFact": {
+    "id": "https://skills.demo/scripture/discourse-review#reading-02cc3432e6a9ef7efe693d",
+    "kind": "reading-question",
+    "at": "v1#10",
+    "anchor": "ἀληθείᾳ",
+    "status": "open",
+    "text": "v1#10 sense, open reading: love within shared truth → v1#8, v3#14, v4#13 / sincerity of love → v1#8. Check the Greek. Preserve uncertainty where the passage leaves a choice open. · open [v1#10, v1#7, v1#8, v1#9, v3#13, v3#14, v3#15, v4#10, v4#13, v4#14]",
+    "basis": [
+      "v1#10",
+      "v1#7",
+      "v1#8",
+      "v1#9",
+      "v3#13",
+      "v3#14",
+      "v3#15",
+      "v4#10",
+      "v4#13",
+      "v4#14"
+    ],
+    "key": "f7"
+  },
+  "frozenDecision": {
+    "label": "v1",
+    "slot": 10,
+    "wording": "truth",
+    "alternative": "sincerity",
+    "reason": "The phrase ἐν ἀληθείᾳ recurs as a thematic marker of genuine faith/conduct rather than mere manner",
+    "facts": [
+      {
+        "id": "https://skills.demo/scripture/discourse-review#reading-02cc3432e6a9ef7efe693d",
+        "kind": "reading-question",
+        "status": "open",
+        "sourceWord": "ἀληθείᾳ"
+      }
+    ],
+    "writings": [
+      {
+        "title": "3John.1.3",
+        "period": "Greek New Testament",
+        "quote": "ἀληθείᾳ καθὼς σὺ ἐν ἀληθείᾳ περιπατεῖς",
+        "locator": "urn:scripture:wlc-ne1904:3John.1.3",
+        "url": null,
+        "licence": "public-domain",
+        "attribution": "Nestle 1904 Greek, positions and morphology from the frozen Berean source catalogue",
+        "sha256": "82e3cbab06ad30dc43f447c97fd6ea0bb8484e3f9de194a65c7bc4e658e78e15",
+        "contribution": "parallel use of ἐν ἀληθείᾳ...περιπατεῖς shows the phrase functions as a standing description of faithful life",
+        "scope": "nt",
+        "positions": [
+          13,
+          14
+        ],
+        "matched": [
+          "ἐν",
+          "ἀληθείᾳ"
+        ],
+        "genre": "canonical source",
+        "possibleVerbalDependence": false,
+        "workSHA256": "7827e8bb28d070ddc0e8b92db68696da1f4b0bf2a1729098975a90b3dab231d9",
+        "stance": "supports"
+      }
+    ],
+    "word": "ἀληθείᾳ"
+  },
+  "screenedOptions": [
+    {
+      "questionId": "https://skills.demo/scripture/discourse-review#reading-02cc3432e6a9ef7efe693d",
+      "optionId": "https://skills.demo/scripture/discourse-review#reading-02cc3432e6a9ef7efe693d-love-within-shared-truth",
+      "verdict": "plausible",
+      "reviewedBy": {
+        "batchSHA256": "cc1308ea3095ec978fac9b8a2817071aaa0ba17e3cba4c2baa1a3fab87718ac6",
+        "effort": "medium",
+        "method": "greek-screen/sol-medium-included/2",
+        "model": "gpt-6.2-sol",
+        "optionId": "5.2",
+        "receiptSHA256": "0eea5dc4e0b1aa1e83e3613ffaaba704907abe75c6f543e84094f44436238da2"
+      },
+      "question": "What does ἐν ἀληθείᾳ contribute to ἀγαπῶ?",
+      "reading": "love-within-shared-truth"
+    },
+    {
+      "questionId": "https://skills.demo/scripture/discourse-review#reading-02cc3432e6a9ef7efe693d",
+      "optionId": "https://skills.demo/scripture/discourse-review#reading-02cc3432e6a9ef7efe693d-sincerity-of-love",
+      "verdict": "plausible",
+      "reviewedBy": {
+        "batchSHA256": "cc1308ea3095ec978fac9b8a2817071aaa0ba17e3cba4c2baa1a3fab87718ac6",
+        "effort": "medium",
+        "method": "greek-screen/sol-medium-included/2",
+        "model": "gpt-6.2-sol",
+        "optionId": "5.1",
+        "receiptSHA256": "0eea5dc4e0b1aa1e83e3613ffaaba704907abe75c6f543e84094f44436238da2"
+      },
+      "question": "What does ἐν ἀληθείᾳ contribute to ἀγαπῶ?",
+      "reading": "sincerity-of-love"
+    }
+  ],
+  "chapterReviewRecords": 174,
+  "chapterVerses": 14,
+  "signedChapterField": "ontologyReviews/3John.1.json",
+  "signedChapterSHA256": "9e57f525e9ff245dbcaae4e5d80f52cc15f90a3d109675f56da3c4fa72655fba",
+  "releaseCredential": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://agenticprimitives.dev/contexts/eip712-signature-2026/v1"
+    ],
+    "type": [
+      "VerifiableCredential",
+      "CorpusAttestation"
+    ],
+    "issuer": "eip155:34348:0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5",
+    "validFrom": "2026-11-21T14:57:54.031Z",
+    "credentialSubject": {
+      "id": "urn:corpus:0x11237c656eda4a8583cd072d17285930e8e65ac5daa86aff0802b912dd80623d",
+      "translationId": "rbs-1",
+      "corpusRef": "0x11237c656eda4a8583cd072d17285930e8e65ac5daa86aff0802b912dd80623d",
+      "corpusRoot": "0xbf42631a17238703d8b985538b5ef6f41940e033685f579bbe7c67c7e377d422",
+      "leafCount": 454,
+      "normalization": "ap:normalization:canonical-text-v1",
+      "leafOrder": "books in books.json order, chapters ascending, verses as the source orders them",
+      "committedBy": "0xbbca45e426d95c46fcccac0185c8245d9c420dc5",
+      "source": "the rbs-1 corpus in demo-bible-mcp's D1 (rbs-translation.svc, version nt-454-bf42631a1723, corpusRef 0xe41a4938a6b3e4fdfb13112f6c18b746af3bc1286c555220b01ca8916e942ba9, root 0xbf42631a17238703d8b985538b5ef6f41940e033685f579bbe7c67c7e377d422)",
+      "sourceRelease": "0xe41a4938a6b3e4fdfb13112f6c18b746af3bc1286c555220b01ca8916e942ba9",
+      "receivedSha256": {
+        "complete": "e2204d0970f40cdda3c8820c8f46a924c383bdf6fba9c708d7815efbcb4056c8",
+        "books": "7fc6b89a3d7023bf958c62aeb01f7d4ad55ad3122c1f185bb3c426bc79012856",
+        "ontologyReviews/3John.1.json": "9e57f525e9ff245dbcaae4e5d80f52cc15f90a3d109675f56da3c4fa72655fba"
+      },
+      "license": {
+        "attribution": "required",
+        "commercialUse": "allowed",
+        "derivatives": "allowed",
+        "copyleft": false,
+        "publicDomain": false
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "proof": {
+      "type": "Eip712Signature2026",
+      "created": "2026-11-21T14:57:56.370Z",
+      "verificationMethod": "eip155:34348:0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5#assertion-key-1",
+      "proofPurpose": "assertionMethod",
+      "proofValue": "0xca779fc7292e4b11a5fdd6aa843912a3f0b33e01339ec30f5a4dfd34854412601e94cf084ed928a755ea43cc9f86d2abf8db7737691ccb7a81aba1844b4e6fa91c",
+      "eip712Domain": {
+        "name": "AgenticPrimitivesVC",
+        "version": "1",
+        "chainId": 34348,
+        "verifyingContract": "0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5"
+      },
+      "credentialHash": "0x3ce4af1f16a4a502283e2579a720bca11949d936f4bfd452cce4d188b1b546c1",
+      "delegatingSigner": {
+        "delegatorIssuer": "0xbBCA45E426D95c46FCCCAc0185c8245d9C420Dc5",
+        "delegateKey": "0x43a07b8c5f96ffd62b2c5bc0f58bd21daca6e881",
+        "delegationLeaf": {
+          "delegator": "0xbbca45e426d95c46fcccac0185c8245d9c420dc5",
+          "delegate": "0x43a07b8c5f96ffd62b2c5bc0f58bd21daca6e881",
+          "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "caveats": [
+            {
+              "enforcer": "0x5A11D8ff4E5Ef341c66C98dFD2441b5858d8e293",
+              "terms": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006cd58461",
+              "args": "0x"
+            },
+            {
+              "enforcer": "0x147Bfc8736cC01566896442dac46499987C21E0d",
+              "terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "args": "0x"
+            },
+            {
+              "enforcer": "0x8176cd7441055a9022ff24c5447d42be161673b4",
+              "terms": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000bbca45e426d95c46fcccac0185c8245d9c420dc5",
+              "args": "0x"
+            }
+          ],
+          "salt": "295057130594740062106627441185668139080",
+          "signature": "0x9b1e9d908465291f0f893997729a6dfd2403c777e0dd572b51c8267f16ad72c75d10917880068654cef9d5f9a4551bdf4c8b750644742f30b54df253da840eaa1b"
+        }
+      }
+    }
+  },
+  "chapterEvidence": "https://seed-reader-a2a.faithnet.io/bible/api/rbs-1/3JN/1/interpretations.json",
+  "provenance": "The writer received the source-grounded options before drafting. The public receipt identifies each reviewer after the English was frozen. The chapter commitment covers the complete set of per-verse review rows."
+}

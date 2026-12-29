@@ -1,0 +1,2064 @@
+{
+  "auditDate": "2026-11-19",
+  "readbackUTC": "2026-11-19T16:32:55+00:00",
+  "skillsRevision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+  "askResearchRevision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+  "askMainlineRevision": "d765395d4d683d87c210aac7435aff064f3e65c1",
+  "graphEndpoint": "https://graphdb.agentkg.io/repositories/skills-contexts",
+  "inventory": {
+    "manifestSHA256": "83a3bad5664836b07ec2a152780fabd6bbcb59408e3bb631feb632f70b6030c7",
+    "edition": {
+      "sha256": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+      "source": "https://bereanbible.com/bsb_tables.tsv"
+    },
+    "totals": {
+      "books": 66,
+      "chapters": 1189,
+      "verses": 31085,
+      "words": 443625,
+      "variationUnits": 5261,
+      "canonicalLociWithoutWords": 17,
+      "reviewDocuments": 54,
+      "reviewBooks": 8,
+      "canonicalGraphs": 40,
+      "studyCards": 28,
+      "participantStudyCases": 20
+    },
+    "checked": {
+      "verses": 31085,
+      "words": 443625,
+      "verifiedFiles": 80,
+      "versesWithEditionReadings": 3559,
+      "variationUnits": 5261
+    },
+    "missingTokenValues": {
+      "form": 0,
+      "lang": 0,
+      "lemma": 6038,
+      "parsing": 291
+    },
+    "languages": {
+      "hbo": 300676,
+      "grc": 138131,
+      "arc": 4818
+    },
+    "unpopulatedLoci": [
+      "Acts.15.34",
+      "Acts.24.7",
+      "Acts.28.29",
+      "Acts.8.37",
+      "John.5.4",
+      "Luke.17.36",
+      "Luke.23.17",
+      "Mark.11.26",
+      "Mark.15.28",
+      "Mark.7.16",
+      "Mark.9.44",
+      "Mark.9.46",
+      "Matt.17.21",
+      "Matt.18.11",
+      "Matt.23.14",
+      "Neh.7.68",
+      "Rom.16.24"
+    ],
+    "recordTypes": {
+      "scripture:discoursereview": {
+        "rows": 54,
+        "fieldPopulation": {
+          "@id": 54,
+          "name": 54,
+          "namedGraph": 54,
+          "status": 54,
+          "canonicalBook": 54,
+          "verses": 54,
+          "units": 54,
+          "words": 54,
+          "opening": 54,
+          "reviewer": 54,
+          "proposalSha256": 54
+        }
+      },
+      "scripture:passagefinding": {
+        "rows": 28,
+        "fieldPopulation": {
+          "@id": 28,
+          "name": 28,
+          "kind": 28,
+          "sourceForm": 20,
+          "evidence": 28
+        }
+      },
+      "scripture:sourcebook": {
+        "rows": 66,
+        "fieldPopulation": {
+          "@id": 66,
+          "name": 66,
+          "canonicalBook": 66,
+          "namedGraph": 66,
+          "chapters": 66,
+          "verses": 66,
+          "words": 66,
+          "sourceLanguageCounts": 66,
+          "samplePassage": 66,
+          "sample": 66
+        }
+      },
+      "scripture:verseevidence": {
+        "rows": 6,
+        "fieldPopulation": {
+          "@id": 6,
+          "name": 6,
+          "canonicalVerse": 6,
+          "canonicalId": 6,
+          "sourceGraph": 6,
+          "sourceEdition": 6,
+          "sourceWords": 6,
+          "researchFindings": 6,
+          "review": 1
+        }
+      }
+    },
+    "explicitTypesInEightReviewGraphs": {
+      "https://skills.demo/scripture/review#Review": {
+        "subjects": 54,
+        "books": [
+          "2John",
+          "3John",
+          "Hab",
+          "John",
+          "Mark",
+          "Matt",
+          "Phlm",
+          "Ruth"
+        ]
+      },
+      "https://skills.demo/scripture/review#Unit": {
+        "subjects": 269,
+        "books": [
+          "2John",
+          "3John",
+          "Hab",
+          "John",
+          "Mark",
+          "Matt",
+          "Phlm",
+          "Ruth"
+        ]
+      },
+      "https://skills.demo/scripture/review#Speech": {
+        "subjects": 872,
+        "books": [
+          "John",
+          "Mark",
+          "Matt",
+          "Ruth"
+        ]
+      },
+      "https://skills.demo/scripture/review#RoleAssertion": {
+        "subjects": 2184,
+        "books": [
+          "2John",
+          "3John",
+          "Hab",
+          "John",
+          "Mark",
+          "Matt",
+          "Phlm",
+          "Ruth"
+        ]
+      },
+      "https://skills.demo/scripture/review#ParticipantMention": {
+        "subjects": 2013,
+        "books": [
+          "John",
+          "Mark",
+          "Matt",
+          "Ruth"
+        ]
+      },
+      "https://skills.demo/scripture/review#NarratorAside": {
+        "subjects": 41,
+        "books": [
+          "John",
+          "Matt"
+        ]
+      },
+      "https://skills.demo/scripture/review#VerbUse": {
+        "subjects": 5511,
+        "books": [
+          "2John",
+          "3John",
+          "Hab",
+          "John",
+          "Mark",
+          "Matt",
+          "Phlm",
+          "Ruth"
+        ]
+      },
+      "https://skills.demo/scripture/review#FiniteVerbAccount": {
+        "subjects": 0,
+        "books": []
+      },
+      "https://skills.demo/scripture/review#ClauseLink": {
+        "subjects": 0,
+        "books": []
+      },
+      "https://skills.demo/scripture/review#EditionReading": {
+        "subjects": 0,
+        "books": []
+      },
+      "https://skills.demo/scripture#Predication": {
+        "subjects": 0,
+        "books": []
+      }
+    },
+    "reviewStatusEdgesInEightGraphs": {
+      "marked": 953,
+      "inferred": 635,
+      "unmarked": 546,
+      "open": 50
+    }
+  },
+  "recordExamples": {
+    "scripture:sourcebook": {
+      "@id": "https://skills.demo/scripture/source-evidence#book-John",
+      "name": "John",
+      "canonicalBook": "https://skills.demo/scripture/kb#book-John",
+      "namedGraph": "urn:skills:context:scripture:originals:John",
+      "chapters": 21,
+      "verses": 878,
+      "words": 15660,
+      "sourceLanguageCounts": {
+        "grc": 15660
+      },
+      "samplePassage": "John.1.1",
+      "sample": "Ἐν ἀρχῇ ἦν ὁ Λόγος καὶ ὁ Λόγος"
+    },
+    "scripture:discoursereview": {
+      "@id": "https://skills.demo/scripture/discourse-review#review-John.c11",
+      "name": "John.c11",
+      "namedGraph": "urn:skills:context:scripture:discourse:reviews:archive:John",
+      "status": "Code-checked model proposal",
+      "canonicalBook": "https://skills.demo/scripture/kb#book-John",
+      "verses": 57,
+      "units": 9,
+      "words": 945,
+      "opening": "Ἦν δέ τις",
+      "reviewer": "gpt-6.2-astra",
+      "proposalSha256": "6da8d1881db4f597b1b1ab77d3594e4b49a2b9d16c1aae474140f6dbd82fd0f3"
+    },
+    "scripture:verseevidence": {
+      "@id": "https://skills.demo/scripture/source-evidence#verse-John.11.39",
+      "name": "John.11.39",
+      "canonicalVerse": "https://skills.demo/scripture/structure#verse-John-11-39",
+      "canonicalId": "0x92b7ef2c1ac2d964dbacda9c84af21fa38e2443c69af13231d8b6f6184d4c0b9",
+      "sourceGraph": "urn:skills:context:scripture:originals:John",
+      "sourceEdition": "https://skills.demo/scripture/source-evidence#berean-source-09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+      "sourceWords": [
+        {
+          "i": 1,
+          "form": "λέγει",
+          "lang": "grc",
+          "parsing": "V-PIA-3S",
+          "lemma": "G3004",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.1"
+        },
+        {
+          "i": 2,
+          "form": "ὁ",
+          "lang": "grc",
+          "parsing": "Art-NMS",
+          "lemma": "G3588",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.2"
+        },
+        {
+          "i": 3,
+          "form": "Ἰησοῦς",
+          "lang": "grc",
+          "parsing": "N-NMS",
+          "lemma": "G2424",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.3"
+        },
+        {
+          "i": 4,
+          "form": "Ἄρατε",
+          "lang": "grc",
+          "parsing": "V-AMA-2P",
+          "lemma": "G142",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.4"
+        },
+        {
+          "i": 5,
+          "form": "τὸν",
+          "lang": "grc",
+          "parsing": "Art-AMS",
+          "lemma": "G3588",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.5"
+        },
+        {
+          "i": 6,
+          "form": "λίθον",
+          "lang": "grc",
+          "parsing": "N-AMS",
+          "lemma": "G3037",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.6"
+        },
+        {
+          "i": 7,
+          "form": "Λέγει",
+          "lang": "grc",
+          "parsing": "V-PIA-3S",
+          "lemma": "G3004",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.7"
+        },
+        {
+          "i": 8,
+          "form": "αὐτῷ",
+          "lang": "grc",
+          "parsing": "PPro-DM3S",
+          "lemma": "G846",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.8"
+        },
+        {
+          "i": 9,
+          "form": "ἡ",
+          "lang": "grc",
+          "parsing": "Art-NFS",
+          "lemma": "G3588",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.9"
+        },
+        {
+          "i": 10,
+          "form": "ἀδελφὴ",
+          "lang": "grc",
+          "parsing": "N-NFS",
+          "lemma": "G79",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.10"
+        },
+        {
+          "i": 11,
+          "form": "τοῦ",
+          "lang": "grc",
+          "parsing": "Art-GMS",
+          "lemma": "G3588",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.11"
+        },
+        {
+          "i": 12,
+          "form": "τετελευτηκότος",
+          "lang": "grc",
+          "parsing": "V-RPA-GMS",
+          "lemma": "G5053",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.12"
+        },
+        {
+          "i": 13,
+          "form": "Μάρθα",
+          "lang": "grc",
+          "parsing": "N-NFS",
+          "lemma": "G3136",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.13"
+        },
+        {
+          "i": 14,
+          "form": "Κύριε",
+          "lang": "grc",
+          "parsing": "N-VMS",
+          "lemma": "G2962",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.14"
+        },
+        {
+          "i": 15,
+          "form": "ἤδη",
+          "lang": "grc",
+          "parsing": "Adv",
+          "lemma": "G2235",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.15"
+        },
+        {
+          "i": 16,
+          "form": "ὄζει",
+          "lang": "grc",
+          "parsing": "V-PIA-3S",
+          "lemma": "G3605",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.16"
+        },
+        {
+          "i": 17,
+          "form": "τεταρταῖος",
+          "lang": "grc",
+          "parsing": "Adj-NMS",
+          "lemma": "G5066",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.17"
+        },
+        {
+          "i": 18,
+          "form": "γάρ",
+          "lang": "grc",
+          "parsing": "Conj",
+          "lemma": "G1063",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.18"
+        },
+        {
+          "i": 19,
+          "form": "ἐστιν",
+          "lang": "grc",
+          "parsing": "V-PIA-3S",
+          "lemma": "G1510",
+          "iri": "https://skills.demo/scripture/words#t-John.11.39.19"
+        }
+      ],
+      "researchFindings": [],
+      "review": {
+        "unit": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5",
+        "span": [
+          "John.11.39#4",
+          "John.11.39#6"
+        ],
+        "speaker": {
+          "status": "marked",
+          "cast": "jesus",
+          "basis": [
+            {
+              "token": "John.11.39#1",
+              "form": "λέγει",
+              "parsing": "V-PIA-3S"
+            },
+            {
+              "token": "John.11.39#3",
+              "form": "Ἰησοῦς",
+              "parsing": "N-NMS"
+            }
+          ],
+          "confidence": 0.98
+        },
+        "addressee": {
+          "status": "open",
+          "alternatives": [
+            "the-crowd",
+            "the-judeans"
+          ],
+          "basis": [
+            {
+              "token": "John.11.38#7",
+              "form": "ἔρχεται",
+              "parsing": "V-PIM/P-3S"
+            },
+            {
+              "token": "John.11.39#4",
+              "form": "Ἄρατε",
+              "parsing": "V-AMA-2P"
+            },
+            {
+              "token": "John.11.41#1",
+              "form": "Ἦραν",
+              "parsing": "V-AIA-3P"
+            },
+            {
+              "token": "John.11.42#11",
+              "form": "ὄχλον",
+              "parsing": "N-AMS"
+            }
+          ],
+          "note": "The imperative is plural; its recipients are unnamed."
+        },
+        "status": "code-checked model proposal",
+        "namedGraph": "urn:skills:context:scripture:discourse:reviews:archive:John"
+      }
+    },
+    "scripture:passagefinding": {
+      "@id": "https://skills.demo/scripture/source-evidence#language-Dan.2.4.5",
+      "name": "Dan.2.4#5",
+      "kind": "language",
+      "sourceForm": "מַלְכָּא֙",
+      "evidence": {
+        "token": "Dan.2.4#5",
+        "form": "מַלְכָּא֙",
+        "from": "hbo",
+        "to": "arc",
+        "witnessId": "27Lsp",
+        "witnessVerse": "Dan.2.4",
+        "witnessForm": "מַלְכָּ/א֙",
+        "morph": "ANcmsd/Td",
+        "comparison": "aligned-with-variant"
+      }
+    }
+  },
+  "graphChecks": [
+    {
+      "id": "schema",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?version ?domain ?range WHERE { GRAPH <urn:skills:context:scripture> {\n  <https://skills.demo/scripture> owl:versionInfo ?version .\n  srv:sourceEvidence rdfs:domain ?domain ; rdfs:range ?range .\n} }\n",
+      "rows": [
+        {
+          "version": {
+            "type": "literal",
+            "value": "2.20.0"
+          },
+          "domain": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#Verse"
+          },
+          "range": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#VerseEvidence"
+          }
+        }
+      ]
+    },
+    {
+      "id": "target-class-shapes",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?class (COUNT(DISTINCT ?shape) AS ?directShapes) WHERE {\n VALUES ?class {srv:SourceBook srv:VerseEvidence srv:RoleAssertion srv:ClauseLink scr:Predication}\n GRAPH <urn:skills:context:scripture> { ?class a owl:Class . OPTIONAL {?shape sh:targetClass ?class} }\n} GROUP BY ?class\n",
+      "rows": [
+        {
+          "class": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#Predication"
+          },
+          "directShapes": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+            "type": "literal",
+            "value": "1"
+          }
+        },
+        {
+          "class": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#ClauseLink"
+          },
+          "directShapes": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+            "type": "literal",
+            "value": "0"
+          }
+        },
+        {
+          "class": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#RoleAssertion"
+          },
+          "directShapes": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+            "type": "literal",
+            "value": "0"
+          }
+        },
+        {
+          "class": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#SourceBook"
+          },
+          "directShapes": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+            "type": "literal",
+            "value": "0"
+          }
+        },
+        {
+          "class": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#VerseEvidence"
+          },
+          "directShapes": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+            "type": "literal",
+            "value": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controlled-values",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?scheme ?term ?code WHERE { VALUES ?scheme {srv:Layer srv:Status}\n GRAPH <urn:skills:context:scripture:data> { ?term skos:inScheme ?scheme ; skos:notation ?code } }\n",
+      "rows": [
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Layer"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#layer-ancient-text"
+          },
+          "code": {
+            "type": "literal",
+            "value": "ancient-text"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Status"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-inferred"
+          },
+          "code": {
+            "type": "literal",
+            "value": "inferred"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Layer"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#layer-later-catalogue"
+          },
+          "code": {
+            "type": "literal",
+            "value": "later-catalogue"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Status"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-marked"
+          },
+          "code": {
+            "type": "literal",
+            "value": "marked"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Layer"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#layer-modern-english"
+          },
+          "code": {
+            "type": "literal",
+            "value": "modern-english"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Status"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-open"
+          },
+          "code": {
+            "type": "literal",
+            "value": "open"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Layer"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#layer-reviewer-inference"
+          },
+          "code": {
+            "type": "literal",
+            "value": "reviewer-inference"
+          }
+        },
+        {
+          "scheme": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#Status"
+          },
+          "term": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-unmarked"
+          },
+          "code": {
+            "type": "literal",
+            "value": "unmarked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "source-record",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?verse ?record ?edition ?revision ?words WHERE {\n GRAPH <urn:skills:context:scripture:originals:John> {\n  VALUES ?verse {sst:verse-John-11-39}\n  ?verse srv:sourceEvidence ?record .\n  ?record srv:orderedWords ?words ; prov:wasDerivedFrom/prov:wasDerivedFrom ?edition .\n } GRAPH <urn:skills:context:scripture:originals> { ?edition srv:sourceSha256 ?revision }\n}\n",
+      "rows": [
+        {
+          "verse": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/structure#verse-John-11-39"
+          },
+          "record": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/source-evidence#verse-John.11.39"
+          },
+          "edition": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/source-evidence#berean-source-09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb"
+          },
+          "revision": {
+            "type": "literal",
+            "value": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb"
+          },
+          "words": {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "type": "literal",
+            "value": "[{\"form\":\"λέγει\",\"i\":1,\"lang\":\"grc\",\"lemma\":\"G3004\",\"parsing\":\"V-PIA-3S\"},{\"form\":\"ὁ\",\"i\":2,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-NMS\"},{\"form\":\"Ἰησοῦς\",\"i\":3,\"lang\":\"grc\",\"lemma\":\"G2424\",\"parsing\":\"N-NMS\"},{\"form\":\"Ἄρατε\",\"i\":4,\"lang\":\"grc\",\"lemma\":\"G142\",\"parsing\":\"V-AMA-2P\"},{\"form\":\"τὸν\",\"i\":5,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-AMS\"},{\"form\":\"λίθον\",\"i\":6,\"lang\":\"grc\",\"lemma\":\"G3037\",\"parsing\":\"N-AMS\"},{\"form\":\"Λέγει\",\"i\":7,\"lang\":\"grc\",\"lemma\":\"G3004\",\"parsing\":\"V-PIA-3S\"},{\"form\":\"αὐτῷ\",\"i\":8,\"lang\":\"grc\",\"lemma\":\"G846\",\"parsing\":\"PPro-DM3S\"},{\"form\":\"ἡ\",\"i\":9,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-NFS\"},{\"form\":\"ἀδελφὴ\",\"i\":10,\"lang\":\"grc\",\"lemma\":\"G79\",\"parsing\":\"N-NFS\"},{\"form\":\"τοῦ\",\"i\":11,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-GMS\"},{\"form\":\"τετελευτηκότος\",\"i\":12,\"lang\":\"grc\",\"lemma\":\"G5053\",\"parsing\":\"V-RPA-GMS\"},{\"form\":\"Μάρθα\",\"i\":13,\"lang\":\"grc\",\"lemma\":\"G3136\",\"parsing\":\"N-NFS\"},{\"form\":\"Κύριε\",\"i\":14,\"lang\":\"grc\",\"lemma\":\"G2962\",\"parsing\":\"N-VMS\"},{\"form\":\"ἤδη\",\"i\":15,\"lang\":\"grc\",\"lemma\":\"G2235\",\"parsing\":\"Adv\"},{\"form\":\"ὄζει\",\"i\":16,\"lang\":\"grc\",\"lemma\":\"G3605\",\"parsing\":\"V-PIA-3S\"},{\"form\":\"τεταρταῖος\",\"i\":17,\"lang\":\"grc\",\"lemma\":\"G5066\",\"parsing\":\"Adj-NMS\"},{\"form\":\"γάρ\",\"i\":18,\"lang\":\"grc\",\"lemma\":\"G1063\",\"parsing\":\"Conj\"},{\"form\":\"ἐστιν\",\"i\":19,\"lang\":\"grc\",\"lemma\":\"G1510\",\"parsing\":\"V-PIA-3S\"}]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speech-turn",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?role ?slot ?status ?cast ?anchor WHERE {\n GRAPH <urn:skills:context:scripture:discourse:reviews:archive:John> {\n  VALUES ?slot {srv:speaker srv:addressee}\n  sr:unit-John-c11-U5-speech-1 ?slot ?role .\n  ?role srv:status ?status ; srv:basisToken ?anchor . OPTIONAL { ?role srv:cast ?cast }\n }\n}\n",
+      "rows": [
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+          },
+          "slot": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#addressee"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-open"
+          },
+          "anchor": {
+            "type": "literal",
+            "value": "John.11.38#7"
+          }
+        },
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-speaker"
+          },
+          "slot": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#speaker"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-marked"
+          },
+          "cast": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse#cast-John-jesus"
+          },
+          "anchor": {
+            "type": "literal",
+            "value": "John.11.39#1"
+          }
+        },
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-speaker"
+          },
+          "slot": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#speaker"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-marked"
+          },
+          "cast": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse#cast-John-jesus"
+          },
+          "anchor": {
+            "type": "literal",
+            "value": "John.11.39#3"
+          }
+        },
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+          },
+          "slot": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#addressee"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-open"
+          },
+          "anchor": {
+            "type": "literal",
+            "value": "John.11.39#4"
+          }
+        },
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+          },
+          "slot": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#addressee"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-open"
+          },
+          "anchor": {
+            "type": "literal",
+            "value": "John.11.41#1"
+          }
+        },
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+          },
+          "slot": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#addressee"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-open"
+          },
+          "anchor": {
+            "type": "literal",
+            "value": "John.11.42#11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "word-join",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?role ?status ?word ?form ?parsing WHERE {\n GRAPH <urn:skills:context:scripture:discourse:reviews:archive:John> {\n  VALUES (?role ?word) {(sr:unit-John-c11-U5-speech-1-addressee wd:t-John.11.39.4)}\n  ?role srv:status ?status ; srv:sourceWord ?word .\n } SERVICE <repository:scripture-kb> {\n  VALUES ?word {wd:t-John.11.39.4}\n  GRAPH <urn:skills:context:scripture:words> { ?word scr:tokenForm ?form ; scr:tokenParsing ?parsing }\n }\n}\n",
+      "rows": [
+        {
+          "role": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+          },
+          "status": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#status-open"
+          },
+          "word": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/words#t-John.11.39.4"
+          },
+          "form": {
+            "xml:lang": "grc",
+            "type": "literal",
+            "value": "Ἄρατε"
+          },
+          "parsing": {
+            "type": "literal",
+            "value": "V-AMA-2P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "word-layers",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?graph ?predicate ?value WHERE { SERVICE <repository:scripture-kb> {\n  VALUES ?graph {<urn:skills:context:scripture:words> <urn:skills:context:scripture:words:direct-role> <urn:skills:context:scripture:words:occurrence>}\n  GRAPH ?graph { wd:t-John.11.39.4 ?predicate ?value }\n} }\n",
+      "rows": [
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+          },
+          "value": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#SourceToken"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#atVerse"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.39"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#frameA0"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.24#4"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#frameA1"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.39#6"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#strongsNumber"
+          },
+          "value": {
+            "type": "literal",
+            "value": "G142"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#subjectRefToken"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.24#4"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#subjectRefToken"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.32#3"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#subjectRefToken"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.36#4"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#syntacticRole"
+          },
+          "value": {
+            "type": "literal",
+            "value": "o"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#syntacticRole"
+          },
+          "value": {
+            "type": "literal",
+            "value": "v"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#tokenClass"
+          },
+          "value": {
+            "type": "literal",
+            "value": "verb"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#tokenForm"
+          },
+          "value": {
+            "xml:lang": "grc",
+            "type": "literal",
+            "value": "Ἄρατε"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#tokenGloss"
+          },
+          "value": {
+            "type": "literal",
+            "value": "Take away"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#tokenId"
+          },
+          "value": {
+            "type": "literal",
+            "value": "John.11.39#4"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#tokenParsing"
+          },
+          "value": {
+            "type": "literal",
+            "value": "V-AMA-2P"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words:direct-role"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#syntacticRole"
+          },
+          "value": {
+            "type": "literal",
+            "value": "v"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words:occurrence"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#matchConfidence"
+          },
+          "value": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+            "type": "literal",
+            "value": "0.95"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words:occurrence"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#matchMethod"
+          },
+          "value": {
+            "type": "uri",
+            "value": "https://ontology.faithchain.org/incubator#matchmethod-ubs-ordered-lexical"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words:occurrence"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#occurrenceReference"
+          },
+          "value": {
+            "type": "literal",
+            "value": "04301103900008"
+          }
+        },
+        {
+          "graph": {
+            "type": "uri",
+            "value": "urn:skills:context:scripture:words:occurrence"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture#occurrenceSense"
+          },
+          "value": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/ubs#sense-grc-000143001001000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edition-readings",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?record ?readings WHERE { GRAPH <urn:skills:context:scripture:originals:John> {\n sst:verse-John-1-18 srv:sourceEvidence ?record . ?record srv:editionVariants ?readings .\n} }\n",
+      "rows": [
+        {
+          "record": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/source-evidence#verse-John.1.18"
+          },
+          "readings": {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "type": "literal",
+            "value": "[{\"afterToken\":4,\"alternatives\":[{\"editions\":[\"Tyn\",\"TR\",\"Byz\"],\"kind\":\"article-or-connective\",\"reading\":\"ὁ\",\"strongs\":[3588],\"tier\":\"mechanical\"}],\"base\":\"—\",\"baseSupport\":[\"NE1904\",\"NA28\",\"NA27\",\"SBL\",\"WH\",\"Treg\"],\"id\":\"tv:John.1.18:4+\",\"kind\":\"article-or-connective\",\"tier\":\"mechanical\",\"tokens\":[]},{\"alternatives\":[{\"editions\":[\"Tyn\",\"TR\",\"Byz\"],\"kind\":\"divine-name\",\"reading\":\"υἱός\",\"strongs\":[5207],\"tier\":\"consequential\"}],\"base\":\"Θεὸς\",\"baseSupport\":[\"NE1904\",\"NA28\",\"NA27\",\"SBL\",\"WH\",\"Treg\"],\"id\":\"tv:John.1.18:6\",\"kind\":\"divine-name\",\"tier\":\"consequential\",\"tokens\":[6]}]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "language-witness",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?word ?layer ?source ?analysis WHERE { GRAPH <urn:skills:context:scripture:discourse:reviews:studies> {\n e:language-Dan.2.4.5 srv:sourceWord ?word ; srv:layer ?layer ; prov:wasDerivedFrom ?source ; srv:sourceAnalysis ?analysis .\n} }\n",
+      "rows": [
+        {
+          "word": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/words#t-Dan.2.4.5"
+          },
+          "layer": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/review#layer-reviewer-inference"
+          },
+          "source": {
+            "type": "uri",
+            "value": "urn:sha256:64b657db7b82c3a1b31e8f95c944eb0dde53259572651575da17da17cb763ee0"
+          },
+          "analysis": {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "type": "literal",
+            "value": "{\"comparison\":\"aligned-with-variant\",\"form\":\"מַלְכָּא֙\",\"from\":\"hbo\",\"morph\":\"ANcmsd/Td\",\"to\":\"arc\",\"token\":\"Dan.2.4#5\",\"witnessForm\":\"מַלְכָּ/א֙\",\"witnessId\":\"27Lsp\",\"witnessVerse\":\"Dan.2.4\"}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-edition-address",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?inCanon ?hasEditionWords WHERE {\n BIND(EXISTS { SERVICE <repository:scripture-kb> { GRAPH <urn:skills:context:scripture:structure> { sst:verse-Acts-8-37 a scr:Verse } } } AS ?inCanon)\n BIND(EXISTS { GRAPH <urn:skills:context:scripture:originals:Acts> { sst:verse-Acts-8-37 srv:sourceEvidence ?source } } AS ?hasEditionWords)\n}\n",
+      "rows": [
+        {
+          "inCanon": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "true"
+          },
+          "hasEditionWords": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "manuscript-locus",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nSELECT ?field ?value WHERE { SERVICE <repository:scripture-kb> { GRAPH <urn:skills:context:scripture:dss:locus> {\n <https://skills.demo/scripture/dss#locus-1Q71-f1i-1-Dan-1-10> ?field ?value\n} } }\n",
+      "rows": [
+        {
+          "field": {
+            "type": "uri",
+            "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+          },
+          "value": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#WitnessLocus"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#alignmentMethod"
+          },
+          "value": {
+            "type": "literal",
+            "value": "etcbc-words"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#corpusPart"
+          },
+          "value": {
+            "type": "literal",
+            "value": "dead-sea-scrolls-daniel-to-2-chronicles"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#etcbcAgrees"
+          },
+          "value": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "true"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#fragment"
+          },
+          "value": {
+            "type": "literal",
+            "value": "f1i"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#licence"
+          },
+          "value": {
+            "type": "literal",
+            "value": "CC-BY-NC-4.0"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#lineRef"
+          },
+          "value": {
+            "type": "literal",
+            "value": "1Q71 f1i:1"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#restoredOnly"
+          },
+          "value": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "false"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#siglum"
+          },
+          "value": {
+            "type": "literal",
+            "value": "1Q71"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#sourceCommit"
+          },
+          "value": {
+            "type": "literal",
+            "value": "804f6a7019c1fc7bcaefa755379afdc7c18c1e9a"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/dss#witnessVerse"
+          },
+          "value": {
+            "type": "literal",
+            "value": "Dan.1.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "editorial-reference",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX e: <https://skills.demo/scripture/source-evidence#>\nPREFIX sr: <https://skills.demo/scripture/discourse-review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX wd: <https://skills.demo/scripture/words#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\nPREFIX reg: <https://skills.demo/ask/release-2026-11-07#>\nSELECT ?field ?value WHERE { SERVICE <repository:scripture-kb> { GRAPH <urn:skills:context:scripture:writings:quotations> {\n VALUES ?field {reg:reviewStatus reg:editionSlug reg:edgeKind reg:citationPlacement reg:editorVerse reg:notCitation reg:inDefaultReadings}\n reg:quote-e39961cdb1c0e76f ?field ?value\n} } }\n",
+      "rows": [
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/ask/release-2026-11-07#citationPlacement"
+          },
+          "value": {
+            "type": "literal",
+            "value": "not-in-original"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/ask/release-2026-11-07#edgeKind"
+          },
+          "value": {
+            "type": "literal",
+            "value": "quotation"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/ask/release-2026-11-07#editionSlug"
+          },
+          "value": {
+            "type": "literal",
+            "value": "archive-augsburg-confession"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/ask/release-2026-11-07#editorVerse"
+          },
+          "value": {
+            "type": "literal",
+            "value": "Rom.1.17"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/ask/release-2026-11-07#inDefaultReadings"
+          },
+          "value": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "false"
+          }
+        },
+        {
+          "field": {
+            "type": "uri",
+            "value": "https://skills.demo/ask/release-2026-11-07#notCitation"
+          },
+          "value": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "john-3-16-reachability",
+      "query": "PREFIX srv: <https://skills.demo/scripture/review#>\nPREFIX sst: <https://skills.demo/scripture/structure#>\nPREFIX scr: <https://skills.demo/scripture#>\nPREFIX at: <https://agentictrustlabs.dev/ns/agentic-trust#>\nSELECT ?verse ?canonicalId ?record ?words ?variants ?hasArchivedReviewUnit WHERE {\n VALUES ?verse { sst:verse-John-3-16 }\n GRAPH <urn:skills:context:scripture:originals:John> {\n  ?verse srv:sourceEvidence ?record . ?record srv:orderedWords ?words .\n  OPTIONAL { ?record srv:editionVariants ?variants }\n }\n SERVICE <repository:scripture-kb> {\n  GRAPH <urn:skills:context:scripture:structure> { sst:verse-John-3-16 at:canonicalId ?canonicalId ; scr:osisRef \"John.3.16\" . }\n }\n BIND(EXISTS {GRAPH <urn:skills:context:scripture:discourse:reviews:archive:John> { sst:verse-John-3-16 srv:reviewUnit ?unit }} AS ?hasArchivedReviewUnit)\n}",
+      "rows": [
+        {
+          "verse": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/structure#verse-John-3-16"
+          },
+          "canonicalId": {
+            "type": "literal",
+            "value": "0x3e443e12ab97ffd23826594b7a412c3ede0d87179e6239a18c8a12f3f0a7e9ac"
+          },
+          "record": {
+            "type": "uri",
+            "value": "https://skills.demo/scripture/source-evidence#verse-John.3.16"
+          },
+          "words": {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "type": "literal",
+            "value": "[{\"form\":\"Οὕτως\",\"i\":1,\"lang\":\"grc\",\"lemma\":\"G3779\",\"parsing\":\"Adv\"},{\"form\":\"γὰρ\",\"i\":2,\"lang\":\"grc\",\"lemma\":\"G1063\",\"parsing\":\"Conj\"},{\"form\":\"ἠγάπησεν\",\"i\":3,\"lang\":\"grc\",\"lemma\":\"G25\",\"parsing\":\"V-AIA-3S\"},{\"form\":\"ὁ\",\"i\":4,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-NMS\"},{\"form\":\"Θεὸς\",\"i\":5,\"lang\":\"grc\",\"lemma\":\"G2316\",\"parsing\":\"N-NMS\"},{\"form\":\"τὸν\",\"i\":6,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-AMS\"},{\"form\":\"κόσμον\",\"i\":7,\"lang\":\"grc\",\"lemma\":\"G2889\",\"parsing\":\"N-AMS\"},{\"form\":\"ὥστε\",\"i\":8,\"lang\":\"grc\",\"lemma\":\"G5620\",\"parsing\":\"Conj\"},{\"form\":\"τὸν\",\"i\":9,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-AMS\"},{\"form\":\"Υἱὸν\",\"i\":10,\"lang\":\"grc\",\"lemma\":\"G5207\",\"parsing\":\"N-AMS\"},{\"form\":\"τὸν\",\"i\":11,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-AMS\"},{\"form\":\"μονογενῆ\",\"i\":12,\"lang\":\"grc\",\"lemma\":\"G3439\",\"parsing\":\"Adj-AMS\"},{\"form\":\"ἔδωκεν\",\"i\":13,\"lang\":\"grc\",\"lemma\":\"G1325\",\"parsing\":\"V-AIA-3S\"},{\"form\":\"ἵνα\",\"i\":14,\"lang\":\"grc\",\"lemma\":\"G2443\",\"parsing\":\"Conj\"},{\"form\":\"πᾶς\",\"i\":15,\"lang\":\"grc\",\"lemma\":\"G3956\",\"parsing\":\"Adj-NMS\"},{\"form\":\"ὁ\",\"i\":16,\"lang\":\"grc\",\"lemma\":\"G3588\",\"parsing\":\"Art-NMS\"},{\"form\":\"πιστεύων\",\"i\":17,\"lang\":\"grc\",\"lemma\":\"G4100\",\"parsing\":\"V-PPA-NMS\"},{\"form\":\"εἰς\",\"i\":18,\"lang\":\"grc\",\"lemma\":\"G1519\",\"parsing\":\"Prep\"},{\"form\":\"αὐτὸν\",\"i\":19,\"lang\":\"grc\",\"lemma\":\"G846\",\"parsing\":\"PPro-AM3S\"},{\"form\":\"μὴ\",\"i\":20,\"lang\":\"grc\",\"lemma\":\"G3361\",\"parsing\":\"Adv\"},{\"form\":\"ἀπόληται\",\"i\":21,\"lang\":\"grc\",\"lemma\":\"G622\",\"parsing\":\"V-ASM-3S\"},{\"form\":\"ἀλλ’\",\"i\":22,\"lang\":\"grc\",\"lemma\":\"G235\",\"parsing\":\"Conj\"},{\"form\":\"ἔχῃ\",\"i\":23,\"lang\":\"grc\",\"lemma\":\"G2192\",\"parsing\":\"V-PSA-3S\"},{\"form\":\"ζωὴν\",\"i\":24,\"lang\":\"grc\",\"lemma\":\"G2222\",\"parsing\":\"N-AFS\"},{\"form\":\"αἰώνιον\",\"i\":25,\"lang\":\"grc\",\"lemma\":\"G166\",\"parsing\":\"Adj-AFS\"}]"
+          },
+          "variants": {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "type": "literal",
+            "value": "[{\"afterToken\":10,\"alternatives\":[{\"editions\":[\"Treg\",\"TR\",\"Byz\"],\"kind\":\"addition\",\"reading\":\"αὐτοῦ\",\"strongs\":[846],\"tier\":\"meaningful\"}],\"base\":\"—\",\"baseSupport\":[\"NE1904\",\"NA28\",\"NA27\",\"SBL\",\"Tyn\",\"WH\"],\"id\":\"tv:John.3.16:10+\",\"kind\":\"addition\",\"tier\":\"meaningful\",\"tokens\":[]}]"
+          },
+          "hasArchivedReviewUnit": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "type": "literal",
+            "value": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "askSources": [
+    {
+      "file": "docs/studies/john-greek-2026-11-18/results.json",
+      "sha256": "7fd9187b2b2306626bb37342964a406089bf5f2999e59f7c13374bfdea154037"
+    },
+    {
+      "file": "docs/studies/native-retrieval-2026-11-18/orchestration-traces.json",
+      "sha256": "48e1352a8d39388e1420840dcdccf853b35f7dc796b510c48a1dd0bc77c37ec7"
+    },
+    {
+      "file": "docs/studies/exodus-astra-ontology-2026-11-18/results.json",
+      "sha256": "9e3061dfb168c0fbf412d7266b4dc88ce80808ee699fd65e0ad2f289f8b9193b"
+    }
+  ],
+  "applicationCase": {
+    "question": "I’m engaged. Does Paul say I’d be sinning if I got married?",
+    "translatedQuestion": "Συνεφωνήσαμεν ἀλλήλοις εἰς γάμον συνελθεῖν. Ἆρα λέγει Παῦλος ὅτι ἁμαρτήσω ἐὰν γήμω;",
+    "selected": {
+      "verses": [
+        "1Cor.7.28",
+        "1Cor.7.36"
+      ],
+      "reason": "Ὁ Παῦλος αὐτὸς λέγει περὶ γάμου καὶ ἁμαρτίας ἐν τούτοις τοῖς χωρίοις."
+    },
+    "answer": "No. Paul says, “Even if you marry, you have not sinned.” He also says that those who marry will have trouble in the flesh. (1Cor.7.28)\n\nOf the man in the other passage he says, “He does not sin. Let them marry.” (1Cor.7.36)",
+    "claims": [
+      {
+        "id": "r1",
+        "text": "No. Paul says, “Even if you marry, you have not sinned.” He also says that those who marry will have trouble in the flesh. (1Cor.7.28)",
+        "start": 0,
+        "end": 134,
+        "use": "observation",
+        "support": "unresolved",
+        "sources": [
+          {
+            "id": "native:1Cor.7.28:grc",
+            "kind": "scripture",
+            "label": "1Cor.7.28",
+            "edition": null,
+            "language": "grc",
+            "locator": "1Cor.7.28",
+            "attribution": "1Cor.7.28",
+            "licence": "CC BY 4.0; public-domain tokens, CC BY 4.0 — Macula, CC BY-SA 4.0 — UBS, source graph licence not supplied by this query",
+            "textDigest": "45fac3b831cb2d260ed6c7677a54550a5e2c1c9af7a215aa3303d35e35770fbd",
+            "anchorRef": "s1:p1",
+            "quote": "ἐὰν δὲ καὶ γαμήσῃς οὐχ ἥμαρτες καὶ ἐὰν γήμῃ ἡ παρθένος οὐχ ἥμαρτεν θλῖψιν δὲ τῇ σαρκὶ ἕξουσιν οἱ τοιοῦτοι ἐγὼ δὲ ὑμῶν φείδομαι",
+            "span": {
+              "start": 0,
+              "end": 126,
+              "unit": "unicode-codepoints"
+            },
+            "readingId": "r1"
+          }
+        ],
+        "requirementIds": [
+          "q2",
+          "q3"
+        ]
+      },
+      {
+        "id": "r2",
+        "text": "Of the man in the other passage he says, “He does not sin. Let them marry.” (1Cor.7.36)",
+        "start": 136,
+        "end": 223,
+        "use": "observation",
+        "support": "unresolved",
+        "sources": [
+          {
+            "id": "native:1Cor.7.36:grc",
+            "kind": "scripture",
+            "label": "1Cor.7.36",
+            "edition": null,
+            "language": "grc",
+            "locator": "1Cor.7.36",
+            "attribution": "1Cor.7.36",
+            "licence": "CC BY 4.0; public-domain tokens, CC BY 4.0 — Macula, CC BY-SA 4.0 — UBS, source graph licence not supplied by this query",
+            "textDigest": "67987f11cd163f4e76ce71576df49d0b845f8547401a85b0835f04bc9ed68931",
+            "anchorRef": "s2:p1",
+            "quote": "Εἰ δέ τις ἀσχημονεῖν ἐπὶ τὴν παρθένον αὐτοῦ νομίζει ἐὰν ᾖ ὑπέρακμος καὶ οὕτως ὀφείλει γίνεσθαι ὃ θέλει ποιείτω οὐχ ἁμαρτάνει γαμείτωσαν",
+            "span": {
+              "start": 0,
+              "end": 135,
+              "unit": "unicode-codepoints"
+            },
+            "readingId": "r2"
+          }
+        ],
+        "requirementIds": [
+          "q2",
+          "q3"
+        ]
+      }
+    ]
+  },
+  "askStone": {
+    "question": "At Lazarus’s tomb, who does Jesus tell to move the stone, and who answers him about the smell?",
+    "score": {
+      "existing": 3,
+      "reviewAdded": 3,
+      "of": 3
+    },
+    "trace": {
+      "rawReceiptSHA256": "eb48d795165a67ce35fdacd2be6a819a3b14b87d45a9ef61c6fdddc5067fbbac",
+      "stages": [
+        "translate_reader_question",
+        "judge_native_question",
+        "select_native_passages",
+        "read_canonical_relations",
+        "submit_source_answer",
+        "submit_answer_translation"
+      ],
+      "greekWordPacketSHA256": "f34fb57bcc6a81cad02a1b57ddec665995a5610bb03e14c2ea0c515fe27b91de",
+      "translatedQuestion": "Παρὰ τῷ μνημείῳ τοῦ Λαζάρου, τίσιν ὁ Ἰησοῦς προστάσσει ἆραι τὸν λίθον, καὶ τίς αὐτῷ ἀποκρίνεται περὶ τῆς ὀσμῆς;",
+      "selected": [
+        "John.11.38",
+        "John.11.39",
+        "John.11.41"
+      ],
+      "admitted": [
+        "John.11.38",
+        "John.11.39",
+        "John.11.41"
+      ],
+      "selectedReviewCount": 5,
+      "writerReviewIDs": [
+        "d-John.11-U5-a1-narrator",
+        "d-John.11-U5-s1-speaker",
+        "d-John.11-U5-s1-recipient-local",
+        "d-John.11-U5-s2-speaker",
+        "d-John.11-U5-s2-recipient"
+      ],
+      "claims": [
+        {
+          "id": "r1",
+          "greek": "Ὁ Ἰησοῦς λέγει Ἄρατε τὸν λίθον. Πλείοσι προστάσσει, τίνες δὲ οἱ δεξάμενοι τὸ πρόσταγμα οὐ λέγεται. Καὶ ὅτε ἦραν τὸν λίθον, οὐδεὶς ὀνομάζεται.",
+          "english": "Jesus says, “Move the stone.” He addresses more than one person. The passage leaves their identities open, and when the stone is removed, it still names no one who did it. (John.11.39; John.11.41)",
+          "kind": "interpretation",
+          "verses": [
+            "John.11.39",
+            "John.11.41"
+          ],
+          "support": "unresolved",
+          "records": [
+            {
+              "id": "d-John.11-U5-s1-speaker",
+              "label": "Proposed marked speaker",
+              "revision": "61bd43572abcd4ee59df3c5f5b9bde4c452821ffb45ab4e7956b7155c20fead0"
+            },
+            {
+              "id": "d-John.11-U5-s1-recipient-local",
+              "label": "Proposed open recipient",
+              "revision": "61bd43572abcd4ee59df3c5f5b9bde4c452821ffb45ab4e7956b7155c20fead0"
+            }
+          ],
+          "propositions": [
+            "a1",
+            "a3",
+            "a4"
+          ]
+        },
+        {
+          "id": "r2",
+          "greek": "Μάρθα, ἡ ἀδελφὴ τοῦ τετελευτηκότος, ἀποκρίνεται τῷ Ἰησοῦ· ἤδη ὄζει, τεταρταῖος γάρ ἐστιν.",
+          "english": "Martha, the dead man’s sister, answers Jesus. She says there is already a smell because it is the fourth day. (John.11.39)",
+          "kind": "interpretation",
+          "verses": [
+            "John.11.39"
+          ],
+          "support": "unresolved",
+          "records": [
+            {
+              "id": "d-John.11-U5-s2-speaker",
+              "label": "Proposed marked speaker",
+              "revision": "61bd43572abcd4ee59df3c5f5b9bde4c452821ffb45ab4e7956b7155c20fead0"
+            }
+          ],
+          "propositions": [
+            "a2"
+          ]
+        }
+      ],
+      "answer": "Jesus says, “Move the stone.” He addresses more than one person. The passage leaves their identities open, and when the stone is removed, it still names no one who did it. (John.11.39; John.11.41)\n\nMartha, the dead man’s sister, answers Jesus. She says there is already a smell because it is the fourth day. (John.11.39)",
+      "semanticSupport": "unverified"
+    }
+  },
+  "periodWriting": {
+    "case": "pesher",
+    "runId": "ask_eeba5dca-e6be-496e-9fa0-ff0cc003c14b",
+    "translatedQuestion": "בפשר חבקוק באיזה בית יושבים עושי התורה",
+    "question": "When the Habakkuk commentary speaks of people who practice the Torah, in whose house does it place them?",
+    "claim": "Comparison: According to the Habakkuk commentary, those who practice the Torah belong to the house of Judah. (1QpHab 8:1)",
+    "support": "unresolved",
+    "claimSource": {
+      "id": "original:4bb7556e1fca054ca6a7f3eeecc2c40efc2c0142bc7124d1b66a1c2dba164b5e#0-40:ebca2bb106efbacedf0850f3f3d5f4d33011ffeb58cddac729a02af68e00c3ed",
+      "kind": "writing",
+      "label": "פשר חבקוק",
+      "edition": "dead-sea-scrolls-non-biblical-caves-1-to-4-1qm-to-4q168",
+      "language": "heb",
+      "locator": "1QpHab 8:1",
+      "date": "Around the turn of the era, approximate manuscript date",
+      "dateScope": "manuscript-copy",
+      "dateBasis": "Broad search window for competing palaeographic estimates for the copy, not a dated act of composition. Michael Langlois, Theonyms in Palaeo-Hebrew (2023), pp. 256–257.",
+      "sourceRole": "commentary",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/dead-sea-scrolls-non-biblical-caves-1-to-4-1qm-to-4q168/v/1/3#b120",
+      "publication": {
+        "releaseId": "0x21cb638ae9e266f7196405b2f0668050b5740c7d08ee175e7f9a343a124cdd87",
+        "canonicalId": "0x490a6d6cada07c3f7a616dc7a1ed0e0eedb877f9fec3230edf30287c0fdef16d",
+        "commitment": "0xcb8aa4879226760b924cb99895e40256cc1a7ffe65a4e9505accbbb550c3dacf"
+      },
+      "attribution": "Transcriptions: ETCBC/dss (Text-Fabric dss 2.0) — Martin G. Abegg, Jr.; CACCHT; Eep Talstra Centre for Bible and Computer. CC BY-NC 4.0.\nEnglish first drafts and line records: Open Dead Sea — Jesus People SF and Apocalypse Press. CC BY-NC 4.0. Machine-aided first drafts for crowdsourced human review; not an edition translation.\nCarried verbatim by verse by the FaithNet publishing gateway (non-commercial research and study). Cite the manuscript's own edition when quoting a line.",
+      "licence": "CC-BY-NC-4.0",
+      "textDigest": "ebca2bb106efbacedf0850f3f3d5f4d33011ffeb58cddac729a02af68e00c3ed",
+      "anchorRef": "s1:p1",
+      "span": {
+        "start": 0,
+        "end": 40,
+        "unit": "unicode-codepoints"
+      },
+      "readingId": "r1",
+      "quoteSHA256": "ebca2bb106efbacedf0850f3f3d5f4d33011ffeb58cddac729a02af68e00c3ed"
+    },
+    "block": {
+      "collection": "pesher-habakkuk",
+      "handle": "demo-admin-1",
+      "slug": "dead-sea-scrolls-non-biblical-caves-1-to-4-1qm-to-4q168",
+      "version": 1,
+      "releaseId": "0x21cb638ae9e266f7196405b2f0668050b5740c7d08ee175e7f9a343a124cdd87",
+      "workRoot": "0x4344f719a21047fb380babfdef939881666eceee64bb4e204bffe4350ed5b65f",
+      "part": 3,
+      "partRoot": "0x5dfd4d33b264c973b7b042f105533d9afe89b60df4dcdce3bd55d9189b663fbd",
+      "block": 120,
+      "canonicalId": "0x490a6d6cada07c3f7a616dc7a1ed0e0eedb877f9fec3230edf30287c0fdef16d",
+      "commitment": "0xcb8aa4879226760b924cb99895e40256cc1a7ffe65a4e9505accbbb550c3dacf",
+      "blockSHA256": "cb8aa4879226760b924cb99895e40256cc1a7ffe65a4e9505accbbb550c3dacf",
+      "field": "he",
+      "fieldStart": 22,
+      "fieldEnd": 62,
+      "signatureStatus": "verified",
+      "url": "https://publishing.faithnet.io/@demo-admin-1/dead-sea-scrolls-non-biblical-caves-1-to-4-1qm-to-4q168/v/1/3#b120",
+      "references": []
+    },
+    "publicPartAPI": "https://publishing.faithnet.io/api/public/demo-admin-1/dead-sea-scrolls-non-biblical-caves-1-to-4-1qm-to-4q168/v/1/3",
+    "snapshotSHA256": "20d9d5b2c4a857432f787c62426b0a4f84bb5dd134c242481e7658926ae0b556",
+    "releases": [
+      {
+        "key": "pesher-habakkuk",
+        "version": 1,
+        "units": 181,
+        "licence": "CC-BY-NC-4.0",
+        "url": "https://publishing.faithnet.io/@demo-admin-1/dead-sea-scrolls-non-biblical-caves-1-to-4-1qm-to-4q168/v/1"
+      },
+      {
+        "key": "isaiah-scroll",
+        "version": 3,
+        "units": 1600,
+        "licence": "CC-BY-NC-4.0",
+        "url": "https://publishing.faithnet.io/@demo-admin-1/dead-sea-scrolls-isaiah-1-of-2/v/3"
+      },
+      {
+        "key": "first-clement",
+        "version": 1,
+        "units": 58,
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://publishing.faithnet.io/@demo-publisher/the-apostolic-fathers-original-greek-text/v/1"
+      },
+      {
+        "key": "second-clement",
+        "version": 1,
+        "units": 12,
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://publishing.faithnet.io/@demo-publisher/the-apostolic-fathers-original-greek-text/v/1"
+      },
+      {
+        "key": "mekhilta",
+        "version": 1,
+        "units": 129,
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://publishing.faithnet.io/@demo-publisher/mekhilta-de-rabbi-yishmael-original-hebrew-text/v/1"
+      },
+      {
+        "key": "origen-prayer",
+        "version": 1,
+        "units": 19,
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://publishing.faithnet.io/@demo-publisher/origen-on-prayer-original-greek-text/v/1"
+      },
+      {
+        "key": "published-seder-olam",
+        "version": 1,
+        "units": 33,
+        "licence": "PUBLIC-DOMAIN",
+        "url": "https://publishing.faithnet.io/@demo-admin-1/seder-olam-rabbah-original-hebrew-text/v/1"
+      },
+      {
+        "key": "published-josephus",
+        "version": 1,
+        "units": 571,
+        "licence": "PUBLIC-DOMAIN",
+        "url": "https://publishing.faithnet.io/@demo-publisher/josephus-antiquities-of-the-jews-1-of-3-original-greek-text/v/1"
+      }
+    ]
+  },
+  "translation": {
+    "case": "John.11.39",
+    "input": "explicit Skills GraphDB records",
+    "command": [
+      {
+        "id": "John.11.39#4",
+        "text": "Ἄρατε",
+        "lemma": "G142",
+        "morphology": "V-AMA-2P"
+      },
+      {
+        "id": "John.11.39#5",
+        "text": "τὸν",
+        "lemma": "G3588",
+        "morphology": "Art-AMS"
+      },
+      {
+        "id": "John.11.39#6",
+        "text": "λίθον",
+        "lemma": "G3037",
+        "morphology": "N-AMS"
+      }
+    ],
+    "sourceEdition": "https://skills.demo/scripture/source-evidence#berean-source-09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+    "sourceRevision": "09bbee6f9fe4fa22b5df28e8a9ffa99bf9c33435f4eb8c47c2dc221d855d35cb",
+    "contextVerses": [
+      "John.11.38",
+      "John.11.39",
+      "John.11.41",
+      "John.11.42"
+    ],
+    "contractDigest": "0xa682d07b9a08fe7de6cb8c4410978d706896f26fdfc63f6ffccb8d5b8c9cefdb",
+    "addressee": "https://skills.demo/scripture/review#status-open",
+    "speaker": "https://skills.demo/scripture/discourse#cast-John-jesus",
+    "obligations": [
+      {
+        "id": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee",
+        "kind": "participant",
+        "anchors": [
+          "John.11.38#7",
+          "John.11.39#4",
+          "John.11.41#1",
+          "John.11.42#11"
+        ],
+        "relation": "https://skills.demo/scripture/review#status",
+        "values": [
+          "https://skills.demo/scripture/review#status-open"
+        ],
+        "evidence": [
+          "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-addressee"
+        ],
+        "status": "provisional"
+      },
+      {
+        "id": "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-speaker",
+        "kind": "participant",
+        "anchors": [
+          "John.11.39#1",
+          "John.11.39#3"
+        ],
+        "relation": "https://skills.demo/scripture/review#cast",
+        "values": [
+          "https://skills.demo/scripture/discourse#cast-John-jesus"
+        ],
+        "evidence": [
+          "https://skills.demo/scripture/discourse-review#unit-John-c11-U5-speech-1-speaker"
+        ],
+        "status": "provisional"
+      }
+    ],
+    "packets": [
+      {
+        "locale": "en-US",
+        "contractDigest": "0xa682d07b9a08fe7de6cb8c4410978d706896f26fdfc63f6ffccb8d5b8c9cefdb",
+        "digest": "0x613265b0231a6f60b2e4b9dd5f9a98963bed2ee42c31e916da5b291896e362fe"
+      },
+      {
+        "locale": "es-419",
+        "contractDigest": "0xa682d07b9a08fe7de6cb8c4410978d706896f26fdfc63f6ffccb8d5b8c9cefdb",
+        "digest": "0xc4fb3d892f51855b722ec5b855af295c0fe35866d3436a926dce0d4fa6438bce"
+      }
+    ],
+    "modelCalls": 0
+  },
+  "writingsAndAdmissionReplay": {
+    "checks": "real writings projection of one public block; synthetic evidence-policy and Unicode offset fixtures",
+    "writingsProjection": {
+      "releaseId": "0x21cb638ae9e266f7196405b2f0668050b5740c7d08ee175e7f9a343a124cdd87",
+      "locator": "1QpHab 8:1",
+      "language": "hbo",
+      "sourceRevision": "0xed2ded2826a83a66dc0b3b0c864e3fafb97c7d8089e4adbd392a966296d7dd4d",
+      "tokenCount": 10,
+      "targetFieldExcluded": true,
+      "offsetUnit": "UTF-16-code-units",
+      "wholeFieldSpan": {
+        "start": 0,
+        "end": 40
+      }
+    },
+    "offsetFixture": {
+      "text": "𐤀 אב",
+      "quote": "אב",
+      "codePointStart": 2,
+      "utf16Start": 3
+    },
+    "admissionFixture": {
+      "acceptedForDrafting": [
+        "word"
+      ],
+      "acceptedForDiagnostics": [
+        "modern"
+      ],
+      "rejectedForDrafting": [
+        {
+          "id": "modern",
+          "reasons": [
+            "target-derived evidence"
+          ]
+        },
+        {
+          "id": "review",
+          "reasons": [
+            "source review required"
+          ]
+        }
+      ]
+    },
+    "modelCalls": 0
+  },
+  "schemaDownloads": {
+    "tbox": {
+      "file": "scripture-tbox.ttl",
+      "graph": "urn:skills:context:scripture",
+      "explicitTriples": 7338,
+      "version": "2.20.0",
+      "equivalentToPinnedMirror": true,
+      "sha256": "e264f5616954f50a7c334e489fd1981158b148161889aaad9b9f2bf9512603f0"
+    },
+    "cbox": {
+      "file": "scripture-cbox.ttl",
+      "graph": "urn:skills:context:scripture:data",
+      "construct": "PREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nCONSTRUCT { ?s ?p ?o } WHERE {\n GRAPH <urn:skills:context:scripture:data> {\n  { ?s skos:inScheme ?scheme . ?s ?p ?o }\n  UNION\n  { ?member skos:inScheme ?s . ?s ?p ?o }\n }\n}",
+      "explicitTriples": 4763,
+      "memberConcepts": 788,
+      "memberSchemes": 101,
+      "membersWithSKOSDefinition": 751,
+      "sha256": "acbc30ab28d511e814f6b33e081584bf5f9d9ac5b0f0536132269f87a2c79dad"
+    },
+    "publication": {
+      "file": "publication-receipt.json",
+      "sha256": "ff339a7bd0ca7b035d4f01fdc39c7a0b79aa8f599804b32708d0b90581643c90"
+    }
+  },
+  "implementationSources": [
+    {
+      "component": "ask-mainline",
+      "revision": "d765395d4d683d87c210aac7435aff064f3e65c1",
+      "file": "apps/demo-bible-a2a/src/ask-route.ts",
+      "sha256": "1deea61340adcc8f023647f73b3eaef8960ac3d223b8baa920f6c399cbc5b80f"
+    },
+    {
+      "component": "ask-mainline",
+      "revision": "d765395d4d683d87c210aac7435aff064f3e65c1",
+      "file": "apps/demo-bible-a2a/src/harness/config.ts",
+      "sha256": "fb5ea76e14ef75acbe1e38679db241a31338cb7ac26cc6f33152ee134e1bb258"
+    },
+    {
+      "component": "ask-mainline",
+      "revision": "d765395d4d683d87c210aac7435aff064f3e65c1",
+      "file": "apps/demo-bible-a2a/src/host.ts",
+      "sha256": "3bca83609c45af39efff1ecfc1686264f098632512f35448ca9637754d54cabf"
+    },
+    {
+      "component": "ask-research",
+      "revision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+      "file": "apps/demo-bible-a2a/src/harness/question-first.ts",
+      "sha256": "2ef6a7b2f3bf45f8d5dea707c9948e2e0966bbe835856aecb0198b70c2c8cf8c"
+    },
+    {
+      "component": "ask-research",
+      "revision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+      "file": "apps/demo-bible-a2a/src/harness/source-language-answer.ts",
+      "sha256": "e2ce9159bc81be0fbc895cbdceb1cee624ee5361dfdc9a2da567d496f83e8b3e"
+    },
+    {
+      "component": "ask-research",
+      "revision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+      "file": "apps/demo-bible-a2a/src/harness/claim-provenance.ts",
+      "sha256": "d97c0a14c828ee4d0dd767c0be85cc9fb1d8d6bf3d1faa976aa948abe5904a3d"
+    },
+    {
+      "component": "ask-research",
+      "revision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+      "file": "apps/demo-bible-a2a/scripts/assessment/reviewed-greek-discourse.mts",
+      "sha256": "28acefe302f6d4590ae8ceb690ee62c8942d15a64b3d591ef912fa30ba2ad3a2"
+    },
+    {
+      "component": "ask-research",
+      "revision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+      "file": "apps/demo-bible-a2a/scripts/assessment/read-published-period.mts",
+      "sha256": "9a3005392798bb27ebe7c7d7737d3464b11832e811d126f959f53409c3aeb9e8"
+    },
+    {
+      "component": "ask-research",
+      "revision": "754c27a8fda47f62bad3878b860235ef9c09ab15",
+      "file": "apps/demo-bible-a2a/src/harness/published-period-works.json",
+      "sha256": "d35e3a05b1a3f9b27794463e09ee61d0a7dc09fd268810ce1307b3d29ec3dd0e"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "ontology/scripture.ttl",
+      "sha256": "1ffd683db099748f40382ba64569d8d809813242c2f234de0a15376932315ef5"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "ontology/scripture.review.ttl",
+      "sha256": "2174dc6b3b4dba13ee1b2be64f65322c632c70d5f88f696e5d7401db4d41c333"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "ontology/writings.ttl",
+      "sha256": "70a5d054c1804057cd7e5774a9ece4eede7d560e4538ba8b6ecccb0d2dfa549f"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "apps/translation-runtime/src/run.ts",
+      "sha256": "17c67a6a8b06ed037646ec47c611be0e7f6820454569eac946705590266517e5"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "packages/translation-orchestration/src/translate-plan.ts",
+      "sha256": "3ed6c0fe747731f9429d39d82e481900f289765096d972d35361701a637fd1e0"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "packages/translation-orchestration/src/canonical-passage.ts",
+      "sha256": "f372896a006e4d6bd9df3308a4660d5363e1506851f81f60d7a742535a00bb1d"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "packages/translation-orchestration/src/evidence-policy.ts",
+      "sha256": "4a3f13e56e3fa6ee89a21930c08a733cc9bcbacc0baa0be673b79bef00573ee3"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "packages/translation-orchestration/src/writings-plan.ts",
+      "sha256": "140f58c3e395b5cdc8e2a1ec6c24357b7ef8094c4ae4fc9b2dd05dbe50bb5ec1"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "packages/translation-orchestration/src/writings-source.ts",
+      "sha256": "18c53d29946f2a623c5038e2ad0b4b8f2d6ee58e483e375b8de754fc31116403"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "scripts/read-scripture-translation-case.py",
+      "sha256": "cfcd2926a48672e5d21b9c2c8f934c43f3ec12542a485f954a0b7ab16f22ccef"
+    },
+    {
+      "component": "skills",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "scripts/check-scripture-translation-input.mts",
+      "sha256": "613714621cd7133cee01dffab0569e137ad1d9ceec1da162d20e573e17b61cd6"
+    },
+    {
+      "component": "skills-ontology-explorer",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "apps/skill-web/src/OntologyGraph.tsx",
+      "sha256": "08e6f6a51fc5c690249e10b03ae58941729bd6185f81a73114e37ad5378636b7"
+    },
+    {
+      "component": "skills-ontology-explorer",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "apps/skills-a2a/src/author.ts",
+      "sha256": "779115bd8e1a76194b07a6f425af5d31879e0910de3ebba0354dd41035e90964"
+    },
+    {
+      "component": "skills-ontology-explorer",
+      "revision": "5fb5d6ee70d433266c26e4fcecf4840edc2faa54",
+      "file": "apps/skill-web/src/ScripturePassageData.tsx",
+      "sha256": "4c443c66c63cd33f05a96868ac01a8863454da2c45fce582f5ac7e2795f4bcfd"
+    }
+  ],
+  "graphChatCase": {
+    "date": "2026-11-19",
+    "phrase": "John 3:16",
+    "source": "Reader-reported A-box graph-chat response; audited public example feed, explicit verse graph and shipped lookup code. No new graph-chat model call.",
+    "examplesEndpoint": "https://skills-a2a-production.richardpedersen3.workers.dev/context/contexts/scripture/examples",
+    "verseExampleNames": [
+      "John.11.39",
+      "Gen.31.47",
+      "Dan.2.4",
+      "Job.38.1",
+      "Exod.4.24",
+      "Ruth.1.16"
+    ],
+    "exampleRows": 6,
+    "recordFoundInExampleFeed": false,
+    "graphExplorerRoute": "POST /ontology/explore (mode abox)",
+    "publicPassage": "https://skills.faithnet.io/d/scripture/ontology/records?passage=John.3.16",
+    "underlyingVerseIRI": "https://skills.demo/scripture/structure#verse-John-3-16",
+    "sourceEvidenceIRI": "https://skills.demo/scripture/source-evidence#verse-John.3.16",
+    "sourceCanonicalId": "0x3e443e12ab97ffd23826594b7a412c3ede0d87179e6239a18c8a12f3f0a7e9ac",
+    "words": 25,
+    "variationUnits": 1,
+    "hasArchivedReviewUnit": false,
+    "sampleSerialization": {
+      "rule": "aboxExploreBrief joins arrays with | and stringifies other values",
+      "example": "John.11.39",
+      "wordObjects": 19,
+      "encodedWordSample": "[object Object]|[object Object]",
+      "encodedReview": "[object Object]"
+    }
+  }
+}

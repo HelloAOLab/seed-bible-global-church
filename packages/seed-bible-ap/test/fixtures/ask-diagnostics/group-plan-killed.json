@@ -1,0 +1,1551 @@
+{
+  "recorded": "2026-12-03",
+  "provenance": "Live run on faithnet Scripture Ask (group research plan, vcd 225ae52..d466080): \"what desciples also were killed\"; saved at ~/eval-store/ask-harness/group-plan-20261203/q1-owner-retry.ndjson (final answer event).",
+  "answer": "Reading taken: “disciples” read as the Twelve, with Matthias, who joined later (Acts 1:26). Each member’s catalogue events and the Greek of every verse that links a killing or death word to them were checked, and each candidate verse was reopened.\n\nKilled, as the New Testament states:\n- James (son of Salome and Zebedee) — killed by Herod (Ἡρῴδης, Acts 12:1; doer link macula-subjref, unreviewed): Acts 12:2, ἀνεῖλεν … Ἰάκωβον [identity 0.5: name+apostle-list (set-level)].\n\nA death recorded that is not a killing by others:\n- Judas (son of Simon) — hanged himself: Matthew 27:5, ἀπήγξατο.\n\nNo death recorded in the New Testament: James (son of Alphaeus and Mary) [identity 0.5: name+apostle-list (set-level)], Matthias (Act.1.23), Simon (Mat.10.4) [identity 0.8: name+apostle-list], Matthew (son of Alphaeus and Mary), Peter (son of John), Bartholomew (Mat.10.3), Philip (Mat.10.3) [identity 0.7: name+tipnr-first-reference], Lebbaeus, that is Judas (son of James) [identity 0.5: name-variant+apostle-list], Thomas (Mat.10.3), Andrew (son of John), John (son of Salome and Zebedee) [identity 0.8: name+apostle-list]. The New Testament does not narrate their deaths; that does not mean they did not die.\n- Foretold, not narrated: for Peter (son of John), John 21:19 speaks of his death in the future (θανάτῳ … δοξάσει).\n\nNot of the Twelve, but among the disciples in Acts:\n- Stephen — stoned: Acts 7:59, ἐλιθοβόλουν … Στέφανον. Not a member of the Twelve. The Greek within five verses before his first mention (Acts.6.1) speaks of the disciples (μαθητῶν); that is a context link, not a record calling him a disciple.\n\nWhat later writings in the library say (later tradition, not the New Testament; one source each, from the scene titles of the library’s index):\n- Peter (son of John): “The martyrdom of the apostles Peter and Paul through envy” — The Apostolic Fathers.\n- Peter (son of John): “Akrepos orders Peter seized; the believers gather and Peter speaks his last discourse and is crucified head-down” — The Contendings of the Apostles (Ethiopic).\n- Peter (son of John): “A night visitor tormenting Nero; Peter's death date and doxology” — The Contendings of the Apostles (Ethiopic).\n- Thomas (Mat.10.3): “Thomas's prayer before his death, as he is about to be speared” — The Contendings of the Apostles (Ethiopic).\n- Thomas (Mat.10.3): “Thomas speaks to the soldiers, is speared, and the brethren bury him; Sekura and Awesyas keep watch” — The Contendings of the Apostles (Ethiopic).\n- Thomas (Mat.10.3): “Thomas prays, is speared by soldiers, is buried; he appears to the watchers at the grave and speaks of the kings' wives” — The Contendings of the Apostles (Ethiopic).\n- Andrew (son of John): “Andrew is brought out of prison, crucified and stoned to death” — The Contendings of the Apostles (Ethiopic).\n- Judas (son of Simon): “The crowd demands the cross; Pilate washes his hands; Judas dies; the field of blood” — Four Books of the Gospels.",
+  "status": "delivered",
+  "passages": ["Acts.12.2", "Matt.27.5", "Acts.7.59"],
+  "runRef": "run-76d2a953-2d34-4bb0-b810-d1405275dbfe",
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "what desciples also were killed",
+    "orchestration": "plan+tools",
+    "totalMs": 18080,
+    "outcome": {
+      "kind": "answer",
+      "status": "delivered",
+      "reason": null,
+      "explanation": null,
+      "needed": null,
+      "delivered": [],
+      "locus": null
+    },
+    "route": {
+      "handledBy": "group-predicate",
+      "paths": [
+        {
+          "path": "group-predicate",
+          "atMs": 12831,
+          "detail": {
+            "group": "disciples",
+            "predicate": "were killed",
+            "family": "death",
+            "count": false
+          }
+        }
+      ],
+      "sentence": "The group research plan handled this question: it resolved the group’s members from the membership records, checked each member’s catalogue events, Greek killing and death words and later writings, reopened the Greek of every candidate verse and built the answer from those checked claims; the passage finder did not run."
+    },
+    "steps": [
+      {
+        "step": "skills-registry",
+        "text": "Read the Scripture skill registry",
+        "startMs": 0,
+        "ms": 1668,
+        "ok": true,
+        "found": {
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "greek-source",
+        "text": "Open the released Greek record source",
+        "startMs": 1668,
+        "ms": 0,
+        "ok": true,
+        "found": {
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "group-membership",
+        "text": "Read the group’s membership records (knowledge graph)",
+        "startMs": 12831,
+        "ms": 523,
+        "ok": true,
+        "found": {
+          "rows": 38,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "group-member-identity",
+        "text": "Bind placeholder members to canonical people by name and the apostle lists (knowledge graph)",
+        "startMs": 13354,
+        "ms": 539,
+        "ok": true,
+        "found": {
+          "rows": 50,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "group-member-events",
+        "text": "Read the catalogue events naming each member (knowledge graph)",
+        "startMs": 13893,
+        "ms": 203,
+        "ok": true,
+        "found": {
+          "rows": 83,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "group-member-greek",
+        "text": "Find Greek killing and death words whose clause refers to each member (knowledge graph)",
+        "startMs": 14096,
+        "ms": 1025,
+        "ok": true,
+        "found": {
+          "rows": 14,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "disciples-outside-group",
+        "text": "Find others killed in Acts whose first mention is among the disciples (knowledge graph)",
+        "startMs": 15121,
+        "ms": 367,
+        "ok": true,
+        "found": {
+          "rows": 63,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 0,
+              "versesParsed": 0,
+              "charsParsed": 0,
+              "cacheHits": 0,
+              "versesHeld": 0,
+              "estimatedPacketBytes": 0,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 0,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 95,
+              "cachedChars": 5102670,
+              "indexedChapters": 12,
+              "loading": 0,
+              "verifiedBytes": 3221127
+            }
+          }
+        }
+      },
+      {
+        "step": "group-killing-doers",
+        "text": "Read who did each killing from the Greek subject records (knowledge graph)",
+        "startMs": 16726,
+        "ms": 224,
+        "ok": true,
+        "found": {
+          "rows": 4,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 3,
+              "versesParsed": 24,
+              "charsParsed": 8704896,
+              "cacheHits": 3,
+              "versesHeld": 6,
+              "estimatedPacketBytes": 1281076,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 5984725,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 112,
+              "cachedChars": 5909027,
+              "indexedChapters": 14,
+              "loading": 0,
+              "verifiedBytes": 4120558
+            }
+          }
+        }
+      },
+      {
+        "step": "group-later-writings",
+        "text": "Find later-writing scenes about each member’s death (knowledge graph)",
+        "startMs": 16950,
+        "ms": 290,
+        "ok": true,
+        "found": {
+          "rows": 93,
+          "truncated": false,
+          "archive": {
+            "run": {
+              "chaptersParsed": 3,
+              "versesParsed": 24,
+              "charsParsed": 8704896,
+              "cacheHits": 4,
+              "versesHeld": 7,
+              "estimatedPacketBytes": 1422220,
+              "mappedVerses": 0,
+              "peakIsolateCachedChars": 5984725,
+              "exceeded": false
+            },
+            "isolate": {
+              "cachedVerses": 112,
+              "cachedChars": 5909027,
+              "indexedChapters": 14,
+              "loading": 0,
+              "verifiedBytes": 4120558
+            }
+          }
+        }
+      }
+    ],
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1.0.0",
+          "digest": "0xdeb21268bec995886f68817205c031a7e92a3436cf3966bf5d880cfd40b1e6e7"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 0,
+        "ms": 12831,
+        "modelCalls": [7],
+        "detail": {
+          "koine": "τίνες μαθηταὶ καὶ αὐτοὶ ἀπεκτάνθησαν;",
+          "aspects": ["says"],
+          "mentions": [
+            {
+              "kind": "action",
+              "text": "killed"
+            }
+          ],
+          "versesNamed": [],
+          "lexemes": ["G3101", "G615"],
+          "flow": null,
+          "steps": [
+            {
+              "step": "skills-registry",
+              "text": "Read the Scripture skill registry",
+              "startMs": 0,
+              "ms": 1668,
+              "ok": true,
+              "found": {
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            },
+            {
+              "step": "greek-source",
+              "text": "Open the released Greek record source",
+              "startMs": 1668,
+              "ms": 0,
+              "ok": true,
+              "found": {
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            }
+          ],
+          "modelMs": 11163
+        }
+      },
+      {
+        "id": "lookups",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the question asks no family relationship and continues no earlier relationship answer",
+        "modelCalls": [],
+        "detail": {
+          "steps": []
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 12831,
+        "ms": 0,
+        "reason": "the passage finder was not eligible: the group research plan handles a question about which members of a group died or were killed; the typed plan was not eligible: the group research plan handles a question about which members of a group died or were killed",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan+tools",
+          "greekSource": true,
+          "namesVerse": false,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "peopleIndexLookup": false,
+          "finder": false,
+          "finderBlocked": [
+            "the group research plan handles a question about which members of a group died or were killed"
+          ],
+          "typedPlanEligible": false,
+          "typedBlocked": [
+            "the group research plan handles a question about which members of a group died or were killed"
+          ],
+          "typedPlanReason": "the group research plan handles a question about which members of a group died or were killed"
+        }
+      },
+      {
+        "id": "dedicated",
+        "actor": "code",
+        "status": "done",
+        "startMs": 12831,
+        "ms": 5249,
+        "reason": "The group research plan handled this question: it resolved the group’s members from the membership records, checked each member’s catalogue events, Greek killing and death words and later writings, reopened the Greek of every candidate verse and built the answer from those checked claims; the passage finder did not run.",
+        "modelCalls": [],
+        "detail": {
+          "path": "group-predicate",
+          "did": "The group research plan handled this question: it resolved the group’s members from the membership records, checked each member’s catalogue events, Greek killing and death words and later writings, reopened the Greek of every candidate verse and built the answer from those checked claims; the passage finder did not run.",
+          "group": "disciples",
+          "predicate": "were killed",
+          "family": "death",
+          "count": false,
+          "steps": [
+            {
+              "step": "group-membership",
+              "text": "Read the group’s membership records (knowledge graph)",
+              "startMs": 12831,
+              "ms": 523,
+              "ok": true,
+              "found": {
+                "rows": 38,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            },
+            {
+              "step": "group-member-identity",
+              "text": "Bind placeholder members to canonical people by name and the apostle lists (knowledge graph)",
+              "startMs": 13354,
+              "ms": 539,
+              "ok": true,
+              "found": {
+                "rows": 50,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            },
+            {
+              "step": "group-member-events",
+              "text": "Read the catalogue events naming each member (knowledge graph)",
+              "startMs": 13893,
+              "ms": 203,
+              "ok": true,
+              "found": {
+                "rows": 83,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            },
+            {
+              "step": "group-member-greek",
+              "text": "Find Greek killing and death words whose clause refers to each member (knowledge graph)",
+              "startMs": 14096,
+              "ms": 1025,
+              "ok": true,
+              "found": {
+                "rows": 14,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            },
+            {
+              "step": "disciples-outside-group",
+              "text": "Find others killed in Acts whose first mention is among the disciples (knowledge graph)",
+              "startMs": 15121,
+              "ms": 367,
+              "ok": true,
+              "found": {
+                "rows": 63,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 0,
+                    "versesParsed": 0,
+                    "charsParsed": 0,
+                    "cacheHits": 0,
+                    "versesHeld": 0,
+                    "estimatedPacketBytes": 0,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 0,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 95,
+                    "cachedChars": 5102670,
+                    "indexedChapters": 12,
+                    "loading": 0,
+                    "verifiedBytes": 3221127
+                  }
+                }
+              }
+            },
+            {
+              "step": "group-killing-doers",
+              "text": "Read who did each killing from the Greek subject records (knowledge graph)",
+              "startMs": 16726,
+              "ms": 224,
+              "ok": true,
+              "found": {
+                "rows": 4,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 3,
+                    "versesParsed": 24,
+                    "charsParsed": 8704896,
+                    "cacheHits": 3,
+                    "versesHeld": 6,
+                    "estimatedPacketBytes": 1281076,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 5984725,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 112,
+                    "cachedChars": 5909027,
+                    "indexedChapters": 14,
+                    "loading": 0,
+                    "verifiedBytes": 4120558
+                  }
+                }
+              }
+            },
+            {
+              "step": "group-later-writings",
+              "text": "Find later-writing scenes about each member’s death (knowledge graph)",
+              "startMs": 16950,
+              "ms": 290,
+              "ok": true,
+              "found": {
+                "rows": 93,
+                "truncated": false,
+                "archive": {
+                  "run": {
+                    "chaptersParsed": 3,
+                    "versesParsed": 24,
+                    "charsParsed": 8704896,
+                    "cacheHits": 4,
+                    "versesHeld": 7,
+                    "estimatedPacketBytes": 1422220,
+                    "mappedVerses": 0,
+                    "peakIsolateCachedChars": 5984725,
+                    "exceeded": false
+                  },
+                  "isolate": {
+                    "cachedVerses": 112,
+                    "cachedChars": 5909027,
+                    "indexedChapters": 14,
+                    "loading": 0,
+                    "verifiedBytes": 4120558
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not eligible: the group research plan handles a question about which members of a group died or were killed",
+        "modelCalls": [],
+        "detail": {
+          "type": null,
+          "decision": null
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not eligible: the group research plan handles a question about which members of a group died or were killed",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": null,
+          "used": 0,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the group research plan produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {
+          "reads": [],
+          "evidence": {
+            "provided": ["Acts.12.2", "Matt.27.5", "Acts.7.59"]
+          },
+          "search": []
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the group research plan produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {
+          "from": null,
+          "selected": null,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [
+            {
+              "id": "g0",
+              "text": "- James (son of Salome and Zebedee) — killed by Herod (Ἡρῴδης, Acts 12:1; doer link macula-subjref, unreviewed): Acts 12:2, ἀνεῖλεν … Ἰάκωβον [identity 0.5: name+apostle-list (set-level)].",
+              "verses": ["Acts.12.2"]
+            },
+            {
+              "id": "g1",
+              "text": "- Judas (son of Simon) — hanged himself: Matthew 27:5, ἀπήγξατο.",
+              "verses": ["Matt.27.5"]
+            },
+            {
+              "id": "g2",
+              "text": "- Foretold, not narrated: for Peter (son of John), John 21:19 speaks of his death in the future (θανάτῳ … δοξάσει).",
+              "verses": ["John.21.19"]
+            },
+            {
+              "id": "g3",
+              "text": "- Stephen — stoned: Acts 7:59, ἐλιθοβόλουν … Στέφανον. Not a member of the Twelve. The Greek within five verses before his first mention (Acts.6.1) speaks of the disciples (μαθητῶν); that is a context link, not a record calling him a disciple.",
+              "verses": ["Acts.7.59"]
+            }
+          ],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the group research plan produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: the group research plan produced the reply without reading passages",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 18080,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "kind": "answer",
+          "status": "delivered",
+          "reason": null,
+          "explanation": null,
+          "needed": null,
+          "delivered": [],
+          "locus": null
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": false,
+      "reason": "not eligible: the group research plan handles a question about which members of a group died or were killed",
+      "cap": 4,
+      "used": 0,
+      "foundBy": null,
+      "ways": []
+    },
+    "memory": {
+      "status": "not-asked",
+      "reason": "the memory step was not reached",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "endpoint": "https://memo-ask.agentkg.io/v1",
+      "checkpoint": "koine-wide-all-e8",
+      "tokenConfigured": true,
+      "checkpointSha256": {
+        "configured": "82e935769893f8c8080c3eff5cbd0a599c303fe52beec4c975006881bde5ea4e",
+        "served": null,
+        "match": null
+      },
+      "prompt": null,
+      "reply": null,
+      "keys": [],
+      "entities": [],
+      "dropped": [],
+      "omitted": 0,
+      "calls": []
+    },
+    "claims": {
+      "from": null,
+      "selected": null,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [
+        {
+          "id": "g0",
+          "text": "- James (son of Salome and Zebedee) — killed by Herod (Ἡρῴδης, Acts 12:1; doer link macula-subjref, unreviewed): Acts 12:2, ἀνεῖλεν … Ἰάκωβον [identity 0.5: name+apostle-list (set-level)].",
+          "verses": ["Acts.12.2"]
+        },
+        {
+          "id": "g1",
+          "text": "- Judas (son of Simon) — hanged himself: Matthew 27:5, ἀπήγξατο.",
+          "verses": ["Matt.27.5"]
+        },
+        {
+          "id": "g2",
+          "text": "- Foretold, not narrated: for Peter (son of John), John 21:19 speaks of his death in the future (θανάτῳ … δοξάσει).",
+          "verses": ["John.21.19"]
+        },
+        {
+          "id": "g3",
+          "text": "- Stephen — stoned: Acts 7:59, ἐλιθοβόλουν … Στέφανον. Not a member of the Twelve. The Greek within five verses before his first mention (Acts.6.1) speaks of the disciples (μαθητῶν); that is a context link, not a record calling him a disciple.",
+          "verses": ["Acts.7.59"]
+        }
+      ],
+      "answerCheck": null
+    },
+    "writer": null,
+    "modelCalls": [
+      {
+        "seq": 7,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "us.amazon.ergo-1.0",
+        "startMs": 1668,
+        "ms": 11163,
+        "maxTokens": 6000,
+        "inputTokens": 4,
+        "outputTokens": 2895,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      }
+    ],
+    "groupResearch": {
+      "reading": "“disciples” read as the Twelve, with Matthias, who joined later (Acts 1:26)",
+      "groups": ["Apostles", "Apostles (Post-Ascension)"],
+      "table": [
+        {
+          "member": "James (son of Alphaeus and Mary)",
+          "node": "https://skills.demo/scripture/explorer#node-rec9fHLTg7VkJ0h4l",
+          "canonicalId": "James@Mat.10.3-Act=G2385H",
+          "confidence": 0.5,
+          "method": "name+apostle-list (set-level)",
+          "basis": "2 placeholder nodes are labelled James and exactly 2 TIPNR persons of that name are tied to the apostle lists; which node is which person is not recorded, so the pair is bound as a set. For this person, its TIPNR id is first attested in an apostle list (Mat.10.3-Act=G2385H).",
+          "reads": {
+            "events": 2,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "James (son of Alphaeus and Mary): bound to James@Mat.10.3-Act=G2385H (confidence 0.5, name+apostle-list (set-level)); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Matthias (Act.1.23)",
+          "node": "https://skills.demo/scripture/kb#person-Matthias_Act.1.23-",
+          "canonicalId": "Matthias@Act.1.23-=G3159",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 1,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Matthias (Act.1.23): bound to Matthias@Act.1.23-=G3159 (confidence 1, membership-record); 1 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Simon (Mat.10.4)",
+          "node": "https://skills.demo/scripture/explorer#node-recONdJVwpYA57oAi",
+          "canonicalId": "Simon@Mat.10.4-Act=G4613G",
+          "confidence": 0.8,
+          "method": "name+apostle-list",
+          "basis": "The placeholder is labelled Simon; of the TIPNR persons of that name not already members, exactly one is tied to the apostle lists: the names index binds this person in an apostle list (Matt.10.2 and parallels).",
+          "reads": {
+            "events": 2,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Simon (Mat.10.4): bound to Simon@Mat.10.4-Act=G4613G (confidence 0.8, name+apostle-list); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "James (son of Salome and Zebedee)",
+          "node": "https://skills.demo/scripture/explorer#node-recRuqBdtrgeag4gT",
+          "canonicalId": "James@Mat.4.21-Act=G2385G",
+          "confidence": 0.5,
+          "method": "name+apostle-list (set-level)",
+          "basis": "2 placeholder nodes are labelled James and exactly 2 TIPNR persons of that name are tied to the apostle lists; which node is which person is not recorded, so the pair is bound as a set. For this person, the names index binds this person in an apostle list (Matt.10.2 and parallels).",
+          "reads": {
+            "events": 9,
+            "greekRows": 1,
+            "reopened": 1,
+            "laterScenes": 0
+          },
+          "evidence": [
+            {
+              "verse": "Acts.12.2",
+              "verb": "ἀνεῖλεν",
+              "lemma": "G337",
+              "member": "Ἰάκωβον",
+              "role": "o",
+              "verdict": "killed",
+              "reason": "the member is the object of a narrated killing verb",
+              "reopened": true,
+              "reference": {
+                "confidence": 1,
+                "method": "kb-form"
+              },
+              "doer": {
+                "token": "Acts.12.1#7",
+                "form": "Ἡρῴδης",
+                "name": "Herod",
+                "review": "unreviewed",
+                "method": "macula-subjref",
+                "status": null
+              }
+            }
+          ],
+          "deathLikeEvents": [
+            {
+              "event": "https://skills.demo/scripture/explorer#event-recCCk6aW2ZbOCRTd",
+              "label": "Herod kills James",
+              "refs": ["Acts.12.1", "Acts.12.2"]
+            }
+          ],
+          "later": [],
+          "verdict": "killed",
+          "verses": ["Acts.12.2"],
+          "sentence": "James (son of Salome and Zebedee): bound to James@Mat.4.21-Act=G2385G (confidence 0.5, name+apostle-list (set-level)); 9 catalogue event(s) (“Herod kills James”); 1 Greek row(s) (0 excluded), 1 reopened; verdict killed (Acts.12.2)."
+        },
+        {
+          "member": "Matthew (son of Alphaeus and Mary)",
+          "node": "https://skills.demo/scripture/kb#person-Matthew_Mat.9.9-Act",
+          "canonicalId": "Matthew@Mat.9.9-Act=G3156",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 3,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Matthew (son of Alphaeus and Mary): bound to Matthew@Mat.9.9-Act=G3156 (confidence 1, membership-record); 3 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Peter (son of John)",
+          "node": "https://skills.demo/scripture/kb#person-Peter_Mat.4.18-2Pe",
+          "canonicalId": "Peter@Mat.4.18-2Pe=G4074G",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 37,
+            "greekRows": 11,
+            "reopened": 1,
+            "laterScenes": 3
+          },
+          "evidence": [
+            {
+              "verse": "Matt.26.35",
+              "verb": "ἀποθανεῖν",
+              "lemma": "G599",
+              "member": "με",
+              "role": "s",
+              "verdict": "excluded",
+              "reason": "a infinitive (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.95,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "1Cor.3.22",
+              "verb": "θάνατος",
+              "lemma": "G2288",
+              "member": "Κηφᾶς",
+              "role": "s",
+              "verdict": "excluded",
+              "reason": "the noun θάνατος in this clause narrates no death of the member",
+              "reopened": null,
+              "reference": {
+                "confidence": 1,
+                "method": "kb-form"
+              }
+            },
+            {
+              "verse": "Luke.22.33",
+              "verb": "θάνατον",
+              "lemma": "G2288",
+              "member": "πορεύεσθαι",
+              "role": "v",
+              "verdict": "excluded",
+              "reason": "the noun θάνατος in this clause narrates no death of the member",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.85,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "John.21.19",
+              "verb": "θανάτῳ",
+              "lemma": "G2288",
+              "member": "δοξάσει",
+              "role": "v",
+              "verdict": "foretold",
+              "reason": "a future verb: foretold, not narrated as having happened",
+              "reopened": true,
+              "reference": {
+                "confidence": 0.9,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "Acts.11.7",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "Πέτρε",
+              "role": "aux",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 1,
+                "method": "kb-form"
+              }
+            },
+            {
+              "verse": "Acts.11.7",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "Ἀναστάς",
+              "role": "v",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.9,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "Acts.11.7",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "φάγε",
+              "role": "v",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.9,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "Acts.11.7",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "θῦσον",
+              "role": "v",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.9,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "Acts.10.13",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "θῦσον",
+              "role": "v",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.95,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "Acts.10.13",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "φάγε",
+              "role": "v",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 0.95,
+                "method": "model-proposed"
+              }
+            },
+            {
+              "verse": "Acts.10.13",
+              "verb": "θῦσον",
+              "lemma": "G2380",
+              "member": "Πέτρε",
+              "role": "aux",
+              "verdict": "excluded",
+              "reason": "a imperative (plan, purpose, wish or description), not a narrated event",
+              "reopened": null,
+              "reference": {
+                "confidence": 1,
+                "method": "kb-form"
+              }
+            }
+          ],
+          "deathLikeEvents": [],
+          "later": [
+            {
+              "title": "The martyrdom of the apostles Peter and Paul through envy",
+              "work": "The Apostolic Fathers"
+            },
+            {
+              "title": "Akrepos orders Peter seized; the believers gather and Peter speaks his last discourse and is crucified head-down",
+              "work": "The Contendings of the Apostles (Ethiopic)"
+            },
+            {
+              "title": "A night visitor tormenting Nero; Peter's death date and doxology",
+              "work": "The Contendings of the Apostles (Ethiopic)"
+            }
+          ],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Peter (son of John): bound to Peter@Mat.4.18-2Pe=G4074G (confidence 1, membership-record); 37 catalogue event(s); 11 Greek row(s) (10 excluded), 1 reopened; verdict no-death-recorded; foretold, not narrated: John.21.19; 3 later-writing scene(s)."
+        },
+        {
+          "member": "Bartholomew (Mat.10.3)",
+          "node": "https://skills.demo/scripture/kb#person-Bartholomew_Mat.10.3-Act",
+          "canonicalId": "Bartholomew@Mat.10.3-Act=G0918",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 2,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Bartholomew (Mat.10.3): bound to Bartholomew@Mat.10.3-Act=G0918 (confidence 1, membership-record); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Philip (Mat.10.3)",
+          "node": "https://skills.demo/scripture/explorer#node-recg3914bVvyjBOfN",
+          "canonicalId": "Philip@Mat.10.3-Act=G5376G",
+          "confidence": 0.7,
+          "method": "name+tipnr-first-reference",
+          "basis": "The placeholder is labelled Philip; of the TIPNR persons of that name not already members, exactly one is tied to the apostle lists: its TIPNR id is first attested in an apostle list (Mat.10.3-Act=G5376G).",
+          "reads": {
+            "events": 4,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Philip (Mat.10.3): bound to Philip@Mat.10.3-Act=G5376G (confidence 0.7, name+tipnr-first-reference); 4 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Lebbaeus, that is Judas (son of James)",
+          "node": "https://skills.demo/scripture/explorer#node-recjr23nobw1dkYdl",
+          "canonicalId": "Judas@Mat.10.3-Act=G2455G",
+          "confidence": 0.5,
+          "method": "name-variant+apostle-list",
+          "basis": "The node is labelled Lebbaeus, a variant reading in the list place where Matthew 10:3 reads Thaddaeus; the names index binds “Thaddaeus” in an apostle list to Judas@Mat.10.3-Act=G2455G. One candidate.",
+          "reads": {
+            "events": 2,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Lebbaeus, that is Judas (son of James): bound to Judas@Mat.10.3-Act=G2455G (confidence 0.5, name-variant+apostle-list); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Thomas (Mat.10.3)",
+          "node": "https://skills.demo/scripture/kb#person-Thomas_Mat.10.3-Act",
+          "canonicalId": "Thomas@Mat.10.3-Act=G2381",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 3,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 3
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [
+            {
+              "title": "Thomas's prayer before his death, as he is about to be speared",
+              "work": "The Contendings of the Apostles (Ethiopic)"
+            },
+            {
+              "title": "Thomas speaks to the soldiers, is speared, and the brethren bury him; Sekura and Awesyas keep watch",
+              "work": "The Contendings of the Apostles (Ethiopic)"
+            },
+            {
+              "title": "Thomas prays, is speared by soldiers, is buried; he appears to the watchers at the grave and speaks of the kings' wives",
+              "work": "The Contendings of the Apostles (Ethiopic)"
+            }
+          ],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Thomas (Mat.10.3): bound to Thomas@Mat.10.3-Act=G2381 (confidence 1, membership-record); 3 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded; 3 later-writing scene(s)."
+        },
+        {
+          "member": "Andrew (son of John)",
+          "node": "https://skills.demo/scripture/kb#person-Andrew_Mat.4.18-Act",
+          "canonicalId": "Andrew@Mat.4.18-Act=G0406",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 6,
+            "greekRows": 0,
+            "reopened": 0,
+            "laterScenes": 1
+          },
+          "evidence": [],
+          "deathLikeEvents": [],
+          "later": [
+            {
+              "title": "Andrew is brought out of prison, crucified and stoned to death",
+              "work": "The Contendings of the Apostles (Ethiopic)"
+            }
+          ],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "Andrew (son of John): bound to Andrew@Mat.4.18-Act=G0406 (confidence 1, membership-record); 6 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded; 1 later-writing scene(s)."
+        },
+        {
+          "member": "John (son of Salome and Zebedee)",
+          "node": "https://skills.demo/scripture/explorer#node-recvAB7vkczUEFH8Z",
+          "canonicalId": "John@Mat.4.21-Rev=G2491H",
+          "confidence": 0.8,
+          "method": "name+apostle-list",
+          "basis": "The placeholder is labelled John; of the TIPNR persons of that name not already members, exactly one is tied to the apostle lists: the names index binds this person in an apostle list (Matt.10.2 and parallels).",
+          "reads": {
+            "events": 8,
+            "greekRows": 1,
+            "reopened": 0,
+            "laterScenes": 0
+          },
+          "evidence": [
+            {
+              "verse": "Acts.12.2",
+              "verb": "ἀνεῖλεν",
+              "lemma": "G337",
+              "member": "Ἰωάννου",
+              "role": "o",
+              "verdict": "excluded",
+              "reason": "the member’s name is only a genitive (for example “brother of”) in this clause",
+              "reopened": null,
+              "reference": {
+                "confidence": 1,
+                "method": "kb-form"
+              }
+            }
+          ],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "no-death-recorded",
+          "verses": [],
+          "sentence": "John (son of Salome and Zebedee): bound to John@Mat.4.21-Rev=G2491H (confidence 0.8, name+apostle-list); 8 catalogue event(s); 1 Greek row(s) (1 excluded), 0 reopened; verdict no-death-recorded."
+        },
+        {
+          "member": "Judas (son of Simon)",
+          "node": "https://skills.demo/scripture/kb#person-Judas_Mat.10.4-Act",
+          "canonicalId": "Judas@Mat.10.4-Act=G2455H",
+          "confidence": 1,
+          "method": "membership-record",
+          "basis": "The membership record names this TIPNR person directly.",
+          "reads": {
+            "events": 4,
+            "greekRows": 1,
+            "reopened": 1,
+            "laterScenes": 1
+          },
+          "evidence": [
+            {
+              "verse": "Matt.27.5",
+              "verb": "ἀπήγξατο",
+              "lemma": "G519",
+              "member": "ἀπήγξατο",
+              "role": "v",
+              "verdict": "died-by-own-hand",
+              "reason": "the member is the subject of ἀπάγχομαι (hanged himself), narrated",
+              "reopened": true,
+              "reference": {
+                "confidence": 0.97,
+                "method": "model-proposed"
+              }
+            }
+          ],
+          "deathLikeEvents": [
+            {
+              "event": "https://skills.demo/scripture/explorer#event-recvsq3X87BSBcInj",
+              "label": "Judas' Suicide",
+              "refs": [
+                "Matt.27.4",
+                "Matt.27.8",
+                "Matt.27.6",
+                "Matt.27.7",
+                "Matt.27.10",
+                "Matt.27.3",
+                "Matt.27.5",
+                "Matt.27.9"
+              ]
+            }
+          ],
+          "later": [
+            {
+              "title": "The crowd demands the cross; Pilate washes his hands; Judas dies; the field of blood",
+              "work": "Four Books of the Gospels"
+            }
+          ],
+          "verdict": "died-not-killed",
+          "verses": ["Matt.27.5"],
+          "sentence": "Judas (son of Simon): bound to Judas@Mat.10.4-Act=G2455H (confidence 1, membership-record); 4 catalogue event(s) (“Judas' Suicide”); 1 Greek row(s) (0 excluded), 1 reopened; verdict died-not-killed (Matt.27.5); 1 later-writing scene(s)."
+        },
+        {
+          "member": "Stephen (Act.6.5)",
+          "node": "https://skills.demo/scripture/kb#person-Stephen_Act.6.5-",
+          "canonicalId": "Stephen@Act.6.5-=G4736",
+          "confidence": 0.6,
+          "method": "first-mention-context",
+          "basis": "Not a member of the Twelve. The Greek within five verses before his first mention (Acts.6.1) speaks of the disciples (μαθητῶν); that is a context link, not a record calling him a disciple.",
+          "reads": {
+            "events": 0,
+            "greekRows": 2,
+            "reopened": 2,
+            "laterScenes": 0
+          },
+          "evidence": [
+            {
+              "verse": "Acts.7.59",
+              "verb": "ἐλιθοβόλουν",
+              "lemma": "G3036",
+              "member": "Στέφανον",
+              "role": "o",
+              "verdict": "killed",
+              "reason": "the member is the object of a narrated killing verb",
+              "reopened": true,
+              "reference": {
+                "confidence": 1,
+                "method": "kb-form"
+              }
+            },
+            {
+              "verse": "Acts.7.59",
+              "verb": "ἐλιθοβόλουν",
+              "lemma": "G3036",
+              "member": "τὸν",
+              "role": "o",
+              "verdict": "killed",
+              "reason": "the member is the object of a narrated killing verb",
+              "reopened": true,
+              "reference": {
+                "confidence": 0.9,
+                "method": "model-proposed"
+              }
+            }
+          ],
+          "deathLikeEvents": [],
+          "later": [],
+          "verdict": "killed",
+          "verses": ["Acts.7.59"],
+          "sentence": "Stephen (Act.6.5): bound to Stephen@Act.6.5-=G4736 (confidence 0.6, first-mention-context); 0 catalogue event(s); 2 Greek row(s) (0 excluded), 2 reopened; verdict killed (Acts.7.59).",
+          "outsideGroup": true
+        }
+      ],
+      "reads": [
+        {
+          "name": "group-membership",
+          "rows": 38,
+          "truncated": false,
+          "ok": true
+        },
+        {
+          "name": "group-member-identity",
+          "rows": 50,
+          "truncated": false,
+          "ok": true
+        },
+        {
+          "name": "group-member-events",
+          "rows": 83,
+          "truncated": false,
+          "ok": true
+        },
+        {
+          "name": "group-member-greek",
+          "rows": 14,
+          "truncated": false,
+          "ok": true
+        },
+        {
+          "name": "disciples-outside-group",
+          "rows": 63,
+          "truncated": false,
+          "ok": true
+        },
+        {
+          "name": "group-killing-doers",
+          "rows": 4,
+          "truncated": false,
+          "ok": true
+        },
+        {
+          "name": "group-later-writings",
+          "rows": 93,
+          "truncated": false,
+          "ok": true
+        }
+      ],
+      "reopened": [
+        "Acts.12.2",
+        "John.21.19",
+        "Matt.27.5",
+        "Acts.5.36",
+        "Acts.7.21",
+        "Acts.7.59"
+      ],
+      "notRead": [],
+      "notes": [],
+      "sentences": [
+        "James (son of Alphaeus and Mary): bound to James@Mat.10.3-Act=G2385H (confidence 0.5, name+apostle-list (set-level)); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "Matthias (Act.1.23): bound to Matthias@Act.1.23-=G3159 (confidence 1, membership-record); 1 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "Simon (Mat.10.4): bound to Simon@Mat.10.4-Act=G4613G (confidence 0.8, name+apostle-list); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "James (son of Salome and Zebedee): bound to James@Mat.4.21-Act=G2385G (confidence 0.5, name+apostle-list (set-level)); 9 catalogue event(s) (“Herod kills James”); 1 Greek row(s) (0 excluded), 1 reopened; verdict killed (Acts.12.2).",
+        "Matthew (son of Alphaeus and Mary): bound to Matthew@Mat.9.9-Act=G3156 (confidence 1, membership-record); 3 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "Peter (son of John): bound to Peter@Mat.4.18-2Pe=G4074G (confidence 1, membership-record); 37 catalogue event(s); 11 Greek row(s) (10 excluded), 1 reopened; verdict no-death-recorded; foretold, not narrated: John.21.19; 3 later-writing scene(s).",
+        "Bartholomew (Mat.10.3): bound to Bartholomew@Mat.10.3-Act=G0918 (confidence 1, membership-record); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "Philip (Mat.10.3): bound to Philip@Mat.10.3-Act=G5376G (confidence 0.7, name+tipnr-first-reference); 4 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "Lebbaeus, that is Judas (son of James): bound to Judas@Mat.10.3-Act=G2455G (confidence 0.5, name-variant+apostle-list); 2 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded.",
+        "Thomas (Mat.10.3): bound to Thomas@Mat.10.3-Act=G2381 (confidence 1, membership-record); 3 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded; 3 later-writing scene(s).",
+        "Andrew (son of John): bound to Andrew@Mat.4.18-Act=G0406 (confidence 1, membership-record); 6 catalogue event(s); 0 Greek row(s) (0 excluded), 0 reopened; verdict no-death-recorded; 1 later-writing scene(s).",
+        "John (son of Salome and Zebedee): bound to John@Mat.4.21-Rev=G2491H (confidence 0.8, name+apostle-list); 8 catalogue event(s); 1 Greek row(s) (1 excluded), 0 reopened; verdict no-death-recorded.",
+        "Judas (son of Simon): bound to Judas@Mat.10.4-Act=G2455H (confidence 1, membership-record); 4 catalogue event(s) (“Judas' Suicide”); 1 Greek row(s) (0 excluded), 1 reopened; verdict died-not-killed (Matt.27.5); 1 later-writing scene(s).",
+        "Stephen (Act.6.5): bound to Stephen@Act.6.5-=G4736 (confidence 0.6, first-mention-context); 0 catalogue event(s); 2 Greek row(s) (0 excluded), 2 reopened; verdict killed (Acts.7.59)."
+      ]
+    },
+    "notes": [],
+    "archive": {
+      "chaptersParsed": 5,
+      "versesParsed": 34,
+      "charsParsed": 11796505,
+      "cacheHits": 9,
+      "versesHeld": 13,
+      "estimatedPacketBytes": 2676724,
+      "mappedVerses": 0,
+      "peakIsolateCachedChars": 5997213,
+      "exceeded": false
+    }
+  }
+}

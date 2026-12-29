@@ -1,0 +1,619 @@
+{
+  "skb:form-person-Eliezer_1Ch.7.8-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Eliezer_1Ch.7.8-0",
+    "type": ["scr:NameForm"],
+    "label": "אֱלִיעֶ֫זֶר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אֱלִיעֶ֫זֶר"],
+      "scr:strongsNumber": ["H0461I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Eliezer"],
+      "scr:editionRendering": ["ESV=Eliezer"],
+      "scr:formRefs": ["1Chr.7.8"]
+    },
+    "links": { "scr:formOf": ["skb:person-Eliezer_1Ch.7.8"] }
+  },
+  "skb:form-person-Gaius_Rom.16.23-1Co-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Gaius_Rom.16.23-1Co-0",
+    "type": ["scr:NameForm"],
+    "label": "Γάϊος",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Γάϊος"],
+      "scr:strongsNumber": ["G1050I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Gaius"],
+      "scr:editionRendering": ["ESV=Gaius"],
+      "scr:formRefs": ["Rom.16.23;1Cor.1.14"]
+    },
+    "links": { "scr:formOf": ["skb:person-Gaius_Rom.16.23-1Co"] }
+  },
+  "skb:form-person-Jerah_Gen.10.26-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jerah_Gen.10.26-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "יֶ֫רַח",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יֶ֫רַח"],
+      "scr:strongsNumber": ["H3392"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jerah"],
+      "scr:editionRendering": ["ESV=Jerah"],
+      "scr:formRefs": ["Gen.10.26;1Chr.1.20"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jerah_Gen.10.26-1Ch"] }
+  },
+  "skb:form-place-Hazerim_Deu.2.23-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Hazerim_Deu.2.23-0",
+    "type": ["scr:NameForm"],
+    "label": "חֲצֵרִים",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חֲצֵרִים"],
+      "scr:strongsNumber": ["H2699"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hazerim"],
+      "scr:editionRendering": ["ESV=villages", "KJV=Hazerim", "NIV=villages"],
+      "scr:formRefs": ["Deut.2.23"]
+    },
+    "links": { "scr:formOf": ["skb:place-Hazerim_Deu.2.23"] }
+  },
+  "skb:person-Zimri_Num.25.14": {
+    "iri": "https://skills.demo/scripture/kb#person-Zimri_Num.25.14",
+    "type": ["at:Person"],
+    "label": "Zimri",
+    "brief": "Simeonite prince, killed in the Baal-Peor incident",
+    "facts": {
+      "scr:tipnrId": ["Zimri@Num.25.14=H2174G"],
+      "scr:unifiedName": ["Zimri"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.25.14"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasParent": ["skb:person-Salu_Num.25.14"] }
+  },
+  "skb:form-place-Hamath_Num.13.21-Zec-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Hamath_Num.13.21-Zec-0",
+    "type": ["scr:NameForm"],
+    "label": "חֲמָת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חֲמָת"],
+      "scr:strongsNumber": ["H2574G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hamath"],
+      "scr:editionRendering": ["ESV=Hamath"],
+      "scr:formRefs": [
+        "2Sam.8.9;2Kgs.14.28;2Kgs.17.24;2Kgs.17.30;2Kgs.18.34;2Kgs.19.13;2Kgs.23.33;2Kgs.25.21;1Chr.18.9;2Chr.8.4;Isa.10.9;Isa.11.11;Isa.36.19;Isa.37.13;Jer.39.5;Jer.49.23;Jer.52.9;Jer.52.27;Ezek.47.16;Ezek.47.17;Ezek.48.1;Zech.9.2"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Hamath_Num.13.21-Zec"] }
+  },
+  "skb:person-Elpaal_1Ch.8.11-": {
+    "iri": "https://skills.demo/scripture/kb#person-Elpaal_1Ch.8.11-",
+    "type": ["at:Person"],
+    "label": "Elpaal",
+    "brief": "A Benjamite, son of Shaharaim.",
+    "facts": {
+      "scr:tipnrId": ["Elpaal@1Ch.8.11-=H0508"],
+      "scr:unifiedName": ["Elpaal"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.8.11"],
+      "scr:occurrenceCount": ["3"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Hushim_1Ch.8.8-",
+        "skb:person-Shaharaim_1Ch.8.8"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Abitub_1Ch.8.11",
+        "skb:person-Jeuz_1Ch.8.10",
+        "skb:person-Jobab_1Ch.8.9",
+        "skb:person-Malcam_1Ch.8.9",
+        "skb:person-Mesha_1Ch.8.9",
+        "skb:person-Mirmah_1Ch.8.10",
+        "skb:person-Sachia_1Ch.8.10",
+        "skb:person-Zibia_1Ch.8.9"
+      ],
+      "scr:hasChild": [
+        "skb:person-Beriah_1Ch.8.13-",
+        "skb:person-Eber_1Ch.8.12",
+        "skb:person-Heber_1Ch.8.17",
+        "skb:person-Hizki_1Ch.8.17",
+        "skb:person-Ishmerai_1Ch.8.18",
+        "skb:person-Izliah_1Ch.8.18",
+        "skb:person-Jobab_1Ch.8.18",
+        "skb:person-Meshullam_1Ch.8.17",
+        "skb:person-Misham_1Ch.8.12",
+        "skb:person-Shema_1Ch.8.13",
+        "skb:person-Shemed_1Ch.8.12",
+        "skb:person-Zebadiah_1Ch.8.17"
+      ],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:person-Japhia_2Sa.5.15-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Japhia_2Sa.5.15-1Ch",
+    "type": ["at:Person"],
+    "label": "Japhia",
+    "brief": "Son of David, born in Jerusalem",
+    "facts": {
+      "scr:tipnrId": ["Japhia@2Sa.5.15-1Ch=H3309I"],
+      "scr:unifiedName": ["Japhia"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["2Sam.5.15"],
+      "scr:occurrenceCount": ["3"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-David_Rut.4.17-Rev",
+        "skb:person-Jerusalem_wives_2Sa.5.13"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Absalom_2Sa.3.3-Psa",
+        "skb:person-Adonijah_2Sa.3.4-1Ch",
+        "skb:person-Amnon_2Sa.3.2-1Ch",
+        "skb:person-Chileab_2Sa.3.3-1Ch",
+        "skb:person-Eliada_2Sa.5.16-1Ch",
+        "skb:person-Eliphelet_2Sa.5.16-1Ch",
+        "skb:person-Elishama_2Sa.5.16-1Ch",
+        "skb:person-Elishua_2Sa.5.15-1Ch",
+        "skb:person-Elpelet_1Ch.3.6-",
+        "skb:person-Ibhar_2Sa.5.15-1Ch",
+        "skb:person-Ithream_2Sa.3.5-1Ch",
+        "skb:person-Jerimoth_2Ch.11.18",
+        "skb:person-Nathan_2Sa.5.14-Luk",
+        "skb:person-Nepheg_2Sa.5.15-1Ch",
+        "skb:person-Nogah_1Ch.3.7-",
+        "skb:person-Shammua_2Sa.5.14-1Ch",
+        "skb:person-Shephatiah_2Sa.3.4-1Ch",
+        "skb:person-Shobab_2Sa.5.14-1Ch",
+        "skb:person-Solomon_2Sa.5.14-Act",
+        "skb:person-Tamar_2Sa.13.1-1Ch"
+      ],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:place-Media_2Ki.17.6-Act": {
+    "iri": "https://skills.demo/scripture/kb#place-Media_2Ki.17.6-Act",
+    "type": ["at:Location"],
+    "label": "Media",
+    "brief": "An ancient kingdom; part of the Persian Empire",
+    "facts": {
+      "scr:tipnrId": ["Media@2Ki.17.6-Act=H4074H"],
+      "scr:unifiedName": ["Media"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["2Kgs.17.6"],
+      "scr:occurrenceCount": ["23"],
+      "scr:modernName": ["Media"]
+    },
+    "nameForms": 7
+  },
+  "skb:form-place-Beth-peor_Deu.3.29-Jos-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Beth-peor_Deu.3.29-Jos-0",
+    "type": ["scr:NameForm"],
+    "label": "בֵּית פְּעוֹר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["בֵּית פְּעוֹר"],
+      "scr:strongsNumber": ["H1047"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Beth-peor"],
+      "scr:editionRendering": [
+        "ESV=Beth-peor",
+        "KJV=Beth-peor",
+        "NIV=Beth Peor"
+      ],
+      "scr:formRefs": ["Deut.3.29;Deut.4.46;Deut.34.6;Josh.13.20"]
+    },
+    "links": { "scr:formOf": ["skb:place-Beth-peor_Deu.3.29-Jos"] }
+  },
+  "skb:form-person-Beor_Num.22.5-2Pe-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Beor_Num.22.5-2Pe-1",
+    "type": ["scr:NameForm"],
+    "label": "Βοσόρ, Βεώρ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Βοσόρ, Βεώρ"],
+      "scr:strongsNumber": ["G1007"],
+      "scr:formSignificance": ["Greek"],
+      "scr:unifiedName": ["Beor"],
+      "scr:editionRendering": ["ESV=Beor", "KJV=Bosor", "NIV=Bezer"],
+      "scr:formRefs": ["2Pet.2.15"]
+    },
+    "links": { "scr:formOf": ["skb:person-Beor_Num.22.5-2Pe"] }
+  },
+  "skb:form-person-Mirmah_1Ch.8.10-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Mirmah_1Ch.8.10-0",
+    "type": ["scr:NameForm"],
+    "label": "מִרְמָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מִרְמָה"],
+      "scr:strongsNumber": ["H4821"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Mirmah"],
+      "scr:editionRendering": ["ESV=Mirmah", "KJV=Mirma", "NIV=Mirmah"],
+      "scr:formRefs": ["1Chr.8.10"]
+    },
+    "links": { "scr:formOf": ["skb:person-Mirmah_1Ch.8.10"] }
+  },
+  "skb:form-person-Michael_1Ch.5.14-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Michael_1Ch.5.14-0",
+    "type": ["scr:NameForm"],
+    "label": "מִיכָאֵל",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מִיכָאֵל"],
+      "scr:strongsNumber": ["H4317I"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Michael"],
+      "scr:editionRendering": ["ESV=Michael"],
+      "scr:formRefs": ["1Chr.5.14"]
+    },
+    "links": { "scr:formOf": ["skb:person-Michael_1Ch.5.14"] }
+  },
+  "skb:person-Ahlai_1Ch.2.31": {
+    "iri": "https://skills.demo/scripture/kb#person-Ahlai_1Ch.2.31",
+    "type": ["at:Person"],
+    "label": "Ahlai",
+    "brief": "Daughter of Sheshan, a Jerahmeelite",
+    "facts": {
+      "scr:tipnrId": ["Ahlai@1Ch.2.31=H0304G"],
+      "scr:unifiedName": ["Ahlai"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Female"],
+      "scr:firstMentionedAt": ["1Chr.2.31"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Sheshan_1Ch.2.31-"],
+      "scr:hasPartner": ["skb:person-Jarha_1Ch.2.34-"],
+      "scr:hasChild": ["skb:person-Attai_1Ch.2.35-"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:form-person-Hadad_Gen.36.39-1Ch-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Hadad_Gen.36.39-1Ch-1",
+    "type": ["scr:NameForm"],
+    "label": "הֲדַר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["הֲדַר"],
+      "scr:strongsNumber": ["H1924"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Hadar|Hadad"],
+      "scr:editionRendering": ["ESV=Hadar"],
+      "scr:formRefs": ["Gen.36.39"]
+    },
+    "links": { "scr:formOf": ["skb:person-Hadad_Gen.36.39-1Ch"] }
+  },
+  "skb:person-Zerah_Gen.46.10-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Zerah_Gen.46.10-1Ch",
+    "type": ["at:Person"],
+    "label": "Zerah",
+    "brief": "Son of Simeon; ancestor of the Zerahites",
+    "facts": {
+      "scr:tipnrId": ["Zerah@Gen.46.10-1Ch=H2226L"],
+      "scr:unifiedName": ["Zerah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.46.10"],
+      "scr:occurrenceCount": ["9"]
+    },
+    "nameForms": 3,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Simeon_Gen.29.33-Rev",
+        "skb:person-a_wife_of_Simeon_Gen.46.10"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Jachin_Gen.46.10-1Ch",
+        "skb:person-Jamin_Gen.46.10-1Ch",
+        "skb:person-Jemuel_Gen.46.10-1Ch",
+        "skb:person-Ohad_Gen.46.10-Exo",
+        "skb:person-Shaul_Gen.46.10-1Ch"
+      ],
+      "scr:ofTribe": ["skb:group-Simeon"]
+    }
+  },
+  "skb:form-place-Elam_Gen.14.1-Act-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Elam_Gen.14.1-Act-0",
+    "type": ["scr:NameForm"],
+    "label": "עֵילָם",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עֵילָם"],
+      "scr:strongsNumber": ["H5867A"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Elam"],
+      "scr:editionRendering": ["ESV=Elam"],
+      "scr:formRefs": [
+        "Gen.14.1;Gen.14.9;Isa.11.11;Isa.21.2;Isa.22.6;Jer.25.25;Jer.49.34;Jer.49.35;Jer.49.36;Jer.49.37;Jer.49.38;Jer.49.39;Ezek.32.24;Dan.8.2"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Elam_Gen.14.1-Act"] }
+  },
+  "skb:form-place-Shaveh_Gen.14.5--1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Shaveh_Gen.14.5--1",
+    "type": ["scr:NameForm"],
+    "label": "שָׁוֵה+H7156G«H7156=קִרְיָתַ֫יִם",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שָׁוֵה+H7156G«H7156=קִרְיָתַ֫יִם"],
+      "scr:strongsNumber": ["H7740"],
+      "scr:formSignificance": ["Name combined"],
+      "scr:unifiedName": ["Shaveh Kiriathaim|Shaveh"],
+      "scr:editionRendering": [
+        "ESV=Shaveh/-kiriathaim",
+        "KJV=Shaveh/ Kiriathaim",
+        "NIV=Shaveh/ Kiriathaim"
+      ],
+      "scr:formRefs": ["Gen.14.5"]
+    },
+    "links": { "scr:formOf": ["skb:place-Shaveh_Gen.14.5-"] }
+  },
+  "skb:form-person-Shephatiah_1Ch.9.8-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shephatiah_1Ch.9.8-0",
+    "type": ["scr:NameForm"],
+    "label": "שְׁפַטְיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שְׁפַטְיָהוּ"],
+      "scr:strongsNumber": ["H8203H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shephatiah"],
+      "scr:editionRendering": [
+        "ESV=Shephatiah",
+        "KJV=Shephathiah",
+        "NIV=Shephatiah"
+      ],
+      "scr:formRefs": ["1Chr.9.8"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shephatiah_1Ch.9.8"] }
+  },
+  "skb:person-Eliab_1Ch.12.9": {
+    "iri": "https://skills.demo/scripture/kb#person-Eliab_1Ch.12.9",
+    "type": ["at:Person"],
+    "label": "Eliab",
+    "brief": "Gadite warrior who joined David at Ziklag",
+    "facts": {
+      "scr:tipnrId": ["Eliab@1Ch.12.9=H0446J"],
+      "scr:unifiedName": ["Eliab"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.12.9"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-place-Koa_Ezk.23.23-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Koa_Ezk.23.23-0",
+    "type": ["scr:NameForm"],
+    "label": "קוֹעַ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["קוֹעַ"],
+      "scr:strongsNumber": ["H6970"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Koa"],
+      "scr:editionRendering": ["ESV=Koa"],
+      "scr:formRefs": ["Ezek.23.23"]
+    },
+    "links": { "scr:formOf": ["skb:place-Koa_Ezk.23.23"] }
+  },
+  "skb:form-person-Zaccur_1Ch.4.26-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zaccur_1Ch.4.26-0",
+    "type": ["scr:NameForm"],
+    "label": "זַכּוּר",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["זַכּוּר"],
+      "scr:strongsNumber": ["H2139H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Zaccur"],
+      "scr:editionRendering": ["ESV=Zaccur", "KJV=Zacchur", "NIV=Zakkur"],
+      "scr:formRefs": ["1Chr.4.26"]
+    },
+    "links": { "scr:formOf": ["skb:person-Zaccur_1Ch.4.26"] }
+  },
+  "skb:person-Harhur_Ezr.2.51-Neh": {
+    "iri": "https://skills.demo/scripture/kb#person-Harhur_Ezr.2.51-Neh",
+    "type": ["at:Person"],
+    "label": "Harhur",
+    "brief": "Ancestor of temple servants who returned from exile.",
+    "facts": {
+      "scr:tipnrId": ["Harhur@Ezr.2.51-Neh=H2744"],
+      "scr:unifiedName": ["Harhur"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.2.51"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-person-Maaseiah_Neh.8.7-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Maaseiah_Neh.8.7-0",
+    "type": ["scr:NameForm"],
+    "label": "מַעֲשֵׂיָהוּ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מַעֲשֵׂיָהוּ"],
+      "scr:strongsNumber": ["H4641R"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Maaseiah"],
+      "scr:editionRendering": ["ESV=Maaseiah"],
+      "scr:formRefs": ["Neh.8.7"]
+    },
+    "links": { "scr:formOf": ["skb:person-Maaseiah_Neh.8.7"] }
+  },
+  "skb:form-person-Ahio_2Sa.6.3-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Ahio_2Sa.6.3-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "אַחְיוֹ",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["אַחְיוֹ"],
+      "scr:strongsNumber": ["H0283G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Ahio"],
+      "scr:editionRendering": ["ESV=Ahio"],
+      "scr:formRefs": ["2Sam.6.3;2Sam.6.4;1Chr.13.7"]
+    },
+    "links": { "scr:formOf": ["skb:person-Ahio_2Sa.6.3-1Ch"] }
+  },
+  "skb:form-place-Meribah_Exo.17.7-Psa-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Meribah_Exo.17.7-Psa-0",
+    "type": ["scr:NameForm"],
+    "label": "מְרִיבָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מְרִיבָה"],
+      "scr:strongsNumber": ["H4809G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Meribah"],
+      "scr:editionRendering": [
+        "ESV=Meribah",
+        "KJV=Meribah",
+        "KJV=provocation",
+        "NIV=Meribah"
+      ],
+      "scr:formRefs": ["Exod.17.7;Deut.33.8;Ps.95.8"]
+    },
+    "links": { "scr:formOf": ["skb:place-Meribah_Exo.17.7-Psa"] }
+  },
+  "skb:person-Levi_Gen.29.34-Rev": {
+    "iri": "https://skills.demo/scripture/kb#person-Levi_Gen.29.34-Rev",
+    "type": ["at:Person"],
+    "label": "Levi",
+    "brief": "Son of Jacob; progenitor of the Levites",
+    "facts": {
+      "scr:tipnrId": ["Levi@Gen.29.34-Rev=H3878"],
+      "scr:unifiedName": ["Levi"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Patriarchs"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.29.34"],
+      "scr:occurrenceCount": ["276"]
+    },
+    "nameForms": 6,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Israel_Gen.25.26-Rev",
+        "skb:person-Leah_Gen.29.16-Rut"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Asher_Gen.30.13-Rev",
+        "skb:person-Benjamin_Gen.35.18-Rev",
+        "skb:person-Dan_Gen.30.6-1Ch",
+        "skb:person-Dinah_Gen.30.21-",
+        "skb:person-Gad_Gen.30.11-Rev",
+        "skb:person-Issachar_Gen.30.18-Rev",
+        "skb:person-Joseph_Gen.30.24-Rev",
+        "skb:person-Judah_Gen.29.35-Rev",
+        "skb:person-Naphtali_Gen.30.8-Rev",
+        "skb:person-Reuben_Gen.29.32-Rev",
+        "skb:person-Simeon_Gen.29.33-Rev",
+        "skb:person-Zebulun_Gen.30.20-Rev"
+      ],
+      "scr:hasChild": [
+        "skb:person-Gershon_Gen.46.11-2Ch",
+        "skb:person-Jochebed_Exo.6.20-Num",
+        "skb:person-Kohath_Gen.46.11-2Ch",
+        "skb:person-Merari_Gen.46.11-Ezr"
+      ],
+      "scr:ofTribe": ["skb:group-Levi"]
+    }
+  },
+  "skb:form-person-Zalmon_2Sa.23.28-1Ch-1": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Zalmon_2Sa.23.28-1Ch-1",
+    "type": ["scr:NameForm"],
+    "label": "עִילַי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עִילַי"],
+      "scr:strongsNumber": ["H5866"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Ilai|Zalmon"],
+      "scr:editionRendering": ["ESV=Ilai"],
+      "scr:formRefs": ["1Chr.11.29"]
+    },
+    "links": { "scr:formOf": ["skb:person-Zalmon_2Sa.23.28-1Ch"] }
+  },
+  "skb:person-Tarea_1Ch.8.35-": {
+    "iri": "https://skills.demo/scripture/kb#person-Tarea_1Ch.8.35-",
+    "type": ["at:Person"],
+    "label": "Tarea",
+    "brief": "Son of Micah and grandson of Mephibosheth",
+    "facts": {
+      "scr:tipnrId": ["Tarea@1Ch.8.35-=H8390"],
+      "scr:unifiedName": ["Tarea"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.8.35"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Micah_2Sa.9.12-1Ch"],
+      "scr:hasSibling": [
+        "skb:person-Ahaz_1Ch.8.35-",
+        "skb:person-Melech_1Ch.8.35-",
+        "skb:person-Pithon_1Ch.8.35-"
+      ],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:form-place-Gaza_Gen.10.19-Act-1": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Gaza_Gen.10.19-Act-1",
+    "type": ["scr:NameForm"],
+    "label": "עַיָּה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עַיָּה"],
+      "scr:strongsNumber": ["H5804"],
+      "scr:formSignificance": ["Spelled"],
+      "scr:unifiedName": ["Ayyah|Gaza"],
+      "scr:editionRendering": ["ESV=Ayyah", "KJV=Gaza", "NIV=Ayyah"],
+      "scr:formRefs": ["1Chr.7.28"]
+    },
+    "links": { "scr:formOf": ["skb:place-Gaza_Gen.10.19-Act"] }
+  }
+}

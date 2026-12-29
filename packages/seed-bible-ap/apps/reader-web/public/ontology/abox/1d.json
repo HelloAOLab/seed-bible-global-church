@@ -1,0 +1,518 @@
+{
+  "skb:form-person-Eve_Gen.3.20-1Ti-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Eve_Gen.3.20-1Ti-0",
+    "type": ["scr:NameForm"],
+    "label": "חַוָּה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["חַוָּה"],
+      "scr:strongsNumber": ["H2332"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Eve"],
+      "scr:editionRendering": ["ESV=Eve"],
+      "scr:formRefs": ["Gen.3.20;Gen.4.1"]
+    },
+    "links": { "scr:formOf": ["skb:person-Eve_Gen.3.20-1Ti"] }
+  },
+  "skb:form-person-Ludim_Gen.10.13-1Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Ludim_Gen.10.13-1Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "לוּדִי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["לוּדִי"],
+      "scr:strongsNumber": ["H3866G"],
+      "scr:formSignificance": ["Group"],
+      "scr:unifiedName": ["Ludim"],
+      "scr:editionRendering": [
+        "ESV=Ludim",
+        "KJV=Ludim",
+        "LK=Ludiim",
+        "LQ=Ludim",
+        "NIV=Ludite"
+      ],
+      "scr:formRefs": ["Gen.10.13;1Chr.1.11"]
+    },
+    "links": { "scr:formOf": ["skb:person-Ludim_Gen.10.13-1Ch"] }
+  },
+  "skb:place-Ir-nahash_1Ch.4.12": {
+    "iri": "https://skills.demo/scripture/kb#place-Ir-nahash_1Ch.4.12",
+    "type": ["at:Location"],
+    "label": "Ir-nahash",
+    "brief": "A town associated with the descendants of Eshton",
+    "facts": {
+      "scr:tipnrId": ["Ir-nahash@1Ch.4.12=H5904"],
+      "scr:unifiedName": ["Ir-nahash"],
+      "scr:nameKind": ["place"],
+      "scr:inGeographicArea": ["Tribe of Judah"],
+      "scr:firstMentionedAt": ["1Chr.4.12"],
+      "scr:occurrenceCount": ["1"],
+      "scr:modernName": ["Ir-nahash"]
+    },
+    "nameForms": 2
+  },
+  "skb:person-Ahumai_1Ch.4.2": {
+    "iri": "https://skills.demo/scripture/kb#person-Ahumai_1Ch.4.2",
+    "type": ["at:Person"],
+    "label": "Ahumai",
+    "brief": "Descendant of Judah through Reaiah",
+    "facts": {
+      "scr:tipnrId": ["Ahumai@1Ch.4.2=H0267"],
+      "scr:unifiedName": ["Ahumai"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.4.2"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Jahath_1Ch.4.2"],
+      "scr:hasSibling": ["skb:person-Lahad_1Ch.4.2"],
+      "scr:ofTribe": ["skb:group-Judah"]
+    }
+  },
+  "skb:place-Carmel_Jos.12.22-Nam": {
+    "iri": "https://skills.demo/scripture/kb#place-Carmel_Jos.12.22-Nam",
+    "type": ["scr:Settlement"],
+    "label": "Carmel",
+    "brief": "Town in Judah; home of Nabal and Abigail",
+    "wkt": "POINT(35.132952 31.422876)",
+    "facts": {
+      "scr:tipnrId": ["Carmel@Jos.12.22-Nam=H3760G"],
+      "scr:unifiedName": ["Carmel"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Josh.12.22"],
+      "scr:occurrenceCount": ["25"],
+      "scr:modernName": ["Khirbet el Kirmil"]
+    },
+    "nameForms": 4,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Carmel_Jos.12.22-Nam-openbible"]
+    }
+  },
+  "skb:form-place-Aroer_Deu.2.36-Jer-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Aroer_Deu.2.36-Jer-0",
+    "type": ["scr:NameForm"],
+    "label": "עֲרֹעֵר, עֲדְעָדָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עֲרֹעֵר, עֲדְעָדָה"],
+      "scr:strongsNumber": ["H6177H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Aroer"],
+      "scr:editionRendering": ["ESV=Aroer"],
+      "scr:formRefs": [
+        "Deut.2.36;Deut.3.12;Deut.4.48;Josh.12.2;Josh.13.9;Josh.13.16;Judg.11.26;2Kgs.10.33;Jer.48.19"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:place-Aroer_Deu.2.36-Jer"] }
+  },
+  "skb:form-person-Korah_1Ch.2.43-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Korah_1Ch.2.43-0",
+    "type": ["scr:NameForm"],
+    "label": "קֹ֫רַח",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["קֹ֫רַח"],
+      "scr:strongsNumber": ["H7141J"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Korah"],
+      "scr:editionRendering": ["ESV=Korah"],
+      "scr:formRefs": ["1Chr.2.43"]
+    },
+    "links": { "scr:formOf": ["skb:person-Korah_1Ch.2.43"] }
+  },
+  "skb:form-person-Obed_1Ch.2.37--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Obed_1Ch.2.37--0",
+    "type": ["scr:NameForm"],
+    "label": "עוֹבֵד",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עוֹבֵד"],
+      "scr:strongsNumber": ["H5744H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Obed"],
+      "scr:editionRendering": ["ESV=Obed"],
+      "scr:formRefs": ["1Chr.2.37;1Chr.2.38"]
+    },
+    "links": { "scr:formOf": ["skb:person-Obed_1Ch.2.37-"] }
+  },
+  "skb:person-Shimei_Ezr.10.23": {
+    "iri": "https://skills.demo/scripture/kb#person-Shimei_Ezr.10.23",
+    "type": ["at:Person"],
+    "label": "Shimei",
+    "brief": "Levite who married a foreign wife during the exile.",
+    "facts": {
+      "scr:tipnrId": ["Shimei@Ezr.10.23=H8096R"],
+      "scr:unifiedName": ["Shimei"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Exile and Return"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Ezra.10.23"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-place-Karka_Jos.15.3-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Karka_Jos.15.3-0",
+    "type": ["scr:NameForm"],
+    "label": "קַרְקַע",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["קַרְקַע"],
+      "scr:strongsNumber": ["H7173"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Karka"],
+      "scr:editionRendering": ["ESV=Karka"],
+      "scr:formRefs": ["Josh.15.3"]
+    },
+    "links": { "scr:formOf": ["skb:place-Karka_Jos.15.3"] }
+  },
+  "skb:form-person-Nympha_Col.4.15-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Nympha_Col.4.15-0",
+    "type": ["scr:NameForm"],
+    "label": "Νυμφᾶς",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["grc"],
+      "scr:formText": ["Νυμφᾶς"],
+      "scr:strongsNumber": ["G3564"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Nympha"],
+      "scr:editionRendering": ["ESV=Nympha"],
+      "scr:formRefs": ["Col.4.15"]
+    },
+    "links": { "scr:formOf": ["skb:person-Nympha_Col.4.15"] }
+  },
+  "skb:form-person-Piltai_Neh.12.17-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Piltai_Neh.12.17-0",
+    "type": ["scr:NameForm"],
+    "label": "פִּלְטָ֑י",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["פִּלְטָ֑י"],
+      "scr:strongsNumber": ["H6408"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Piltai"],
+      "scr:editionRendering": ["ESV=Piltai"],
+      "scr:formRefs": ["Neh.12.17"]
+    },
+    "links": { "scr:formOf": ["skb:person-Piltai_Neh.12.17"] }
+  },
+  "skb:person-Susi_Num.13.11": {
+    "iri": "https://skills.demo/scripture/kb#person-Susi_Num.13.11",
+    "type": ["at:Person"],
+    "label": "Susi",
+    "brief": "Father of the Manassite spy Gaddi",
+    "facts": {
+      "scr:tipnrId": ["Susi@Num.13.11=H5485"],
+      "scr:unifiedName": ["Susi"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Num.13.11"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasChild": ["skb:person-Gaddi_Num.13.11"] }
+  },
+  "skb:person-Shemeber_Gen.14.2": {
+    "iri": "https://skills.demo/scripture/kb#person-Shemeber_Gen.14.2",
+    "type": ["at:Person"],
+    "label": "Shemeber",
+    "brief": "King of Zeboiim",
+    "facts": {
+      "scr:tipnrId": ["Shemeber@Gen.14.2=H8038"],
+      "scr:unifiedName": ["Shemeber"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Patriarchs"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.14.2"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:ofTribe": ["skb:group-Canaan"] }
+  },
+  "skb:form-person-Tikvah_2Ki.22.14-2Ch-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Tikvah_2Ki.22.14-2Ch-0",
+    "type": ["scr:NameForm"],
+    "label": "תִּקְוָה",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["תִּקְוָה"],
+      "scr:strongsNumber": ["H8616G"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Tikvah"],
+      "scr:editionRendering": ["ESV=Tikvah"],
+      "scr:formRefs": ["2Kgs.22.14"]
+    },
+    "links": { "scr:formOf": ["skb:person-Tikvah_2Ki.22.14-2Ch"] }
+  },
+  "skb:form-person-Jerimoth_1Ch.27.19-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Jerimoth_1Ch.27.19-0",
+    "type": ["scr:NameForm"],
+    "label": "יְרֵמוֹת, יְרִימוֹת",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["יְרֵמוֹת, יְרִימוֹת"],
+      "scr:strongsNumber": ["H3406M"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Jerimoth"],
+      "scr:editionRendering": ["ESV=Jeremoth", "KJV=Jerimoth", "NIV=Jerimoth"],
+      "scr:formRefs": ["1Chr.27.19"]
+    },
+    "links": { "scr:formOf": ["skb:person-Jerimoth_1Ch.27.19"] }
+  },
+  "skb:person-Ahimaaz_1Sa.14.50": {
+    "iri": "https://skills.demo/scripture/kb#person-Ahimaaz_1Sa.14.50",
+    "type": ["at:Person"],
+    "label": "Ahimaaz",
+    "brief": "Father of Saul's wife Ahinoam",
+    "facts": {
+      "scr:tipnrId": ["Ahimaaz@1Sa.14.50=H0290G"],
+      "scr:unifiedName": ["Ahimaaz"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["United Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Sam.14.50"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:hasChild": ["skb:person-Ahinoam_1Sa.14.50"] }
+  },
+  "skb:person-Zibia_1Ch.8.9": {
+    "iri": "https://skills.demo/scripture/kb#person-Zibia_1Ch.8.9",
+    "type": ["at:Person"],
+    "label": "Zibia",
+    "brief": "Son of Shaharaim, a Benjamite",
+    "facts": {
+      "scr:tipnrId": ["Zibia@1Ch.8.9=H6644"],
+      "scr:unifiedName": ["Zibia"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.8.9"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": [
+        "skb:person-Hodesh_1Ch.8.9",
+        "skb:person-Shaharaim_1Ch.8.8"
+      ],
+      "scr:hasSibling": [
+        "skb:person-Abitub_1Ch.8.11",
+        "skb:person-Elpaal_1Ch.8.11-",
+        "skb:person-Jeuz_1Ch.8.10",
+        "skb:person-Jobab_1Ch.8.9",
+        "skb:person-Malcam_1Ch.8.9",
+        "skb:person-Mesha_1Ch.8.9",
+        "skb:person-Mirmah_1Ch.8.10",
+        "skb:person-Sachia_1Ch.8.10"
+      ],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:person-Naaman_Gen.46.21-1Ch": {
+    "iri": "https://skills.demo/scripture/kb#person-Naaman_Gen.46.21-1Ch",
+    "type": ["at:Person"],
+    "label": "Naaman",
+    "brief": "A son of Benjamin.",
+    "facts": {
+      "scr:tipnrId": ["Naaman@Gen.46.21-1Ch=H5283G"],
+      "scr:unifiedName": ["Naaman"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Egypt and Wilderness"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Gen.46.21"],
+      "scr:occurrenceCount": ["2"]
+    },
+    "nameForms": 2,
+    "links": {
+      "scr:hasParent": ["skb:person-Benjamin_Gen.35.18-Rev"],
+      "scr:hasSibling": [
+        "skb:person-Ahiram_Gen.46.21-1Ch",
+        "skb:person-Ard_Gen.46.21",
+        "skb:person-Ashbel_Gen.46.21-1Ch",
+        "skb:person-Becher_Gen.46.21-1Ch",
+        "skb:person-Bela_Gen.46.21-1Ch",
+        "skb:person-Gera_Gen.46.21-1Ch",
+        "skb:person-Huppim_Gen.46.21-1Ch",
+        "skb:person-Jediael_1Ch.7.6-",
+        "skb:person-Muppim_Gen.46.21-1Ch",
+        "skb:person-Rosh_Gen.46.21-1Ch"
+      ],
+      "scr:ofTribe": ["skb:group-Benjamin"]
+    }
+  },
+  "skb:place-Negeb_Gen.12.9-Zec": {
+    "iri": "https://skills.demo/scripture/kb#place-Negeb_Gen.12.9-Zec",
+    "type": ["scr:Region"],
+    "label": "Negeb",
+    "brief": "The southern region of Israel, a semi-arid area",
+    "wkt": "POINT(34.840833 31.244722)",
+    "facts": {
+      "scr:tipnrId": ["Negeb@Gen.12.9-Zec=H5045G"],
+      "scr:unifiedName": ["Negeb"],
+      "scr:nameKind": ["place"],
+      "scr:firstMentionedAt": ["Gen.12.9"],
+      "scr:occurrenceCount": ["41"],
+      "scr:modernName": ["Tel Beer Sheva"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasAuthorityXref": ["skb:xref-Negeb_Gen.12.9-Zec-openbible"]
+    }
+  },
+  "skb:form-person-Mordecai_Est.2.5--0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Mordecai_Est.2.5--0",
+    "type": ["scr:NameForm"],
+    "label": "מׇרְדֳּכַי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["מׇרְדֳּכַי"],
+      "scr:strongsNumber": ["H4782H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Mordecai"],
+      "scr:editionRendering": ["ESV=Mordecai"],
+      "scr:formRefs": [
+        "Esth.2.5;Esth.2.7;Esth.2.10;Esth.2.11;Esth.2.15;Esth.2.19;Esth.2.20;Esth.2.21;Esth.2.22;Esth.3.2;Esth.3.3;Esth.3.4;Esth.3.5;Esth.3.6;Esth.4.1;Esth.4.4;Esth.4.5;Esth.4.6;Esth.4.7;Esth.4.9;Esth.4.10;Esth.4.12;Esth.4.13;Esth.4.15;Esth.4.17;Esth.5.9;Esth.5.13;Esth.5.14;Esth.6.2;Esth.6.3;Esth.6.4;Esth.6.10;Esth.6.11;Esth.6.12;Esth.6.13;Esth.7.9;Esth.7.10;Esth.8.1;Esth.8.2;Esth.8.7;Esth.8.9;Esth.8.15;Esth.9.3;Esth.9.4;Esth.9.20;Esth.9.23;Esth.9.29;Esth.9.31;Esth.10.2;Esth.10.3"
+      ]
+    },
+    "links": { "scr:formOf": ["skb:person-Mordecai_Est.2.5-"] }
+  },
+  "skb:person-Jeremiah_1Ch.12.10": {
+    "iri": "https://skills.demo/scripture/kb#person-Jeremiah_1Ch.12.10",
+    "type": ["at:Person"],
+    "label": "Jeremiah",
+    "brief": "A Gadite warrior who joined David at Ziklag.",
+    "facts": {
+      "scr:tipnrId": ["Jeremiah@1Ch.12.10=H3414J"],
+      "scr:unifiedName": ["Jeremiah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.12.10"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1
+  },
+  "skb:form-place-Akrabbim_Num.34.4-Jdg-0": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Akrabbim_Num.34.4-Jdg-0",
+    "type": ["scr:NameForm"],
+    "label": "עַקְרַבִּים",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["עַקְרַבִּים"],
+      "scr:strongsNumber": ["H4610"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Akrabbim"],
+      "scr:editionRendering": [
+        "ESV=Akrabbim",
+        "KJV=(Maaleh-)acrabbim",
+        "KJV=Akrabbim",
+        "NIV=Scorpion"
+      ],
+      "scr:formRefs": ["Num.34.4;Josh.15.3;Judg.1.36"]
+    },
+    "links": { "scr:formOf": ["skb:place-Akrabbim_Num.34.4-Jdg"] }
+  },
+  "skb:form-person-Shua_1Ch.7.32-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Shua_1Ch.7.32-0",
+    "type": ["scr:NameForm"],
+    "label": "שׁוּעָא",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["שׁוּעָא"],
+      "scr:strongsNumber": ["H7774"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Shua"],
+      "scr:editionRendering": ["ESV=Shua"],
+      "scr:formRefs": ["1Chr.7.32"]
+    },
+    "links": { "scr:formOf": ["skb:person-Shua_1Ch.7.32"] }
+  },
+  "skb:person-Micah_1Ch.5.5": {
+    "iri": "https://skills.demo/scripture/kb#person-Micah_1Ch.5.5",
+    "type": ["at:Person"],
+    "label": "Micah",
+    "brief": "A Reubenite, descendant of Joel.",
+    "facts": {
+      "scr:tipnrId": ["Micah@1Ch.5.5=H4318I"],
+      "scr:unifiedName": ["Micah"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["Divided Monarchy"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["1Chr.5.5"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": {
+      "scr:hasParent": ["skb:person-Shimei_1Ch.5.4"],
+      "scr:hasChild": ["skb:person-Reaiah_1Ch.5.5"],
+      "scr:ofTribe": ["skb:group-Reuben"]
+    }
+  },
+  "skb:form-place-Gebal_Jos.13.5-Ezk-3": {
+    "iri": "https://skills.demo/scripture/kb#form-place-Gebal_Jos.13.5-Ezk-3",
+    "type": ["scr:NameForm"],
+    "label": "גִּבְלִי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["גִּבְלִי"],
+      "scr:strongsNumber": ["H1382"],
+      "scr:formSignificance": ["(same form with alt. meaning)"],
+      "scr:unifiedName": ["Gebal"],
+      "scr:editionRendering": ["ESV=Gebal", "KJV=stonesquarers", "NIV=Byblos"],
+      "scr:formRefs": ["1Kgs.5.18"]
+    },
+    "links": { "scr:formOf": ["skb:place-Gebal_Jos.13.5-Ezk"] }
+  },
+  "skb:person-Alexander_Act.4.6": {
+    "iri": "https://skills.demo/scripture/kb#person-Alexander_Act.4.6",
+    "type": ["at:Person"],
+    "label": "Alexander",
+    "brief": "Member of the high-priestly family in Jerusalem",
+    "facts": {
+      "scr:tipnrId": ["Alexander@Act.4.6=G0223H"],
+      "scr:unifiedName": ["Alexander"],
+      "scr:nameKind": ["person"],
+      "scr:livedDuring": ["New Testament"],
+      "scr:gender": ["Male"],
+      "scr:firstMentionedAt": ["Acts.4.6"],
+      "scr:occurrenceCount": ["1"]
+    },
+    "nameForms": 1,
+    "links": { "scr:ofTribe": ["skb:group-Levi"] }
+  },
+  "skb:form-person-Bukki_1Ch.6.5-Ezr-0": {
+    "iri": "https://skills.demo/scripture/kb#form-person-Bukki_1Ch.6.5-Ezr-0",
+    "type": ["scr:NameForm"],
+    "label": "בֻּקִּי",
+    "brief": null,
+    "facts": {
+      "scr:formLanguage": ["hbo"],
+      "scr:formText": ["בֻּקִּי"],
+      "scr:strongsNumber": ["H1231H"],
+      "scr:formSignificance": ["Named"],
+      "scr:unifiedName": ["Bukki"],
+      "scr:editionRendering": ["ESV=Bukki"],
+      "scr:formRefs": ["1Chr.6.5;1Chr.6.51;Ezra.7.4"]
+    },
+    "links": { "scr:formOf": ["skb:person-Bukki_1Ch.6.5-Ezr"] }
+  }
+}

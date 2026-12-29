@@ -79,6 +79,8 @@ apps/reader-web/
 ├── tsconfig.json                    (keep; add paths)
 ├── .env.faithnet                    VITE_A2A_BASE, VITE_CONNECT_DELEGATE (keep)
 ├── public/                          manifest.webmanifest, icons, robots.txt (new)
+│   ├── architecture/ingest-ontology/ NT ingest history, book ledgers, relationship methods and archived RDF downloads
+│   └── architecture/information/scripture-ontology-audit/   published agent field audit, evidence and repeatable checks
 ├── worker/                          Worker entry when deployed
 │   ├── index.ts                     assets + SSR render + sitemap + /a2a passthrough (prod)
 │   └── ssr.ts                       preact-render-to-string with the injected JSON seed
@@ -86,6 +88,7 @@ apps/reader-web/
     ├── main.tsx                     client entry + hydration (keep)
     ├── entry-server.tsx             SSR entry (new)
     ├── App.tsx                      shell: routes, pane layout, modal host (keep; replace hello page)
+    ├── public/people/               passage-linked person histories generated from the Skills dossier release, including greek-relationships/ for source-bound Greek readings and source-discovery/ for per-person candidate passages and checks
     ├── session.ts                   @agenticprimitives/connect-client, three sign-in lanes (keep)
     ├── api.ts                       grows into backend/ (keep)
     ├── backend/                     THE ONLY NETWORK CODE in the UI

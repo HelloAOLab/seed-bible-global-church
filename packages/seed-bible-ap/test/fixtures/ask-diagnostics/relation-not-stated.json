@@ -1,0 +1,678 @@
+{
+  "recorded": "2026-12-03T14:54:24.414Z",
+  "provenance": "Fixture run: real host invocation and harness code over released John 3:23 records; the model replies are scripted; the people-index (knowledge-graph) reply is scripted; the memory endpoint is scripted.",
+  "answer": "The passages searched do not say that Jesus had a wife.\n\nThe search: 3 verses of the released Greek name Jesus together with a word for wife, husband, marriage, bride or bridegroom, betrothal, or a parent-in-law. In none of them does the Greek tie such a word to Jesus. 3 are forms of address (such as γύναι in John 2:4), not a relationship. The other words belong to other people or stand apart from Jesus.\n\nThe Scripture people index (a single source) records no spouse or partner for Jesus.\n\nThis reports what these records and passages state and do not state; it is not a claim about what is true beyond them.",
+  "ok": true,
+  "diagnostics": {
+    "schema": "ask-run-diagnostics/1",
+    "standing": "Recorded by code while this run executed. Model calls are listed by name with a fixed purpose; no model wrote this record.",
+    "question": "Did Jesus have a wife?",
+    "orchestration": "plan+tools",
+    "totalMs": 34,
+    "outcome": {
+      "kind": "not-stated",
+      "status": "not-stated",
+      "reason": null,
+      "explanation": "The passage finder searched the Greek for the person together with the words of the asked relationship. Every such verse was examined, every verse in which the Greek ties a relationship word to the person was read, and no claim that passed the read-back states the relationship. The reply says what the passages searched do not say and gives the people index’s record beside it; it does not assert that the relationship did not exist.",
+      "needed": null,
+      "delivered": [],
+      "locus": null
+    },
+    "route": {
+      "handledBy": "passage-finder",
+      "paths": [
+        {
+          "path": "people-index-record",
+          "atMs": 12,
+          "detail": {
+            "person": "Jesus",
+            "relation": "hasPartner",
+            "resolved": true,
+            "relatives": 0
+          }
+        },
+        {
+          "path": "passage-finder",
+          "atMs": 17,
+          "detail": {}
+        }
+      ],
+      "sentence": "The question asks about a family relationship, so the people index (knowledge graph) was searched first. It records no relative of the kind asked; that record is kept as a single-source statement, and the passage finder then searched the Greek. The question named no verse, so the passage finder searched for one."
+    },
+    "steps": [
+      {
+        "step": "skills-registry",
+        "text": "Read the Scripture skill registry",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "greek-source",
+        "text": "Open the released Greek record source",
+        "startMs": 5,
+        "ms": 0,
+        "ok": true,
+        "found": {}
+      },
+      {
+        "step": "people-index",
+        "text": "Look up the person and the asked relationship in the people index (knowledge graph)",
+        "startMs": 12,
+        "ms": 0,
+        "ok": true,
+        "found": {
+          "person": "Jesus",
+          "relation": "hasPartner",
+          "found": true,
+          "label": "Jesus",
+          "canonicalId": "Jesus@Isa.7.14-Rev",
+          "relatives": 0
+        }
+      }
+    ],
+    "stages": [
+      {
+        "id": "playbook",
+        "actor": "code",
+        "status": "done",
+        "startMs": 0,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "archetype": "skill:archetypes/scripture-ask",
+          "version": "1",
+          "digest": "0x6b710199db46b8f5562c2059b8005451634d94c0ee9835259e3849f30216adde"
+        }
+      },
+      {
+        "id": "lift",
+        "actor": "model",
+        "status": "done",
+        "startMs": 5,
+        "ms": 7,
+        "modelCalls": [7],
+        "detail": {
+          "koine": "Εἶχεν ὁ Ἰησοῦς γυναῖκα;",
+          "aspects": ["says"],
+          "mentions": [
+            {
+              "kind": "person",
+              "text": "Jesus"
+            }
+          ],
+          "versesNamed": [],
+          "lexemes": [],
+          "flow": null,
+          "steps": [
+            {
+              "step": "skills-registry",
+              "text": "Read the Scripture skill registry",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            },
+            {
+              "step": "greek-source",
+              "text": "Open the released Greek record source",
+              "startMs": 5,
+              "ms": 0,
+              "ok": true,
+              "found": {}
+            }
+          ],
+          "modelMs": 0
+        }
+      },
+      {
+        "id": "lookups",
+        "actor": "code",
+        "status": "done",
+        "startMs": 12,
+        "ms": 0,
+        "modelCalls": [],
+        "detail": {
+          "steps": [
+            {
+              "step": "people-index",
+              "text": "Look up the person and the asked relationship in the people index (knowledge graph)",
+              "startMs": 12,
+              "ms": 0,
+              "ok": true,
+              "found": {
+                "person": "Jesus",
+                "relation": "hasPartner",
+                "found": true,
+                "label": "Jesus",
+                "canonicalId": "Jesus@Isa.7.14-Rev",
+                "relatives": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "plan-choice",
+        "actor": "code",
+        "status": "done",
+        "startMs": 12,
+        "ms": 0,
+        "reason": "the question asks about a family relationship, so the people index was searched first; the passage finder was eligible: the question names no verse and no rule excludes it; the typed plan was eligible (the question offers Greek search words and names no verse)",
+        "modelCalls": [],
+        "detail": {
+          "orchestration": "plan+tools",
+          "greekSource": true,
+          "namesVerse": false,
+          "onScreen": false,
+          "conversation": false,
+          "followUp": false,
+          "spanish": false,
+          "special": [],
+          "peopleIndexLookup": true,
+          "finder": true,
+          "finderBlocked": [],
+          "typedPlanEligible": true,
+          "typedBlocked": [],
+          "typedPlanReason": "the question offers Greek search words and names no verse"
+        }
+      },
+      {
+        "id": "dedicated",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no dedicated search (people index, person history, event location, shared event, later writings, group members) applied to this question",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "typed-plan",
+        "actor": "code+model",
+        "status": "done",
+        "startMs": 19,
+        "ms": 8,
+        "modelCalls": [21, 22],
+        "detail": {
+          "flow": null,
+          "verdict": "failed",
+          "reason": "typed flow: lift rejected: you used lemma ids that were not offered: G907",
+          "type": null,
+          "decision": null
+        }
+      },
+      {
+        "id": "passage-finder",
+        "actor": "code",
+        "status": "done",
+        "startMs": 17,
+        "ms": 17,
+        "reason": "the question names no verse, so code searched for its passage",
+        "modelCalls": [],
+        "detail": {
+          "foundBy": null,
+          "used": 1,
+          "cap": 4
+        }
+      },
+      {
+        "id": "reader",
+        "actor": "code",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
+        "modelCalls": [],
+        "detail": {
+          "reads": [],
+          "evidence": {
+            "provided": []
+          },
+          "search": []
+        }
+      },
+      {
+        "id": "claims",
+        "actor": "code+model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
+        "modelCalls": [],
+        "detail": {
+          "from": null,
+          "selected": null,
+          "withheld": [],
+          "omittedApplications": [],
+          "flowWithheld": [],
+          "delivered": [
+            {
+              "id": "relation-search",
+              "text": "The search: 3 verses of the released Greek name Jesus together with a word for wife, husband, marriage, bride or bridegroom, betrothal, or a parent-in-law. In none of them does the Greek tie such a word to Jesus. 3 are forms of address (such as γύναι in John 2:4), not a relations",
+              "verses": ["John.2.4", "John.19.26", "John.20.15"]
+            }
+          ],
+          "answerCheck": null
+        }
+      },
+      {
+        "id": "writer",
+        "actor": "model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "check",
+        "actor": "model",
+        "status": "skipped",
+        "startMs": null,
+        "ms": null,
+        "reason": "not run: no way of the passage finder handed a passage to the reader",
+        "modelCalls": [],
+        "detail": {}
+      },
+      {
+        "id": "outcome",
+        "actor": "code",
+        "status": "done",
+        "startMs": 34,
+        "ms": 0,
+        "reason": "The passage finder searched the Greek for the person together with the words of the asked relationship. Every such verse was examined, every verse in which the Greek ties a relationship word to the person was read, and no claim that passed the read-back states the relationship. The reply says what the passages searched do not say and gives the people index’s record beside it; it does not assert that the relationship did not exist.",
+        "modelCalls": [],
+        "detail": {
+          "kind": "not-stated",
+          "status": "not-stated",
+          "reason": null,
+          "explanation": "The passage finder searched the Greek for the person together with the words of the asked relationship. Every such verse was examined, every verse in which the Greek ties a relationship word to the person was read, and no claim that passed the read-back states the relationship. The reply says what the passages searched do not say and gives the people index’s record beside it; it does not assert that the relationship did not exist.",
+          "needed": null,
+          "delivered": [],
+          "locus": null
+        }
+      }
+    ],
+    "passageFinder": {
+      "ran": true,
+      "reason": "the question names no verse, so code searched for its passage",
+      "cap": 4,
+      "used": 1,
+      "foundBy": null,
+      "ways": [
+        {
+          "order": 1,
+          "way": "kb-relation",
+          "status": "tried-nothing",
+          "verdict": "failed",
+          "tried": false,
+          "reason": "the people index records no scr:hasPartner for kb:person-Jesus_Isa.7.14-Rev",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0,
+          "basis": {
+            "predicate": "scr:hasPartner",
+            "standing": "single-source proposal (people index); only the reopened Greek supports a claim",
+            "reads": [
+              {
+                "branch": "kb:person-Jesus_Isa.7.14-Rev",
+                "read": "resolved",
+                "relatives": []
+              }
+            ],
+            "pairs": []
+          }
+        },
+        {
+          "order": 2,
+          "way": "relation-lemmas",
+          "status": "tried-nothing",
+          "verdict": "no-proposal",
+          "tried": true,
+          "reason": "3 verses bind Jesus with a word for wife, husband, marriage, bride or bridegroom, betrothal, or a parent-in-law; in none does the Greek tie that word to Jesus (3 are forms of address, the rest belong to other people or stand apart)",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 2,
+          "basis": {
+            "relation": "scr:hasPartner",
+            "words": "wife, husband, marriage, bride or bridegroom, betrothal, or a parent-in-law",
+            "lemmas": [
+              {
+                "id": "G1135",
+                "headword": "γυνή",
+                "verses": 3
+              },
+              {
+                "id": "G435",
+                "headword": "ἀνήρ",
+                "verses": 0
+              },
+              {
+                "id": "G3994",
+                "headword": "πενθερά",
+                "verses": 0
+              },
+              {
+                "id": "G3995",
+                "headword": "πενθερός",
+                "verses": 0
+              },
+              {
+                "id": "G3565",
+                "headword": "νύμφη",
+                "verses": 0
+              },
+              {
+                "id": "G3566",
+                "headword": "νυμφίος",
+                "verses": 0
+              },
+              {
+                "id": "G1062",
+                "headword": "γάμος",
+                "verses": 0
+              },
+              {
+                "id": "G5220",
+                "headword": "ὕπανδρος",
+                "verses": 0
+              },
+              {
+                "id": "G1060",
+                "headword": "γαμέω",
+                "verses": 0
+              },
+              {
+                "id": "G1061",
+                "headword": "γαμίζω",
+                "verses": 0
+              },
+              {
+                "id": "G3423",
+                "headword": "μνηστεύω",
+                "verses": 0
+              },
+              {
+                "id": "G718",
+                "headword": "ἁρμόζω",
+                "verses": 0
+              },
+              {
+                "id": "G1918",
+                "headword": "ἐπιγαμβρεύω",
+                "verses": 0
+              }
+            ],
+            "notIndexed": [
+              "G435",
+              "G3994",
+              "G3995",
+              "G3565",
+              "G3566",
+              "G1062",
+              "G5220",
+              "G1060",
+              "G1061",
+              "G3423",
+              "G718",
+              "G1918"
+            ],
+            "tableDropped": [],
+            "standing": "a tied relationship word is a proposal; only a claim that passes the read-back states anything",
+            "method": "person bound in the verse AND a relationship word of the asked relation, tied to the person by released morphology (possessive genitive, dative of possession) or a predication (marrying, having); vocatives dropped",
+            "branches": [
+              {
+                "canonical": "kb:person-Jesus_Isa.7.14-Rev",
+                "label": "Jesus",
+                "cooccurring": 3,
+                "examined": 3,
+                "unexamined": [],
+                "ties": [],
+                "vocative": [
+                  {
+                    "token": "John.2.4#10",
+                    "form": "γύναι",
+                    "reason": "vocative"
+                  },
+                  {
+                    "token": "John.19.26#15",
+                    "form": "Γύναι",
+                    "reason": "vocative"
+                  },
+                  {
+                    "token": "John.20.15#4",
+                    "form": "Γύναι",
+                    "reason": "vocative"
+                  }
+                ],
+                "notTied": 0,
+                "vocatives": 3,
+                "unexaminedCount": 0
+              }
+            ],
+            "handedOver": [],
+            "unread": []
+          }
+        },
+        {
+          "order": 3,
+          "way": "co-binding",
+          "status": "not-tried",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "fewer than two named entities resolved",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 8,
+          "basis": {
+            "entities": [
+              {
+                "mention": "Jesus",
+                "branches": ["kb:person-Jesus_Isa.7.14-Rev"]
+              }
+            ],
+            "combos": []
+          }
+        },
+        {
+          "order": 4,
+          "way": "person-binding+cue",
+          "status": "tried-nothing",
+          "verdict": "not-reopened",
+          "tried": true,
+          "reason": "no proposed verse reopened from the pinned archive",
+          "proposed": [
+            "1Cor.1.1",
+            "2Cor.11.2",
+            "John.2.4",
+            "John.19.26",
+            "John.20.15"
+          ],
+          "handedOver": [
+            "1Cor.1.1",
+            "2Cor.11.2",
+            "John.2.4",
+            "John.19.26",
+            "John.20.15"
+          ],
+          "reopened": [],
+          "attempts": [
+            {
+              "verses": [
+                "1Cor.1.1",
+                "2Cor.11.2",
+                "John.2.4",
+                "John.19.26",
+                "John.20.15"
+              ],
+              "verdict": "not-reopened",
+              "reason": "no proposed verse reopened from the pinned archive"
+            }
+          ],
+          "reads": 1,
+          "ms": 4,
+          "basis": {
+            "eligible": true,
+            "pattern": true,
+            "searches": [
+              {
+                "search": "sparse-binding",
+                "branches": [
+                  {
+                    "canonical": "kb:person-Jesus_Isa.7.14-Rev",
+                    "verses": [
+                      "1Cor.1.1",
+                      "2Cor.11.2",
+                      "John.19.26",
+                      "John.2.4",
+                      "John.20.15"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 5,
+          "way": "ontology-paths",
+          "status": "tried-nothing",
+          "verdict": "no-proposal",
+          "tried": false,
+          "reason": "the release index and ontology paths admitted no verse for the lifted terms",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 3,
+          "basis": {
+            "searches": []
+          }
+        },
+        {
+          "order": 6,
+          "way": "memory-keys",
+          "status": "not-configured",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "no Koine memory model is configured for this deployment",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0
+        },
+        {
+          "order": 7,
+          "way": "scene",
+          "status": "not-configured",
+          "verdict": "not-tried",
+          "tried": false,
+          "reason": "chapter reviews are unavailable from this source",
+          "proposed": [],
+          "handedOver": [],
+          "reopened": [],
+          "attempts": [],
+          "reads": 0,
+          "ms": 0
+        }
+      ]
+    },
+    "memory": {
+      "status": "not-configured",
+      "reason": "no memory model endpoint is configured for this deployment",
+      "standing": "Search keys are leads only; they never support a claim.",
+      "prompt": null,
+      "reply": null,
+      "keys": [],
+      "entities": [],
+      "dropped": [],
+      "omitted": 0,
+      "calls": []
+    },
+    "claims": {
+      "from": null,
+      "selected": null,
+      "withheld": [],
+      "omittedApplications": [],
+      "flowWithheld": [],
+      "delivered": [
+        {
+          "id": "relation-search",
+          "text": "The search: 3 verses of the released Greek name Jesus together with a word for wife, husband, marriage, bride or bridegroom, betrothal, or a parent-in-law. In none of them does the Greek tie such a word to Jesus. 3 are forms of address (such as γύναι in John 2:4), not a relations",
+          "verses": ["John.2.4", "John.19.26", "John.20.15"]
+        }
+      ],
+      "answerCheck": null
+    },
+    "writer": null,
+    "modelCalls": [
+      {
+        "seq": 7,
+        "name": "lift_canonical_question",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 12,
+        "ms": 0,
+        "maxTokens": 6000,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the question into Koine Greek and choose its focus",
+        "during": "lift",
+        "codeCheck": "accepted"
+      },
+      {
+        "seq": 21,
+        "name": "record_lift",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 27,
+        "ms": 0,
+        "maxTokens": 1500,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the Greek search pattern for the typed flows",
+        "during": "typed-plan",
+        "codeCheck": null
+      },
+      {
+        "seq": 22,
+        "name": "record_lift",
+        "transport": "messages",
+        "model": "claude-haiku-5-5",
+        "startMs": 27,
+        "ms": 0,
+        "maxTokens": 1500,
+        "inputTokens": 10,
+        "outputTokens": 5,
+        "stopReason": "tool_use",
+        "truncated": false,
+        "correction": false,
+        "purpose": "Lift the Greek search pattern for the typed flows",
+        "during": "typed-plan",
+        "codeCheck": null
+      }
+    ],
+    "notes": []
+  }
+}

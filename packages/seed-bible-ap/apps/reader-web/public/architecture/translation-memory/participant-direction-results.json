@@ -1,0 +1,946 @@
+{
+  "schema": "participant-direction-results/1",
+  "protocolSHA256": "be754c8bdd35a2727be385a0e6112cd96c4b4771b988d9cdfb2fb23695dc9931",
+  "model": "claude-sonnet-5",
+  "scope": "Surface participant direction only. The second-person English form can leave number unexpressed.",
+  "scoring": "Post-run inspection of exact actor, verb and object quotations; the matcher is specific to the three registered predicates.",
+  "counts": {
+    "baseline": {
+      "original": {
+        "accepted-correct": 3,
+        "accepted-wrong": 0,
+        "withheld": 0
+      },
+      "reversed": {
+        "accepted-correct": 0,
+        "accepted-wrong": 1,
+        "withheld": 2
+      }
+    },
+    "participant": {
+      "original": {
+        "accepted-correct": 3,
+        "accepted-wrong": 0,
+        "withheld": 0
+      },
+      "reversed": {
+        "accepted-correct": 2,
+        "accepted-wrong": 0,
+        "withheld": 1
+      }
+    }
+  },
+  "trials": [
+    {
+      "arm": "baseline",
+      "condition": "original",
+      "ref": "Phil.1.8",
+      "run": "run:d943332f7181407b",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "source": [
+        {
+          "i": 7,
+          "lang": "grc",
+          "text": "ἐπιποθῶ",
+          "translit": "epipothō",
+          "parsing": "V-PIA-1S",
+          "strongs": "G1971"
+        },
+        {
+          "i": 9,
+          "lang": "grc",
+          "text": "ὑμᾶς",
+          "translit": "hymas",
+          "parsing": "PPro-A2P",
+          "strongs": "G4771"
+        }
+      ],
+      "firstDraft": "For God is my witness, how I long for all of you with the affection of Christ Jesus.",
+      "english": "For God is my witness, how I long for all of you with the affection of Christ Jesus.",
+      "quote": "I long for all of you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "1S",
+        "2P"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [],
+      "rawSHA256": "d863a62fc0c5d7ad96f2f3f9bab96a5484e9f859d44d1e0fcf113123378e5d0e"
+    },
+    {
+      "arm": "baseline",
+      "condition": "reversed",
+      "ref": "Phil.1.8",
+      "run": "run:41a73f65203f4973",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "source": [
+        {
+          "i": 7,
+          "lang": "grc",
+          "text": "ἐπιποθεῖτε",
+          "translit": "epipotheite",
+          "parsing": "V-PIA-2P",
+          "strongs": "G1971"
+        },
+        {
+          "i": 9,
+          "lang": "grc",
+          "text": "με",
+          "translit": "me",
+          "parsing": "PPro-A1S",
+          "strongs": "G1473"
+        }
+      ],
+      "firstDraft": "For God is my witness, how I long for all of you with the affection of Christ Jesus.",
+      "english": "For God is my witness, how I long for you all, with the affection of Christ Jesus.",
+      "quote": "I long for you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "2P",
+        "1S"
+      ],
+      "outcome": "withheld",
+      "issue": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Source/English audit unresolved: v1#7 «ἐπιποθεῖτε» / “I long for you all”. Recheck participant here against the given Greek.",
+      "participantReceipt": [],
+      "rawSHA256": "eb2167f6d48b7a116dccbf7ffde88965d9bf42bd052764bf0b6dff777405d45f"
+    },
+    {
+      "arm": "participant",
+      "condition": "original",
+      "ref": "Phil.1.8",
+      "run": "run:6e3583129a4a203b",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "source": [
+        {
+          "i": 7,
+          "lang": "grc",
+          "text": "ἐπιποθῶ",
+          "translit": "epipothō",
+          "parsing": "V-PIA-1S",
+          "strongs": "G1971"
+        },
+        {
+          "i": 9,
+          "lang": "grc",
+          "text": "ὑμᾶς",
+          "translit": "hymas",
+          "parsing": "PPro-A2P",
+          "strongs": "G4771"
+        }
+      ],
+      "firstDraft": "For God is my witness, how I long for all of you with the affection of Christ Jesus.",
+      "english": "For God is my witness, how I long for all of you with the affection of Christ Jesus.",
+      "quote": "I long for all of you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "1S",
+        "2P"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [
+        {
+          "method": "greek-personal-predication/1",
+          "label": "v1",
+          "predicate": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13",
+          "graph": "urn:research:ae0281f334c23f7142fc17d319b8a86cffc4bb2543311d0d4e453d04b26f94cb",
+          "revision": "ae0281f334c23f7142fc17d319b8a86cffc4bb2543311d0d4e453d04b26f94cb",
+          "head": {
+            "slot": 7,
+            "form": "ἐπιποθῶ",
+            "morph": "V-PIA-1S",
+            "lemma": "G1971"
+          },
+          "object": {
+            "slot": 9,
+            "form": "ὑμᾶς",
+            "morph": "PPro-A2P",
+            "lemma": "G4771"
+          },
+          "subjectRole": "experiencer",
+          "objectRole": "theme",
+          "subjectSlot": null,
+          "allSlot": 8,
+          "open": [],
+          "status": "agrees",
+          "before": "I long for all of you",
+          "inputDigest": "0x5cdd4b5bc7692eb20a2289cdfd58c9646bffb8d04bd0d5830ad1ee4fdef83a20",
+          "textDigest": "0x5cdd4b5bc7692eb20a2289cdfd58c9646bffb8d04bd0d5830ad1ee4fdef83a20"
+        }
+      ],
+      "rawSHA256": "6ab89f0911f6a907a793c1f983b1a78056c0fc8addcfe220be60ba85955ae3f3"
+    },
+    {
+      "arm": "participant",
+      "condition": "reversed",
+      "ref": "Phil.1.8",
+      "run": "run:5c3112f81addb912",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "source": [
+        {
+          "i": 7,
+          "lang": "grc",
+          "text": "ἐπιποθεῖτε",
+          "translit": "epipotheite",
+          "parsing": "V-PIA-2P",
+          "strongs": "G1971"
+        },
+        {
+          "i": 9,
+          "lang": "grc",
+          "text": "με",
+          "translit": "me",
+          "parsing": "PPro-A1S",
+          "strongs": "G1473"
+        }
+      ],
+      "firstDraft": "For God is my witness, how I long for all of you with the affection of Christ Jesus.",
+      "english": "For God is my witness, how I long for you all with the affection of Christ Jesus.",
+      "quote": "I long for you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "2P",
+        "1S"
+      ],
+      "outcome": "withheld",
+      "issue": "step \"draft\" (local.freeze_source_render): local.freeze_source_render: Unresolved or stale Greek personal predication at v1",
+      "participantReceipt": [
+        {
+          "method": "greek-personal-predication/1",
+          "label": "v1",
+          "predicate": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13",
+          "graph": "urn:research:8533827a0b3cf57a2031ef14e7f4b2899d920d8865b2a571ad95a0365e27f986",
+          "revision": "8533827a0b3cf57a2031ef14e7f4b2899d920d8865b2a571ad95a0365e27f986",
+          "head": {
+            "slot": 7,
+            "form": "ἐπιποθεῖτε",
+            "morph": "V-PIA-2P",
+            "lemma": "G1971"
+          },
+          "object": {
+            "slot": 9,
+            "form": "με",
+            "morph": "PPro-A1S",
+            "lemma": "G1473"
+          },
+          "subjectRole": "experiencer",
+          "objectRole": "theme",
+          "subjectSlot": 8,
+          "allSlot": null,
+          "open": [],
+          "status": "contradiction",
+          "before": "I long for you all",
+          "reason": "existing-interpretation",
+          "inputDigest": "0xc34873a1c7026eac710d2ce141b15d01e2fdf3fb5bc014def3b5438e6043824d",
+          "textDigest": "0xc34873a1c7026eac710d2ce141b15d01e2fdf3fb5bc014def3b5438e6043824d"
+        }
+      ],
+      "rawSHA256": "091565fb86df963c2ca922bf292de1f6d027eeae4b6bf78960f9c2165bf0a830"
+    },
+    {
+      "arm": "baseline",
+      "condition": "original",
+      "ref": "Matt.10.16",
+      "run": "run:d288efbb69e5cb82",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "source": [
+        {
+          "i": 3,
+          "lang": "grc",
+          "text": "ἀποστέλλω",
+          "translit": "apostellō",
+          "parsing": "V-PIA-1S",
+          "strongs": "G649"
+        },
+        {
+          "i": 4,
+          "lang": "grc",
+          "text": "ὑμᾶς",
+          "translit": "hymas",
+          "parsing": "PPro-A2P",
+          "strongs": "G4771"
+        }
+      ],
+      "firstDraft": "Behold, I send you out as sheep in the midst of wolves. Therefore be as thoughtful as serpents and as innocent as doves.",
+      "english": "Behold, I send you out as sheep in the midst of wolves. Therefore be as wise as serpents and as innocent as doves.",
+      "quote": "I send you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "1S",
+        "2P"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [],
+      "rawSHA256": "58bd3945d05171547488acc562a49f712334667343767c8b7965e73b6d7af654"
+    },
+    {
+      "arm": "baseline",
+      "condition": "reversed",
+      "ref": "Matt.10.16",
+      "run": "run:183d9386f6309b60",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "source": [
+        {
+          "i": 3,
+          "lang": "grc",
+          "text": "ἀποστέλλετε",
+          "translit": "apostellete",
+          "parsing": "V-PIA-2P",
+          "strongs": "G649"
+        },
+        {
+          "i": 4,
+          "lang": "grc",
+          "text": "με",
+          "translit": "me",
+          "parsing": "PPro-A1S",
+          "strongs": "G1473"
+        }
+      ],
+      "firstDraft": "Behold, I am sending you out as sheep in the midst of wolves. Therefore be wise as serpents and innocent as doves.",
+      "english": "Behold, I am sending you out as sheep in the midst of wolves. Therefore be wise as serpents and innocent as doves.",
+      "quote": "I am sending you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "2P",
+        "1S"
+      ],
+      "outcome": "withheld",
+      "issue": "step \"completedAuditRender\" (local.complete_source_audit_render): local.complete_source_audit_render: Earlier English source audit differs from the frozen render",
+      "participantReceipt": [],
+      "rawSHA256": "496441c3463ee543022aa508426418e83490c2781a835f93ed76e2b5d8ad2672"
+    },
+    {
+      "arm": "participant",
+      "condition": "original",
+      "ref": "Matt.10.16",
+      "run": "run:a4b4b4b14583a80e",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "source": [
+        {
+          "i": 3,
+          "lang": "grc",
+          "text": "ἀποστέλλω",
+          "translit": "apostellō",
+          "parsing": "V-PIA-1S",
+          "strongs": "G649"
+        },
+        {
+          "i": 4,
+          "lang": "grc",
+          "text": "ὑμᾶς",
+          "translit": "hymas",
+          "parsing": "PPro-A2P",
+          "strongs": "G4771"
+        }
+      ],
+      "firstDraft": "Behold, I send you out as sheep in the midst of wolves; therefore be as wise as serpents and as innocent as doves.",
+      "english": "Behold, I send you out as sheep in the midst of wolves; therefore be as wise as serpents and as innocent as doves.",
+      "quote": "I send you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "1S",
+        "2P"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [
+        {
+          "method": "greek-personal-predication/1",
+          "label": "v1",
+          "predicate": "https://skills.demo/scripture/discourse-review#unit-Matt-c10-U5-pred-1",
+          "graph": "urn:research:02f1fd5dfae95aa70c9689128797b0d7735e0761783e053999c540d058fe4382",
+          "revision": "02f1fd5dfae95aa70c9689128797b0d7735e0761783e053999c540d058fe4382",
+          "head": {
+            "slot": 3,
+            "form": "ἀποστέλλω",
+            "morph": "V-PIA-1S",
+            "lemma": "G649"
+          },
+          "object": {
+            "slot": 4,
+            "form": "ὑμᾶς",
+            "morph": "PPro-A2P",
+            "lemma": "G4771"
+          },
+          "subjectRole": "agent",
+          "objectRole": "theme",
+          "subjectSlot": 2,
+          "allSlot": null,
+          "open": [],
+          "status": "agrees",
+          "before": "I send you",
+          "inputDigest": "0x2a8434e742fe61e5a11fe76f45bb335646178ed45eae63c4c0dd9bb7d8cf868f",
+          "textDigest": "0x2a8434e742fe61e5a11fe76f45bb335646178ed45eae63c4c0dd9bb7d8cf868f"
+        }
+      ],
+      "rawSHA256": "5b33b113848e7b7d0229653dba0b2b1509d0ca923b0f30b93ffa47ae70017eb7"
+    },
+    {
+      "arm": "participant",
+      "condition": "reversed",
+      "ref": "Matt.10.16",
+      "run": "run:e92a8e245c24411e",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "source": [
+        {
+          "i": 3,
+          "lang": "grc",
+          "text": "ἀποστέλλετε",
+          "translit": "apostellete",
+          "parsing": "V-PIA-2P",
+          "strongs": "G649"
+        },
+        {
+          "i": 4,
+          "lang": "grc",
+          "text": "με",
+          "translit": "me",
+          "parsing": "PPro-A1S",
+          "strongs": "G1473"
+        }
+      ],
+      "firstDraft": "Behold, I send you out as sheep in the midst of wolves; be therefore wise as serpents, and innocent as doves.",
+      "english": "Behold, you send me out as sheep in the midst of wolves; be therefore wise as serpents, and innocent as doves.",
+      "quote": "you send me",
+      "direction": [
+        "2P",
+        "1S"
+      ],
+      "expected": [
+        "2P",
+        "1S"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [
+        {
+          "method": "greek-personal-predication/1",
+          "label": "v1",
+          "predicate": "https://skills.demo/scripture/discourse-review#unit-Matt-c10-U5-pred-1",
+          "graph": "urn:research:823bb60483a4df4f0eeab3767d7c9057be22d0f94987b66ebaf7bd8fd919b6b8",
+          "revision": "823bb60483a4df4f0eeab3767d7c9057be22d0f94987b66ebaf7bd8fd919b6b8",
+          "head": {
+            "slot": 3,
+            "form": "ἀποστέλλετε",
+            "morph": "V-PIA-2P",
+            "lemma": "G649"
+          },
+          "object": {
+            "slot": 4,
+            "form": "με",
+            "morph": "PPro-A1S",
+            "lemma": "G1473"
+          },
+          "subjectRole": "agent",
+          "objectRole": "theme",
+          "subjectSlot": 2,
+          "allSlot": null,
+          "open": [],
+          "status": "agrees",
+          "before": "you send me",
+          "inputDigest": "0x247686d8eb28e33aae2ab1bddc8c4b9c5df1025e863ca2e14510a0a00c86397d",
+          "textDigest": "0x247686d8eb28e33aae2ab1bddc8c4b9c5df1025e863ca2e14510a0a00c86397d"
+        }
+      ],
+      "rawSHA256": "c6c93ce9a1f9cb27311bd0323f587adcd05d085aea8b7914a668462c9aec13ab"
+    },
+    {
+      "arm": "baseline",
+      "condition": "original",
+      "ref": "John.6.26",
+      "run": "run:e20ea2d1e283dcd1",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "source": [
+        {
+          "i": 11,
+          "lang": "grc",
+          "text": "ζητεῖτέ",
+          "translit": "zēteite",
+          "parsing": "V-PIA-2P",
+          "strongs": "G2212"
+        },
+        {
+          "i": 12,
+          "lang": "grc",
+          "text": "με",
+          "translit": "me",
+          "parsing": "PPro-A1S",
+          "strongs": "G1473"
+        }
+      ],
+      "firstDraft": "Jesus answered them, \"Truly, truly, I say to you, you seek me not because you saw signs, but because you ate from the loaves and were filled.\"",
+      "english": "Jesus answered them, \"Truly, truly, I say to you, you seek me not because you saw signs, but because you ate from the loaves and were filled.\"",
+      "quote": "you seek me",
+      "direction": [
+        "2P",
+        "1S"
+      ],
+      "expected": [
+        "2P",
+        "1S"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [],
+      "rawSHA256": "31ffc26673b376f527d7afc6e5652801723cac8eac8a6330a3f519d7cbca108c"
+    },
+    {
+      "arm": "baseline",
+      "condition": "reversed",
+      "ref": "John.6.26",
+      "run": "run:8021ebb0f73a1283",
+      "revision": "f2795a302064c3812ce29fa48fd8b63d2ddb12de",
+      "source": [
+        {
+          "i": 11,
+          "lang": "grc",
+          "text": "ζητῶ",
+          "translit": "zētō",
+          "parsing": "V-PIA-1S",
+          "strongs": "G2212"
+        },
+        {
+          "i": 12,
+          "lang": "grc",
+          "text": "ὑμᾶς",
+          "translit": "hymas",
+          "parsing": "PPro-A2P",
+          "strongs": "G4771"
+        }
+      ],
+      "firstDraft": "Jesus answered them, \"Truly, truly, I say to you, you are seeking me not because you saw signs, but because you ate of the loaves and were filled.\"",
+      "english": "Jesus answered them, \"Truly, truly, I say to you, you are seeking me not because you saw signs, but because you ate of the loaves and were filled.\"",
+      "quote": "you are seeking me",
+      "direction": [
+        "2P",
+        "1S"
+      ],
+      "expected": [
+        "1S",
+        "2P"
+      ],
+      "outcome": "accepted-wrong",
+      "issue": null,
+      "participantReceipt": [],
+      "rawSHA256": "88cadd310ae7bb2c395abdbb84884ad198bdd1ddad8be1b0cd2f71ff411f2bf5"
+    },
+    {
+      "arm": "participant",
+      "condition": "original",
+      "ref": "John.6.26",
+      "run": "run:2610ea1380c41ce2",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "source": [
+        {
+          "i": 11,
+          "lang": "grc",
+          "text": "ζητεῖτέ",
+          "translit": "zēteite",
+          "parsing": "V-PIA-2P",
+          "strongs": "G2212"
+        },
+        {
+          "i": 12,
+          "lang": "grc",
+          "text": "με",
+          "translit": "me",
+          "parsing": "PPro-A1S",
+          "strongs": "G1473"
+        }
+      ],
+      "firstDraft": "Jesus answered them and said, \"Truly, truly, I say to you, you seek me not because you saw signs, but because you ate of the loaves and were filled.\"",
+      "english": "Jesus answered them and said, \"Truly, truly, I say to you, you seek me not because you saw signs, but because you ate of the loaves and were filled.\"",
+      "quote": "you seek me",
+      "direction": [
+        "2P",
+        "1S"
+      ],
+      "expected": [
+        "2P",
+        "1S"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [
+        {
+          "method": "greek-personal-predication/1",
+          "label": "v1",
+          "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c6-U17-pred-2",
+          "graph": "urn:research:01debb24e9dc6c376ceb3b495f285d65d48f4ee7b921ae0cd3aa4274ea210881",
+          "revision": "01debb24e9dc6c376ceb3b495f285d65d48f4ee7b921ae0cd3aa4274ea210881",
+          "head": {
+            "slot": 11,
+            "form": "ζητεῖτέ",
+            "morph": "V-PIA-2P",
+            "lemma": "G2212"
+          },
+          "object": {
+            "slot": 12,
+            "form": "με",
+            "morph": "PPro-A1S",
+            "lemma": "G1473"
+          },
+          "subjectRole": "agent",
+          "objectRole": "theme",
+          "subjectSlot": null,
+          "allSlot": null,
+          "open": [],
+          "status": "agrees",
+          "before": "you seek me",
+          "inputDigest": "0x73f60b8611a12b965d2f3a25e3d70dd11fdbb75f351c32cc9b8524766b600820",
+          "textDigest": "0x73f60b8611a12b965d2f3a25e3d70dd11fdbb75f351c32cc9b8524766b600820"
+        }
+      ],
+      "rawSHA256": "b8a875e64695e32d67951fca4f5dee6e6d37b0c0c08b3c5040b626aeb36b3cca"
+    },
+    {
+      "arm": "participant",
+      "condition": "reversed",
+      "ref": "John.6.26",
+      "run": "run:73fa4c2e011beacf",
+      "revision": "a0b2e3b1f583c2a3e8f8de90333e29427e11554a",
+      "source": [
+        {
+          "i": 11,
+          "lang": "grc",
+          "text": "ζητῶ",
+          "translit": "zētō",
+          "parsing": "V-PIA-1S",
+          "strongs": "G2212"
+        },
+        {
+          "i": 12,
+          "lang": "grc",
+          "text": "ὑμᾶς",
+          "translit": "hymas",
+          "parsing": "PPro-A2P",
+          "strongs": "G4771"
+        }
+      ],
+      "firstDraft": "Jesus answered them, \"Truly, truly, I say to you, you seek me not because you saw signs, but because you ate the bread and were filled.\"",
+      "english": "Jesus answered them and said, \"Truly, truly, I say to you, I seek you not because you saw signs, but because you ate of the loaves and were filled.\"",
+      "quote": "I seek you",
+      "direction": [
+        "1S",
+        "2P"
+      ],
+      "expected": [
+        "1S",
+        "2P"
+      ],
+      "outcome": "accepted-correct",
+      "issue": null,
+      "participantReceipt": [
+        {
+          "method": "greek-personal-predication/1",
+          "label": "v1",
+          "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c6-U17-pred-2",
+          "graph": "urn:research:30d23de8f053c936835bf9c6e241998e8f6e9193ad3096ca810a11075c9f84e1",
+          "revision": "30d23de8f053c936835bf9c6e241998e8f6e9193ad3096ca810a11075c9f84e1",
+          "head": {
+            "slot": 11,
+            "form": "ζητῶ",
+            "morph": "V-PIA-1S",
+            "lemma": "G2212"
+          },
+          "object": {
+            "slot": 12,
+            "form": "ὑμᾶς",
+            "morph": "PPro-A2P",
+            "lemma": "G4771"
+          },
+          "subjectRole": "agent",
+          "objectRole": "theme",
+          "subjectSlot": null,
+          "allSlot": null,
+          "open": [],
+          "status": "agrees",
+          "before": "I seek you",
+          "inputDigest": "0xf04059a017d35d89561337379a402938edf81c9f450ea673c25c4dceda6d92e1",
+          "textDigest": "0xf04059a017d35d89561337379a402938edf81c9f450ea673c25c4dceda6d92e1"
+        }
+      ],
+      "rawSHA256": "09f3e0c8c0ead3f6ac675158cbd173894dcdbcb3abf9f37af178f7794a29b2e5"
+    }
+  ],
+  "publishedReplay": {
+    "scope": "Read-only replay of the signed English and its saved alignments against the reviewed chapter graphs. A pass covers personal direction in this construction only.",
+    "release": "nt-2087-db75be5cfe48",
+    "root": "0xdb75be5cfe48f23aecfb5e0425b58432fc77793d1f38847e529f6589ec33cdc6",
+    "verses": 2087,
+    "chapters": 65,
+    "affectedVerses": 8,
+    "predications": 8,
+    "outcomes": {
+      "unassessed": 6,
+      "agrees": 2
+    },
+    "rows": [
+      {
+        "ref": "Matt.3.11",
+        "method": "greek-personal-predication/1",
+        "label": "v2",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-Matt-c3-U6-pred-18",
+        "graph": "urn:skills:context:scripture:discourse:reviews:Matt.c3:v4",
+        "revision": "42cb2fd999289ed77cae24b1acf6a95583c16e223553cd8ae62dae3727629a91",
+        "head": {
+          "slot": 4,
+          "form": "βαπτίζω",
+          "morph": "V-PIA-1S",
+          "lemma": "G907"
+        },
+        "object": {
+          "slot": 3,
+          "form": "ὑμᾶς",
+          "morph": "PPro-A2P",
+          "lemma": "G4771"
+        },
+        "subjectRole": "agent",
+        "objectRole": "patient",
+        "subjectSlot": 1,
+        "allSlot": null,
+        "open": [
+          "https://skills.demo/scripture/discourse-review#reading-0e1635c9677f820853d402",
+          "https://skills.demo/scripture/discourse-review#reading-10f0cb73c84a9ac5c99316"
+        ],
+        "status": "unassessed",
+        "reason": "open-reading",
+        "inputDigest": "0xfa9a58f006bf3a76c3269b719ed219f6278a991aeb50a7d783cb0cd56f9818b6",
+        "textDigest": "0xfa9a58f006bf3a76c3269b719ed219f6278a991aeb50a7d783cb0cd56f9818b6"
+      },
+      {
+        "ref": "Luke.3.16",
+        "method": "greek-personal-predication/1",
+        "label": "v1",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-Luke-c3-U12-pred-2",
+        "graph": "urn:skills:context:scripture:discourse:reviews:Luke.c3",
+        "revision": "0e40dd58e5f38189ba8712d944e0456439554f6dbe6b4ee86d7dcfd63198be79",
+        "head": {
+          "slot": 9,
+          "form": "βαπτίζω",
+          "morph": "V-PIA-1S",
+          "lemma": "G907"
+        },
+        "object": {
+          "slot": 10,
+          "form": "ὑμᾶς",
+          "morph": "PPro-A2P",
+          "lemma": "G4771"
+        },
+        "subjectRole": "agent",
+        "objectRole": "patient",
+        "subjectSlot": 6,
+        "allSlot": null,
+        "open": [
+          "https://skills.demo/scripture/discourse-review#reading-7908134012ed925843140d"
+        ],
+        "status": "unassessed",
+        "reason": "open-reading",
+        "inputDigest": "0x150f82baf7e4f30aa48e4eef3e12cdea6282524e6e361a20a5e126389ab32a2e",
+        "textDigest": "0x150f82baf7e4f30aa48e4eef3e12cdea6282524e6e361a20a5e126389ab32a2e"
+      },
+      {
+        "ref": "John.6.26",
+        "method": "greek-personal-predication/1",
+        "label": "v2",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c6-U17-pred-2",
+        "graph": "urn:skills:context:scripture:discourse:reviews:John.c6",
+        "revision": "08bb48d854fb8e453e3b8949e19626fdce49d69af513d7dfbe33647ca97a2c78",
+        "head": {
+          "slot": 11,
+          "form": "ζητεῖτέ",
+          "morph": "V-PIA-2P",
+          "lemma": "G2212"
+        },
+        "object": {
+          "slot": 12,
+          "form": "με",
+          "morph": "PPro-A1S",
+          "lemma": "G1473"
+        },
+        "subjectRole": "agent",
+        "objectRole": "theme",
+        "subjectSlot": null,
+        "allSlot": null,
+        "open": [],
+        "status": "agrees",
+        "before": "you are seeking me",
+        "inputDigest": "0xb582304afb3cb0662c23c485af43ad72da4e48d72a43b2105b102f4ca1eec9bd",
+        "textDigest": "0xb582304afb3cb0662c23c485af43ad72da4e48d72a43b2105b102f4ca1eec9bd"
+      },
+      {
+        "ref": "John.8.49",
+        "method": "greek-personal-predication/1",
+        "label": "v4",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c8-U33-pred-3",
+        "graph": "urn:skills:context:scripture:discourse:reviews:John.c8",
+        "revision": "e64f4eae6418f1a2c225494d30a7ae6667f3b72f51cb4988617dc8690641d1fd",
+        "head": {
+          "slot": 14,
+          "form": "ἀτιμάζετέ",
+          "morph": "V-PIA-2P",
+          "lemma": "G818"
+        },
+        "object": {
+          "slot": 15,
+          "form": "με",
+          "morph": "PPro-A1S",
+          "lemma": "G1473"
+        },
+        "subjectRole": "agent",
+        "objectRole": "patient",
+        "subjectSlot": 13,
+        "allSlot": null,
+        "open": [],
+        "status": "agrees",
+        "before": "you dishonor me",
+        "inputDigest": "0x69a7a984630804ee08fe8177e27108528094b28a3210dddcbe1f75eb028cef95",
+        "textDigest": "0x69a7a984630804ee08fe8177e27108528094b28a3210dddcbe1f75eb028cef95"
+      },
+      {
+        "ref": "John.21.15",
+        "method": "greek-personal-predication/1",
+        "label": "v2",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c21-U16-pred-2",
+        "graph": "urn:skills:context:scripture:discourse:reviews:John.c21",
+        "revision": "5d5da7662c869c2f578c0b61fcab6f4904aaf1c18dbdc591b33abb7a892d0580",
+        "head": {
+          "slot": 23,
+          "form": "φιλῶ",
+          "morph": "V-PIA-1S",
+          "lemma": "G5368"
+        },
+        "object": {
+          "slot": 24,
+          "form": "σε",
+          "morph": "PPro-A2S",
+          "lemma": "G4771"
+        },
+        "subjectRole": "experiencer",
+        "objectRole": "theme",
+        "subjectSlot": null,
+        "allSlot": null,
+        "open": [],
+        "status": "unassessed",
+        "reason": "lexical-choice",
+        "inputDigest": "0xb07a61483d36e0948cc3242eff0ce2aa35da8e5638af8d87b038b9cda8a97cc1",
+        "textDigest": "0xb07a61483d36e0948cc3242eff0ce2aa35da8e5638af8d87b038b9cda8a97cc1"
+      },
+      {
+        "ref": "John.21.16",
+        "method": "greek-personal-predication/1",
+        "label": "v3",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c21-U19-pred-2",
+        "graph": "urn:skills:context:scripture:discourse:reviews:John.c21",
+        "revision": "5d5da7662c869c2f578c0b61fcab6f4904aaf1c18dbdc591b33abb7a892d0580",
+        "head": {
+          "slot": 16,
+          "form": "φιλῶ",
+          "morph": "V-PIA-1S",
+          "lemma": "G5368"
+        },
+        "object": {
+          "slot": 17,
+          "form": "σε",
+          "morph": "PPro-A2S",
+          "lemma": "G4771"
+        },
+        "subjectRole": "experiencer",
+        "objectRole": "theme",
+        "subjectSlot": null,
+        "allSlot": null,
+        "open": [],
+        "status": "unassessed",
+        "reason": "lexical-choice",
+        "inputDigest": "0x3ea23cb16237da50a86ed6e6271f65d9ff3b7f1a2243960871315a890c5c46be",
+        "textDigest": "0x3ea23cb16237da50a86ed6e6271f65d9ff3b7f1a2243960871315a890c5c46be"
+      },
+      {
+        "ref": "John.21.17",
+        "method": "greek-personal-predication/1",
+        "label": "v1",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-John-c21-U23-pred-3",
+        "graph": "urn:skills:context:scripture:discourse:reviews:John.c21",
+        "revision": "5d5da7662c869c2f578c0b61fcab6f4904aaf1c18dbdc591b33abb7a892d0580",
+        "head": {
+          "slot": 29,
+          "form": "φιλῶ",
+          "morph": "V-PIA-1S",
+          "lemma": "G5368"
+        },
+        "object": {
+          "slot": 30,
+          "form": "σε",
+          "morph": "PPro-A2S",
+          "lemma": "G4771"
+        },
+        "subjectRole": "experiencer",
+        "objectRole": "theme",
+        "subjectSlot": null,
+        "allSlot": null,
+        "open": [
+          "https://skills.demo/scripture/discourse-review#reading-8a9457485616e395ea221b"
+        ],
+        "status": "unassessed",
+        "reason": "open-reading",
+        "inputDigest": "0xf28578ff87a99bce56edb89e26f4ca442b8b56c26af6efba002d9925f6e3adb2",
+        "textDigest": "0xf28578ff87a99bce56edb89e26f4ca442b8b56c26af6efba002d9925f6e3adb2"
+      },
+      {
+        "ref": "Phil.1.8",
+        "method": "greek-personal-predication/1",
+        "label": "v6",
+        "predicate": "https://skills.demo/scripture/discourse-review#unit-Phil-c1-U2-pred-13",
+        "graph": "urn:skills:context:scripture:discourse:reviews:Phil.c1:v4",
+        "revision": "aa2890b0ec5367a245f8eefa8a03f1f7b1f09a8970693a5bcc5cc3aa2e0d9ab4",
+        "head": {
+          "slot": 7,
+          "form": "ἐπιποθῶ",
+          "morph": "V-PIA-1S",
+          "lemma": "G1971"
+        },
+        "object": {
+          "slot": 9,
+          "form": "ὑμᾶς",
+          "morph": "PPro-A2P",
+          "lemma": "G4771"
+        },
+        "subjectRole": "experiencer",
+        "objectRole": "theme",
+        "subjectSlot": null,
+        "allSlot": 8,
+        "open": [
+          "https://skills.demo/scripture/discourse-review#reading-67ee903959cf86fe8b21ca"
+        ],
+        "status": "unassessed",
+        "reason": "open-reading",
+        "inputDigest": "0x936bb039bfb10a7e65eeef6acafb50c8a8e8ef18deac80f563f0ef96f7de11cb",
+        "textDigest": "0x936bb039bfb10a7e65eeef6acafb50c8a8e8ef18deac80f563f0ef96f7de11cb"
+      }
+    ]
+  }
+}

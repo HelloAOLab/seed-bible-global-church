@@ -1,0 +1,479 @@
+{
+  "edition": "RBS-1",
+  "book": "Philippians",
+  "status": "post-freeze editorial review",
+  "date": "2026-11-24",
+  "verseCount": 104,
+  "textDigest": "e03f054742f002582a48ea0ae49925ea9135eaed05aebcfa3fb47e67ea68a471",
+  "method": {
+    "continuousReading": "GPT-5.6 Sol read each chapter as continuous US English, with segment numbers and without reference translations. It identified up to six reading difficulties per chapter.",
+    "sourceTriage": "GPT-6.2 Astra compared every reported potential misunderstanding to the numbered Greek and its adjacent clauses. Supported and source-ambiguity describe possible ordinary readings. Editorial identifies a defensible rendering that readers may find unnecessarily hard to understand.",
+    "spotCheck": "GPT-6.2 Astra separately checked eleven preselected verses against Greek, after the chapter harness produced its English. A qualified result identifies a licensing or ambiguity nuance. These are model reviews of a working translation. The signed verse records contain the original decisions, alternatives and witnesses."
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "verseCount": 30,
+      "digest": "72f741e0c73a4ec32ccba46360744e09a8d504b3888c0045fe8c4c4205fc26d9",
+      "englishReaderSummary": "Six places present genuine risks of syntactic or referential misunderstanding. Merely formal but intelligible wording and deliberate contrasts were not flagged.",
+      "observations": [
+        {
+          "start": 9,
+          "end": 10,
+          "quote": "insight. so that",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period severs “so that” from the prayer and result clause it depends on, leaving segment 10 without an independent main clause."
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "quote": "Christ’s day. Having been filled with the fruit of righteousness through Jesus Christ, to the glory and praise of God.",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "“Having been filled” is a participial supplement describing “you,” but the period detaches it from that subject and makes the whole printed sentence a fragment."
+        },
+        {
+          "start": 22,
+          "end": 22,
+          "quote": "this, for me, is fruit from labor",
+          "issue": "unclear-reference",
+          "impact": "meaning-obscured",
+          "reason": "“This” has no precise antecedent: it could mean living on, living in the flesh, or the consequence of continuing to live. The unusual predicate “fruit from labor” does not resolve which relation is meant."
+        },
+        {
+          "start": 25,
+          "end": 26,
+          "quote": "faith. so that your boast may abound in Christ Jesus, in me, through my coming to you again.",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period leaves the “so that” purpose clause as a separate sentence with no independent main clause, obscuring whether it modifies remaining, continuing, or the preceding progress and joy."
+        },
+        {
+          "start": 28,
+          "end": 28,
+          "quote": "the opponents, which is proof to them of destruction but of your salvation, and this is from God",
+          "issue": "unclear-reference",
+          "impact": "meaning-obscured",
+          "reason": "Although singular “which” cannot grammatically refer to plural “opponents,” its placement initially invites that reading; it must instead refer vaguely to the whole circumstance of not being frightened. The later “this” then has several possible antecedents—proof, salvation, or the entire situation."
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "quote": "Since you have been graciously granted this for Christ: not only to believe in him but also to suffer for him. Having the same struggle—the kind you saw in me and now hear about in me.",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "“Since” introduces a dependent clause, and the following printed sentence is only a participial phrase. Neither supplies an independent main clause, and joining them across the segment boundary would still leave the construction incomplete."
+        }
+      ],
+      "sourceReview": [
+        {
+          "id": "e1",
+          "classification": "editorial",
+          "greekQuote": "περισσεύῃ ἐν ἐπιγνώσει καὶ πάσῃ αἰσθήσει εἰς τὸ δοκιμάζειν ὑμᾶς τὰ διαφέροντα",
+          "reason": "“So that you may evaluate” expresses the purpose of the growth in love for which Paul prays. The period after “insight” breaks that connection and leaves a fragment. A comma restores the connection.",
+          "start": 9,
+          "end": 10,
+          "englishQuote": "insight. so that"
+        },
+        {
+          "id": "e2",
+          "classification": "editorial",
+          "greekQuote": "ἵνα ἦτε εἰλικρινεῖς καὶ ἀπρόσκοποι εἰς ἡμέραν Χριστοῦ πεπληρωμένοι καρπὸν δικαιοσύνης",
+          "reason": "The plural participle πεπληρωμένοι describes the people addressed by ἦτε, “you may be.” Joining “having been filled” to the preceding clause with a comma makes its subject clear.",
+          "start": 10,
+          "end": 11,
+          "englishQuote": "Christ’s day. Having been filled with the fruit of righteousness through Jesus Christ, to the glory and praise of God."
+        },
+        {
+          "id": "e3",
+          "classification": "source-ambiguity",
+          "greekQuote": "εἰ δὲ τὸ ζῆν ἐν σαρκί τοῦτό μοι καρπὸς ἔργου καὶ τί αἱρήσομαι οὐ γνωρίζω",
+          "reason": "Living on in the flesh is the natural referent of τοῦτο. The uncertainty concerns how the conditional fits together. “This, for me, is fruit from labor” can supply the consequence of living on, or the prospect of fruitful work can form part of the condition leading into Paul’s words about choosing. The English follows a plausible reading of the compressed Greek.",
+          "start": 22,
+          "end": 22,
+          "englishQuote": "this, for me, is fruit from labor"
+        },
+        {
+          "id": "e4",
+          "classification": "editorial",
+          "greekQuote": "μενῶ καὶ παραμενῶ πᾶσιν ὑμῖν εἰς τὴν ὑμῶν προκοπὴν καὶ χαρὰν τῆς πίστεως ἵνα τὸ καύχημα ὑμῶν περισσεύῃ",
+          "reason": "The ἵνα clause gives a purpose of Paul’s remaining with them for their progress and joy. The period after “faith” leaves “so that your boast may abound” as a fragment. A comma lets the purpose clause qualify the preceding thought as a whole.",
+          "start": 25,
+          "end": 26,
+          "englishQuote": "faith. so that your boast may abound in Christ Jesus, in me, through my coming to you again."
+        },
+        {
+          "id": "e5",
+          "classification": "source-ambiguity",
+          "greekQuote": "καὶ μὴ πτυρόμενοι ἐν μηδενὶ ὑπὸ τῶν ἀντικειμένων ἥτις ἐστὶν αὐτοῖς ἔνδειξις ἀπωλείας ὑμῶν δὲ σωτηρίας καὶ τοῦτο ἀπὸ Θεοῦ",
+          "reason": "The singular ἥτις introduces the readers’ fearlessness, or their steadfast conduct more broadly, as a sign. The plural “opponents” can momentarily distract an English reader, though “which is” points back to the situation. The scope of the final τοῦτο is genuinely open. It can refer to their salvation or gather up the preceding statement about the sign.",
+          "start": 28,
+          "end": 28,
+          "englishQuote": "the opponents, which is proof to them of destruction but of your salvation, and this is from God"
+        },
+        {
+          "id": "e6",
+          "classification": "editorial",
+          "greekQuote": "ὅτι ὑμῖν ἐχαρίσθη τὸ ὑπὲρ Χριστοῦ οὐ μόνον τὸ εἰς αὐτὸν πιστεύειν ἀλλὰ καὶ τὸ ὑπὲρ αὐτοῦ πάσχειν τὸν αὐτὸν ἀγῶνα ἔχοντες",
+          "reason": "The ὅτι clause gives a reason for what precedes, and ἔχοντες describes the readers as sharing Paul’s struggle. Joining the two English fragments would still leave “Since” without a main clause. Linking “since” back to the preceding sentence and rendering the participle as “You share the same struggle” would preserve both relationships.",
+          "start": 29,
+          "end": 30,
+          "englishQuote": "Since you have been graciously granted this for Christ: not only to believe in him but also to suffer for him. Having the same struggle—the kind you saw in me and now hear about in me."
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "verseCount": 30,
+      "digest": "4f27957bb5fc13c5e70f23f5f4e669a39c231ef032e0ee035abd3cc5f0bacc85",
+      "englishReaderSummary": "Six substantial problems occur at sentence boundaries. Most are readily repairable fragments and therefore editorial distractions; the final passage also obscures who came close to death. Other elevated wording may sound formal, but formality alone does not create a positive finding.",
+      "observations": [
+        {
+          "start": 3,
+          "end": 4,
+          "quote": "considering one another to be higher than yourselves. each of you looking not to your own concerns",
+          "issue": "broken-sentence",
+          "impact": "editorial",
+          "reason": "The period severs “each of you looking…” from the exhortation it modifies, leaving a lowercase participial fragment as a new sentence."
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "quote": "entering the likeness of human beings. and when he was found in outward form to be human, he humbled himself",
+          "issue": "broken-sentence",
+          "impact": "editorial",
+          "reason": "The period before “and when” creates a dependent construction with no main clause of its own. The intended grammatical connection remains recoverable, but the break is strongly distracting."
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "quote": "graciously gave him the name that is above every name. so that in the name of Jesus every knee should bow",
+          "issue": "broken-sentence",
+          "impact": "editorial",
+          "reason": "“So that…” expresses the result or purpose of the preceding clause, but the period makes it a subordinate-clause fragment."
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "quote": "Do everything without murmuring or questioning. So that you may become blameless and innocent",
+          "issue": "broken-sentence",
+          "impact": "editorial",
+          "reason": "The period detaches the purpose clause “So that you may become…” from the command it explains, producing a fragment rather than an independent sentence."
+        },
+        {
+          "start": 15,
+          "end": 16,
+          "quote": "among whom you shine like lights in the world. Bearing the message of life, so that I may take pride",
+          "issue": "broken-sentence",
+          "impact": "editorial",
+          "reason": "“Bearing the message of life” is a participial phrase whose subject must come from the preceding sentence. The period leaves it grammatically stranded and momentarily makes its attachment uncertain."
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "quote": "hold people like him in honor. because there was an approach as far as death on account of the work of Christ",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period leaves “because…” without a governing clause. In addition, the impersonal wording “there was an approach as far as death” does not clearly state that Epaphroditus approached death, so the reason for honoring him is unnecessarily difficult to recover."
+        }
+      ],
+      "sourceReview": [
+        {
+          "id": "e1",
+          "classification": "editorial",
+          "greekQuote": "τοὺς τοιούτους ἐντίμους ἔχετε ὅτι διὰ τὸ ἔργον Χριστοῦ μέχρι θανάτου ἤγγισεν παραβολευσάμενος τῇ ψυχῇ",
+          "reason": "ὅτι introduces the reason for the preceding exhortation. The singular verb ἤγγισεν means “he came near,” and παραβολευσάμενος describes the same man risking his life. The period breaks the causal link in English, and “there was an approach” obscures Epaphroditus’s role, though the context still identifies him. “Hold people like him in honor, because he came close to death for the work of Christ” makes both connections clear.",
+          "start": 29,
+          "end": 30,
+          "englishQuote": "hold people like him in honor. because there was an approach as far as death on account of the work of Christ"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "verseCount": 21,
+      "digest": "5752e4b88d87dce11c2e07b04d331cdbf5eecf0659f5ee30933b00caba192079",
+      "englishReaderSummary": "Five findings are sentence-breaking punctuation errors at segment boundaries. The final finding is genuinely opaque diction, not merely elevated style. Formal résumé-like fragments, repeated contrasts, and otherwise understandable unusual phrases were not treated as defects.",
+      "observations": [
+        {
+          "start": 8,
+          "end": 9,
+          "quote": "so that I may gain Christ. and be found in him",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period severs “and be found in him” from the purpose clause it continues, leaving the new sentence as a fragment and temporarily making “and” appear to have no coordinate partner."
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "quote": "the righteousness from God, dependent on faith. to know him",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period strands the infinitive “to know him.” Readers cannot readily tell whether it states a further purpose of gaining Christ, modifies the preceding righteousness, or begins some omitted construction."
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "quote": "being conformed to his death. if somehow I may come to the resurrection from the dead",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period makes the following conditional clause a standalone fragment and obscures which preceding aim or action the condition qualifies."
+        },
+        {
+          "start": 18,
+          "end": 19,
+          "quote": "foes of the cross of Christ. whose end: destruction",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "After the period, “whose” has no grammatical head. The reader must look backward and reconstruct whether it refers to the “foes,” the “people,” or the “many.”"
+        },
+        {
+          "start": 20,
+          "end": 21,
+          "quote": "the Lord Jesus Christ. who will transform the body of our lowliness",
+          "issue": "broken-sentence",
+          "impact": "meaning-obscured",
+          "reason": "The period detaches the relative clause from “the Lord Jesus Christ,” producing a fragment even though the intended grammatical attachment is recoverable."
+        },
+        {
+          "start": 21,
+          "end": 21,
+          "quote": "according to the active energy of his ability also to subject all things to himself",
+          "issue": "register",
+          "impact": "meaning-obscured",
+          "reason": "This is more than merely formal diction: “the active energy of his ability” does not express a clear relationship between energy and ability, while “also” has uncertain scope. The resulting cluster obscures how the transformation is accomplished and what is being added."
+        }
+      ],
+      "sourceReview": [
+        {
+          "id": "e1",
+          "classification": "editorial",
+          "greekQuote": "ἵνα Χριστὸν κερδήσω καὶ εὑρεθῶ ἐν αὐτῷ",
+          "reason": "One ἵνα governs both subjunctives, κερδήσω and εὑρεθῶ. Removing the period gives “so that I may gain Christ and be found in him,” making the shared purpose clear.",
+          "start": 8,
+          "end": 9,
+          "englishQuote": "so that I may gain Christ. and be found in him"
+        },
+        {
+          "id": "e2",
+          "classification": "editorial",
+          "greekQuote": "τὴν ἐκ Θεοῦ δικαιοσύνην ἐπὶ τῇ πίστει τοῦ γνῶναι αὐτὸν",
+          "reason": "The infinitive τοῦ γνῶναι looks back to the preceding sentence. Its precise attachment is open, but the English period leaves “to know him” stranded. A comma would preserve the connection while leaving its scope open.",
+          "start": 9,
+          "end": 10,
+          "englishQuote": "the righteousness from God, dependent on faith. to know him"
+        },
+        {
+          "id": "e3",
+          "classification": "editorial",
+          "greekQuote": "συμμορφιζόμενος τῷ θανάτῳ αὐτοῦ εἴ πως καταντήσω εἰς τὴν ἐξανάστασιν τὴν ἐκ νεκρῶν",
+          "reason": "With εἴ πως καταντήσω, Paul expresses the outcome he hopes to reach. A comma after “his death” would connect “if somehow I may come” to the preceding pursuit without making conformity to Christ’s death its sole condition.",
+          "start": 10,
+          "end": 11,
+          "englishQuote": "being conformed to his death. if somehow I may come to the resurrection from the dead"
+        },
+        {
+          "id": "e4",
+          "classification": "editorial",
+          "greekQuote": "τοὺς ἐχθροὺς τοῦ σταυροῦ τοῦ Χριστοῦ ὧν τὸ τέλος ἀπώλεια",
+          "reason": "The plural ὧν refers to the many people Paul has just called foes of the cross. The suggested antecedents all describe the same group. The period makes the reader recover that connection, which “foes of the cross of Christ, whose end is destruction” expresses directly.",
+          "start": 18,
+          "end": 19,
+          "englishQuote": "foes of the cross of Christ. whose end: destruction"
+        },
+        {
+          "id": "e5",
+          "classification": "editorial",
+          "greekQuote": "Σωτῆρα ἀπεκδεχόμεθα Κύριον Ἰησοῦν Χριστόν ὃς μετασχηματίσει",
+          "reason": "The relative pronoun ὃς makes the awaited Savior, identified as the Lord Jesus Christ, the subject of “will transform.” Replacing the period with a comma keeps “who” attached to its clear antecedent.",
+          "start": 20,
+          "end": 21,
+          "englishQuote": "the Lord Jesus Christ. who will transform the body of our lowliness"
+        },
+        {
+          "id": "e6",
+          "classification": "editorial",
+          "greekQuote": "κατὰ τὴν ἐνέργειαν τοῦ δύνασθαι αὐτὸν καὶ ὑποτάξαι αὑτῷ τὰ πάντα",
+          "reason": "The Greek links the transformation to Christ’s effective power and places καί immediately before the act of subjecting all things. “Active energy of his ability” reflects the Greek construction but obscures the connection in English. “By the power that also enables him to subject all things to himself” makes it clearer.",
+          "start": 21,
+          "end": 21,
+          "englishQuote": "according to the active energy of his ability also to subject all things to himself"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "verseCount": 23,
+      "digest": "4374e662397822f6363d8cce5e6d5a15c26418843a6ee092876eed9e1c56980d",
+      "englishReaderSummary": "Six material trouble spots were found. Merely elevated or formal expressions such as “Not that I am speaking from need” and “the matter of giving and receiving” were not treated as defects, because their meaning remains recoverable in context.",
+      "observations": [
+        {
+          "start": 3,
+          "end": 3,
+          "quote": "Clement also and the rest of my coworkers, whose names are in the book of life",
+          "issue": "unclear-reference",
+          "impact": "meaning-obscured",
+          "reason": "The nearest grammatical antecedent of “whose” is “the rest of my coworkers,” but it could also encompass Clement, the women, or the entire preceding group. The English does not establish whose names are meant."
+        },
+        {
+          "start": 9,
+          "end": 9,
+          "quote": "What you also learned and received and heard and saw in me, do these things",
+          "issue": "marked-word-order",
+          "impact": "editorial",
+          "reason": "The long fronted object is separated from the imperative “do” by four coordinated verbs, so a reader may initially seek a main verb and then have to reconstruct the sentence."
+        },
+        {
+          "start": 17,
+          "end": 17,
+          "quote": "the fruit that increases toward your account",
+          "issue": "unclear-reference",
+          "impact": "meaning-obscured",
+          "reason": "The financial metaphor does not yield a clear ordinary-English meaning: neither what “fruit” denotes nor how something increases “toward” an account is evident."
+        },
+        {
+          "start": 19,
+          "end": 19,
+          "quote": "according to his riches, in glory, in Christ Jesus",
+          "issue": "marked-word-order",
+          "impact": "meaning-obscured",
+          "reason": "The stacked prepositional phrases have uncertain attachment. “In glory” could modify “riches,” the act of fulfilling, or the circumstances of the promise; “in Christ Jesus” is similarly loose."
+        },
+        {
+          "start": 22,
+          "end": 22,
+          "quote": "All the holy ones pay their respects to you",
+          "issue": "register",
+          "impact": "meaning-obscured",
+          "reason": "In contemporary American English, “pay their respects” commonly means making a formal visit, honoring someone, or offering condolences—not sending greetings in a letter. That idiom can mislead the reader about the intended action."
+        },
+        {
+          "start": 23,
+          "end": 23,
+          "quote": "The favor of the Lord Jesus Christ with the spirit of you all.",
+          "issue": "broken-sentence",
+          "impact": "editorial",
+          "reason": "This is a noun phrase without a finite verb. It can be inferred as a benediction, but as printed it is grammatically incomplete; “the spirit of you all” also makes the missing relationship especially conspicuous."
+        }
+      ],
+      "sourceReview": [
+        {
+          "id": "e1",
+          "classification": "source-ambiguity",
+          "greekQuote": "μετὰ καὶ Κλήμεντος καὶ τῶν λοιπῶν συνεργῶν μου ὧν τὰ ὀνόματα ἐν βίβλῳ ζωῆς",
+          "reason": "The nearest plural antecedent of ὧν (“whose”) is “the rest of my coworkers.” Clement is coordinated with them, so the relative can also cover both. Including the women requires taking the collaborators as a whole. The Greek leaves the scope open, and the English preserves that uncertainty.",
+          "start": 3,
+          "end": 3,
+          "englishQuote": "Clement also and the rest of my coworkers, whose names are in the book of life"
+        },
+        {
+          "id": "e2",
+          "classification": "editorial",
+          "greekQuote": "τὸν καρπὸν τὸν πλεονάζοντα εἰς λόγον ὑμῶν",
+          "reason": "The Greek itself combines fruit or yield with an account. In the context of the gift they sent, the yield accrues to the givers’ credit. “The fruit that grows to your credit” keeps the image and makes the direction of the benefit clearer than “increases toward your account.”",
+          "start": 17,
+          "end": 17,
+          "englishQuote": "the fruit that increases toward your account"
+        },
+        {
+          "id": "e3",
+          "classification": "source-ambiguity",
+          "greekQuote": "πληρώσει πᾶσαν χρείαν ὑμῶν κατὰ τὸ πλοῦτος αὐτοῦ ἐν δόξῃ ἐν Χριστῷ Ἰησοῦ",
+          "reason": "The Greek places “in glory” directly after “his riches,” allowing it to qualify either the riches or God’s act of supplying their needs. The final “in Christ Jesus” can frame the whole promise. The English commas favor hearing the phrases separately, but the attachment question arises in the Greek itself.",
+          "start": 19,
+          "end": 19,
+          "englishQuote": "according to his riches, in glory, in Christ Jesus"
+        },
+        {
+          "id": "e4",
+          "classification": "editorial",
+          "greekQuote": "Ἀσπάζονται ὑμᾶς πάντες οἱ ἅγιοι",
+          "reason": "The preceding sentence uses the same Ἀσπάζονται ὑμᾶς for “greet you.” “Pay their respects” can convey a courteous greeting, though it can also suggest a formal visit or condolences. “All the holy ones greet you” makes the letter’s closing salutation clear and preserves the repetition.",
+          "start": 22,
+          "end": 22,
+          "englishQuote": "All the holy ones pay their respects to you"
+        }
+      ]
+    }
+  ],
+  "sourceSpotChecks": [
+    {
+      "reference": "Phil.1.1",
+      "english": "Paul and Timothy, servants of Christ Jesus, to all the holy ones in Christ Jesus who are in Philippi, together with overseers and servants:",
+      "status": "qualified",
+      "greekEvidence": "Παῦλος καὶ Τιμόθεος δοῦλοι Χριστοῦ Ἰησοῦ Πᾶσιν τοῖς ἁγίοις ἐν Χριστῷ Ἰησοῦ τοῖς οὖσιν ἐν Φιλίπποις σὺν ἐπισκόποις καὶ διακόνοις",
+      "assessment": "The English correctly identifies Paul and Timothy as the senders and addresses all the holy ones in Christ Jesus at Philippi, together with the overseers and διάκονοι. Using “servants” twice obscures a Greek distinction. δοῦλοι Χριστοῦ Ἰησοῦ describes both senders as belonging to Christ Jesus as slaves. “Servants” is idiomatic but softens the force of δοῦλοι. In the closing pair, διακόνοις can mean “servants” or designate a recognized role alongside the overseers. “Deacons” would make the latter reading explicit."
+    },
+    {
+      "reference": "Phil.1.7",
+      "english": "For it is right for me to think this way about all of you, because I hold you in my heart, since both in my chains and in the defense and confirmation of the gospel all of you are sharers with me in grace.",
+      "status": "qualified",
+      "greekEvidence": "«Καθώς ἐστιν δίκαιον ἐμοὶ τοῦτο φρονεῖν ὑπὲρ πάντων ὑμῶν» · «διὰ τὸ ἔχειν με ἐν τῇ καρδίᾳ ὑμᾶς» · «ἔν τε τοῖς δεσμοῖς μου καὶ ἐν τῇ ἀπολογίᾳ καὶ βεβαιώσει τοῦ εὐαγγελίου συνκοινωνούς μου τῆς χάριτος πάντας ὑμᾶς ὄντας»",
+      "assessment": "“I hold you in my heart” is defensible. Both με (“me”) and ὑμᾶς (“you”) are accusative, and either can serve as the subject of ἔχειν. The English takes με as subject, while “you hold me in your heart” is also possible. “Since” plausibly gives the participle ὄντας causal force. The English preserves the scope of the claim. All the addressees share in grace with the speaker both in his imprisonment and in the defense and confirmation of the gospel. Initial “For” renders the connection to the preceding thought more freely than “just as” for Καθώς."
+    },
+    {
+      "reference": "Phil.2.6",
+      "english": "who, existing in the form of God, did not equate being equal to God with a prize to be grasped,",
+      "status": "qualified",
+      "greekEvidence": "Ὃς ἐν μορφῇ Θεοῦ ὑπάρχων οὐχ ἁρπαγμὸν ἡγήσατο τὸ εἶναι ἴσα Θεῷ",
+      "assessment": "“Existing in the form of God” preserves the opening description. “Did not equate” conveys the direction of the judgment, though “did not regard … as” more closely fits ἡγήσατο. What he evaluated was being equal to God. “A prize to be grasped” gives a defensible reading of ἁρπαγμόν, but the noun can also suggest an advantage to exploit."
+    },
+    {
+      "reference": "Phil.2.7",
+      "english": "Rather, he emptied himself, assuming a slave’s form, entering the likeness of human beings.",
+      "status": "source-supported",
+      "greekEvidence": "ἀλλὰ ἑαυτὸν ἐκένωσεν μορφὴν δούλου λαβών ἐν ὁμοιώματι ἀνθρώπων γενόμενος",
+      "assessment": "He acts on himself. The participles describe his taking a slave’s form and coming to be in human likeness. “Form” preserves the repetition of μορφή from v1, “slave” conveys the status expressed by δούλου, and “likeness” preserves the distinct term ὁμοίωμα."
+    },
+    {
+      "reference": "Phil.2.8",
+      "english": "and when he was found in outward form to be human, he humbled himself, becoming obedient to the point of death—even death on a cross.",
+      "status": "qualified",
+      "greekEvidence": "καὶ σχήματι εὑρεθεὶς ὡς ἄνθρωπος ἐταπείνωσεν ἑαυτὸν γενόμενος ὑπήκοος μέχρι θανάτου θανάτου δὲ σταυροῦ",
+      "assessment": "“Outward form” conveys σχήματι. “Found … to be human” is defensible, though “found in outward appearance as a human being” better preserves ὡς and its link to how he was perceived. The English keeps the shift from his being found to his humbling himself. Death marks the extent of his obedience, and the final phrase specifies death on a cross."
+    },
+    {
+      "reference": "Phil.2.9",
+      "english": "Therefore God also highly exalted him and graciously gave him the name that is above every name.",
+      "status": "source-supported",
+      "greekEvidence": "Διὸ καὶ ὁ Θεὸς αὐτὸν ὑπερύψωσεν καὶ ἐχαρίσατο αὐτῷ τὸ ὄνομα τὸ ὑπὲρ πᾶν ὄνομα",
+      "assessment": "“Therefore” connects God’s action to the preceding clause. God both exalts him and grants him the name. “Graciously gave” conveys the favor expressed by ἐχαρίσατο, and “above every name” preserves the scope of the description."
+    },
+    {
+      "reference": "Phil.2.10",
+      "english": "so that in the name of Jesus every knee should bow—of those in heaven and on earth and under the earth—",
+      "status": "source-supported",
+      "greekEvidence": "ἵνα ἐν τῷ ὀνόματι Ἰησοῦ πᾶν γόνυ κάμψῃ ἐπουρανίων καὶ ἐπιγείων καὶ καταχθονίων",
+      "assessment": "“So that” preserves the purpose clause, and “in the name of Jesus” leaves room for the sense “at the name of Jesus.” The three genitive plurals specify whose knees are in view. “Those” preserves the full reach of the three realms without assigning a particular identity to their inhabitants."
+    },
+    {
+      "reference": "Phil.2.11",
+      "english": "and every tongue should acknowledge that Jesus Christ is Lord, to the glory of God the Father.",
+      "status": "source-supported",
+      "greekEvidence": "καὶ πᾶσα γλῶσσα ἐξομολογήσηται ὅτι ΚΥΡΙΟΣ ΙΗΣΟΥΣ ΧΡΙΣΤΟΣ εἰς δόξαν Θεοῦ Πατρός",
+      "assessment": "“And every tongue should acknowledge” continues the purpose clause. The ὅτι clause gives the content of the acknowledgment, with ΚΥΡΙΟΣ placed first for emphasis. “Jesus Christ is Lord” conveys that predication, and the closing phrase identifies God the Father as the one glorified."
+    },
+    {
+      "reference": "Phil.2.25",
+      "english": "Yet I considered it necessary to send Epaphroditus to you—my brother, coworker, and fellow soldier, but your envoy and minister to my need.",
+      "status": "source-supported",
+      "greekEvidence": "Ἀναγκαῖον δὲ ἡγησάμην Ἐπαφρόδιτον τὸν ἀδελφὸν καὶ συνεργὸν καὶ συστρατιώτην μου ὑμῶν δὲ ἀπόστολον καὶ λειτουργὸν τῆς χρείας μου πέμψαι πρὸς ὑμᾶς",
+      "assessment": "The speaker judged it necessary to send Epaphroditus to the addressees. The first μου naturally applies to all three relationships with the speaker. The English preserves the fellow-soldier image and the shift to the addressees’ perspective at ὑμῶν δέ. “Your envoy” identifies Epaphroditus as their representative. “Minister to my need” conveys his service on their behalf in attending to the speaker’s need."
+    },
+    {
+      "reference": "Phil.3.20",
+      "english": "For our citizenship exists in the heavens, from which we also eagerly await a Savior, the Lord Jesus Christ.",
+      "status": "qualified",
+      "greekEvidence": "Ἡμῶν γὰρ τὸ πολίτευμα ἐν οὐρανοῖς ὑπάρχει ἐξ οὗ καὶ Σωτῆρα ἀπεκδεχόμεθα Κύριον Ἰησοῦν Χριστόν",
+      "assessment": "“Citizenship” is defensible if understood as shared civic membership. “Our commonwealth” brings out the collective sense of πολίτευμα more directly. The singular οὗ can refer back to πολίτευμα, while ἐξ οὗ can also be understood spatially as “from there,” referring to the heavenly location. English “from which” most naturally points to “the heavens” and favors the spatial reading. “We eagerly await” preserves the action, and “the Lord Jesus Christ” identifies the Savior whom we await."
+    },
+    {
+      "reference": "Phil.4.5",
+      "english": "Your consideration for others must become known to everyone. The Lord is near.",
+      "status": "qualified",
+      "greekEvidence": "τὸ ἐπιεικὲς ὑμῶν γνωσθήτω πᾶσιν ἀνθρώποις ὁ Κύριος ἐγγύς",
+      "assessment": "“Consideration for others” is a defensible rendering of τὸ ἐπιεικὲς ὑμῶν, a quality that can also be expressed as gentleness or forbearance. “For others” makes its interpersonal sense explicit. πᾶσιν ἀνθρώποις identifies everyone to whom that quality is to become known. “Must become known” conveys the force of the passive imperative γνωσθήτω. “The Lord is near” preserves both spatial and temporal readings of ἐγγύς."
+    }
+  ]
+}
